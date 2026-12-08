@@ -10,3 +10,6 @@ obj/
 # lixo do SO
 Thumbs.db
 desktop.ini
+
+# estado de ferramentas (oh-my-claudecode)
+.omc/
