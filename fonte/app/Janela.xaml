@@ -1696,7 +1696,7 @@
                                     HorizontalAlignment="Right" ToolTip="Fechar (Esc)"/>
                         </Grid>
                         <TextBlock Style="{StaticResource Corpo}" Margin="0,8,10,0"
-                                   Text="Marque os que quer tirar. “Remover agora” tira só eles na hora, sem a otimização completa; “Usar esta lista” guarda a escolha para sair na otimização. Só apps que já vêm no Windows — o que você instalou nunca é tocado."/>
+                                   Text="Marque os que quer tirar e toque em “Remover agora”. Isso não roda a otimização. Só apps que já vêm no Windows — o que você instalou nunca é tocado."/>
                         <Grid Margin="0,14,8,0">
                             <TextBlock x:Name="ContagemApps" Text="" Foreground="{StaticResource Texto2}" FontSize="12.5" VerticalAlignment="Center"/>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
