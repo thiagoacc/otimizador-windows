@@ -1,0 +1,12 @@
+# temporarios de build
+*.obj
+*.pdb
+bin/
+obj/
+# credenciais / segredos (nunca versionar)
+*.token
+.gh-token*
+.git-credentials
+# lixo do SO
+Thumbs.db
+desktop.ini

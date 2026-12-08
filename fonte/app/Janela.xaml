@@ -1,0 +1,1784 @@
+<!--
+  Otimizador Windows 11 26H2 - interface (WPF, carregada em tempo de execucao pelo .exe).
+  Vidro escuro sobre o acrilico do Windows 11, acento laranja. Os nomes (x:Name) sao usados
+  pelo codigo em JanelaPrincipal.cs.
+  Fontes: FonteDisplay/Titulo/Forte/Media/Texto/Rotulo/Marca e PesoX sao trocadas pelo codigo
+  (Hideout, se existir no PC, com os digitos vindo da Segoe; senao Segoe UI Variable).
+  Texto corrido e o registro usam a Segoe UI Variable (FonteCorpo), que le melhor pequena.
+-->
+<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    Title="Otimizador Windows 11"
+    Width="1060" Height="690"
+    WindowStartupLocation="CenterScreen"
+    ResizeMode="CanMinimize"
+    Background="Transparent"
+    Foreground="#F5F7FF"
+    FontFamily="Segoe UI Variable Text, Segoe UI"
+    FontSize="14"
+    UseLayoutRounding="True"
+    SnapsToDevicePixels="True"
+    TextOptions.TextFormattingMode="Ideal">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="56" GlassFrameThickness="-1" ResizeBorderThickness="0"
+                      CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+
+        <!-- ============================ FONTES ============================ -->
+        <FontFamily x:Key="FonteDisplay">Segoe UI Variable Display, Segoe UI</FontFamily>
+        <FontFamily x:Key="FonteTitulo">Segoe UI Variable Display, Segoe UI</FontFamily>
+        <FontFamily x:Key="FonteForte">Segoe UI Variable Display, Segoe UI</FontFamily>
+        <FontFamily x:Key="FonteMedia">Segoe UI Variable Text, Segoe UI</FontFamily>
+        <FontFamily x:Key="FonteTexto">Segoe UI Variable Text, Segoe UI</FontFamily>
+        <FontFamily x:Key="FonteRotulo">Segoe UI Variable Small, Segoe UI</FontFamily>
+        <FontFamily x:Key="FonteMarca">Segoe UI Variable Display, Segoe UI</FontFamily>
+        <FontWeight x:Key="PesoDisplay">Bold</FontWeight>
+        <FontWeight x:Key="PesoTitulo">Bold</FontWeight>
+        <FontWeight x:Key="PesoForte">SemiBold</FontWeight>
+        <FontWeight x:Key="PesoMedia">SemiBold</FontWeight>
+        <FontWeight x:Key="PesoTexto">Normal</FontWeight>
+        <FontWeight x:Key="PesoRotulo">SemiBold</FontWeight>
+        <FontWeight x:Key="PesoMarca">Bold</FontWeight>
+        <sys:Double x:Key="TamanhoDisplay">40</sys:Double>
+        <sys:Double x:Key="AlturaDisplay">46</sys:Double>
+        <FontFamily x:Key="FonteCorpo">Segoe UI Variable Text, Segoe UI</FontFamily>
+        <FontFamily x:Key="FonteNumero">Segoe UI Variable Display, Segoe UI</FontFamily>
+        <FontFamily x:Key="Icones">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+        <!-- ============================ CORES ============================ -->
+        <SolidColorBrush x:Key="Texto"  Color="#F5F7FF"/>
+        <SolidColorBrush x:Key="Texto2" Color="#B6BCD3"/>
+        <SolidColorBrush x:Key="Texto3" Color="#8C93AD"/>
+        <SolidColorBrush x:Key="Linha"  Color="#17FFFFFF"/>
+        <SolidColorBrush x:Key="Laranja" Color="#FF8A3D"/>
+        <SolidColorBrush x:Key="LaranjaClaro" Color="#FFB37A"/>
+        <SolidColorBrush x:Key="Quente" Color="#FFC08A"/>
+        <SolidColorBrush x:Key="Foco" Color="#FF9A4A"/>
+        <SolidColorBrush x:Key="Verde" Color="#34D399"/>
+        <SolidColorBrush x:Key="Ambar" Color="#FBBF24"/>
+        <SolidColorBrush x:Key="Vermelho" Color="#F87171"/>
+
+        <LinearGradientBrush x:Key="Acento" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFB24A" Offset="0"/>
+            <GradientStop Color="#FF7A2F" Offset="0.5"/>
+            <GradientStop Color="#FF5A3C" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AcentoPrevia" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFCB5E" Offset="0"/>
+            <GradientStop Color="#FF9A33" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AcentoOtimizar" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF9D4D" Offset="0"/>
+            <GradientStop Color="#FF6A1F" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AcentoDesfazer" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF8A5B" Offset="0"/>
+            <GradientStop Color="#FF5140" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- vidro: fundo leve + borda com "luz" no canto de cima -->
+        <LinearGradientBrush x:Key="VidroFundo" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#1CFFFFFF" Offset="0"/>
+            <GradientStop Color="#0BFFFFFF" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="VidroBorda" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#5CFFFFFF" Offset="0"/>
+            <GradientStop Color="#12FFFFFF" Offset="0.4"/>
+            <GradientStop Color="#0AFFFFFF" Offset="0.7"/>
+            <GradientStop Color="#2EFFFFFF" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="FundoFolha" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#F51B1E2E" Offset="0"/>
+            <GradientStop Color="#F5121422" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="Reflexo" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#40FFFFFF" Offset="0"/>
+            <GradientStop Color="#00FFFFFF" Offset="0.55"/>
+        </LinearGradientBrush>
+
+        <!-- raio do logo (o mesmo desenho do icone do .exe), numa caixa de 100x100 -->
+        <Geometry x:Key="Raio">M 56,12 L 30,56 L 47,56 L 42,88 L 70,42 L 52,42 Z</Geometry>
+
+        <!-- ============================ FOCO (teclado) ============================ -->
+        <Style x:Key="FocoPilula">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border Margin="-4" CornerRadius="30" BorderBrush="{StaticResource Foco}" BorderThickness="2"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FocoVidro">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border Margin="-4" CornerRadius="24" BorderBrush="{StaticResource Foco}" BorderThickness="2"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FocoCartao">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border Margin="-4" CornerRadius="28" BorderBrush="{StaticResource Foco}" BorderThickness="2"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FocoChave">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Border Margin="-4" CornerRadius="20" BorderBrush="{StaticResource Foco}" BorderThickness="2"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FocoCirculo">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Ellipse Margin="-3" Stroke="{StaticResource Foco}" StrokeThickness="2"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============================ TEXTO ============================ -->
+        <Style x:Key="Display" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource FonteDisplay}"/>
+            <Setter Property="FontWeight" Value="{DynamicResource PesoDisplay}"/>
+            <Setter Property="FontSize" Value="{DynamicResource TamanhoDisplay}"/>
+            <Setter Property="LineHeight" Value="{DynamicResource AlturaDisplay}"/>
+            <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+        </Style>
+        <Style x:Key="Titulo1" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource FonteForte}"/>
+            <Setter Property="FontWeight" Value="{DynamicResource PesoForte}"/>
+            <Setter Property="FontSize" Value="26"/>
+        </Style>
+        <Style x:Key="Titulo2" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource FonteForte}"/>
+            <Setter Property="FontWeight" Value="{DynamicResource PesoForte}"/>
+            <Setter Property="FontSize" Value="18"/>
+        </Style>
+        <Style x:Key="Corpo" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource FonteCorpo}"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="LineHeight" Value="20"/>
+            <Setter Property="Foreground" Value="{StaticResource Texto2}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="Etiqueta" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource FonteRotulo}"/>
+            <Setter Property="FontWeight" Value="{DynamicResource PesoRotulo}"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Foreground" Value="{StaticResource Texto3}"/>
+        </Style>
+        <Style x:Key="Icone" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Icones}"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="IconeMenu" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource Icones}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource Quente}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- ============================ SUPERFICIES ============================ -->
+        <Style x:Key="Vidro" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource VidroFundo}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource VidroBorda}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="24"/>
+        </Style>
+        <Style x:Key="Chip" TargetType="Border">
+            <Setter Property="Background" Value="#12FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#1FFFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="11"/>
+            <Setter Property="Padding" Value="10,4"/>
+        </Style>
+        <Style x:Key="QuadroIcone" TargetType="Border">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Background" Value="#12FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#1AFFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <!-- ============================ DICA (tooltip) ============================ -->
+        <Style TargetType="ToolTip">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="HasDropShadow" Value="False"/>
+            <Setter Property="Foreground" Value="#E9ECF8"/>
+            <Setter Property="FontFamily" Value="{StaticResource FonteCorpo}"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToolTip">
+                        <Border Margin="8,6,8,12" Padding="11,7,12,8" CornerRadius="10" MaxWidth="300"
+                                Background="#F71A1D2B" BorderBrush="#30FFFFFF" BorderThickness="1">
+                            <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.45"/></Border.Effect>
+                            <ContentPresenter/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============================ MENUS ============================ -->
+        <Style TargetType="ContextMenu">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="HasDropShadow" Value="False"/>
+            <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+            <Setter Property="FontFamily" Value="{DynamicResource FonteMedia}"/>
+            <Setter Property="FontWeight" Value="{DynamicResource PesoMedia}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Grid.IsSharedSizeScope" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContextMenu">
+                        <Border x:Name="Caixa" Margin="12,4,12,16" Padding="6" CornerRadius="14"
+                                Background="#F8171A27" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1">
+                            <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+                            <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="8" Direction="270" Opacity="0.5"/></Border.Effect>
+                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <EventTrigger RoutedEvent="ContextMenu.Opened">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Caixa" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.14"/>
+                                        <DoubleAnimation Storyboard.TargetName="Caixa" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-6" To="0" Duration="0:0:0.26">
+                                            <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="MenuItem">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="MenuItem">
+                        <Border x:Name="Fundo" CornerRadius="9" Background="Transparent" Padding="10,0,14,0" MinHeight="36" MinWidth="236">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="30"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Atalho"/>
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter x:Name="Icone" ContentSource="Icon" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                <TextBlock x:Name="Visto" Text="&#xE73E;" FontFamily="{StaticResource Icones}" FontSize="13"
+                                           Foreground="{StaticResource Foco}" Visibility="Collapsed" VerticalAlignment="Center"/>
+                                <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="{TemplateBinding InputGestureText}" Margin="24,0,0,0"
+                                           FontFamily="{StaticResource FonteCorpo}" FontWeight="Normal" FontSize="12"
+                                           Foreground="{StaticResource Texto3}" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Fundo" Property="Background" Value="#26FF8A3D"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Visto" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Icone" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.38"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Separator">
+                        <Border Height="1" Margin="10,5" Background="#1CFFFFFF"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- barra de rolagem fina, sem setas -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="8"/>
+            <Setter Property="MinWidth" Value="8"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border x:Name="Barra" CornerRadius="3" Background="#2EFFFFFF" Margin="2,0"/>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Barra" Property="Background" Value="#52FFFFFF"/>
+                                                </Trigger>
+                                                <Trigger Property="IsDragging" Value="True">
+                                                    <Setter TargetName="Barra" Property="Background" Value="#7AFFB37A"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============================ BOTOES ============================ -->
+        <!-- A raiz de cada botao fica parada (recebe o mouse); quem se move e o "Corpo". -->
+        <Style x:Key="BotaoPrimario" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontFamily" Value="{DynamicResource FonteForte}"/>
+            <Setter Property="FontWeight" Value="{DynamicResource PesoForte}"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Height" Value="52"/>
+            <Setter Property="Padding" Value="30,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocoPilula}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Grid x:Name="Corpo" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform/>
+                                        <TranslateTransform/>
+                                    </TransformGroup>
+                                </Grid.RenderTransform>
+                                <Border x:Name="Brilho" CornerRadius="26" Background="{StaticResource Acento}"
+                                        Opacity="0.4" Margin="10,14,10,-6">
+                                    <Border.Effect><BlurEffect Radius="22"/></Border.Effect>
+                                </Border>
+                                <Border CornerRadius="26" Background="{StaticResource Acento}"/>
+                                <Border CornerRadius="26" BorderThickness="1" BorderBrush="#4DFFFFFF" Background="{StaticResource Reflexo}"/>
+                                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Brilho" Storyboard.TargetProperty="Opacity" To="0.8" Duration="0:0:0.25"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="-2" Duration="0:0:0.35">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Brilho" Storyboard.TargetProperty="Opacity" To="0.4" Duration="0:0:0.3"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="0" Duration="0:0:0.35">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="0.97" Duration="0:0:0.08"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="0.97" Duration="0:0:0.08"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.3">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.3">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Corpo" Property="Opacity" Value="0.35"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoVidro" TargetType="Button">
+            <Setter Property="Foreground" Value="#E8EBF7"/>
+            <Setter Property="FontFamily" Value="{DynamicResource FonteMedia}"/>
+            <Setter Property="FontWeight" Value="{DynamicResource PesoMedia}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocoVidro}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Grid x:Name="Corpo" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform><ScaleTransform/></Grid.RenderTransform>
+                                <Border CornerRadius="20" Background="#12FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"/>
+                                <Border x:Name="Realce" CornerRadius="20" Background="#1CFFFFFF" Opacity="0"/>
+                                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Realce" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Realce" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.28"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.96" Duration="0:0:0.08"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0.96" Duration="0:0:0.08"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.3">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.3">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Corpo" Property="Opacity" Value="0.35"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- botao de texto laranja (ex.: "O que muda") -->
+        <Style x:Key="BotaoTexto" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource LaranjaClaro}"/>
+            <Setter Property="FontFamily" Value="{DynamicResource FonteMedia}"/>
+            <Setter Property="FontWeight" Value="{DynamicResource PesoMedia}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="13,0,15,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocoVidro}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Border x:Name="Fundo" CornerRadius="18" Background="#14FF8A3D" BorderBrush="#2EFF9A4A" BorderThickness="1"/>
+                            <Border x:Name="Realce" CornerRadius="18" Background="#1FFF8A3D" Opacity="0"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="#FFD2B0"/>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Realce" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Realce" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.28"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoJanela" TargetType="Button">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Foreground" Value="#C9CEE0"/>
+            <Setter Property="FontFamily" Value="{StaticResource Icones}"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocoCirculo}"/>
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Ellipse x:Name="Fundo" Fill="#14FFFFFF" Stroke="#1FFFFFFF" StrokeThickness="1" Opacity="0.7"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fundo" Property="Opacity" Value="1"/>
+                                <Setter TargetName="Fundo" Property="Fill" Value="#2BFFFFFF"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Fundo" Property="Fill" Value="#3DFFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="BotaoFechar" TargetType="Button" BasedOn="{StaticResource BotaoJanela}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Ellipse x:Name="Fundo" Fill="#14FFFFFF" Stroke="#1FFFFFFF" StrokeThickness="1" Opacity="0.7"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fundo" Property="Opacity" Value="1"/>
+                                <Setter TargetName="Fundo" Property="Fill" Value="#E5484D"/>
+                                <Setter TargetName="Fundo" Property="Stroke" Value="#40FFFFFF"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============================ CARTAO DE MODO ============================ -->
+        <!-- "Luz" e um brilho que acompanha o mouse (o codigo move o centro). -->
+        <Style x:Key="CartaoModo" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocoCartao}"/>
+            <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="650"/>
+            <Setter Property="ToolTipService.Placement" Value="Bottom"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Background="Transparent">
+                            <Grid x:Name="Corpo">
+                                <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
+                                <Border x:Name="Aura" CornerRadius="26" Background="{StaticResource Acento}" Opacity="0" Margin="12,20,12,-4">
+                                    <Border.Effect><BlurEffect Radius="34"/></Border.Effect>
+                                </Border>
+                                <Border CornerRadius="24" Background="#E6121524"/>
+                                <Border CornerRadius="24" Background="{StaticResource VidroFundo}" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1"/>
+                                <Border x:Name="Luz" CornerRadius="24" Opacity="0">
+                                    <Border.Background>
+                                        <RadialGradientBrush Center="0.5,0.3" GradientOrigin="0.5,0.3" RadiusX="0.8" RadiusY="0.55">
+                                            <GradientStop Color="#24FFB27A" Offset="0"/>
+                                            <GradientStop Color="#00FFB27A" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                                <Border x:Name="Anel" CornerRadius="24" BorderBrush="{StaticResource Acento}" BorderThickness="1.6" Opacity="0"/>
+                                <ContentPresenter Margin="22,22,22,20"/>
+                                <Grid x:Name="Marca" Width="24" Height="24" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                      Margin="0,18,18,0" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                                    <Grid.RenderTransform><ScaleTransform ScaleX="0.6" ScaleY="0.6"/></Grid.RenderTransform>
+                                    <Ellipse Fill="{StaticResource Acento}"/>
+                                    <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="White"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Luz" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.25"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-3" Duration="0:0:0.4">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Luz" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.35"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.45">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Anel" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.25"/>
+                                            <DoubleAnimation Storyboard.TargetName="Aura" Storyboard.TargetProperty="Opacity" To="0.42" Duration="0:0:0.45"/>
+                                            <DoubleAnimation Storyboard.TargetName="Marca" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18"/>
+                                            <DoubleAnimation Storyboard.TargetName="Marca" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.4">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                            <DoubleAnimation Storyboard.TargetName="Marca" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.4">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Anel" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.25"/>
+                                            <DoubleAnimation Storyboard.TargetName="Aura" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.3"/>
+                                            <DoubleAnimation Storyboard.TargetName="Marca" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15"/>
+                                            <DoubleAnimation Storyboard.TargetName="Marca" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.6" Duration="0:0:0.2"/>
+                                            <DoubleAnimation Storyboard.TargetName="Marca" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0.6" Duration="0:0:0.2"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Corpo" Property="Opacity" Value="0.42"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============================ CHAVE (switch) ============================ -->
+        <Style x:Key="Chave" TargetType="ToggleButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocoChave}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid Width="54" Height="32" Background="Transparent">
+                            <Border CornerRadius="16" Background="#24FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1"/>
+                            <Border x:Name="Ligado" CornerRadius="16" Background="{StaticResource AcentoDesfazer}" Opacity="0"/>
+                            <Ellipse x:Name="Bolinha" Width="26" Height="26" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0">
+                                <Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform>
+                                <Ellipse.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.35"/></Ellipse.Effect>
+                            </Ellipse>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Ligado" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.22"/>
+                                            <DoubleAnimation Storyboard.TargetName="Bolinha" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="22" Duration="0:0:0.34">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Ligado" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22"/>
+                                            <DoubleAnimation Storyboard.TargetName="Bolinha" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="0" Duration="0:0:0.34">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ============================ MODELOS DE LISTA ============================ -->
+        <!-- etapa (coluna da esquerda na execucao): numero no circulo, anel laranja na atual, check verde no fim -->
+        <DataTemplate x:Key="ModeloEtapa">
+            <Grid Height="34" Margin="0,0,0,2">
+                <Border x:Name="Fundo" CornerRadius="11" Background="Transparent"/>
+                <Grid Margin="6,0,8,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="34"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Width="24" Height="24" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Ellipse x:Name="Onda" Stroke="{StaticResource Laranja}" StrokeThickness="1.5" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform><ScaleTransform/></Ellipse.RenderTransform>
+                        </Ellipse>
+                        <Ellipse x:Name="Anel" Stroke="#2EFFFFFF" StrokeThickness="1.5"/>
+                        <TextBlock x:Name="Num" Text="{Binding Numero}" FontFamily="{StaticResource FonteNumero}" FontWeight="SemiBold"
+                                   FontSize="11" Foreground="{StaticResource Texto3}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Ellipse x:Name="Cheio" Fill="{StaticResource Verde}" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform><ScaleTransform ScaleX="0.5" ScaleY="0.5"/></Ellipse.RenderTransform>
+                        </Ellipse>
+                        <TextBlock x:Name="Visto" Text="&#xE73E;" FontFamily="{StaticResource Icones}" FontSize="11"
+                                   Foreground="#06140D" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                    <TextBlock x:Name="Nome" Grid.Column="1" Text="{Binding Nome}" FontSize="13"
+                               Foreground="{StaticResource Texto3}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </Grid>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Estado}" Value="atual">
+                    <Setter TargetName="Fundo" Property="Background" Value="#14FF8A3D"/>
+                    <Setter TargetName="Nome" Property="Foreground" Value="{StaticResource Texto}"/>
+                    <Setter TargetName="Nome" Property="FontFamily" Value="{DynamicResource FonteMedia}"/>
+                    <Setter TargetName="Nome" Property="FontWeight" Value="{DynamicResource PesoMedia}"/>
+                    <Setter TargetName="Anel" Property="Stroke" Value="{StaticResource Laranja}"/>
+                    <Setter TargetName="Num" Property="Foreground" Value="{StaticResource LaranjaClaro}"/>
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard x:Name="Ondular">
+                            <Storyboard RepeatBehavior="Forever">
+                                <DoubleAnimation Storyboard.TargetName="Onda" Storyboard.TargetProperty="Opacity" From="0.75" To="0" Duration="0:0:1.4"/>
+                                <DoubleAnimation Storyboard.TargetName="Onda" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="1" To="1.7" Duration="0:0:1.4">
+                                    <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="3"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="Onda" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="1" To="1.7" Duration="0:0:1.4">
+                                    <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="3"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                    <DataTrigger.ExitActions>
+                        <StopStoryboard BeginStoryboardName="Ondular"/>
+                    </DataTrigger.ExitActions>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Estado}" Value="feito">
+                    <Setter TargetName="Nome" Property="Foreground" Value="{StaticResource Texto2}"/>
+                    <Setter TargetName="Anel" Property="Stroke" Value="Transparent"/>
+                    <Setter TargetName="Num" Property="Opacity" Value="0"/>
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard x:Name="Encher">
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="Cheio" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15"/>
+                                <DoubleAnimation Storyboard.TargetName="Cheio" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.38">
+                                    <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="Cheio" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.38">
+                                    <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="Visto" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" BeginTime="0:0:0.08"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                    <DataTrigger.ExitActions>
+                        <StopStoryboard BeginStoryboardName="Encher"/>
+                    </DataTrigger.ExitActions>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- linha do registro; "secao" vira titulo com o numero da etapa; "marco" e titulo sem numero -->
+        <DataTemplate x:Key="ModeloLog">
+            <Grid x:Name="Linha" Margin="6,0,6,5" Opacity="0" Background="Transparent">
+                <Grid.RenderTransform><TranslateTransform Y="8"/></Grid.RenderTransform>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="Hora" Text="{Binding Hora}" FontFamily="{StaticResource FonteNumero}" FontSize="11.5"
+                           Foreground="{StaticResource Texto3}" Margin="0,3,12,0" VerticalAlignment="Top" Width="52"/>
+                <Border x:Name="Rotulo" Grid.Column="1" CornerRadius="7" Padding="0,2,0,1" MinWidth="62" Margin="0,1,12,0"
+                        VerticalAlignment="Top" Background="{Binding FundoRotulo}">
+                    <TextBlock x:Name="TextoRotulo" Text="{Binding Rotulo}" Foreground="{Binding CorRotulo}" FontSize="10.5"
+                               FontFamily="{DynamicResource FonteRotulo}" FontWeight="{DynamicResource PesoRotulo}" HorizontalAlignment="Center"/>
+                </Border>
+                <TextBlock x:Name="Texto" Grid.Column="2" Text="{Binding Texto}" TextWrapping="Wrap" FontSize="12.5"
+                           LineHeight="18" Foreground="{Binding CorTexto}" Margin="0,2,0,0"/>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Tipo}" Value="secao">
+                    <Setter TargetName="Hora" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="Rotulo" Property="Background" Value="#26FF8A3D"/>
+                    <Setter TargetName="Rotulo" Property="MinWidth" Value="28"/>
+                    <Setter TargetName="Rotulo" Property="Padding" Value="7,3,7,2"/>
+                    <Setter TargetName="Rotulo" Property="Margin" Value="0,16,10,6"/>
+                    <Setter TargetName="Rotulo" Property="VerticalAlignment" Value="Center"/>
+                    <Setter TargetName="TextoRotulo" Property="Foreground" Value="{StaticResource LaranjaClaro}"/>
+                    <Setter TargetName="TextoRotulo" Property="FontFamily" Value="{StaticResource FonteNumero}"/>
+                    <Setter TargetName="TextoRotulo" Property="FontWeight" Value="SemiBold"/>
+                    <Setter TargetName="TextoRotulo" Property="FontSize" Value="11.5"/>
+                    <Setter TargetName="Texto" Property="FontSize" Value="14.5"/>
+                    <Setter TargetName="Texto" Property="FontFamily" Value="{DynamicResource FonteForte}"/>
+                    <Setter TargetName="Texto" Property="FontWeight" Value="{DynamicResource PesoForte}"/>
+                    <Setter TargetName="Texto" Property="Margin" Value="0,16,0,6"/>
+                    <Setter TargetName="Texto" Property="VerticalAlignment" Value="Center"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Tipo}" Value="marco">
+                    <Setter TargetName="Hora" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="Rotulo" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="Texto" Property="FontSize" Value="14.5"/>
+                    <Setter TargetName="Texto" Property="FontFamily" Value="{DynamicResource FonteForte}"/>
+                    <Setter TargetName="Texto" Property="FontWeight" Value="{DynamicResource PesoForte}"/>
+                    <Setter TargetName="Texto" Property="Margin" Value="0,16,0,6"/>
+                </DataTrigger>
+                <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetName="Linha" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.25"/>
+                            <DoubleAnimation Storyboard.TargetName="Linha" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.4">
+                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- passo da tela de abertura: gira enquanto le, vira check com o valor lido -->
+        <DataTemplate x:Key="ModeloPasso">
+            <Grid x:Name="Linha" Height="30" Opacity="0.4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30"/>
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="NomePasso"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid Width="18" Height="18" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <Ellipse x:Name="Base" Stroke="#33FFFFFF" StrokeThickness="1.5"/>
+                    <Path x:Name="Giro" Data="M 9,1.5 A 7.5,7.5 0 0 1 16.5,9" Stroke="{StaticResource Laranja}" StrokeThickness="2"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                        <Path.RenderTransform><RotateTransform/></Path.RenderTransform>
+                    </Path>
+                    <Ellipse x:Name="Cheio" Fill="{StaticResource Verde}" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                        <Ellipse.RenderTransform><ScaleTransform ScaleX="0.5" ScaleY="0.5"/></Ellipse.RenderTransform>
+                    </Ellipse>
+                    <TextBlock x:Name="Visto" Text="&#xE73E;" FontFamily="{StaticResource Icones}" FontSize="9.5"
+                               Foreground="#06140D" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+                <TextBlock Grid.Column="1" Text="{Binding Nome}" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}"
+                           FontSize="13.5" VerticalAlignment="Center"/>
+                <TextBlock x:Name="Valor" Grid.Column="2" Text="{Binding Valor}" FontSize="13" Foreground="{StaticResource Texto3}"
+                           Margin="14,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Opacity="0"/>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Estado}" Value="atual">
+                    <Setter TargetName="Linha" Property="Opacity" Value="1"/>
+                    <Setter TargetName="Giro" Property="Opacity" Value="1"/>
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard x:Name="Girar">
+                            <Storyboard RepeatBehavior="Forever">
+                                <DoubleAnimation Storyboard.TargetName="Giro" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" From="0" To="360" Duration="0:0:0.8"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                    <DataTrigger.ExitActions>
+                        <StopStoryboard BeginStoryboardName="Girar"/>
+                    </DataTrigger.ExitActions>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Estado}" Value="feito">
+                    <Setter TargetName="Linha" Property="Opacity" Value="1"/>
+                    <Setter TargetName="Base" Property="Stroke" Value="Transparent"/>
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="Cheio" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15"/>
+                                <DoubleAnimation Storyboard.TargetName="Cheio" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.36">
+                                    <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="Cheio" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.36">
+                                    <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="Visto" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" BeginTime="0:0:0.06"/>
+                                <DoubleAnimation Storyboard.TargetName="Valor" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.35" BeginTime="0:0:0.05"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- item do painel "O que muda no seu PC" (linha, nao cartao) -->
+        <DataTemplate x:Key="ModeloMudanca">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="52"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Width="36" Height="36" CornerRadius="12" Background="#14FF8A3D" BorderBrush="#26FF9A4A" BorderThickness="1"
+                        HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,1,0,0">
+                    <TextBlock Text="{Binding Icone}" FontFamily="{StaticResource Icones}" FontSize="16" Foreground="{StaticResource Quente}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="0,0,0,18">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Numero}" FontFamily="{StaticResource FonteNumero}" FontWeight="SemiBold" FontSize="12.5"
+                                   Foreground="{StaticResource LaranjaClaro}" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                        <TextBlock Text="{Binding Titulo}" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}"
+                                   FontSize="14.5" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding Texto}" Style="{StaticResource Corpo}" FontSize="12.5" LineHeight="18.5" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <!-- app da tela "Escolher apps": nome + descricao + chave (ligada = sai) -->
+        <DataTemplate x:Key="ModeloApp">
+            <Border Background="Transparent" Padding="0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,16,0">
+                        <TextBlock Text="{Binding Nome}" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="14"/>
+                        <TextBlock Text="{Binding Descricao}" Style="{StaticResource Corpo}" FontSize="12" LineHeight="17" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <ToggleButton Grid.Column="1" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                  IsChecked="{Binding Remover, Mode=TwoWay}"
+                                  ToolTip="Ligada: este app sai na otimização"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <!-- ======================================================================= -->
+    <Grid x:Name="Raiz">
+
+        <!-- tinta escura por cima do acrilico (fica opaca se o vidro nao existir) -->
+        <Border x:Name="Tinta">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#C20A0C16" Offset="0"/>
+                    <GradientStop Color="#D60D1020" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
+
+        <!-- luzes de fundo -->
+        <Canvas x:Name="Orbes" ClipToBounds="True" IsHitTestVisible="False">
+            <Ellipse x:Name="Orbe1" Width="620" Height="620" Canvas.Left="-200" Canvas.Top="-260" Opacity="0.55">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#B0FF8A3D" Offset="0"/>
+                        <GradientStop Color="#00FF8A3D" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+            <Ellipse x:Name="Orbe2" Width="680" Height="680" Canvas.Left="620" Canvas.Top="300" Opacity="0.42">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#A0FFB347" Offset="0"/>
+                        <GradientStop Color="#00FFB347" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+            <Ellipse x:Name="Orbe3" Width="460" Height="460" Canvas.Left="560" Canvas.Top="-220" Opacity="0.3">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#A0FF5E3A" Offset="0"/>
+                        <GradientStop Color="#00FF5E3A" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+        </Canvas>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="56"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- ======================= BARRA DE TITULO ======================= -->
+            <Grid x:Name="BarraTitulo" Margin="22,0,14,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Grid x:Name="LogoBarra" Width="30" Height="30" Opacity="0">
+                        <Border CornerRadius="10" Background="{StaticResource Acento}"/>
+                        <Border CornerRadius="10" BorderThickness="1" BorderBrush="#40FFFFFF" Background="{StaticResource Reflexo}"/>
+                        <Viewbox Margin="4">
+                            <Path Width="100" Height="100" Data="{StaticResource Raio}" Fill="White"/>
+                        </Viewbox>
+                    </Grid>
+                    <StackPanel x:Name="MarcaBarra" Orientation="Horizontal" Opacity="0">
+                        <TextBlock Text="Otimizador" FontFamily="{DynamicResource FonteTitulo}" FontWeight="{DynamicResource PesoTitulo}"
+                                   FontSize="16" Margin="12,0,0,1" VerticalAlignment="Center"/>
+                        <Border Style="{StaticResource Chip}" Margin="12,0,0,0" VerticalAlignment="Center" Padding="9,3">
+                            <TextBlock Text="Windows" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
+                                       FontSize="11.5" Foreground="{StaticResource Texto2}"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="BotaoMais" Style="{StaticResource BotaoJanela}" Content="&#xE712;" FontSize="14"
+                            Margin="0,0,8,0" ToolTip="Mais opções">
+                        <Button.ContextMenu>
+                            <ContextMenu x:Name="MenuMais">
+                                <MenuItem x:Name="ItemMudancas" Header="O que muda no seu PC" InputGestureText="F1">
+                                    <MenuItem.Icon><TextBlock Text="&#xE8FD;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem x:Name="ItemControles" Header="Controles individuais">
+                                    <MenuItem.Icon><TextBlock Text="&#xE713;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem x:Name="ItemApps" Header="Escolher apps para remover">
+                                    <MenuItem.Icon><TextBlock Text="&#xECAA;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                </MenuItem>
+                                <Separator/>
+                                <MenuItem x:Name="ItemPasta" Header="Pasta dos registros">
+                                    <MenuItem.Icon><TextBlock Text="&#xE838;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                </MenuItem>
+                                <Separator/>
+                                <MenuItem x:Name="ItemSobre" Header="Sobre o Otimizador">
+                                    <MenuItem.Icon><TextBlock Text="&#xE946;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                </MenuItem>
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                    <Button x:Name="BotaoMinimizar" Style="{StaticResource BotaoJanela}" Content="&#xE921;"
+                            Margin="0,0,8,0" ToolTip="Minimizar"/>
+                    <Button x:Name="BotaoFechar" Style="{StaticResource BotaoFechar}" Content="&#xE8BB;" ToolTip="Fechar"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- ======================= PAGINAS ======================= -->
+            <Grid Grid.Row="1" Margin="28,6,28,28">
+
+                <!-- ================ PAGINA 1: INICIO ================ -->
+                <Grid x:Name="PaginaInicio">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="340"/>
+                        <ColumnDefinition Width="24"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- cartao do PC -->
+                    <Border x:Name="CartaoPC" Style="{StaticResource Vidro}" Padding="28,30,28,24" Opacity="0">
+                        <DockPanel LastChildFill="True">
+                            <StackPanel DockPanel.Dock="Top">
+                                <!-- o titulo encolhe junto (as duas linhas) se nao couber no cartao -->
+                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
+                                    <StackPanel>
+                                        <TextBlock Text="Seu Windows," Style="{StaticResource Display}"/>
+                                        <TextBlock Text="mais leve." Style="{StaticResource Display}" Foreground="{StaticResource Acento}"/>
+                                    </StackPanel>
+                                </Viewbox>
+                                <TextBlock Style="{StaticResource Corpo}" Margin="0,14,0,0"
+                                           Text="Otimização segura para o Windows 11, com prévia antes e desfazer depois."/>
+                            </StackPanel>
+
+                            <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" Padding="12,9" CornerRadius="14" HorizontalAlignment="Stretch">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="PontoStatus" Width="8" Height="8" Fill="#8C93AD" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="TextoStatus" Text="Lendo o PC…" FontSize="12.5" Foreground="{StaticResource Texto2}"
+                                               Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+
+                            <StackPanel x:Name="ListaPC" VerticalAlignment="Center" Margin="0,18,0,18">
+                                <Grid Margin="0,0,0,13">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="50"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left">
+                                        <TextBlock Text="&#xEEA1;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="PROCESSADOR" Style="{StaticResource Etiqueta}"/>
+                                        <TextBlock x:Name="InfoCpu" Text="…" FontSize="13.5" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,0,0,13">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="50"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left">
+                                        <TextBlock Text="&#xE964;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="MEMÓRIA" Style="{StaticResource Etiqueta}"/>
+                                        <TextBlock x:Name="InfoMemoria" Text="…" FontSize="13.5" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,0,0,13">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="50"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left">
+                                        <TextBlock Text="&#xEDA2;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="ARMAZENAMENTO" Style="{StaticResource Etiqueta}"/>
+                                        <TextBlock x:Name="InfoDisco" Text="…" FontSize="13.5" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid Margin="0,0,0,13">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="50"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left">
+                                        <TextBlock x:Name="IconeTipo" Text="&#xE7F4;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="TIPO" Style="{StaticResource Etiqueta}"/>
+                                        <TextBlock x:Name="InfoTipo" Text="…" FontSize="13.5" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="50"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left">
+                                        <TextBlock Text="&#xECAA;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="SISTEMA" Style="{StaticResource Etiqueta}"/>
+                                        <TextBlock x:Name="InfoWindows" Text="…" FontSize="13.5" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- coluna da direita: escolha do modo -->
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid x:Name="Cabecalho" Margin="4,4,0,0" Opacity="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="O que vamos fazer hoje?" Style="{StaticResource Titulo1}"/>
+                                <TextBlock Style="{StaticResource Corpo}" Margin="0,6,0,0"
+                                           Text="Comece pela prévia: ela mostra cada ajuste sem mexer em nada."/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,0,0,0">
+                                <Button x:Name="BotaoControles" Style="{StaticResource BotaoTexto}"
+                                        ToolTip="Travar o Update, desligar o Defender, tirar o Edge — cada um à parte e reversível">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE713;" FontFamily="{StaticResource Icones}" FontSize="14" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Controles" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="BotaoVerMudancas" Style="{StaticResource BotaoTexto}" Margin="4,0,0,0"
+                                        ToolTip="As 14 etapas, uma por uma (F1)">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource Icones}" FontSize="14" VerticalAlignment="Center"/>
+                                        <TextBlock Text="O que muda" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+
+                        <UniformGrid Grid.Row="1" Columns="3" Margin="0,22,0,0">
+                            <!-- PREVIA -->
+                            <RadioButton x:Name="ModoMostrar" GroupName="Modo" Style="{StaticResource CartaoModo}"
+                                         IsChecked="True" Margin="0,0,9,0" Opacity="0">
+                                <RadioButton.ToolTip>
+                                    <TextBlock TextWrapping="Wrap" Text="Roda as 14 etapas só lendo o PC e lista cada ajuste. Leva menos de um minuto e não muda nada."/>
+                                </RadioButton.ToolTip>
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Top" Width="50" Height="50" CornerRadius="17" HorizontalAlignment="Left"
+                                            Background="{StaticResource AcentoPrevia}">
+                                        <TextBlock Text="&#xE890;" Style="{StaticResource Icone}" FontSize="22" Foreground="White"/>
+                                    </Border>
+                                    <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="10,4">
+                                        <TextBlock Text="Comece por aqui" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
+                                                   FontSize="11.5" Foreground="#FFD28A"/>
+                                    </Border>
+                                    <StackPanel Margin="0,22,0,14">
+                                        <TextBlock Text="Prévia" Style="{StaticResource Titulo2}" FontSize="21"/>
+                                        <TextBlock Style="{StaticResource Corpo}" Margin="0,8,0,0"
+                                                   Text="Mostra tudo o que seria feito no seu PC, sem alterar nada."/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </RadioButton>
+
+                            <!-- OTIMIZAR -->
+                            <RadioButton x:Name="ModoAplicar" GroupName="Modo" Style="{StaticResource CartaoModo}" Margin="4.5,0" Opacity="0">
+                                <RadioButton.ToolTip>
+                                    <TextBlock TextWrapping="Wrap" Text="Cria um ponto de restauração, aplica as 14 etapas e guarda o valor antigo de cada ajuste para o Desfazer."/>
+                                </RadioButton.ToolTip>
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Top" Width="50" Height="50" CornerRadius="17" HorizontalAlignment="Left"
+                                            Background="{StaticResource AcentoOtimizar}">
+                                        <TextBlock Text="&#xE945;" Style="{StaticResource Icone}" FontSize="22" Foreground="White"/>
+                                    </Border>
+                                    <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="10,4">
+                                        <TextBlock Text="Ponto de restauração" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
+                                                   FontSize="11.5" Foreground="#FFC48A"/>
+                                    </Border>
+                                    <StackPanel Margin="0,22,0,14">
+                                        <TextBlock Text="Otimizar" Style="{StaticResource Titulo2}" FontSize="21"/>
+                                        <TextBlock Style="{StaticResource Corpo}" Margin="0,8,0,0"
+                                                   Text="Aplica todos os ajustes. Antes, cria um ponto de restauração."/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </RadioButton>
+
+                            <!-- DESFAZER -->
+                            <RadioButton x:Name="ModoDesfazer" GroupName="Modo" Style="{StaticResource CartaoModo}" Margin="9,0,0,0" Opacity="0">
+                                <RadioButton.ToolTip>
+                                    <TextBlock TextWrapping="Wrap" Text="Usa o registro salvo na otimização para voltar cada ajuste ao valor anterior."/>
+                                </RadioButton.ToolTip>
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Top" Width="50" Height="50" CornerRadius="17" HorizontalAlignment="Left"
+                                            Background="{StaticResource AcentoDesfazer}">
+                                        <TextBlock Text="&#xE7A7;" Style="{StaticResource Icone}" FontSize="22" Foreground="White"/>
+                                    </Border>
+                                    <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="10,4">
+                                        <TextBlock x:Name="TagDesfazer" Text="Totalmente reversível" FontFamily="{DynamicResource FonteTexto}"
+                                                   FontWeight="{DynamicResource PesoTexto}" FontSize="11.5" Foreground="#FFB093"/>
+                                    </Border>
+                                    <StackPanel Margin="0,22,0,14">
+                                        <TextBlock Text="Desfazer" Style="{StaticResource Titulo2}" FontSize="21"/>
+                                        <TextBlock Style="{StaticResource Corpo}" Margin="0,8,0,0"
+                                                   Text="Volta cada ajuste para o valor que existia antes."/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </RadioButton>
+                        </UniformGrid>
+
+                        <!-- faixa de opcoes (muda conforme o modo) -->
+                        <Border x:Name="PainelOpcoes" Grid.Row="2" Style="{StaticResource Vidro}" CornerRadius="20"
+                                Margin="0,18,0,0" Padding="18,0" Height="76" Opacity="0">
+                            <Grid>
+                                <Grid x:Name="PainelInfo" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="50"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left">
+                                        <TextBlock x:Name="IconeInfoModo" Text="&#xE946;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <TextBlock x:Name="TextoInfoModo" Grid.Column="1" Style="{StaticResource Corpo}" VerticalAlignment="Center"
+                                               Text="Nada é alterado. A lista completa fica salva em C:\OtimizadorWin11."/>
+                                </Grid>
+                                <Grid x:Name="PainelApps" VerticalAlignment="Center" Visibility="Collapsed" Opacity="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="50"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left">
+                                        <TextBlock Text="&#xECAA;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="Apps que vão sair" FontFamily="{DynamicResource FonteMedia}"
+                                                   FontWeight="{DynamicResource PesoMedia}" FontSize="14"/>
+                                        <TextBlock x:Name="ResumoApps" Style="{StaticResource Corpo}" FontSize="12.5" Margin="0,2,0,0"
+                                                   Text="Lista pronta. Revise o que sai e o que fica — só apps do Windows."/>
+                                    </StackPanel>
+                                    <Button x:Name="BotaoEscolherApps" Grid.Column="2" Style="{StaticResource BotaoVidro}"
+                                            Height="46" Padding="18,0" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE70F;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Escolher apps" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <!-- rodape: protegidos + botao principal -->
+                        <Grid x:Name="Rodape" Grid.Row="3" Margin="0,20,0,0" Opacity="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0" VerticalAlignment="Center" Margin="0,0,20,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="13" Foreground="{StaticResource Verde}" VerticalAlignment="Top" Margin="0,1,0,0"/>
+                                <TextBlock Grid.Column="1" Margin="9,0,0,0" FontSize="12.5" Foreground="{StaticResource Texto3}" VerticalAlignment="Center" TextWrapping="Wrap"
+                                           Text="Nunca removidos: impressão, Store, Instalador de Apps, Busca e o núcleo do Windows."/>
+                            </Grid>
+                            <Button Grid.Column="1" x:Name="BotaoComecar" Style="{StaticResource BotaoPrimario}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="TextoBotaoComecar" Text="Ver prévia" VerticalAlignment="Center"/>
+                                    <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icones}" FontSize="14" Margin="12,1,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </Grid>
+
+                <!-- ================ PAGINA 2: EXECUCAO ================ -->
+                <Grid x:Name="PaginaExecucao" Visibility="Collapsed" Opacity="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="320"/>
+                        <ColumnDefinition Width="24"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- progresso + etapas -->
+                    <Border x:Name="CartaoProgresso" Style="{StaticResource Vidro}" Padding="22,26,16,18">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top">
+                                <Grid Width="128" Height="128" HorizontalAlignment="Center">
+                                    <Ellipse Stroke="#17FFFFFF" StrokeThickness="10" Margin="2"/>
+                                    <Path x:Name="ArcoBrilho" Stroke="{StaticResource Acento}" StrokeThickness="10" Opacity="0.55"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                                        <Path.Effect><BlurEffect Radius="14"/></Path.Effect>
+                                    </Path>
+                                    <Path x:Name="ArcoProgresso" Stroke="{StaticResource Acento}" StrokeThickness="10"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <TextBlock x:Name="TextoPercentual" Text="0" FontFamily="{StaticResource FonteNumero}"
+                                                   FontWeight="Bold" FontSize="32" VerticalAlignment="Bottom"/>
+                                        <TextBlock Text="%" FontFamily="{StaticResource FonteNumero}" FontWeight="SemiBold" FontSize="15"
+                                                   Foreground="{StaticResource Texto3}" Margin="2,0,0,6" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock x:Name="TituloExecucao" Text="Otimizando" Style="{StaticResource Titulo2}" FontSize="20"
+                                           HorizontalAlignment="Center" Margin="0,18,0,4"/>
+                                <TextBlock x:Name="TextoEtapaAtual" Text="Preparando…" Style="{StaticResource Corpo}"
+                                           HorizontalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,7,0,0">
+                                    <TextBlock Text="&#xE916;" Style="{StaticResource Icone}" FontSize="11" Foreground="{StaticResource Texto3}"/>
+                                    <TextBlock x:Name="TextoTempo" Text="00:00" FontFamily="{StaticResource FonteNumero}" FontSize="12"
+                                               Foreground="{StaticResource Texto3}" Margin="6,0,0,0"/>
+                                    <TextBlock Text="·" FontSize="12" Foreground="{StaticResource Texto3}" Margin="8,0"/>
+                                    <TextBlock x:Name="TextoContagemEtapa" Text="Etapa 1 de 15" FontFamily="{StaticResource FonteNumero}" FontSize="12"
+                                               Foreground="{StaticResource Texto3}"/>
+                                </StackPanel>
+                                <Border Height="1" Background="{StaticResource Linha}" Margin="4,18,10,12"/>
+                            </StackPanel>
+                            <ScrollViewer x:Name="RolagemEtapas" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <!-- as linhas que passam da borda somem num degrade, sem corte seco -->
+                                <ScrollViewer.OpacityMask>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="Transparent" Offset="0"/>
+                                        <GradientStop Color="Black" Offset="0.045"/>
+                                        <GradientStop Color="Black" Offset="0.94"/>
+                                        <GradientStop Color="Transparent" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </ScrollViewer.OpacityMask>
+                                <ItemsControl x:Name="ListaEtapas" ItemTemplate="{StaticResource ModeloEtapa}" Margin="0,6,6,10"/>
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- registro -->
+                    <Border x:Name="CartaoRegistro" Grid.Column="2" Style="{StaticResource Vidro}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid Margin="24,20,20,12">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Registro" Style="{StaticResource Titulo2}" VerticalAlignment="Center"/>
+                                    <Border x:Name="SeloFiltro" Style="{StaticResource Chip}" Margin="10,0,0,0" Padding="8,2" VerticalAlignment="Center"
+                                            Background="#1FFF8A3D" BorderBrush="#33FF9A4A" Visibility="Collapsed">
+                                        <TextBlock Text="só avisos e erros" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
+                                                   FontSize="11" Foreground="{StaticResource LaranjaClaro}"/>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Border Style="{StaticResource Chip}" Margin="0,0,8,0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse x:Name="PontoOk" Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="ContOk" Text="0 feitos" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
+                                                       FontSize="12" Margin="7,0,0,0" Foreground="{StaticResource Texto2}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource Chip}" Margin="0,0,8,0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="7" Height="7" Fill="{StaticResource Ambar}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="ContAviso" Text="0 avisos" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
+                                                       FontSize="12" Margin="7,0,0,0" Foreground="{StaticResource Texto2}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource Chip}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Ellipse Width="7" Height="7" Fill="{StaticResource Vermelho}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="ContErro" Text="0 erros" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
+                                                       FontSize="12" Margin="7,0,0,0" Foreground="{StaticResource Texto2}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                            <ScrollViewer x:Name="RolagemLog" Grid.Row="1" Margin="14,0,8,0" Background="Transparent"
+                                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <ScrollViewer.OpacityMask>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="Transparent" Offset="0"/>
+                                        <GradientStop Color="Black" Offset="0.04"/>
+                                        <GradientStop Color="Black" Offset="0.96"/>
+                                        <GradientStop Color="Transparent" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </ScrollViewer.OpacityMask>
+                                <ScrollViewer.ContextMenu>
+                                    <ContextMenu x:Name="MenuRegistro">
+                                        <MenuItem x:Name="ItemCopiarLinha" Header="Copiar esta linha">
+                                            <MenuItem.Icon><TextBlock Text="&#xE8C8;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                        </MenuItem>
+                                        <MenuItem x:Name="ItemCopiarTudo" Header="Copiar o registro inteiro">
+                                            <MenuItem.Icon><TextBlock Text="&#xF0E3;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                        </MenuItem>
+                                        <Separator/>
+                                        <MenuItem x:Name="ItemFiltro" Header="Só avisos e erros" IsCheckable="True">
+                                            <MenuItem.Icon><TextBlock Text="&#xE71C;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                        </MenuItem>
+                                        <Separator/>
+                                        <MenuItem x:Name="ItemPastaRegistro" Header="Abrir a pasta dos registros">
+                                            <MenuItem.Icon><TextBlock Text="&#xE838;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                        </MenuItem>
+                                    </ContextMenu>
+                                </ScrollViewer.ContextMenu>
+                                <ItemsControl x:Name="ListaLog" ItemTemplate="{StaticResource ModeloLog}" Margin="0,8,8,16"/>
+                            </ScrollViewer>
+                            <StackPanel x:Name="RegistroVazio" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"
+                                        IsHitTestVisible="False">
+                                <TextBlock Text="&#xE930;" Style="{StaticResource Icone}" FontSize="26" Foreground="{StaticResource Verde}"/>
+                                <TextBlock Text="Nenhum aviso ou erro até agora." Style="{StaticResource Corpo}" Margin="0,10,0,0" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                            <Border Grid.Row="2" BorderBrush="{StaticResource Linha}" BorderThickness="0,1,0,0" Padding="20,14">
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button x:Name="BotaoPastaLogs" Style="{StaticResource BotaoVidro}" Margin="0,0,10,0" ToolTip="Abre C:\OtimizadorWin11">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="&#xE838;" FontFamily="{StaticResource Icones}" FontSize="14" VerticalAlignment="Center"/>
+                                                <TextBlock Text="Pasta dos registros" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button x:Name="BotaoCopiarLog" Style="{StaticResource BotaoVidro}" ToolTip="Copia o registro inteiro">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="&#xE8C8;" FontFamily="{StaticResource Icones}" FontSize="14" VerticalAlignment="Center"/>
+                                                <TextBlock Text="Copiar" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                    <Button x:Name="BotaoVoltar" Style="{StaticResource BotaoVidro}" HorizontalAlignment="Right" IsEnabled="False">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="14" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Voltar ao início" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- ======================= ABERTURA (le o PC) ======================= -->
+            <Grid x:Name="CamadaAbertura" Grid.Row="1" Background="Transparent">
+                <TextBlock x:Name="AberturaMarca" Text="OTIMIZADOR" FontFamily="{DynamicResource FonteMarca}" FontWeight="{DynamicResource PesoMarca}"
+                           FontSize="180" Foreground="White" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Margin="0,0,0,60" IsHitTestVisible="False"/>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,40">
+                    <Grid Width="150" Height="150" HorizontalAlignment="Center">
+                        <Ellipse x:Name="AberturaBrilho" Width="112" Height="112" Fill="{StaticResource Acento}" Opacity="0">
+                            <Ellipse.Effect><BlurEffect Radius="50"/></Ellipse.Effect>
+                        </Ellipse>
+                        <Ellipse x:Name="AberturaTrilho" Width="146" Height="146" Stroke="#17FFFFFF" StrokeThickness="2" Opacity="0"/>
+                        <Path x:Name="AberturaArco" Width="146" Height="146" Stroke="{StaticResource Acento}" StrokeThickness="2.5"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0" RenderTransformOrigin="0.5,0.5"
+                              Data="M 73,1 A 72,72 0 0 1 145,73">
+                            <Path.RenderTransform><RotateTransform/></Path.RenderTransform>
+                        </Path>
+                        <Grid x:Name="AberturaLogo" Width="92" Height="92" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                            <Border CornerRadius="30" Background="{StaticResource Acento}"/>
+                            <Border CornerRadius="30" BorderThickness="1" BorderBrush="#4DFFFFFF" Background="{StaticResource Reflexo}"/>
+                            <Viewbox Margin="12">
+                                <Path Width="100" Height="100" Data="{StaticResource Raio}" Fill="White"/>
+                            </Viewbox>
+                        </Grid>
+                    </Grid>
+                    <StackPanel x:Name="AberturaTextos" HorizontalAlignment="Center" Margin="0,20,0,0" Opacity="0">
+                        <TextBlock Text="Otimizador" FontFamily="{DynamicResource FonteDisplay}" FontWeight="{DynamicResource PesoDisplay}"
+                                   FontSize="48" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Windows" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
+                                   FontSize="13" Foreground="{StaticResource Texto3}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <ItemsControl x:Name="AberturaLista" Width="400" Margin="0,30,0,0" ItemTemplate="{StaticResource ModeloPasso}" Opacity="0"
+                                  Grid.IsSharedSizeScope="True"/>
+                    <TextBlock x:Name="AberturaStatus" Text="Lendo o seu PC…" Style="{StaticResource Corpo}" FontSize="12.5"
+                               Foreground="{StaticResource Texto3}" HorizontalAlignment="Center" Margin="0,18,0,0" Opacity="0"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- ======================= PAINEL "O QUE MUDA" ======================= -->
+        <Grid x:Name="CamadaPainel" Visibility="Collapsed">
+            <Border x:Name="PainelFundo" Background="#99070810" Opacity="0"/>
+            <Border x:Name="Gaveta" Width="450" HorizontalAlignment="Right" Margin="12" CornerRadius="26"
+                    Background="{StaticResource FundoFolha}" BorderThickness="1" BorderBrush="{StaticResource VidroBorda}"
+                    Opacity="0" KeyboardNavigation.TabNavigation="Cycle">
+                <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+                <Border.Effect><DropShadowEffect BlurRadius="50" ShadowDepth="10" Direction="200" Opacity="0.5"/></Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="28,24,20,0">
+                        <Grid>
+                            <TextBlock Text="O que muda no seu PC" Style="{StaticResource Titulo1}" FontSize="23" VerticalAlignment="Center"/>
+                            <Button x:Name="BotaoFecharPainel" Style="{StaticResource BotaoJanela}" Content="&#xE8BB;"
+                                    HorizontalAlignment="Right" ToolTip="Fechar (Esc)"/>
+                        </Grid>
+                        <TextBlock Style="{StaticResource Corpo}" Margin="0,8,10,0"
+                                   Text="As 14 etapas, na ordem em que rodam. Registro, serviços e tarefas guardam o valor antigo para o Desfazer; apps removidos voltam pela Microsoft Store."/>
+                        <TextBlock Text="SEMPRE PROTEGIDOS" Style="{StaticResource Etiqueta}" Margin="0,18,0,8"/>
+                        <WrapPanel x:Name="ListaProtegidos" Margin="0,0,6,0"/>
+                        <Border Height="1" Background="{StaticResource Linha}" Margin="0,16,8,0"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" Margin="28,0,8,16" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="ListaMudancas" ItemTemplate="{StaticResource ModeloMudanca}" Margin="0,18,14,0"/>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ======================= CONTROLES INDIVIDUAIS (gaveta) ======================= -->
+        <Grid x:Name="CamadaControles" Visibility="Collapsed">
+            <Border x:Name="FundoControles" Background="#99070810" Opacity="0"/>
+            <Border x:Name="GavetaControles" Width="486" HorizontalAlignment="Right" Margin="12" CornerRadius="26"
+                    Background="{StaticResource FundoFolha}" BorderThickness="1" BorderBrush="{StaticResource VidroBorda}"
+                    Opacity="0" KeyboardNavigation.TabNavigation="Cycle">
+                <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+                <Border.Effect><DropShadowEffect BlurRadius="50" ShadowDepth="10" Direction="200" Opacity="0.5"/></Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel Margin="28,24,20,0">
+                        <Grid>
+                            <TextBlock Text="Controles individuais" Style="{StaticResource Titulo1}" FontSize="23" VerticalAlignment="Center"/>
+                            <Button x:Name="BotaoFecharControles" Style="{StaticResource BotaoJanela}" Content="&#xE8BB;"
+                                    HorizontalAlignment="Right" ToolTip="Fechar (Esc)"/>
+                        </Grid>
+                        <TextBlock Style="{StaticResource Corpo}" Margin="0,8,10,0"
+                                   Text="Cada um age na hora e é independente do Otimizar e do Desfazer. Para voltar, toque de novo no mesmo botão."/>
+                        <Border Style="{StaticResource Vidro}" CornerRadius="14" Padding="15,12" Margin="0,16,8,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                    <TextBlock Text="Modo de teste" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="14"/>
+                                    <TextBlock Style="{StaticResource Corpo}" FontSize="12" Margin="0,2,0,0" LineHeight="17" TextWrapping="Wrap"
+                                               Text="Ligado, cada botão só mostra o que faria — nada muda no PC. Ótimo para experimentar sem risco."/>
+                                </StackPanel>
+                                <ToggleButton x:Name="ChaveTeste" Grid.Column="1" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                              ToolTip="Experimentar os controles sem alterar o PC"/>
+                            </Grid>
+                        </Border>
+                        <Border Height="1" Background="{StaticResource Linha}" Margin="0,16,8,0"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" Margin="28,0,8,18" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,16,14,0">
+                            <!-- WINDOWS UPDATE -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="18,16" Margin="0,0,0,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                        <TextBlock Text="&#xE895;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="0,0,14,0">
+                                        <TextBlock Text="Windows Update" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="15"/>
+                                        <TextBlock Style="{StaticResource Corpo}" FontSize="12.5" Margin="0,3,0,0" LineHeight="18" TextWrapping="Wrap"
+                                                   Text="Trava o download e a instalação automáticos. Toque de novo para destravar e voltar ao padrão do Windows."/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
+                                            <Ellipse x:Name="PontoUpdate" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="EstadoUpdate" Text="Verificando…" Margin="8,0,0,0" FontSize="12.5"
+                                                       Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <ToggleButton x:Name="ChaveUpdate" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                                  ToolTip="Ligada: Windows Update travado"/>
+                                </Grid>
+                            </Border>
+                            <!-- WINDOWS DEFENDER -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="18,16" Margin="0,0,0,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                        <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="0,0,14,0">
+                                        <TextBlock Text="Windows Defender" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="15"/>
+                                        <TextBlock Style="{StaticResource Corpo}" FontSize="12.5" Margin="0,3,0,0" LineHeight="18" TextWrapping="Wrap"
+                                                   Text="Desliga o antivírus (via defendnot, do GitHub). O PC fica sem proteção até você religar. Toque de novo para religar."/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
+                                            <Ellipse x:Name="PontoDefender" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="EstadoDefender" Text="Verificando…" Margin="8,0,0,0" FontSize="12.5"
+                                                       Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <ToggleButton x:Name="ChaveDefender" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                                  ToolTip="Ligada: Defender desligado"/>
+                                </Grid>
+                            </Border>
+                            <!-- MICROSOFT EDGE -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="18,16">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                        <TextBlock Text="&#xE774;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="0,0,14,0">
+                                        <TextBlock Text="Microsoft Edge" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="15"/>
+                                        <TextBlock Style="{StaticResource Corpo}" FontSize="12.5" Margin="0,3,0,0" LineHeight="18" TextWrapping="Wrap"
+                                                   Text="Desinstala o Edge do Windows. Toque de novo para baixar e instalar de novo (winget / instalador oficial)."/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
+                                            <Ellipse x:Name="PontoEdge" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="EstadoEdge" Text="Verificando…" Margin="8,0,0,0" FontSize="12.5"
+                                                       Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <ToggleButton x:Name="ChaveEdge" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                                  ToolTip="Ligada: Edge desinstalado"/>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ======================= ESCOLHER APPS (gaveta) ======================= -->
+        <Grid x:Name="CamadaApps" Visibility="Collapsed">
+            <Border x:Name="FundoApps" Background="#99070810" Opacity="0"/>
+            <Border x:Name="GavetaApps" Width="520" HorizontalAlignment="Right" Margin="12" CornerRadius="26"
+                    Background="{StaticResource FundoFolha}" BorderThickness="1" BorderBrush="{StaticResource VidroBorda}"
+                    Opacity="0" KeyboardNavigation.TabNavigation="Cycle">
+                <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+                <Border.Effect><DropShadowEffect BlurRadius="50" ShadowDepth="10" Direction="200" Opacity="0.5"/></Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel Margin="28,24,20,0">
+                        <Grid>
+                            <TextBlock Text="Escolher apps" Style="{StaticResource Titulo1}" FontSize="23" VerticalAlignment="Center"/>
+                            <Button x:Name="BotaoFecharApps" Style="{StaticResource BotaoJanela}" Content="&#xE8BB;"
+                                    HorizontalAlignment="Right" ToolTip="Fechar (Esc)"/>
+                        </Grid>
+                        <TextBlock Style="{StaticResource Corpo}" Margin="0,8,10,0"
+                                   Text="Marque os que quer tirar. “Remover agora” tira só eles na hora, sem a otimização completa; “Usar esta lista” guarda a escolha para sair na otimização. Só apps que já vêm no Windows — o que você instalou nunca é tocado."/>
+                        <Grid Margin="0,14,8,0">
+                            <TextBlock x:Name="ContagemApps" Text="" Foreground="{StaticResource Texto2}" FontSize="12.5" VerticalAlignment="Center"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="BotaoMarcarApps" Style="{StaticResource BotaoTexto}" Content="Marcar todos"/>
+                                <Button x:Name="BotaoLimparApps" Style="{StaticResource BotaoTexto}" Margin="12,0,0,0" Content="Limpar"/>
+                                <Button x:Name="BotaoPadraoApps" Style="{StaticResource BotaoTexto}" Margin="12,0,0,0" Content="Padrão"/>
+                            </StackPanel>
+                        </Grid>
+                        <Border Height="1" Background="{StaticResource Linha}" Margin="0,14,8,0"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" Margin="28,0,8,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="ListaApps" ItemTemplate="{StaticResource ModeloApp}" Margin="0,8,14,8">
+                            <ItemsControl.GroupStyle>
+                                <GroupStyle>
+                                    <GroupStyle.HeaderTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name}" Style="{StaticResource Etiqueta}" Margin="0,16,0,6"/>
+                                        </DataTemplate>
+                                    </GroupStyle.HeaderTemplate>
+                                </GroupStyle>
+                            </ItemsControl.GroupStyle>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <Grid Grid.Row="2" Margin="28,14,22,18">
+                        <Button x:Name="BotaoRemoverApps" Style="{StaticResource BotaoPrimario}" HorizontalAlignment="Right"
+                                ToolTip="Remove agora só os apps marcados, sem a otimização completa.">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE74D;" FontFamily="{StaticResource Icones}" FontSize="14" Margin="0,1,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Remover agora" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ======================= JANELA DE AVISO (modal) ======================= -->
+        <Grid x:Name="CamadaModal" Visibility="Collapsed" Opacity="0">
+            <Border Background="#A6070810"/>
+            <Border x:Name="CartaoModal" Width="460" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    CornerRadius="28" BorderThickness="1" BorderBrush="{StaticResource VidroBorda}"
+                    Background="{StaticResource FundoFolha}" Padding="34,34,34,30" RenderTransformOrigin="0.5,0.5"
+                    KeyboardNavigation.TabNavigation="Cycle">
+                <Border.RenderTransform><ScaleTransform/></Border.RenderTransform>
+                <Border.Effect><DropShadowEffect BlurRadius="60" ShadowDepth="10" Opacity="0.5" Color="Black"/></Border.Effect>
+                <StackPanel>
+                    <Grid Width="76" Height="76" HorizontalAlignment="Center">
+                        <Ellipse x:Name="ModalBrilho" Fill="{StaticResource Acento}" Opacity="0.5" Margin="-6">
+                            <Ellipse.Effect><BlurEffect Radius="22"/></Ellipse.Effect>
+                        </Ellipse>
+                        <Ellipse x:Name="ModalCirculo" Fill="{StaticResource Acento}"/>
+                        <Ellipse Fill="{StaticResource Reflexo}" Stroke="#33FFFFFF" StrokeThickness="1"/>
+                        <Path x:Name="ModalVisto" Data="M 24,39 L 34,49 L 53,29" Stroke="White" StrokeThickness="5"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                              StrokeDashArray="9 9" StrokeDashOffset="9" Visibility="Collapsed"/>
+                        <TextBlock x:Name="ModalIcone" Style="{StaticResource Icone}" FontSize="30" Foreground="White"/>
+                    </Grid>
+                    <TextBlock x:Name="ModalTitulo" Style="{StaticResource Titulo1}" FontSize="24" TextAlignment="Center"
+                               TextWrapping="Wrap" Margin="0,22,0,10"/>
+                    <TextBlock x:Name="ModalTexto" Style="{StaticResource Corpo}" TextAlignment="Center" FontSize="14" LineHeight="21"/>
+                    <WrapPanel x:Name="ModalResumo" HorizontalAlignment="Center" Margin="0,16,0,0" Visibility="Collapsed"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,26,0,0">
+                        <Button x:Name="ModalSecundario" Style="{StaticResource BotaoVidro}" Height="50" Padding="22,0"
+                                Margin="0,0,12,0" FontSize="14"/>
+                        <Button x:Name="ModalPrimario" Style="{StaticResource BotaoPrimario}" Padding="26,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ======================= AVISO RAPIDO (toast) ======================= -->
+        <Border x:Name="Aviso" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,26"
+                CornerRadius="14" Padding="14,10,18,10" Background="#F71C1F2D" BorderBrush="{StaticResource VidroBorda}"
+                BorderThickness="1" Visibility="Collapsed" IsHitTestVisible="False">
+            <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+            <Border.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="6" Direction="270" Opacity="0.45"/></Border.Effect>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="AvisoIcone" Text="&#xE73E;" FontFamily="{StaticResource Icones}" FontSize="14"
+                           Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>
+                <TextBlock x:Name="AvisoTexto" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}"
+                           FontSize="13" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

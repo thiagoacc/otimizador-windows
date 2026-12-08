@@ -1,0 +1,382 @@
+// Cores, curvas de animacao, animacoes, efeito de vidro e modelos de dados da interface.
+using System;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Shapes;
+
+namespace Otimizador
+{
+    // ------------------------------------------------------------------ cores
+    public static class Pinceis
+    {
+        public static readonly SolidColorBrush Texto = C(0xF5, 0xF7, 0xFF);
+        public static readonly SolidColorBrush Texto2 = C(0xB6, 0xBC, 0xD3);
+        public static readonly SolidColorBrush Texto3 = C(0x8C, 0x93, 0xAD);
+        public static readonly SolidColorBrush Verde = C(0x34, 0xD3, 0x99);
+        public static readonly SolidColorBrush Ambar = C(0xFB, 0xBF, 0x24);
+        public static readonly SolidColorBrush Vermelho = C(0xF8, 0x71, 0x71);
+        public static readonly SolidColorBrush Ciano = C(0xFF, 0x9A, 0x33);  // "previa" -> laranja
+        public static readonly SolidColorBrush Rosa = C(0xFF, 0x6B, 0x4A);   // "desfazer" -> coral
+        public static readonly SolidColorBrush Quente = C(0xFF, 0xC0, 0x8A); // icones
+
+        public static SolidColorBrush C(byte r, byte g, byte b)
+        {
+            SolidColorBrush s = new SolidColorBrush(Color.FromRgb(r, g, b)); s.Freeze(); return s;
+        }
+        public static SolidColorBrush Ca(byte a, byte r, byte g, byte b)
+        {
+            SolidColorBrush s = new SolidColorBrush(Color.FromArgb(a, r, g, b)); s.Freeze(); return s;
+        }
+    }
+
+    // ------------------------------------------------------------------ curva cubic-bezier (como no CSS)
+    // Fica em EaseIn para a curva ser usada exatamente como foi escrita.
+    public class Curva : EasingFunctionBase
+    {
+        readonly double _x1, _y1, _x2, _y2;
+        public Curva() : this(0.16, 1, 0.3, 1) { }
+        public Curva(double x1, double y1, double x2, double y2)
+        {
+            _x1 = x1; _y1 = y1; _x2 = x2; _y2 = y2;
+            EasingMode = EasingMode.EaseIn;
+        }
+
+        protected override double EaseInCore(double t)
+        {
+            if (t <= 0) return 0;
+            if (t >= 1) return 1;
+            double u = t;
+            for (int i = 0; i < 8; i++)                // Newton
+            {
+                double dx = Bz(u, _x1, _x2) - t;
+                if (Math.Abs(dx) < 1e-6) return Bz(u, _y1, _y2);
+                double d = Dbz(u, _x1, _x2);
+                if (Math.Abs(d) < 1e-6) break;
+                u = Math.Max(0, Math.Min(1, u - dx / d));
+            }
+            double lo = 0, hi = 1; u = t;                // bissecao, se o Newton nao fechou
+            for (int i = 0; i < 40; i++)
+            {
+                double x = Bz(u, _x1, _x2);
+                if (Math.Abs(x - t) < 1e-6) break;
+                if (x < t) lo = u; else hi = u;
+                u = (lo + hi) / 2;
+            }
+            return Bz(u, _y1, _y2);
+        }
+
+        static double Bz(double u, double a, double b) { double v = 1 - u; return 3 * v * v * u * a + 3 * v * u * u * b + u * u * u; }
+        static double Dbz(double u, double a, double b) { double v = 1 - u; return 3 * v * v * a + 6 * v * u * (b - a) + 3 * u * u * (1 - b); }
+        protected override Freezable CreateInstanceCore() { return new Curva(_x1, _y1, _x2, _y2); }
+    }
+
+    // ------------------------------------------------------------------ animacoes
+    public static class Animar
+    {
+        // "Efeitos de animacao" desligado no Windows = movimento reduzido
+        public static bool Reduzir = !SystemParameters.ClientAreaAnimation;
+
+        public static readonly IEasingFunction Chegada = Pronta(new Curva(0.16, 1, 0.3, 1));  // chega decidido e assenta
+        public static readonly IEasingFunction Enfase = Pronta(new Curva(0.2, 0, 0, 1));     // viagens maiores
+        public static readonly IEasingFunction Partida = Pronta(new Curva(0.4, 0, 1, 1));    // saidas, mais rapidas
+
+        static IEasingFunction Pronta(Curva c) { c.Freeze(); return c; }
+
+        public static DoubleAnimation De(double de, double para, double seg, IEasingFunction ease, double atraso)
+        {
+            DoubleAnimation a = new DoubleAnimation(de, para, TimeSpan.FromSeconds(seg));
+            a.EasingFunction = ease;
+            if (atraso > 0) a.BeginTime = TimeSpan.FromSeconds(atraso);
+            return a;
+        }
+
+        public static DoubleAnimation Para(double para, double seg, IEasingFunction ease, double atraso)
+        {
+            DoubleAnimation a = new DoubleAnimation();
+            a.To = para;
+            a.Duration = TimeSpan.FromSeconds(seg);
+            a.EasingFunction = ease;
+            if (atraso > 0) a.BeginTime = TimeSpan.FromSeconds(atraso);
+            return a;
+        }
+
+        static TranslateTransform Deslocamento(FrameworkElement e)
+        {
+            TranslateTransform tt = e.RenderTransform as TranslateTransform;
+            if (tt == null || tt.IsFrozen) { tt = new TranslateTransform(); e.RenderTransform = tt; }
+            return tt;
+        }
+
+        // aparece subindo um pouco
+        public static void Entrar(FrameworkElement e) { Entrar(e, 0, 16); }
+        public static void Entrar(FrameworkElement e, double atraso, double distancia)
+        {
+            if (e == null) return;
+            e.Visibility = Visibility.Visible;
+            e.Opacity = 0;
+            TranslateTransform tt = Deslocamento(e);
+            if (Reduzir)
+            {
+                tt.BeginAnimation(TranslateTransform.YProperty, null); tt.Y = 0;
+                e.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.2, null, atraso * 0.3));
+                return;
+            }
+            e.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.38, Chegada, atraso));
+            tt.BeginAnimation(TranslateTransform.YProperty, De(distancia, 0, 0.62, Chegada, atraso));
+        }
+
+        // some subindo
+        public static void Sair(FrameworkElement e, Action aoFim) { Sair(e, 0.24, -12, aoFim); }
+        public static void Sair(FrameworkElement e, double seg, double distancia, Action aoFim)
+        {
+            TranslateTransform tt = Deslocamento(e);
+            DoubleAnimation op = Para(0, seg, Partida, 0);
+            op.Completed += delegate { e.Visibility = Visibility.Collapsed; if (aoFim != null) aoFim(); };
+            e.BeginAnimation(UIElement.OpacityProperty, op);
+            if (!Reduzir) tt.BeginAnimation(TranslateTransform.YProperty, Para(distancia, seg, Partida, 0));
+        }
+
+        public static void Opacidade(UIElement e, double para, double seg, double atraso)
+        {
+            e.BeginAnimation(UIElement.OpacityProperty, Para(para, seg, Chegada, atraso));
+        }
+
+        public static void Trocar(FrameworkElement sai, FrameworkElement entra)
+        {
+            if (sai != null)
+            {
+                DoubleAnimation a = Para(0, 0.16, Partida, 0);
+                a.Completed += delegate { sai.Visibility = Visibility.Collapsed; };
+                sai.BeginAnimation(UIElement.OpacityProperty, a);
+            }
+            if (entra != null)
+            {
+                entra.Visibility = Visibility.Visible;
+                entra.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.3, Chegada, 0.06));
+            }
+        }
+
+        public static void AbrirModal(FrameworkElement camada, FrameworkElement cartao, Shape traco)
+        {
+            camada.Visibility = Visibility.Visible;
+            camada.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.22, null, 0));
+            ScaleTransform st = new ScaleTransform(1, 1);
+            cartao.RenderTransformOrigin = new Point(0.5, 0.5);
+            cartao.RenderTransform = st;
+            if (!Reduzir)
+            {
+                DoubleAnimation a = De(0.94, 1, 0.46, Chegada, 0);
+                st.BeginAnimation(ScaleTransform.ScaleXProperty, a);
+                st.BeginAnimation(ScaleTransform.ScaleYProperty, a);
+            }
+            cartao.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.24, null, 0.02));
+            if (traco != null)
+                traco.BeginAnimation(Shape.StrokeDashOffsetProperty, De(9, 0, Reduzir ? 0.01 : 0.5, Enfase, 0.2));
+        }
+
+        public static void FecharModal(FrameworkElement camada, FrameworkElement cartao, Action aoFim)
+        {
+            ScaleTransform st = cartao.RenderTransform as ScaleTransform;
+            if (st == null || st.IsFrozen) { st = new ScaleTransform(1, 1); cartao.RenderTransform = st; }
+            if (!Reduzir)
+            {
+                DoubleAnimation a = Para(0.97, 0.18, Partida, 0);
+                st.BeginAnimation(ScaleTransform.ScaleXProperty, a);
+                st.BeginAnimation(ScaleTransform.ScaleYProperty, a);
+            }
+            DoubleAnimation o = Para(0, 0.2, Partida, 0);
+            o.Completed += delegate { camada.Visibility = Visibility.Collapsed; if (aoFim != null) aoFim(); };
+            camada.BeginAnimation(UIElement.OpacityProperty, o);
+        }
+    }
+
+    // ------------------------------------------------------------------ numero animado quadro a quadro
+    // Usado no arco de progresso, nos contadores e na rolagem suave da lista de etapas.
+    public class Animado
+    {
+        readonly Action<double> _passo;
+        double _de, _para, _seg;
+        Stopwatch _sw;
+        bool _ligado;
+
+        public double Atual { get; private set; }
+
+        public Animado(Action<double> passo, double inicial)
+        {
+            _passo = passo;
+            Atual = inicial;
+            passo(inicial);
+        }
+
+        public void Ir(double para, double seg)
+        {
+            if (Animar.Reduzir || seg <= 0) { Definir(para); return; }
+            _de = Atual; _para = para; _seg = seg;
+            _sw = Stopwatch.StartNew();
+            if (!_ligado) { CompositionTarget.Rendering += Quadro; _ligado = true; }
+        }
+
+        public void Definir(double v)
+        {
+            Parar();
+            Atual = v;
+            _passo(v);
+        }
+
+        void Parar()
+        {
+            if (_ligado) { CompositionTarget.Rendering -= Quadro; _ligado = false; }
+        }
+
+        void Quadro(object s, EventArgs e)
+        {
+            double t = Math.Min(1.0, _sw.Elapsed.TotalSeconds / _seg);
+            double k = t >= 1 ? 1 : 1 - Math.Pow(2, -10 * t);   // ease-out exponencial
+            Atual = _de + (_para - _de) * k;
+            _passo(Atual);
+            if (t >= 1) Parar();
+        }
+    }
+
+    // ------------------------------------------------------------------ vidro (Mica/Acrylic do Win11)
+    public static class Vidro
+    {
+        [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int attr, ref int val, int size);
+        [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int indice);
+        [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr h, int indice, int valor);
+
+        public static void Aplicar(Window w, Border tinta)
+        {
+            try
+            {
+                IntPtr h = new WindowInteropHelper(w).Handle;
+                int dark = 1; DwmSetWindowAttribute(h, 20, ref dark, 4);      // modo escuro na barra
+                int round = 2; DwmSetWindowAttribute(h, 33, ref round, 4);    // cantos arredondados
+                int backdrop = 3; DwmSetWindowAttribute(h, 38, ref backdrop, 4); // 3 = Acrylic; cai calado se nao houver
+                // O vidro cobre a janela toda, e o Windows desenhava por baixo dele os botoes nativos
+                // (minimizar/maximizar/fechar), que apareciam fantasmas atras dos nossos. Sem o menu do
+                // sistema (WS_SYSMENU) ele nao desenha esses botoes; os do app continuam iguais.
+                SetWindowLong(h, -16, GetWindowLong(h, -16) & ~0x00080000);   // GWL_STYLE, WS_SYSMENU
+            }
+            catch { }
+        }
+    }
+
+    // ------------------------------------------------------------------ modelos
+    public abstract class Notificador : INotifyPropertyChanged
+    {
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void Av(string p)
+        {
+            PropertyChangedEventHandler h = PropertyChanged;
+            if (h != null) h(this, new PropertyChangedEventArgs(p));
+        }
+    }
+
+    // etapa da execucao (coluna da esquerda)
+    public class ItemEtapa : Notificador
+    {
+        string _nome, _estado = "espera"; // espera | atual | feito
+        public string Numero { get; set; }
+        public string Nome { get { return _nome; } set { _nome = value; Av("Nome"); } }
+        public string Estado { get { return _estado; } set { if (_estado != value) { _estado = value; Av("Estado"); } } }
+    }
+
+    // passo da tela de abertura (leitura do PC)
+    public class ItemPasso : Notificador
+    {
+        string _valor = "", _estado = "espera";
+        public string Nome { get; set; }
+        public string Valor { get { return _valor; } set { _valor = value; Av("Valor"); } }
+        public string Estado { get { return _estado; } set { if (_estado != value) { _estado = value; Av("Estado"); } } }
+    }
+
+    // item do painel "O que muda no seu PC"
+    public class ItemMudanca
+    {
+        public string Numero { get; set; }
+        public string Icone { get; set; }
+        public string Titulo { get; set; }
+        public string Texto { get; set; }
+        public ItemMudanca(int n, string icone, string titulo, string texto)
+        {
+            Numero = n.ToString(); Icone = icone; Titulo = titulo; Texto = texto;
+        }
+    }
+
+    // app da tela "Escolher apps": nome amigavel, token do pacote (como o script casa) e se sai
+    public class ItemApp : Notificador
+    {
+        bool _remover;
+        public string Nome { get; set; }
+        public string Descricao { get; set; }
+        public string Token { get; set; }          // trecho do nome do pacote (ex.: "BingNews")
+        public string Grupo { get; set; }           // cabecalho do grupo na lista
+        public bool PadraoRemover { get; set; }     // valor do botao "Padrao"
+        public bool Remover { get { return _remover; } set { if (_remover != value) { _remover = value; Av("Remover"); } } }
+    }
+
+    public class ItemLog
+    {
+        // propriedades (e nao campos): o XAML so enxerga propriedades nas ligacoes {Binding}
+        string _tipo = "linha", _nivel = "";
+        public string Tipo { get { return _tipo; } set { _tipo = value; } }     // linha | secao | marco
+        public string Nivel { get { return _nivel; } set { _nivel = value; } }
+        public string Hora { get; set; }
+        public string Rotulo { get; set; }
+        public string Texto { get; set; }
+        public Brush CorRotulo { get; set; }
+        public Brush FundoRotulo { get; set; }
+        public Brush CorTexto { get; set; }
+
+        public static ItemLog Secao(string numero, string titulo)
+        {
+            return new ItemLog { Tipo = "secao", Rotulo = numero, Texto = titulo, CorTexto = Pinceis.Texto };
+        }
+
+        // titulo sem numero ("Revertendo 24 ajustes", "Concluido")
+        public static ItemLog Marco(string titulo)
+        {
+            return new ItemLog { Tipo = "marco", Texto = titulo, CorTexto = Pinceis.Texto };
+        }
+
+        // texto para copiar a linha
+        public override string ToString()
+        {
+            if (Tipo == "linha") return "[" + Hora + "] [" + Nivel + "] " + Texto;
+            if (Tipo == "secao") return "[" + Rotulo + "] " + Texto;
+            return Texto;
+        }
+
+        public static ItemLog De(string nivel, string hora, string texto)
+        {
+            Brush cor, fundo = Pinceis.Ca(0x1A, 0xFF, 0xFF, 0xFF);
+            string rot = nivel;
+            switch (nivel)
+            {
+                case "OK": cor = Pinceis.Verde; fundo = Pinceis.Ca(0x24, 0x34, 0xD3, 0x99); rot = "OK"; break;
+                case "AVISO": cor = Pinceis.Ambar; fundo = Pinceis.Ca(0x24, 0xFB, 0xBF, 0x24); rot = "AVISO"; break;
+                case "ERRO": cor = Pinceis.Vermelho; fundo = Pinceis.Ca(0x2A, 0xF8, 0x71, 0x71); rot = "ERRO"; break;
+                case "MOSTRAR": cor = Pinceis.Ciano; fundo = Pinceis.Ca(0x26, 0xFF, 0x9A, 0x33); rot = "PRÉVIA"; break;
+                default: cor = Pinceis.Texto3; rot = "INFO"; break;
+            }
+            return new ItemLog
+            {
+                Tipo = "linha",
+                Nivel = nivel,
+                Hora = hora,
+                Rotulo = rot,
+                Texto = texto,
+                CorRotulo = cor,
+                FundoRotulo = fundo,
+                CorTexto = nivel == "ERRO" ? Pinceis.Texto : Pinceis.Texto2
+            };
+        }
+    }
+}
