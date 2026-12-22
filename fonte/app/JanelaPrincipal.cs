@@ -32,11 +32,20 @@ using Traco = System.Windows.Shapes.Path;
 
 namespace Otimizador
 {
-    // o que a abertura leu do PC
+    // disco fisico em 2 niveis (tipo+tamanho em cima, modelo embaixo)
+    class DiscoInfo
+    {
+        public string Titulo, Modelo;
+        public DiscoInfo(string titulo, string modelo) { Titulo = titulo; Modelo = modelo; }
+    }
+
+    // o que a abertura leu do PC (sempre em 2 niveis: valor limpo + sublinha discreta)
     class InfoPC
     {
-        public string Cpu = "Processador", PlacaMae = "—", Gpu = "—", GpuTip = "", Memoria = "—", Disco = "—", Windows = "Windows", Build = "";
-        public List<string> Discos = new List<string>();
+        public string Cpu = "Processador", CpuSub = "", PlacaMae = "—", Gpu = "—", GpuSub = "", GpuTip = "",
+                      Memoria = "—", MemoriaSub = "", Disco = "—", DiscoSub = "", Windows = "Windows", WindowsSub = "", Build = "";
+        public int ExtraGpus;
+        public List<DiscoInfo> Discos = new List<DiscoInfo>();
         public bool Notebook, Ledger;
     }
 
@@ -111,7 +120,8 @@ namespace Otimizador
         Modal _modalAtual;
         object _dicaDesfazer;
         DateTime _inicio;
-        DispatcherTimer _relogio, _timerAviso;
+        DispatcherTimer _relogio, _timerAviso, _timerLive;
+        bool _liveRodando;
         Animado _progresso, _rolagemSuave;
         RotateTransform _giro;
         ScaleTransform _escalaLogo;
@@ -130,11 +140,14 @@ namespace Otimizador
         Canvas _orbes;
         Border _tinta, _cartaoPC, _painelOpcoes, _cartaoProgresso, _cartaoRegistro, _seloFiltro,
                _painelFundo, _gaveta, _cartaoModal, _aviso,
-               _fundoControles, _gavetaControles, _fundoApps, _gavetaApps;
+               _fundoControles, _gavetaControles, _fundoApps, _gavetaApps,
+               _pilulaGpus, _pilulaDiscos, _listaDiscosExtraWrap, _liveRamBarra;
         StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra;
         RadioButton _modoMostrar, _modoAplicar, _modoDesfazer;
         ToggleButton _chaveDefender, _chaveUpdate, _chaveEdge, _chaveTeste;
-        TextBlock _textoStatus, _infoCpu, _infoPlacaMae, _infoGpu, _infoMem, _infoDisco, _setaDiscos, _iconeTipo, _infoWin, _tagDesfazer,
+        TextBlock _textoStatus, _infoCpu, _subCpu, _infoPlacaMae, _infoGpu, _subGpu, _textoMaisGpus,
+                  _infoMem, _subMem, _infoDisco, _subDisco, _textoMaisDiscos, _setaDiscos, _iconeTipo, _infoWin, _subWin,
+                  _liveRamTexto, _liveProcs, _liveSvcs, _tagDesfazer,
                   _iconeInfoModo, _textoInfoModo, _textoBotaoComecar, _percentual, _titExec, _etapaAtual, _tempo,
                   _contagemEtapa, _contOk, _contAviso, _contErro, _aberturaMarca, _aberturaStatus,
                   _modalIcone, _modalTitulo, _modalTexto, _avisoIcone, _avisoTexto,
@@ -226,15 +239,29 @@ namespace Otimizador
             _pontoStatus = N<Ellipse>("PontoStatus");
             _textoStatus = N<TextBlock>("TextoStatus");
             _infoCpu = N<TextBlock>("InfoCpu");
+            _subCpu = N<TextBlock>("SubCpu");
             _infoPlacaMae = N<TextBlock>("InfoPlacaMae");
             _infoGpu = N<TextBlock>("InfoGpu");
+            _subGpu = N<TextBlock>("SubGpu");
+            _pilulaGpus = N<Border>("PilulaGpus");
+            _textoMaisGpus = N<TextBlock>("TextoMaisGpus");
             _infoMem = N<TextBlock>("InfoMemoria");
+            _subMem = N<TextBlock>("SubMemoria");
             _infoDisco = N<TextBlock>("InfoDisco");
+            _subDisco = N<TextBlock>("SubDisco");
             _linhaDisco = N<Grid>("LinhaDisco");
+            _pilulaDiscos = N<Border>("PilulaDiscos");
+            _textoMaisDiscos = N<TextBlock>("TextoMaisDiscos");
             _setaDiscos = N<TextBlock>("SetaDiscos");
+            _listaDiscosExtraWrap = N<Border>("ListaDiscosExtraWrap");
             _listaDiscosExtra = N<StackPanel>("ListaDiscosExtra");
             _iconeTipo = N<TextBlock>("IconeTipo");
             _infoWin = N<TextBlock>("InfoWindows");
+            _subWin = N<TextBlock>("SubWindows");
+            _liveRamTexto = N<TextBlock>("LiveRamTexto");
+            _liveRamBarra = N<Border>("LiveRamBarra");
+            _liveProcs = N<TextBlock>("LiveProcs");
+            _liveSvcs = N<TextBlock>("LiveSvcs");
             _cabecalho = N<Grid>("Cabecalho");
             _botaoVerMudancas = N<Button>("BotaoVerMudancas");
             _modoMostrar = N<RadioButton>("ModoMostrar");
@@ -552,64 +579,117 @@ namespace Otimizador
 
         void FimDaLeitura(InfoPC i)
         {
-            _infoCpu.Text = i.Cpu;
-            _infoCpu.ToolTip = i.Cpu;
-            _infoPlacaMae.Text = i.PlacaMae;
-            _infoPlacaMae.ToolTip = i.PlacaMae;
-            _infoGpu.Text = i.Gpu;
-            _infoGpu.ToolTip = i.GpuTip.Length > 0 ? i.GpuTip : i.Gpu;
-            _infoMem.Text = i.Memoria;
-            _infoMem.ToolTip = i.Memoria;
+            _infoCpu.Text = i.Cpu; _infoCpu.ToolTip = i.Cpu;
+            _subCpu.Text = i.CpuSub; _subCpu.Visibility = i.CpuSub.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+            _infoPlacaMae.Text = i.PlacaMae; _infoPlacaMae.ToolTip = i.PlacaMae;
+
+            _infoGpu.Text = i.Gpu; _infoGpu.ToolTip = i.GpuTip.Length > 0 ? i.GpuTip : i.Gpu;
+            _subGpu.Text = i.GpuSub; _subGpu.Visibility = i.GpuSub.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            if (i.ExtraGpus > 0)
+            {
+                _textoMaisGpus.Text = "+" + i.ExtraGpus;
+                _pilulaGpus.Visibility = Visibility.Visible;
+                _pilulaGpus.ToolTip = i.GpuTip;
+            }
+            else _pilulaGpus.Visibility = Visibility.Collapsed;
+
+            _infoMem.Text = i.Memoria; _infoMem.ToolTip = i.Memoria;
+            _subMem.Text = i.MemoriaSub; _subMem.Visibility = i.MemoriaSub.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+
             _infoDisco.Text = i.Disco;
+            _subDisco.Text = i.DiscoSub; _subDisco.Visibility = i.DiscoSub.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+
             _iconeTipo.Text = i.Notebook ? "\uE770" : "\uE7F4";
-            string sis = i.Windows + (i.Build.Length > 0 ? " · build " + i.Build : "") + " · " + (i.Notebook ? "Notebook" : "Desktop");
-            _infoWin.Text = sis;
-            _infoWin.ToolTip = sis;
+            _infoWin.Text = i.Windows; _infoWin.ToolTip = i.Windows;
+            _subWin.Text = i.WindowsSub; _subWin.Visibility = i.WindowsSub.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
             _listaDiscosExtra.Children.Clear();
             _discosAberto = false;
-            _listaDiscosExtra.Visibility = Visibility.Collapsed;
+            _listaDiscosExtraWrap.Visibility = Visibility.Collapsed;
             RotateTransform rt = _setaDiscos.RenderTransform as RotateTransform;
             if (rt != null) rt.Angle = 0;
 
             _temMaisDiscos = i.Discos.Count > 1;
             if (_temMaisDiscos)
             {
-                _infoDisco.Text = i.Discos[0] + " (+" + (i.Discos.Count - 1) + ")";
-                _setaDiscos.Visibility = Visibility.Visible;
+                _textoMaisDiscos.Text = "+" + (i.Discos.Count - 1);
+                _pilulaDiscos.Visibility = Visibility.Visible;
                 _linhaDisco.Cursor = Cursors.Hand;
-                _linhaDisco.ToolTip = "Clique para ver todos os " + i.Discos.Count + " discos";
-                foreach (string d in i.Discos)
+                _linhaDisco.ToolTip = "Clique para ver os outros " + (i.Discos.Count - 1) + " discos";
+                for (int idx = 1; idx < i.Discos.Count; idx++)
                 {
-                    Border item = new Border();
-                    item.Background = Pinceis.Ca(0x12, 0xFF, 0xFF, 0xFF);
-                    item.BorderBrush = Pinceis.Ca(0x1A, 0xFF, 0xFF, 0xFF);
-                    item.BorderThickness = new Thickness(1);
-                    item.CornerRadius = new CornerRadius(9);
-                    item.Padding = new Thickness(9, 5, 9, 5);
-                    item.Margin = new Thickness(0, 0, 0, 5);
-                    TextBlock tb = new TextBlock();
-                    tb.Text = d;
-                    tb.FontSize = 11.5;
-                    tb.Foreground = Pinceis.Texto2;
-                    tb.TextTrimming = TextTrimming.CharacterEllipsis;
-                    tb.ToolTip = d;
-                    item.Child = tb;
-                    _listaDiscosExtra.Children.Add(item);
+                    DiscoInfo d = i.Discos[idx];
+                    StackPanel sp = new StackPanel();
+                    sp.Margin = new Thickness(0, 0, 0, idx < i.Discos.Count - 1 ? 6 : 0);
+                    TextBlock t1 = new TextBlock();
+                    t1.Text = d.Titulo;
+                    t1.FontSize = 12;
+                    t1.FontWeight = FontWeights.SemiBold;
+                    t1.Foreground = Pinceis.Texto2;
+                    t1.TextTrimming = TextTrimming.CharacterEllipsis;
+                    sp.Children.Add(t1);
+                    if (!string.IsNullOrEmpty(d.Modelo))
+                    {
+                        TextBlock t2 = new TextBlock();
+                        t2.Text = d.Modelo;
+                        t2.FontSize = 10.5;
+                        t2.Foreground = Pinceis.Texto3;
+                        t2.TextTrimming = TextTrimming.CharacterEllipsis;
+                        t2.ToolTip = d.Modelo;
+                        sp.Children.Add(t2);
+                    }
+                    _listaDiscosExtra.Children.Add(sp);
                 }
             }
             else
             {
-                _setaDiscos.Visibility = Visibility.Collapsed;
+                _pilulaDiscos.Visibility = Visibility.Collapsed;
                 _linhaDisco.Cursor = Cursors.Arrow;
-                _linhaDisco.ToolTip = i.Discos.Count == 1 ? i.Discos[0] : i.Disco;
+                _linhaDisco.ToolTip = i.Discos.Count == 1 ? i.Discos[0].Titulo + " — " + i.Discos[0].Modelo : i.Disco;
             }
 
             DefinirLedger(i.Ledger);
             _pontoStatus.Fill = Pinceis.Verde;
             _textoStatus.Text = i.Ledger ? "Pronto · já existe um ponto de desfazer" : "Pronto para otimizar";
             TrocarTexto(_aberturaStatus, "Tudo pronto");
+            IniciarTelemetria();
             Depois(_pularAbertura || Animar.Reduzir ? 0.05 : 0.55, SairDaAbertura);
+        }
+
+        void IniciarTelemetria()
+        {
+            if (_timerLive != null) { AtualizarTelemetria(); return; }
+            AtualizarTelemetria();
+            _timerLive = new DispatcherTimer();
+            _timerLive.Interval = TimeSpan.FromSeconds(3);
+            _timerLive.Tick += delegate { AtualizarTelemetria(); };
+            _timerLive.Start();
+        }
+
+        void AtualizarTelemetria()
+        {
+            if (_liveRodando || Janela.WindowState == WindowState.Minimized || _paginaInicio.Visibility != Visibility.Visible) return;
+            _liveRodando = true;
+            ThreadPool.QueueUserWorkItem(delegate
+            {
+                double ramU, ramT; int procs, svcs;
+                bool ok = LerSnapshot(out ramU, out ramT, out procs, out svcs);
+                UI(delegate
+                {
+                    _liveRodando = false;
+                    if (!ok || ramT <= 0) return;
+                    double pct = Math.Max(0, Math.Min(1, ramU / ramT));
+                    _liveRamTexto.Text = ramU.ToString("0.0", PtBr) + " / " + ramT.ToString("0", PtBr) + " GB";
+                    double larg = (_liveRamBarra.Parent as FrameworkElement) != null ? ((FrameworkElement)_liveRamBarra.Parent).ActualWidth : 0;
+                    if (larg <= 0) larg = 260;
+                    double alvo = larg * pct;
+                    if (Animar.Reduzir) _liveRamBarra.Width = alvo;
+                    else _liveRamBarra.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(alvo, 0.35, Animar.Chegada, 0));
+                    _liveProcs.Text = procs + " processos";
+                    _liveSvcs.Text = svcs + " serviços ativos";
+                });
+            });
         }
 
         void AlternarDiscos()
@@ -624,12 +704,12 @@ namespace Otimizador
             }
             if (_discosAberto)
             {
-                _listaDiscosExtra.Visibility = Visibility.Visible;
-                Animar.Entrar(_listaDiscosExtra, 0, 6);
+                _listaDiscosExtraWrap.Visibility = Visibility.Visible;
+                Animar.Entrar(_listaDiscosExtraWrap, 0, 6);
             }
             else
             {
-                Animar.Sair(_listaDiscosExtra, 0.14, -4, null);
+                Animar.Sair(_listaDiscosExtraWrap, 0.14, -4, null);
             }
         }
 
@@ -701,12 +781,11 @@ namespace Otimizador
             using (ManagementObjectSearcher s = new ManagementObjectSearcher("select Name, NumberOfCores, NumberOfLogicalProcessors from Win32_Processor"))
                 foreach (ManagementObject o in s.Get())
                 {
-                    string nome = CpuCurta(Convert.ToString(o["Name"]));
+                    i.Cpu = CpuCurta(Convert.ToString(o["Name"]));
                     int cores = 0, threads = 0;
                     try { cores = Convert.ToInt32(o["NumberOfCores"] ?? 0); } catch { }
                     try { threads = Convert.ToInt32(o["NumberOfLogicalProcessors"] ?? 0); } catch { }
-                    if (cores > 0 && threads > 0) nome += " · " + cores + "C/" + threads + "T";
-                    i.Cpu = nome;
+                    if (cores > 0 && threads > 0) i.CpuSub = cores + " núcleos · " + threads + " threads";
                     break;
                 }
             try
@@ -727,6 +806,7 @@ namespace Otimizador
             try
             {
                 List<string> gpus = new List<string>();
+                string primNome = "", primVram = "";
                 using (ManagementObjectSearcher s = new ManagementObjectSearcher("select Name, AdapterRAM from Win32_VideoController"))
                     foreach (ManagementObject o in s.Get())
                     {
@@ -734,16 +814,20 @@ namespace Otimizador
                         if (n.Length == 0) continue;
                         ulong vram = 0;
                         try { vram = Convert.ToUInt64(o["AdapterRAM"] ?? 0UL); } catch { }
+                        string vt = "";
                         if (vram >= 536870912UL)
                         {
                             double gb = Math.Round(vram / 1073741824.0, 1);
-                            n += " · " + gb.ToString("0.#", PtBr) + " GB";
+                            vt = gb.ToString("0.#", PtBr) + " GB VRAM";
                         }
-                        gpus.Add(n);
+                        if (primNome.Length == 0) { primNome = n; primVram = vt; }
+                        gpus.Add(vt.Length > 0 ? n + " (" + vt + ")" : n);
                     }
-                if (gpus.Count > 0)
+                if (primNome.Length > 0)
                 {
-                    i.Gpu = gpus[0] + (gpus.Count > 1 ? " (+" + (gpus.Count - 1) + ")" : "");
+                    i.Gpu = primNome;
+                    i.GpuSub = primVram.Length > 0 ? primVram : "Placa de vídeo";
+                    i.ExtraGpus = Math.Max(0, gpus.Count - 1);
                     i.GpuTip = string.Join("\n", gpus.ToArray());
                 }
             }
@@ -778,11 +862,11 @@ namespace Otimizador
             int gb = (int)Math.Round(total / 1073741824.0);
             if (gb <= 0) return;
             string ddr = tipo == 24 ? "DDR3" : tipo == 26 ? "DDR4" : tipo == 34 ? "DDR5" : tipo == 30 ? "LPDDR4" : tipo == 35 ? "LPDDR5" : "";
-            string txt = gb + " GB";
-            if (ddr.Length > 0) txt += " · " + ddr;
-            if (mts > 0) txt += (ddr.Length > 0 ? " " : " · ") + mts + " MT/s";
-            if (pentes > 0) txt += " · " + Plural(pentes, "pente", "pentes");
-            i.Memoria = txt;
+            i.Memoria = ddr.Length > 0 ? gb + " GB " + ddr : gb + " GB";
+            List<string> sub = new List<string>();
+            if (mts > 0) sub.Add(mts + " MT/s");
+            if (pentes > 0) sub.Add(Plural(pentes, "pente", "pentes"));
+            i.MemoriaSub = string.Join(" · ", sub.ToArray());
         }
 
         // todos os discos fisicos (disco do Windows vem primeiro)
@@ -798,8 +882,8 @@ namespace Otimizador
             }
             catch { }
 
-            string boot = null;
-            List<string> outros = new List<string>();
+            DiscoInfo boot = null;
+            List<DiscoInfo> outros = new List<DiscoInfo>();
             using (ManagementObjectSearcher s = new ManagementObjectSearcher(esc, new ObjectQuery("select DeviceId, FriendlyName, MediaType, BusType, Size from MSFT_PhysicalDisk")))
                 foreach (ManagementObject o in s.Get())
                 {
@@ -809,16 +893,20 @@ namespace Otimizador
                     ulong tam = o["Size"] != null ? Convert.ToUInt64(o["Size"]) : 0;
                     string mod = (Convert.ToString(o["FriendlyName"]) ?? "").Trim();
                     string tipo = bt == 17 ? "SSD NVMe" : mt == 4 ? "SSD" : mt == 3 ? "HD" : "Disco";
-                    string linha = tam > 0 ? tipo + " · " + Tamanho(tam) : tipo;
-                    if (mod.Length > 0) linha += " · " + mod;
-                    if (este) boot = linha;
-                    else outros.Add(linha);
+                    string titulo = tam > 0 ? tipo + " · " + Tamanho(tam) : tipo;
+                    DiscoInfo d = new DiscoInfo(titulo, mod);
+                    if (este) boot = d;
+                    else outros.Add(d);
                 }
 
             i.Discos.Clear();
             if (boot != null) i.Discos.Add(boot);
-            foreach (string o in outros) i.Discos.Add(o);
-            if (i.Discos.Count > 0) i.Disco = i.Discos[0];
+            foreach (DiscoInfo o in outros) i.Discos.Add(o);
+            if (i.Discos.Count > 0)
+            {
+                i.Disco = i.Discos[0].Titulo;
+                i.DiscoSub = i.Discos[0].Modelo;
+            }
         }
 
         static void LerSistema(InfoPC i)
@@ -842,6 +930,7 @@ namespace Otimizador
                     }
             }
             catch { }
+            i.WindowsSub = (i.Notebook ? "Notebook" : "Desktop") + (i.Build.Length > 0 ? " · Build " + i.Build : "");
         }
 
         static string CpuCurta(string s)

@@ -1134,100 +1134,169 @@
                     </Grid.ColumnDefinitions>
 
                     <!-- cartao do PC -->
-                    <Border x:Name="CartaoPC" Style="{StaticResource Vidro}" Padding="28,30,28,24" Opacity="0">
+                    <Border x:Name="CartaoPC" Style="{StaticResource Vidro}" Padding="22,20,22,18" Opacity="0">
                         <DockPanel LastChildFill="True">
                             <StackPanel DockPanel.Dock="Top">
-                                <!-- o titulo encolhe junto (as duas linhas) se nao couber no cartao -->
                                 <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
                                     <StackPanel>
                                         <TextBlock Text="Seu Windows," Style="{StaticResource Display}"/>
                                         <TextBlock Text="mais leve." Style="{StaticResource Display}" Foreground="{StaticResource Acento}"/>
                                     </StackPanel>
                                 </Viewbox>
-                                <TextBlock Style="{StaticResource Corpo}" Margin="0,14,0,0"
+                                <TextBlock Style="{StaticResource Corpo}" Margin="0,8,0,0" FontSize="12.5" LineHeight="17"
                                            Text="Otimização segura para o Windows, com prévia antes e desfazer depois."/>
                             </StackPanel>
 
-                            <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" Padding="12,9" CornerRadius="14" HorizontalAlignment="Stretch">
-                                <StackPanel Orientation="Horizontal">
-                                    <Ellipse x:Name="PontoStatus" Width="8" Height="8" Fill="#8C93AD" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="TextoStatus" Text="Lendo o PC…" FontSize="12.5" Foreground="{StaticResource Texto2}"
-                                               Margin="10,0,0,0" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Border>
-
-                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,14,-10,14">
-                                <StackPanel x:Name="ListaPC" VerticalAlignment="Center" Margin="0,0,10,0">
-                                    <Grid Margin="0,0,0,10">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                        <Border Style="{StaticResource QuadroIcone}" Width="36" Height="36" CornerRadius="11" HorizontalAlignment="Left">
-                                            <TextBlock Text="&#xEEA1;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="PROCESSADOR" Style="{StaticResource Etiqueta}"/>
-                                            <TextBlock x:Name="InfoCpu" Text="…" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
-                                        </StackPanel>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,10">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                        <Border Style="{StaticResource QuadroIcone}" Width="36" Height="36" CornerRadius="11" HorizontalAlignment="Left">
-                                            <TextBlock Text="&#xE950;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="PLACA-MÃE" Style="{StaticResource Etiqueta}"/>
-                                            <TextBlock x:Name="InfoPlacaMae" Text="…" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
-                                        </StackPanel>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,10">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                        <Border Style="{StaticResource QuadroIcone}" Width="36" Height="36" CornerRadius="11" HorizontalAlignment="Left">
-                                            <TextBlock Text="&#xE7F8;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="PLACA DE VÍDEO" Style="{StaticResource Etiqueta}"/>
-                                            <TextBlock x:Name="InfoGpu" Text="…" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
-                                        </StackPanel>
-                                    </Grid>
-                                    <Grid Margin="0,0,0,10">
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                        <Border Style="{StaticResource QuadroIcone}" Width="36" Height="36" CornerRadius="11" HorizontalAlignment="Left">
-                                            <TextBlock Text="&#xE964;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="MEMÓRIA" Style="{StaticResource Etiqueta}"/>
-                                            <TextBlock x:Name="InfoMemoria" Text="…" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
-                                        </StackPanel>
-                                    </Grid>
-                                    <StackPanel Margin="0,0,0,10">
-                                        <Grid x:Name="LinhaDisco" Background="Transparent" Cursor="Arrow">
+                            <!-- rodape: telemetria compacta + status -->
+                            <StackPanel DockPanel.Dock="Bottom">
+                                <Border Background="#12FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1"
+                                        CornerRadius="14" Padding="12,9" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,5">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="46"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="RAM EM USO" FontFamily="{DynamicResource FonteRotulo}"
+                                                       FontWeight="{DynamicResource PesoRotulo}" FontSize="10"
+                                                       Foreground="{StaticResource Texto3}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="LiveRamTexto" Grid.Column="1" Text="—"
+                                                       FontFamily="{DynamicResource FonteMedia}" FontWeight="SemiBold"
+                                                       FontSize="11.5" Foreground="{StaticResource Texto}"
+                                                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <Border Height="4" CornerRadius="2" Background="#1FFFFFFF" Margin="0,0,0,7" ClipToBounds="True">
+                                            <Border x:Name="LiveRamBarra" HorizontalAlignment="Left" Width="0"
+                                                    CornerRadius="2" Background="{StaticResource Acento}"/>
+                                        </Border>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
-                                            <Border Style="{StaticResource QuadroIcone}" Width="36" Height="36" CornerRadius="11" HorizontalAlignment="Left">
-                                                <TextBlock Text="&#xEDA2;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
-                                            </Border>
-                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                <TextBlock Text="ARMAZENAMENTO" Style="{StaticResource Etiqueta}"/>
-                                                <TextBlock x:Name="InfoDisco" Text="…" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
-                                            </StackPanel>
-                                            <TextBlock x:Name="SetaDiscos" Grid.Column="2" Text="&#xE70D;" Style="{StaticResource Icone}"
-                                                       FontSize="11" Foreground="{StaticResource Texto3}" Margin="8,0,2,0"
-                                                       VerticalAlignment="Center" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5">
-                                                <TextBlock.RenderTransform><RotateTransform Angle="0"/></TextBlock.RenderTransform>
-                                            </TextBlock>
+                                            <TextBlock x:Name="LiveProcs" Grid.Column="0" Text="— processos"
+                                                       FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="LiveSvcs" Grid.Column="1" Text="— serviços"
+                                                       FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
                                         </Grid>
-                                        <StackPanel x:Name="ListaDiscosExtra" Margin="46,6,0,0" Visibility="Collapsed"/>
                                     </StackPanel>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                        <Border Style="{StaticResource QuadroIcone}" Width="36" Height="36" CornerRadius="11" HorizontalAlignment="Left">
-                                            <TextBlock x:Name="IconeTipo" Text="&#xE7F4;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
+                                </Border>
+                                <Border Style="{StaticResource Chip}" Padding="11,7" CornerRadius="12" HorizontalAlignment="Stretch">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="PontoStatus" Width="7" Height="7" Fill="#8C93AD" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TextoStatus" Text="Lendo o PC…" FontSize="11.5" Foreground="{StaticResource Texto2}"
+                                                   Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- especificacoes em 2 niveis (limpo, sem empilhar pontos) -->
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,12,-8,10">
+                                <StackPanel x:Name="ListaPC" VerticalAlignment="Center" Margin="0,0,8,0">
+                                    <Grid Margin="0,0,0,9">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <TextBlock Text="&#xEEA1;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
                                         </Border>
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="SISTEMA" Style="{StaticResource Etiqueta}"/>
-                                            <TextBlock x:Name="InfoWindows" Text="…" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+                                            <TextBlock x:Name="InfoCpu" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock x:Name="SubCpu" Text="" FontFamily="{StaticResource FonteTexto}" FontSize="11"
+                                                       Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,9">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <TextBlock Text="&#xE950;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock x:Name="InfoPlacaMae" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock x:Name="SubPlacaMae" Text="Placa-mãe" FontFamily="{StaticResource FonteTexto}" FontSize="11"
+                                                       Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,9">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="40"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <TextBlock Text="&#xE7F8;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock x:Name="InfoGpu" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock x:Name="SubGpu" Text="" FontFamily="{StaticResource FonteTexto}" FontSize="11"
+                                                       Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+                                        </StackPanel>
+                                        <Border x:Name="PilulaGpus" Grid.Column="2" Visibility="Collapsed"
+                                                Background="#14FFFFFF" BorderBrush="#24FFFFFF" BorderThickness="1"
+                                                CornerRadius="8" Padding="6,2" Margin="6,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="TextoMaisGpus" Text="+1" FontSize="10.5" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,9">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <TextBlock Text="&#xE964;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock x:Name="InfoMemoria" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock x:Name="SubMemoria" Text="" FontFamily="{StaticResource FonteTexto}" FontSize="11"
+                                                       Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <StackPanel Margin="0,0,0,9">
+                                        <Grid x:Name="LinhaDisco" Background="Transparent" Cursor="Arrow">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="40"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xEDA2;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock x:Name="InfoDisco" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock x:Name="SubDisco" Text="" FontFamily="{StaticResource FonteTexto}" FontSize="11"
+                                                           Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                            <Border x:Name="PilulaDiscos" Grid.Column="2" Visibility="Collapsed"
+                                                    Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"
+                                                    CornerRadius="9" Padding="7,3" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock x:Name="TextoMaisDiscos" Text="+1" FontSize="10.5" FontWeight="SemiBold"
+                                                               Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="SetaDiscos" Text="&#xE70D;" Style="{StaticResource Icone}"
+                                                               FontSize="9" Foreground="{StaticResource Texto3}" Margin="4,0,0,0"
+                                                               VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                        <TextBlock.RenderTransform><RotateTransform Angle="0"/></TextBlock.RenderTransform>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                        <Border x:Name="ListaDiscosExtraWrap" Visibility="Collapsed"
+                                                Margin="16,6,0,0" Padding="24,0,0,0"
+                                                BorderBrush="#24FFFFFF" BorderThickness="1,0,0,0">
+                                            <StackPanel x:Name="ListaDiscosExtra"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <TextBlock x:Name="IconeTipo" Text="&#xE7F4;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock x:Name="InfoWindows" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock x:Name="SubWindows" Text="" FontFamily="{StaticResource FonteTexto}" FontSize="11"
+                                                       Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
                                         </StackPanel>
                                     </Grid>
                                 </StackPanel>
