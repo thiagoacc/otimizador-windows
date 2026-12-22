@@ -1102,6 +1102,10 @@
                                     <MenuItem.Icon><TextBlock Text="&#xECAA;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
                                 </MenuItem>
                                 <Separator/>
+                                <MenuItem x:Name="ItemDiagnostico" Header="Diagnóstico (antes e depois)">
+                                    <MenuItem.Icon><TextBlock Text="&#xE9D9;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                </MenuItem>
+                                <Separator/>
                                 <MenuItem x:Name="ItemPasta" Header="Pasta dos registros">
                                     <MenuItem.Icon><TextBlock Text="&#xE838;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
                                 </MenuItem>

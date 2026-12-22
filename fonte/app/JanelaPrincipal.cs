@@ -149,7 +149,7 @@ namespace Otimizador
         System.Windows.Data.ListCollectionView _viewApps;
         string _filtroAppsNorm = "";
         ContextMenu _menuMais, _menuRegistro;
-        MenuItem _itemMudancas, _itemPasta, _itemSobre, _itemCopiarLinha, _itemCopiarTudo, _itemFiltro, _itemPastaRegistro,
+        MenuItem _itemMudancas, _itemPasta, _itemDiagnostico, _itemSobre, _itemCopiarLinha, _itemCopiarTudo, _itemFiltro, _itemPastaRegistro,
                  _itemControles, _itemApps;
         ItemsControl _listaEtapas, _listaLog, _aberturaLista, _listaMudancas, _listaApps;
         readonly ObservableCollection<ItemApp> _apps = new ObservableCollection<ItemApp>();
@@ -215,6 +215,7 @@ namespace Otimizador
             _itemControles = N<MenuItem>("ItemControles");
             _itemApps = N<MenuItem>("ItemApps");
             _itemPasta = N<MenuItem>("ItemPasta");
+            _itemDiagnostico = N<MenuItem>("ItemDiagnostico");
             _itemSobre = N<MenuItem>("ItemSobre");
             _botaoMin = N<Button>("BotaoMinimizar");
             _botaoFechar = N<Button>("BotaoFechar");
@@ -393,6 +394,7 @@ namespace Otimizador
             _botaoMais.Click += delegate { AbrirMenuMais(); };
             _itemMudancas.Click += delegate { AbrirPainel(); };
             _itemPasta.Click += delegate { AbrirPasta(); };
+            _itemDiagnostico.Click += delegate { MostrarDiagnostico(); };
             _itemSobre.Click += delegate { MostrarSobre(); };
             _botaoVerMudancas.Click += delegate { AbrirPainel(); };
             _itemControles.Click += delegate { AbrirControles(); };
@@ -1293,6 +1295,146 @@ namespace Otimizador
             {
                 new CustomPopupPlacement(new Point(alvo.Width - popup.Width + 12 * k, alvo.Height + 2 * k), PopupPrimaryAxis.Horizontal)
             };
+        }
+
+        static string CaminhoDiagBase()
+        {
+            return System.IO.Path.Combine(PastaRegistros, "diagnostico-base.json");
+        }
+
+        // Snapshot leve: RAM em uso (GB), processos ativos e servicos em execucao (sem dependencias extras).
+        static bool LerSnapshot(out double ramUsadaGB, out double ramTotalGB, out int processos, out int servicos)
+        {
+            ramUsadaGB = 0; ramTotalGB = 0; processos = 0; servicos = 0;
+            try
+            {
+                processos = Process.GetProcesses().Length;
+                using (ManagementObjectSearcher s = new ManagementObjectSearcher("SELECT TotalVisibleMemorySize, FreePhysicalMemory FROM Win32_OperatingSystem"))
+                {
+                    foreach (ManagementObject o in s.Get())
+                    {
+                        double totalKB = Convert.ToDouble(o["TotalVisibleMemorySize"]);
+                        double livreKB = Convert.ToDouble(o["FreePhysicalMemory"]);
+                        ramTotalGB = totalKB / (1024.0 * 1024.0);
+                        ramUsadaGB = (totalKB - livreKB) / (1024.0 * 1024.0);
+                        break;
+                    }
+                }
+                using (ManagementObjectSearcher s = new ManagementObjectSearcher("SELECT Name FROM Win32_Service WHERE State='Running'"))
+                {
+                    servicos = s.Get().Count;
+                }
+                return true;
+            }
+            catch { return false; }
+        }
+
+        static string DeltaTxt(double diff, string sufixo)
+        {
+            if (Math.Abs(diff) < 0.05) return " (=)";
+            return diff < 0 ? " (" + diff.ToString("0.0", PtBr) + sufixo + ")" : " (+" + diff.ToString("0.0", PtBr) + sufixo + ")";
+        }
+
+        static string DeltaInt(int diff)
+        {
+            if (diff == 0) return " (=)";
+            return diff < 0 ? " (" + diff + ")" : " (+" + diff + ")";
+        }
+
+        static bool LerBase(out double ramGB, out int procs, out int svcs, out string dataTxt)
+        {
+            ramGB = 0; procs = 0; svcs = 0; dataTxt = "";
+            try
+            {
+                string f = CaminhoDiagBase();
+                if (!File.Exists(f)) return false;
+                string txt = File.ReadAllText(f);
+                Match mr = Regex.Match(txt, "\"ram\":\\s*([0-9.,]+)");
+                Match mp = Regex.Match(txt, "\"procs\":\\s*([0-9]+)");
+                Match ms = Regex.Match(txt, "\"svcs\":\\s*([0-9]+)");
+                Match md = Regex.Match(txt, "\"data\":\\s*\"([^\"]+)\"");
+                if (!mr.Success || !mp.Success || !ms.Success) return false;
+                ramGB = double.Parse(mr.Groups[1].Value.Replace(',', '.'), CultureInfo.InvariantCulture);
+                procs = int.Parse(mp.Groups[1].Value, CultureInfo.InvariantCulture);
+                svcs = int.Parse(ms.Groups[1].Value, CultureInfo.InvariantCulture);
+                dataTxt = md.Success ? md.Groups[1].Value : "";
+                return true;
+            }
+            catch { return false; }
+        }
+
+        static void SalvarBase(double ramGB, int procs, int svcs)
+        {
+            try
+            {
+                Directory.CreateDirectory(PastaRegistros);
+                string data = DateTime.Now.ToString("dd/MM/yyyy HH:mm", PtBr);
+                string json = "{\"ram\":" + ramGB.ToString("0.00", CultureInfo.InvariantCulture)
+                    + ",\"procs\":" + procs
+                    + ",\"svcs\":" + svcs
+                    + ",\"data\":\"" + data + "\"}";
+                File.WriteAllText(CaminhoDiagBase(), json, new UTF8Encoding(false));
+            }
+            catch { }
+        }
+
+        void MostrarDiagnostico()
+        {
+            if (_simular)
+            {
+                List<Chip> rs = new List<Chip>();
+                rs.Add(new Chip(Pinceis.Verde, null, "RAM 4,1 GB (-0,9 GB)"));
+                rs.Add(new Chip(Pinceis.Verde, null, "142 processos (-31)"));
+                rs.Add(new Chip(Pinceis.Verde, null, "89 serviços (-14)"));
+                AbrirModal(new Modal
+                {
+                    Icone = "\uE9D9", Cor = R("Acento"), Titulo = "Diagnóstico (antes e depois)",
+                    Texto = "Simulação de comparação contra a base salva em " + PastaNoTexto + ".",
+                    Resumo = rs, Primario = "Fechar"
+                });
+                return;
+            }
+            double ramAgora, ramTotal; int procsAgora, svcsAgora;
+            if (!LerSnapshot(out ramAgora, out ramTotal, out procsAgora, out svcsAgora))
+            {
+                MostrarAviso("", Pinceis.Ambar, "Não consegui ler o estado atual do sistema.");
+                return;
+            }
+            double ramBase; int procsBase, svcsBase; string dataBase;
+            bool temBase = LerBase(out ramBase, out procsBase, out svcsBase, out dataBase);
+            if (!temBase)
+            {
+                SalvarBase(ramAgora, procsAgora, svcsAgora);
+                List<Chip> r0 = new List<Chip>();
+                r0.Add(new Chip(R("Laranja"), null, "RAM " + ramAgora.ToString("0.0", PtBr) + " / " + ramTotal.ToString("0.0", PtBr) + " GB"));
+                r0.Add(new Chip(null, null, procsAgora + " processos"));
+                r0.Add(new Chip(null, null, svcsAgora + " serviços"));
+                AbrirModal(new Modal
+                {
+                    Icone = "\uE9D9", Cor = R("Acento"), Titulo = "Base de diagnóstico salva",
+                    Texto = "Salvei a leitura atual como referência em " + PastaNoTexto + ". Depois de otimizar e reiniciar, abra este menu novamente para comparar.",
+                    Resumo = r0, Primario = "Fechar"
+                });
+                return;
+            }
+            double dRam = ramAgora - ramBase;
+            int dProc = procsAgora - procsBase;
+            int dSvc = svcsAgora - svcsBase;
+            List<Chip> r = new List<Chip>();
+            r.Add(new Chip(dRam <= 0 ? Pinceis.Verde : Pinceis.Ambar, null, "RAM " + ramAgora.ToString("0.0", PtBr) + " GB" + DeltaTxt(dRam, " GB")));
+            r.Add(new Chip(dProc <= 0 ? Pinceis.Verde : Pinceis.Ambar, null, procsAgora + " processos" + DeltaInt(dProc)));
+            r.Add(new Chip(dSvc <= 0 ? Pinceis.Verde : Pinceis.Ambar, null, svcsAgora + " serviços" + DeltaInt(dSvc)));
+            AbrirModal(new Modal
+            {
+                Icone = "\uE9D9", Cor = R("Acento"), Titulo = "Diagnóstico (antes e depois)",
+                Texto = "Comparando agora com a base salva" + (dataBase.Length > 0 ? " em " + dataBase : "") + ".",
+                Resumo = r, Primario = "Fechar", Secundario = "Atualizar base",
+                AoSecundario = delegate
+                {
+                    SalvarBase(ramAgora, procsAgora, svcsAgora);
+                    MostrarAviso("", Pinceis.Verde, "Base de diagnóstico atualizada.");
+                }
+            });
         }
 
         void MostrarSobre()

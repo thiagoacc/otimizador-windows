@@ -8,7 +8,7 @@
 
 ![Windows](https://img.shields.io/badge/Windows-11-ff7a2f)
 ![Portátil](https://img.shields.io/badge/instalação-não_precisa-ff7a2f)
-![Versão](https://img.shields.io/badge/versão-1.1.0-ff7a2f)
+![Versão](https://img.shields.io/badge/versão-1.2.0-ff7a2f)
 
 **[Baixar](#-download)** · **[O que faz](#-o-que-faz)** · **[Impacto](#-impacto-no-windows)** · **[Telas](#-telas)** · **[Segurança](#%EF%B8%8F-segurança-e-limites)**
 
@@ -150,7 +150,7 @@ O executável não tem assinatura digital, então o SmartScreen pode avisar na p
 
 ## 🗺 Próximos passos
 
-- [ ] Medir antes e depois (boot, RAM, processos)
+- [x] Medir antes e depois (RAM, processos e serviços ativos — via menu `...` → Diagnóstico)
 - [ ] Testar em outras versões do Windows e em notebook
 - [ ] Atualizar capturas de tela da gaveta de apps e dos controles
 - [x] Nome e identidade definitivos (`Otimizador Windows`)
