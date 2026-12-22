@@ -154,11 +154,14 @@ namespace Otimizador
                   _iconeInfoModo, _textoInfoModo, _textoBotaoComecar, _percentual, _titExec, _etapaAtual, _tempo,
                   _contagemEtapa, _contOk, _contAviso, _contErro, _aberturaMarca, _aberturaStatus,
                   _modalIcone, _modalTitulo, _modalTexto, _avisoIcone, _avisoTexto,
-                  _resumoApps, _contagemApps, _placeholderBuscaApps, _textoRemoverApps, _estadoUpdate, _estadoDefender, _estadoEdge, _estadoRede;
+                  _resumoApps, _contagemApps, _placeholderBuscaApps, _textoRemoverApps, _estadoUpdate, _estadoDefender, _estadoEdge, _estadoRede,
+                  _heroLinha1, _heroLinha2, _heroSub, _tituloInicio, _subInicio, _textoBotaoControles, _textoBotaoMudancas;
+        string _idioma = "pt";
         Ellipse _pontoStatus, _pontoOk, _aberturaBrilho, _aberturaTrilho, _modalBrilho, _modalCirculo,
                 _pontoUpdate, _pontoDefender, _pontoEdge, _pontoRede;
         Traco _arco, _arcoBrilho, _aberturaArco, _modalVisto;
         Button _botaoMais, _botaoMin, _botaoFechar, _botaoVerMudancas, _botaoComecar, _botaoPasta, _botaoCopiar,
+               _botaoIdiomaPT, _botaoIdiomaES, _botaoIdiomaEN,
                _botaoVoltar, _botaoFecharPainel, _modalPrimario, _modalSecundario,
                _botaoControles, _botaoEscolherApps, _botaoFecharControles,
                _botaoFecharApps, _botaoRemoverApps, _botaoMarcarApps, _botaoLimparApps, _botaoPadraoApps, _botaoLimparBuscaApps, _botaoRepararRede;
@@ -227,6 +230,16 @@ namespace Otimizador
             _logoBarra = N<Grid>("LogoBarra");
             _marcaBarra = N<StackPanel>("MarcaBarra");
             _botaoMais = N<Button>("BotaoMais");
+            _botaoIdiomaPT = N<Button>("BotaoIdiomaPT");
+            _botaoIdiomaES = N<Button>("BotaoIdiomaES");
+            _botaoIdiomaEN = N<Button>("BotaoIdiomaEN");
+            _heroLinha1 = N<TextBlock>("HeroLinha1");
+            _heroLinha2 = N<TextBlock>("HeroLinha2");
+            _heroSub = N<TextBlock>("HeroSub");
+            _tituloInicio = N<TextBlock>("TituloInicio");
+            _subInicio = N<TextBlock>("SubInicio");
+            _textoBotaoControles = N<TextBlock>("TextoBotaoControles");
+            _textoBotaoMudancas = N<TextBlock>("TextoBotaoMudancas");
             _menuMais = N<ContextMenu>("MenuMais");
             _itemMudancas = N<MenuItem>("ItemMudancas");
             _itemControles = N<MenuItem>("ItemControles");
@@ -441,6 +454,10 @@ namespace Otimizador
             _linhaDisco.MouseLeftButtonDown += delegate { AlternarDiscos(); };
             _botaoMin.Click += delegate { Janela.WindowState = WindowState.Minimized; };
             _botaoMais.Click += delegate { AbrirMenuMais(); };
+            _botaoIdiomaPT.Click += delegate { AplicarIdioma("pt", true); };
+            _botaoIdiomaES.Click += delegate { AplicarIdioma("es", true); };
+            _botaoIdiomaEN.Click += delegate { AplicarIdioma("en", true); };
+            AplicarIdioma(CarregarIdioma(), false);
             _itemMudancas.Click += delegate { AbrirPainel(); };
             _itemPasta.Click += delegate { AbrirPasta(); };
             _itemLimparLogs.Click += delegate { ConfirmarLimparLogs(); };
@@ -2608,79 +2625,222 @@ namespace Otimizador
             return d;
         }
 
-        // Traduz linhas tecnicas (registro, servicos, tarefas) para portugues claro,
-        // mantendo o caminho/comando original em "detalhe" (sublinha + tooltip).
+        static string CaminhoIdioma()
+        {
+            string dir = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OtimizadorWin11App");
+            Directory.CreateDirectory(dir);
+            return System.IO.Path.Combine(dir, "idioma.txt");
+        }
+
+        static string CarregarIdioma()
+        {
+            try
+            {
+                string f = CaminhoIdioma();
+                if (File.Exists(f))
+                {
+                    string v = File.ReadAllText(f).Trim().ToLowerInvariant();
+                    if (v == "pt" || v == "es" || v == "en") return v;
+                }
+            }
+            catch { }
+            return "pt";
+        }
+
+        void AplicarIdioma(string cod, bool salvar)
+        {
+            if (cod != "es" && cod != "en") cod = "pt";
+            _idioma = cod;
+            if (salvar) { try { File.WriteAllText(CaminhoIdioma(), cod); } catch { } }
+
+            Brush ativoBg = Pinceis.Ca(0x2E, 0xFF, 0x8A, 0x3D);
+            Brush neutroBg = Brushes.Transparent;
+            _botaoIdiomaPT.Background = cod == "pt" ? ativoBg : neutroBg;
+            _botaoIdiomaPT.Foreground = cod == "pt" ? Brushes.White : Pinceis.Texto2;
+            _botaoIdiomaES.Background = cod == "es" ? ativoBg : neutroBg;
+            _botaoIdiomaES.Foreground = cod == "es" ? Brushes.White : Pinceis.Texto2;
+            _botaoIdiomaEN.Background = cod == "en" ? ativoBg : neutroBg;
+            _botaoIdiomaEN.Foreground = cod == "en" ? Brushes.White : Pinceis.Texto2;
+
+            if (cod == "es")
+            {
+                _heroLinha1.Text = "Tu Windows,";
+                _heroLinha2.Text = "más ligero.";
+                _heroSub.Text = "Optimización segura para Windows, con vista previa antes y deshacer después.";
+                _tituloInicio.Text = "¿Qué hacemos hoy?";
+                _subInicio.Text = "Empieza por la vista previa: muestra cada cambio sin tocar nada.";
+                _textoBotaoControles.Text = "Controles";
+                _textoBotaoMudancas.Text = "Qué cambia";
+                _itemMudancas.Header = "Qué cambia en tu PC";
+                _itemControles.Header = "Controles individuales";
+                _itemApps.Header = "Elegir apps para quitar";
+                _itemDiagnostico.Header = "Diagnóstico (antes y después)";
+                _itemPasta.Header = "Carpeta de registros";
+                _itemLimparLogs.Header = "Limpiar logs antiguos";
+                _itemSobre.Header = "Acerca del Optimizador";
+                _textoBotaoComecar.Text = _modo == "Mostrar" ? "Ver vista previa" : (_modo == "Desfazer" ? "Deshacer ahora" : "Optimizar ahora");
+            }
+            else if (cod == "en")
+            {
+                _heroLinha1.Text = "Your Windows,";
+                _heroLinha2.Text = "lighter.";
+                _heroSub.Text = "Safe Windows optimization, with preview before and undo after.";
+                _tituloInicio.Text = "What are we doing today?";
+                _subInicio.Text = "Start with preview: it shows every change without touching anything.";
+                _textoBotaoControles.Text = "Controls";
+                _textoBotaoMudancas.Text = "What changes";
+                _itemMudancas.Header = "What changes on your PC";
+                _itemControles.Header = "Individual controls";
+                _itemApps.Header = "Choose apps to remove";
+                _itemDiagnostico.Header = "Diagnostics (before & after)";
+                _itemPasta.Header = "Logs folder";
+                _itemLimparLogs.Header = "Clean old logs";
+                _itemSobre.Header = "About Optimizer";
+                _textoBotaoComecar.Text = _modo == "Mostrar" ? "View preview" : (_modo == "Desfazer" ? "Undo now" : "Optimize now");
+            }
+            else
+            {
+                _heroLinha1.Text = "Seu Windows,";
+                _heroLinha2.Text = "mais leve.";
+                _heroSub.Text = "Otimização segura para o Windows, com prévia antes e desfazer depois.";
+                _tituloInicio.Text = "O que vamos fazer hoje?";
+                _subInicio.Text = "Comece pela prévia: ela mostra cada ajuste sem mexer em nada.";
+                _textoBotaoControles.Text = "Controles";
+                _textoBotaoMudancas.Text = "O que muda";
+                _itemMudancas.Header = "O que muda no seu PC";
+                _itemControles.Header = "Controles individuais";
+                _itemApps.Header = "Escolher apps para remover";
+                _itemDiagnostico.Header = "Diagnóstico (antes e depois)";
+                _itemPasta.Header = "Pasta dos registros";
+                _itemLimparLogs.Header = "Limpar logs antigos";
+                _itemSobre.Header = "Sobre o Otimizador";
+                _textoBotaoComecar.Text = _modo == "Mostrar" ? "Ver prévia" : (_modo == "Desfazer" ? "Desfazer agora" : "Otimizar agora");
+            }
+        }
+
+        // Traduz TODAS as chaves tecnicas (registro, servicos, tarefas) para portugues claro,
+        // indicando explicitamente se Desativa / Ativa / Remove / Manual e o efeito real.
         static readonly Dictionary<string, string> Descricoes = Pares(
-            "DisableAIDataAnalysis", "Desativa análise de dados por IA",
-            "AllowRecallEnablement", "Bloqueia ativação do Windows Recall",
-            "TurnOffSavingSnapshots", "Impede captura contínua de telas (Recall)",
-            "DisableClickToDo", "Desliga o recurso Click to Do (IA)",
-            "RemoveMicrosoftCopilotApp", "Marca remoção do app Copilot",
-            "DisableSettingsAgent", "Desliga agente de IA nas Configurações",
-            "TurnOffWindowsCopilot", "Desliga o Windows Copilot",
-            "ShowCopilotButton", "Oculta o botão do Copilot na barra",
-            "DisableCocreator", "Desliga Cocreator (IA) no Paint",
-            "DisableGenerativeFill", "Desliga preenchimento generativo no Paint",
-            "DisableImageCreator", "Desliga criador de imagens no Paint",
-            "DisableAIFeatures", "Desliga recursos de IA no Bloco de Notas",
-            "AllowTelemetry", "Reduz telemetria do Windows ao mínimo",
-            "MaxTelemetryAllowed", "Limita nível máximo de telemetria",
-            "DoNotShowFeedbackNotifications", "Desativa pedidos de feedback",
-            "DisableWindowsConsumerFeatures", "Bloqueia instalação automática de apps promocionais",
-            "DisableSoftLanding", "Desativa dicas e telas de boas-vindas",
-            "DisabledByGroupPolicy", "Desativa ID de propaganda por política",
-            "Start_IrisRecommendations", "Remove recomendações do Menu Iniciar",
-            "BingSearchEnabled", "Remove resultados do Bing na pesquisa local",
-            "CortanaConsent", "Revoga consentimento da Cortana",
-            "DisableSearchBoxSuggestions", "Desliga sugestões na barra de pesquisa",
-            "DisableWebSearch", "Desliga busca na web no Menu Iniciar",
-            "ConnectedSearchUseWeb", "Impede pesquisa local de consultar a web",
-            "DODownloadMode", "Desliga envio P2P do Windows Update",
-            "NoAutoRebootWithLoggedOnUsers", "Impede reinício automático com sessão aberta",
-            "PowerThrottlingOff", "Desliga limitação de energia de processos",
-            "HibernateEnabled", "Desliga hibernação (desktop)",
-            "HiberbootEnabled", "Desliga inicialização rápida (desktop)",
-            "EnableVirtualizationBasedSecurity", "Desliga VBS (virtualização de segurança)",
-            "HwSchMode", "Ativa agendamento de GPU por hardware (HAGS)",
-            "AutoGameModeEnabled", "Ativa o Modo de Jogo automaticamente",
-            "AllowAutoGameMode", "Permite o Modo de Jogo automático",
-            "GameDVR_Enabled", "Mantém captura manual da Game Bar",
-            "AppCaptureEnabled", "Mantém gravação manual (Win+Alt+R)",
-            "HistoricalCaptureEnabled", "Desliga gravação passiva em segundo plano",
-            "DirectXUserGlobalSettings", "Ativa otimizações para jogos em janela",
-            "TdrDelay", "Aumenta folga antes de reiniciar o driver de vídeo",
-            "SystemResponsiveness", "Reserva menos CPU para tarefas em segundo plano",
-            "NetworkThrottlingIndex", "Remove limitação de rede multimídia",
-            "EnableUlps", "Desliga economia extrema da GPU AMD (ULPS)",
-            "SvcHostSplitThresholdInKB", "Agrupa processos svchost conforme a RAM",
-            "NtfsDisable8dot3NameCreation", "Desliga nomes curtos antigos (8.3) no NTFS",
-            "NtfsDisableLastAccessUpdate", "Para de gravar data de último acesso em arquivos",
-            "NtfsMemoryUsage", "Amplia cache de metadados do NTFS",
-            "NonBestEffortLimit", "Libera reserva de banda QoS do sistema",
-            "StartupDelayInMSec", "Remove atraso na inicialização de apps",
-            "MenuShowDelay", "Remove atraso ao abrir menus",
-            "WaitToKillAppTimeout", "Reduz tempo de espera ao fechar apps",
-            "WaitToKillServiceTimeout", "Reduz tempo de espera ao parar serviços",
-            "MouseSpeed", "Desliga aceleração do mouse",
-            "LaunchTo", "Abre o Explorador em Este Computador",
-            "ShowTaskViewButton", "Oculta botão Visão de Tarefas",
-            "HideFileExt", "Mostra extensões de arquivos (.exe, .zip…)",
-            "ShowSyncProviderNotifications", "Oculta anúncios do OneDrive no Explorador",
-            "AllowClipboardHistory", "Remove bloqueio antigo do histórico Win+V",
-            "EnableClipboardHistory", "Ativa histórico da área de transferência (Win+V)",
-            "GlobalUserDisabled", "Impede apps UWP de rodar em segundo plano",
-            "BackgroundModeEnabled", "Impede Edge de rodar em segundo plano",
-            "StartupBoostEnabled", "Desliga pré-carregamento do Edge no boot",
-            "HubsSidebarEnabled", "Oculta barra lateral do Edge",
-            "EdgeShoppingAssistantEnabled", "Desliga assistente de compras do Edge",
-            "ShowRecommendationsEnabled", "Desliga recomendações no Edge",
-            "DisableFileSyncNGSC", "Bloqueia sincronização automática do OneDrive",
-            "PreventDeviceEncryption", "Impede criptografia automática do disco",
-            "SizReqBuf", "Remove sobra antiga de otimizador de rede",
-            "IRPStackSize", "Remove sobra antiga de otimizador de rede",
-            "EnableActiveProbing", "Garante detecção normal de internet",
+            // IA do Windows
+            "DisableAIDataAnalysis", "Desativa: análise de dados por IA no Windows",
+            "AllowRecallEnablement", "Desativa: bloqueia ativação do Windows Recall",
+            "TurnOffSavingSnapshots", "Desativa: impede captura contínua de telas (Recall)",
+            "DisableClickToDo", "Desativa: recurso Click to Do (IA)",
+            "RemoveMicrosoftCopilotApp", "Remove: marca o app Copilot para desinstalação",
+            "DisableSettingsAgent", "Desativa: agente de IA na busca das Configurações",
+            "TurnOffWindowsCopilot", "Desativa: Windows Copilot",
+            "ShowCopilotButton", "Desativa: oculta o botão do Copilot na barra de tarefas",
+            "DisableCocreator", "Desativa: Cocreator (IA) no Paint",
+            "DisableGenerativeFill", "Desativa: preenchimento generativo (IA) no Paint",
+            "DisableImageCreator", "Desativa: criador de imagens (IA) no Paint",
+            "DisableAIFeatures", "Desativa: recursos de IA no Bloco de Notas",
+            // Telemetria, propaganda e ContentDeliveryManager
+            "AllowTelemetry", "Desativa: reduz telemetria do Windows ao mínimo",
+            "MaxTelemetryAllowed", "Desativa: limita nível máximo de dados enviados à Microsoft",
+            "DoNotShowFeedbackNotifications", "Desativa: pedidos de feedback do Windows",
+            "DisableWindowsConsumerFeatures", "Desativa: instalação automática de apps promocionais",
+            "DisableSoftLanding", "Desativa: dicas e telas promocionais de boas-vindas",
+            "DisabledByGroupPolicy", "Desativa: ID de propaganda do Windows por política",
+            "AdvertisingInfo\\Enabled", "Desativa: rastreamento por ID de propaganda do usuário",
+            "ContentDeliveryAllowed", "Desativa: entrega automática de apps/anúncios no sistema",
+            "OemPreInstalledAppsEnabled", "Desativa: reinstalação de apps promocionais de fabricante (OEM)",
+            "PreInstalledAppsEnabled", "Desativa: instalação silenciosa de apps pré-instalados pela Store",
+            "SilentInstalledAppsEnabled", "Desativa: instalação automática de apps em segundo plano",
+            "SystemPaneSuggestionsEnabled", "Desativa: sugestões e propagandas no painel do Menu Iniciar",
+            "SoftLandingEnabled", "Desativa: dicas e pop-ups de recursos do Windows",
+            "SubscribedContent-338388Enabled", "Desativa: apps sugeridos no Menu Iniciar",
+            "SubscribedContent-338389Enabled", "Desativa: dicas e truques no Windows",
+            "SubscribedContent-338393Enabled", "Desativa: sugestões nas Configurações do Windows",
+            "SubscribedContent-353694Enabled", "Desativa: conteúdo promocional nas Configurações",
+            "SubscribedContent-353696Enabled", "Desativa: sugestões extras nas Configurações",
+            "SubscribedContent-353698Enabled", "Desativa: recomendações e anúncios nas Configurações",
+            "Start_IrisRecommendations", "Desativa: recomendações de apps no Menu Iniciar",
+            // Pesquisa, Update e Delivery Optimization
+            "BingSearchEnabled", "Desativa: resultados do Bing na busca (pesquisa local continua)",
+            "CortanaConsent", "Desativa: consentimento e coleta da Cortana",
+            "DisableSearchBoxSuggestions", "Desativa: sugestões online na barra de pesquisa",
+            "DisableWebSearch", "Desativa: pesquisa na web pelo Menu Iniciar",
+            "ConnectedSearchUseWeb", "Desativa: impede busca local de consultar a internet",
+            "DODownloadMode", "Desativa: compartilhamento P2P de atualizações do Windows",
+            "NoAutoRebootWithLoggedOnUsers", "Ativa: impede reinício automático com sessão aberta",
+            // Restos de otimizadores antigos
+            "SecondLevelDataCache", "Remove: chave obsoleta de cache L2 (era Windows XP)",
+            "ThirdLevelDataCache", "Remove: chave obsoleta de cache L3 (era Windows XP)",
+            "IoPageLockLimit", "Remove: chave obsoleta de memória (era Windows 2000/XP)",
+            "SystemPages", "Remove: chave obsoleta de paginação (era Windows XP)",
+            "LargeSystemCache", "Remove: chave que pode reduzir RAM livre em desktop",
+            "GlobalMaxTcpWindowSize", "Remove: limite TCP fixo que prejudica banda em fibra",
+            "TcpWindowSize", "Remove: janela TCP fixa (Windows gerencia melhor sozinho)",
+            "Tcp1323Opts", "Remove: configuração TCP antiga",
+            "TcpMaxDataRetransmissions", "Remove: valor manual antigo de retransmissão TCP",
+            "\\MTU ", "Remove: tamanho MTU fixo que pode causar perda de pacotes",
+            "\\MSS ", "Remove: tamanho MSS fixo antigo",
+            "Ndu\\Start", "Remove: bloqueio antigo do monitor de uso de dados (Ndu)",
+            "SizReqBuf", "Remove: sobra antiga de otimizador de servidor de arquivos",
+            "IRPStackSize", "Remove: sobra antiga de otimizador de servidor de arquivos",
+            "EnableActiveProbing", "Ativa: garante detecção correta de conexão com a internet",
+            // Energia e VBS
+            "PowerThrottlingOff", "Ativa: desliga limitação de energia de processos (desktop)",
+            "HibernateEnabled", "Desativa: hibernação do Windows (economiza espaço em SSD)",
+            "HiberbootEnabled", "Desativa: inicialização rápida (boot limpo no desktop)",
+            "EnableVirtualizationBasedSecurity", "Desativa: VBS (reduz overhead em jogos, menor isolamento)",
+            "HypervisorEnforcedCodeIntegrity", "Desativa: Integridade de Memória (mais FPS, menor proteção)",
+            // GPU e jogos
+            "HwSchMode", "Ativa: agendamento de GPU por hardware (HAGS)",
+            "AutoGameModeEnabled", "Ativa: Modo de Jogo automático do Windows",
+            "AllowAutoGameMode", "Ativa: permite ativação do Modo de Jogo",
+            "GameDVR_Enabled", "Ativa: mantém captura manual da Game Bar (Win+G)",
+            "AppCaptureEnabled", "Ativa: mantém gravação manual (Win+Alt+R)",
+            "HistoricalCaptureEnabled", "Desativa: gravação passiva contínua em segundo plano",
+            "DirectXUserGlobalSettings", "Ativa: otimizações para jogos em janela",
+            "TdrDelay", "Ativa: aumenta folga (10 s) antes de reiniciar o driver de vídeo",
+            "SystemResponsiveness", "Ativa: reserva menos CPU (10%) para segundo plano",
+            "NetworkThrottlingIndex", "Desativa: remove limitação de rede durante multimídia",
+            "EnableUlps", "Desativa: economia extrema de energia da GPU AMD (ULPS)",
+            // Memória e SSD
+            "SvcHostSplitThresholdInKB", "Ativa: agrupa processos svchost conforme a RAM",
+            "NtfsDisable8dot3NameCreation", "Desativa: criação de nomes curtos antigos (8.3) no NTFS",
+            "NtfsDisableLastAccessUpdate", "Desativa: gravação da data de último acesso em arquivos",
+            "NtfsMemoryUsage", "Ativa: amplia cache de metadados do NTFS para SSD",
+            "NonBestEffortLimit", "Desativa: libera reserva de banda QoS do Windows",
+            // Interface e acessibilidade
+            "StartupDelayInMSec", "Desativa: remove atraso na abertura de programas ao iniciar",
+            "MenuShowDelay", "Desativa: remove atraso visual ao abrir menus",
+            "WaitToKillAppTimeout", "Ativa: reduz espera (2 s) ao fechar apps no desligamento",
+            "WaitToKillServiceTimeout", "Ativa: reduz espera (2 s) ao parar serviços no desligamento",
+            "MouseSpeed", "Desativa: aceleração do mouse (movimento mais preciso)",
+            "MouseThreshold1", "Desativa: 1º limite de aceleração do mouse",
+            "MouseThreshold2", "Desativa: 2º limite de aceleração do mouse",
+            "StickyKeys", "Desativa: atalho de Teclas de Aderência (5× Shift)",
+            "ToggleKeys", "Desativa: atalho sonoro de Teclas de Alternância",
+            "Keyboard Response", "Desativa: atalho de Teclas de Filtragem",
+            "MouseKeys", "Desativa: atalho de Teclas do Mouse",
+            "LaunchTo", "Ativa: abre o Explorador de Arquivos em Este Computador",
+            "ShowTaskViewButton", "Desativa: oculta botão Visão de Tarefas da barra",
+            "HideFileExt", "Ativa: exibe extensões de arquivos (.exe, .zip, .ps1…)",
+            "ShowSyncProviderNotifications", "Desativa: anúncios do OneDrive no Explorador",
+            "AllowClipboardHistory", "Remove: bloqueio antigo do histórico Win+V",
+            "EnableClipboardHistory", "Ativa: histórico da área de transferência (Win+V)",
+            "cbdhsvc\\Start", "Ativa: serviço do histórico Win+V em modo Manual",
+            "GlobalUserDisabled", "Desativa: impede apps UWP de rodar em segundo plano",
+            "Otimizar Unidades", "Ativa: atalho Otimizar Unidades no clique direito do disco",
+            // Edge e OneDrive
+            "BackgroundModeEnabled", "Desativa: impede Edge de continuar aberto em segundo plano",
+            "StartupBoostEnabled", "Desativa: pré-carregamento do Edge no boot",
+            "HubsSidebarEnabled", "Desativa: barra lateral do Edge",
+            "EdgeShoppingAssistantEnabled", "Desativa: assistente de compras do Edge",
+            "ShowRecommendationsEnabled", "Desativa: recomendações e promoções no Edge",
+            "CopilotPageContext", "Desativa: leitura de páginas pelo Copilot no Edge",
+            "CopilotCDPPageContext", "Desativa: contexto CDP do Copilot no Edge",
+            "PersonalizationReportingEnabled", "Desativa: envio de uso/personalização do Edge",
+            "DiagnosticData", "Desativa: envio de dados de diagnóstico do Edge",
+            "DisableFileSyncNGSC", "Desativa: bloqueia sincronização automática do OneDrive",
+            "PreventDeviceEncryption", "Desativa: impede criptografia automática do disco",
+            // Serviços
             "DiagTrack", "Serviço de telemetria e diagnóstico",
             "dmwappushservice", "Serviço de envio de dados (push/WAP)",
+            "diagnosticshub.standardcollector.service", "Coletor de diagnóstico da Microsoft",
+            "diagsvc", "Execução de diagnóstico do Windows",
             "MapsBroker", "Serviço de mapas offline",
             "RetailDemo", "Serviço de demonstração de loja",
             "RemoteRegistry", "Acesso remoto ao Registro",
@@ -2689,14 +2849,21 @@ namespace Otimizador
             "WMPNetworkSvc", "Compartilhamento do Media Player",
             "WerSvc", "Relatórios de erro do Windows",
             "WSAIFabricSvc", "Serviço de IA do Windows",
-            "Microsoft Compatibility Appraiser", "Tarefa de telemetria de compatibilidade",
-            "ProgramDataUpdater", "Tarefa de envio de inventário de programas",
-            "Consolidator", "Tarefa do programa de aperfeiçoamento (CEIP)",
-            "UsbCeip", "Tarefa de coleta de dados USB (CEIP)",
-            "DmClient", "Tarefa de envio de feedback à Microsoft",
-            "QueueReporting", "Tarefa de envio de relatórios de erro",
-            "MapsUpdateTask", "Tarefa de atualização de mapas",
-            "MapsToastTask", "Tarefa de avisos de mapas"
+            "SysMain", "Superfetch/SysMain (desnecessário em SSD com 16 GB+)",
+            // Tarefas agendadas
+            "Microsoft Compatibility Appraiser", "Desativa tarefa: telemetria de compatibilidade",
+            "ProgramDataUpdater", "Desativa tarefa: inventário de programas enviados à Microsoft",
+            "StartupAppTask", "Desativa tarefa: coleta de dados de inicialização",
+            "Autochk\\Proxy", "Desativa tarefa: envio de relatório de checagem de disco",
+            "Consolidator", "Desativa tarefa: programa de aperfeiçoamento (CEIP)",
+            "UsbCeip", "Desativa tarefa: coleta de dados de uso USB (CEIP)",
+            "DmClientOnScenarioDownload", "Desativa tarefa: feedback de cenários à Microsoft",
+            "DmClient", "Desativa tarefa: envio de feedback à Microsoft",
+            "QueueReporting", "Desativa tarefa: envio de relatórios de erro",
+            "PcaPatchDbTask", "Desativa tarefa: banco de compatibilidade (telemetria)",
+            "Microsoft-Windows-DiskDiagnosticDataCollector", "Desativa tarefa: coleta de diagnóstico de disco",
+            "MapsUpdateTask", "Desativa tarefa: atualização automática de mapas",
+            "MapsToastTask", "Desativa tarefa: notificações de mapas"
         );
 
         static string TraduzirAcao(string texto, out string detalhe)
@@ -2717,9 +2884,9 @@ namespace Otimizador
                 if (texto.StartsWith("Desativar tarefa", StringComparison.OrdinalIgnoreCase))
                     return "Desativa tarefa: " + Curta(texto.Substring(16)).Trim();
                 if (texto.StartsWith("Definir ", StringComparison.OrdinalIgnoreCase))
-                    return "Ajuste: " + Curta(texto.Substring(8)).Trim();
+                    return "Modifica chave: " + Curta(texto.Substring(8)).Trim();
                 if (texto.StartsWith("Remover valor ", StringComparison.OrdinalIgnoreCase))
-                    return "Remove ajuste antigo: " + Curta(texto.Substring(14)).Trim();
+                    return "Remove chave antiga: " + Curta(texto.Substring(14)).Trim();
             }
             if (texto.StartsWith("Serviço ", StringComparison.OrdinalIgnoreCase))
             {
@@ -2728,7 +2895,9 @@ namespace Otimizador
                     if (texto.IndexOf(kv.Key, StringComparison.OrdinalIgnoreCase) >= 0)
                     {
                         detalhe = texto;
-                        return kv.Value + (texto.IndexOf("Manual", StringComparison.OrdinalIgnoreCase) >= 0 ? " → Manual" : "");
+                        string modoSvc = texto.IndexOf("Manual", StringComparison.OrdinalIgnoreCase) >= 0 ? " → Manual"
+                            : (texto.IndexOf("Disabled", StringComparison.OrdinalIgnoreCase) >= 0 ? " → Desativado" : "");
+                        return kv.Value + modoSvc;
                     }
                 }
             }

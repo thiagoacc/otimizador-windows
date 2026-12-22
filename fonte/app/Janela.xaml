@@ -1141,6 +1141,46 @@
                     </StackPanel>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <!-- Seletor de idioma (PT / ES / EN) no cabecalho -->
+                    <Border Background="#16FFFFFF" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1"
+                            CornerRadius="12" Padding="3" Margin="0,0,10,0" VerticalAlignment="Center"
+                            WindowChrome.IsHitTestVisibleInChrome="True">
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="BotaoIdiomaPT" Content="PT" Cursor="Hand" ToolTip="Português"
+                                    BorderThickness="0" Padding="8,4" FontSize="11" FontWeight="SemiBold"
+                                    Background="#2EFF8A3D" Foreground="#FFFFFF" FocusVisualStyle="{x:Null}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <Button x:Name="BotaoIdiomaES" Content="ES" Cursor="Hand" ToolTip="Español"
+                                    BorderThickness="0" Padding="8,4" FontSize="11" FontWeight="SemiBold"
+                                    Background="Transparent" Foreground="{StaticResource Texto2}" FocusVisualStyle="{x:Null}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <Button x:Name="BotaoIdiomaEN" Content="EN" Cursor="Hand" ToolTip="English"
+                                    BorderThickness="0" Padding="8,4" FontSize="11" FontWeight="SemiBold"
+                                    Background="Transparent" Foreground="{StaticResource Texto2}" FocusVisualStyle="{x:Null}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </StackPanel>
+                    </Border>
                     <Button x:Name="BotaoMais" Style="{StaticResource BotaoJanela}" Content="&#xE712;" FontSize="14"
                             Margin="0,0,8,0" ToolTip="Mais opções">
                         <Button.ContextMenu>
@@ -1195,11 +1235,11 @@
                             <StackPanel DockPanel.Dock="Top">
                                 <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
                                     <StackPanel>
-                                        <TextBlock Text="Seu Windows," Style="{StaticResource Display}"/>
-                                        <TextBlock Text="mais leve." Style="{StaticResource Display}" Foreground="{StaticResource Acento}"/>
+                                        <TextBlock x:Name="HeroLinha1" Text="Seu Windows," Style="{StaticResource Display}"/>
+                                        <TextBlock x:Name="HeroLinha2" Text="mais leve." Style="{StaticResource Display}" Foreground="{StaticResource Acento}"/>
                                     </StackPanel>
                                 </Viewbox>
-                                <TextBlock Style="{StaticResource Corpo}" Margin="0,8,0,0" FontSize="12.5" LineHeight="17"
+                                <TextBlock x:Name="HeroSub" Style="{StaticResource Corpo}" Margin="0,8,0,0" FontSize="12.5" LineHeight="17"
                                            Text="Otimização segura para o Windows, com prévia antes e desfazer depois."/>
                             </StackPanel>
 
@@ -1374,8 +1414,8 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="O que vamos fazer hoje?" Style="{StaticResource Titulo1}"/>
-                                <TextBlock Style="{StaticResource Corpo}" Margin="0,6,0,0"
+                                <TextBlock x:Name="TituloInicio" Text="O que vamos fazer hoje?" Style="{StaticResource Titulo1}"/>
+                                <TextBlock x:Name="SubInicio" Style="{StaticResource Corpo}" Margin="0,6,0,0"
                                            Text="Comece pela prévia: ela mostra cada ajuste sem mexer em nada."/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,0,0,0">
@@ -1383,14 +1423,14 @@
                                         ToolTip="Travar o Update, desligar o Defender, tirar o Edge — cada um à parte e reversível">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE713;" FontFamily="{StaticResource Icones}" FontSize="14" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Controles" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TextoBotaoControles" Text="Controles" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </Button>
                                 <Button x:Name="BotaoVerMudancas" Style="{StaticResource BotaoTexto}" Margin="4,0,0,0"
                                         ToolTip="As 14 etapas, uma por uma (F1)">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource Icones}" FontSize="14" VerticalAlignment="Center"/>
-                                        <TextBlock Text="O que muda" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TextoBotaoMudancas" Text="O que muda" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </Button>
                             </StackPanel>

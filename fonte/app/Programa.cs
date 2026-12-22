@@ -10,8 +10,8 @@ using System.Windows;
 [assembly: AssemblyProduct("Otimizador Windows")]
 [assembly: AssemblyCompany("Thiago")]
 [assembly: AssemblyCopyright("Thiago 2026")]
-[assembly: AssemblyVersion("1.7.0.0")]
-[assembly: AssemblyFileVersion("1.7.0.0")]
+[assembly: AssemblyVersion("1.8.0.0")]
+[assembly: AssemblyFileVersion("1.8.0.0")]
 
 namespace Otimizador
 {
