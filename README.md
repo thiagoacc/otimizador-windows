@@ -8,7 +8,7 @@
 
 ![Windows](https://img.shields.io/badge/Windows-11-ff7a2f)
 ![Portátil](https://img.shields.io/badge/instalação-não_precisa-ff7a2f)
-![Versão](https://img.shields.io/badge/versão-1.2.0-ff7a2f)
+![Versão](https://img.shields.io/badge/versão-1.3.0-ff7a2f)
 
 **[Baixar](#-download)** · **[O que faz](#-o-que-faz)** · **[Impacto](#-impacto-no-windows)** · **[Telas](#-telas)** · **[Segurança](#%EF%B8%8F-segurança-e-limites)**
 

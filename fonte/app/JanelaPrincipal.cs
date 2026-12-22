@@ -141,7 +141,7 @@ namespace Otimizador
         Border _tinta, _cartaoPC, _painelOpcoes, _cartaoProgresso, _cartaoRegistro, _seloFiltro,
                _painelFundo, _gaveta, _cartaoModal, _aviso,
                _fundoControles, _gavetaControles, _fundoApps, _gavetaApps,
-               _pilulaGpus, _pilulaDiscos, _listaDiscosExtraWrap, _liveRamBarra;
+               _pilulaGpus, _pilulaDiscos, _listaDiscosExtraWrap, _liveRamBarra, _painelTelemetria;
         StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra;
         RadioButton _modoMostrar, _modoAplicar, _modoDesfazer;
         ToggleButton _chaveDefender, _chaveUpdate, _chaveEdge, _chaveTeste;
@@ -163,7 +163,7 @@ namespace Otimizador
         System.Windows.Data.ListCollectionView _viewApps;
         string _filtroAppsNorm = "";
         ContextMenu _menuMais, _menuRegistro;
-        MenuItem _itemMudancas, _itemPasta, _itemDiagnostico, _itemSobre, _itemCopiarLinha, _itemCopiarTudo, _itemFiltro, _itemPastaRegistro,
+        MenuItem _itemMudancas, _itemPasta, _itemLimparLogs, _itemDiagnostico, _itemSobre, _itemCopiarLinha, _itemCopiarTudo, _itemFiltro, _itemPastaRegistro,
                  _itemControles, _itemApps;
         ItemsControl _listaEtapas, _listaLog, _aberturaLista, _listaMudancas, _listaApps;
         readonly ObservableCollection<ItemApp> _apps = new ObservableCollection<ItemApp>();
@@ -229,6 +229,7 @@ namespace Otimizador
             _itemControles = N<MenuItem>("ItemControles");
             _itemApps = N<MenuItem>("ItemApps");
             _itemPasta = N<MenuItem>("ItemPasta");
+            _itemLimparLogs = N<MenuItem>("ItemLimparLogs");
             _itemDiagnostico = N<MenuItem>("ItemDiagnostico");
             _itemSobre = N<MenuItem>("ItemSobre");
             _botaoMin = N<Button>("BotaoMinimizar");
@@ -260,6 +261,7 @@ namespace Otimizador
             _subWin = N<TextBlock>("SubWindows");
             _liveRamTexto = N<TextBlock>("LiveRamTexto");
             _liveRamBarra = N<Border>("LiveRamBarra");
+            _painelTelemetria = N<Border>("PainelTelemetria");
             _liveProcs = N<TextBlock>("LiveProcs");
             _liveSvcs = N<TextBlock>("LiveSvcs");
             _cabecalho = N<Grid>("Cabecalho");
@@ -427,7 +429,9 @@ namespace Otimizador
             _botaoMais.Click += delegate { AbrirMenuMais(); };
             _itemMudancas.Click += delegate { AbrirPainel(); };
             _itemPasta.Click += delegate { AbrirPasta(); };
+            _itemLimparLogs.Click += delegate { ConfirmarLimparLogs(); };
             _itemDiagnostico.Click += delegate { MostrarDiagnostico(); };
+            _painelTelemetria.MouseLeftButtonDown += delegate { MostrarDiagnostico(); };
             _itemSobre.Click += delegate { MostrarSobre(); };
             _botaoVerMudancas.Click += delegate { AbrirPainel(); };
             _itemControles.Click += delegate { AbrirControles(); };
@@ -684,6 +688,7 @@ namespace Otimizador
                     double larg = (_liveRamBarra.Parent as FrameworkElement) != null ? ((FrameworkElement)_liveRamBarra.Parent).ActualWidth : 0;
                     if (larg <= 0) larg = 260;
                     double alvo = larg * pct;
+                    _liveRamBarra.Background = pct < 0.60 ? Pinceis.Verde : (pct < 0.80 ? Pinceis.Ambar : Pinceis.Vermelho);
                     if (Animar.Reduzir) _liveRamBarra.Width = alvo;
                     else _liveRamBarra.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(alvo, 0.35, Animar.Chegada, 0));
                     _liveProcs.Text = procs + " processos";
@@ -1591,6 +1596,40 @@ namespace Otimizador
             catch { }
         }
 
+        void ConfirmarLimparLogs()
+        {
+            if (_simular)
+            {
+                MostrarAviso("", R("Laranja"), "Simulação: removeria pastas run_* antigas (nada foi apagado).");
+                return;
+            }
+            if (!Directory.Exists(PastaRegistros))
+            {
+                MostrarAviso("", Pinceis.Texto2, "Nenhuma pasta de logs encontrada.");
+                return;
+            }
+            string[] pastas = Directory.GetDirectories(PastaRegistros, "run_*");
+            if (pastas.Length == 0)
+            {
+                MostrarAviso("", Pinceis.Verde, "Já está limpo: não há logs antigos (run_*).");
+                return;
+            }
+            AbrirModal(new Modal
+            {
+                Icone = "\uE74D", Cor = DegradeAmbar, Titulo = "Limpar logs antigos?",
+                Texto = "Vou apagar " + Plural(pastas.Length, "pasta de log antiga", "pastas de logs antigas") + " em " + PastaNoTexto + ". O ponto de desfazer (undo-ledger.json) e a base do diagnóstico ficam intactos.",
+                Primario = "Limpar agora", Secundario = "Cancelar",
+                AoPrimario = delegate
+                {
+                    int ok = 0;
+                    foreach (string p in pastas)
+                        try { Directory.Delete(p, true); ok++; } catch { }
+                    MostrarAviso("", Pinceis.Verde, Plural(ok, "pasta removida", "pastas removidas") + ". Undo e diagnóstico preservados.");
+                },
+                AoSecundario = delegate { }
+            });
+        }
+
         void MostrarDiagnostico()
         {
             if (_simular)
@@ -2117,12 +2156,20 @@ namespace Otimizador
             else MostrarAviso("", Pinceis.Ambar, "Modo de teste desligado — os controles passam a agir de verdade.");
         }
 
+        void MarcarControleStatus(string acao, string texto, Brush cor)
+        {
+            if (acao.Contains("Update")) { _estadoUpdate.Text = texto; _pontoUpdate.Fill = cor; }
+            else if (acao.Contains("Defender")) { _estadoDefender.Text = texto; _pontoDefender.Fill = cor; }
+            else if (acao.Contains("Edge")) { _estadoEdge.Text = texto; _pontoEdge.Fill = cor; }
+        }
+
         // modo de teste: roda o script só em prévia (-Modo Mostrar), conta o que faria e não mexe em nada
         void PreverControle(string acao, ToggleButton chave, bool ligar, string explicacao)
         {
             ReverterChave(chave, !ligar);          // teste não altera nada: a chave volta
             _acaoRodando = true;
             SetControlesEnabled(false);
+            MarcarControleStatus(acao, "Testando…", Pinceis.Ambar);
             MostrarAviso("", R("Laranja"), "Modo de teste: conferindo o que faria…");
             string acaoF = acao, expF = explicacao;
             ThreadPool.QueueUserWorkItem(delegate
@@ -2136,6 +2183,7 @@ namespace Otimizador
                 {
                     _acaoRodando = false;
                     SetControlesEnabled(true);
+                    LerEstadoControles();
                     string corpo = expF + "\n\n";
                     if (!rodou) corpo += "Não consegui rodar a prévia agora — mas nada foi alterado no PC.";
                     else if (nF > 0) corpo += "Prévia do teste: " + nF + (nF == 1 ? " mudança seria feita no PC." : " mudanças seriam feitas no PC.") + " Como é teste, nada foi mexido.";
@@ -2155,12 +2203,14 @@ namespace Otimizador
             string rotulo = RotuloAcao(acao);
             if (_simular)
             {
+                MarcarControleStatus(acao, "Simulando…", Pinceis.Ambar);
                 MostrarAviso("", R("Laranja"), "Simulação: " + rotulo.ToLower(PtBr) + " (nada foi alterado).");
                 Depois(0.25, LerEstadoControles);
                 return;
             }
             _acaoRodando = true;
             SetControlesEnabled(false);
+            MarcarControleStatus(acao, "Aplicando…", Pinceis.Ambar);
             MostrarAviso("", R("Acento"), rotulo + "…");
             string acaoF = acao;
             ThreadPool.QueueUserWorkItem(delegate

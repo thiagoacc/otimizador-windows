@@ -1109,6 +1109,9 @@
                                 <MenuItem x:Name="ItemPasta" Header="Pasta dos registros">
                                     <MenuItem.Icon><TextBlock Text="&#xE838;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
                                 </MenuItem>
+                                <MenuItem x:Name="ItemLimparLogs" Header="Limpar logs antigos">
+                                    <MenuItem.Icon><TextBlock Text="&#xE74D;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                </MenuItem>
                                 <Separator/>
                                 <MenuItem x:Name="ItemSobre" Header="Sobre o Otimizador">
                                     <MenuItem.Icon><TextBlock Text="&#xE946;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
@@ -1149,8 +1152,9 @@
 
                             <!-- rodape: telemetria compacta + status -->
                             <StackPanel DockPanel.Dock="Bottom">
-                                <Border Background="#12FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1"
-                                        CornerRadius="14" Padding="12,9" Margin="0,0,0,8">
+                                <Border x:Name="PainelTelemetria" Background="#12FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1"
+                                        CornerRadius="14" Padding="12,9" Margin="0,0,0,8" Cursor="Hand"
+                                        ToolTip="Clique para abrir o Diagnóstico (antes e depois)">
                                     <StackPanel>
                                         <Grid Margin="0,0,0,5">
                                             <Grid.ColumnDefinitions>
