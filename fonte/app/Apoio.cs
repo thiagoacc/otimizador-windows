@@ -272,18 +272,28 @@ namespace Otimizador
     // ------------------------------------------------------------------ Liquid Glass nativo (WPF, idle zero-cost)
     public static class VidroVivo
     {
-        // Spotlight especular na borda do card que segue o mouse (zero custo quando parado).
+        // Spotlight especular na borda E na superficie do card que segue o mouse (zero alocacao por frame e zero custo parado).
         public static void ConectarSpotlight(Border alvo)
         {
             if (alvo == null) return;
-            Brush original = alvo.BorderBrush;
-            RadialGradientBrush luz = new RadialGradientBrush();
-            luz.MappingMode = BrushMappingMode.Absolute;
-            luz.RadiusX = 180;
-            luz.RadiusY = 180;
-            luz.GradientStops.Add(new GradientStop(Color.FromArgb(0x78, 0xFF, 0xC4, 0x8A), 0.0));
-            luz.GradientStops.Add(new GradientStop(Color.FromArgb(0x36, 0xFF, 0xFF, 0xFF), 0.45));
-            luz.GradientStops.Add(new GradientStop(Color.FromArgb(0x18, 0xFF, 0xFF, 0xFF), 1.0));
+            Brush bordaOrig = alvo.BorderBrush;
+            Brush fundoOrig = alvo.Background;
+
+            RadialGradientBrush luzBorda = new RadialGradientBrush();
+            luzBorda.MappingMode = BrushMappingMode.Absolute;
+            luzBorda.RadiusX = 240;
+            luzBorda.RadiusY = 240;
+            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0xE6, 0xFF, 0xD0, 0x99), 0.0));
+            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x88, 0xFF, 0xFF, 0xFF), 0.42));
+            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF), 1.0));
+
+            RadialGradientBrush luzFundo = new RadialGradientBrush();
+            luzFundo.MappingMode = BrushMappingMode.Absolute;
+            luzFundo.RadiusX = 260;
+            luzFundo.RadiusY = 260;
+            luzFundo.GradientStops.Add(new GradientStop(Color.FromArgb(0x36, 0xFF, 0xB8, 0x7A), 0.0));
+            luzFundo.GradientStops.Add(new GradientStop(Color.FromArgb(0x1E, 0xFF, 0xFF, 0xFF), 0.45));
+            luzFundo.GradientStops.Add(new GradientStop(Color.FromArgb(0x0D, 0xFF, 0xFF, 0xFF), 1.0));
 
             double ultX = -999, ultY = -999;
             alvo.MouseMove += delegate (object s, System.Windows.Input.MouseEventArgs e)
@@ -292,18 +302,22 @@ namespace Otimizador
                 Point p = e.GetPosition(alvo);
                 if (Math.Abs(p.X - ultX) < 2 && Math.Abs(p.Y - ultY) < 2) return;
                 ultX = p.X; ultY = p.Y;
-                luz.Center = p;
-                luz.GradientOrigin = p;
-                if (alvo.BorderBrush != luz) alvo.BorderBrush = luz;
+                luzBorda.Center = p;
+                luzBorda.GradientOrigin = p;
+                luzFundo.Center = p;
+                luzFundo.GradientOrigin = p;
+                if (alvo.BorderBrush != luzBorda) alvo.BorderBrush = luzBorda;
+                if (alvo.Background != luzFundo) alvo.Background = luzFundo;
             };
             alvo.MouseLeave += delegate
             {
-                alvo.BorderBrush = original;
+                alvo.BorderBrush = bordaOrig;
+                alvo.Background = fundoOrig;
                 ultX = ultY = -999;
             };
             alvo.IsVisibleChanged += delegate
             {
-                if (!alvo.IsVisible) { alvo.BorderBrush = original; ultX = ultY = -999; }
+                if (!alvo.IsVisible) { alvo.BorderBrush = bordaOrig; alvo.Background = fundoOrig; ultX = ultY = -999; }
             };
         }
     }

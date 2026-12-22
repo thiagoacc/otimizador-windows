@@ -81,24 +81,25 @@
             <GradientStop Color="#FF5140" Offset="1"/>
         </LinearGradientBrush>
 
-        <!-- vidro: fundo leve + borda com "luz" no canto de cima -->
+        <!-- vidro: fundo leve + borda especular com "luz" no canto de cima -->
         <LinearGradientBrush x:Key="VidroFundo" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#1CFFFFFF" Offset="0"/>
-            <GradientStop Color="#0BFFFFFF" Offset="1"/>
+            <GradientStop Color="#26FFFFFF" Offset="0"/>
+            <GradientStop Color="#12FFFFFF" Offset="0.45"/>
+            <GradientStop Color="#0DFFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="VidroBorda" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#5CFFFFFF" Offset="0"/>
-            <GradientStop Color="#12FFFFFF" Offset="0.4"/>
-            <GradientStop Color="#0AFFFFFF" Offset="0.7"/>
-            <GradientStop Color="#2EFFFFFF" Offset="1"/>
+            <GradientStop Color="#88FFFFFF" Offset="0"/>
+            <GradientStop Color="#26FFFFFF" Offset="0.38"/>
+            <GradientStop Color="#14FFFFFF" Offset="0.72"/>
+            <GradientStop Color="#48FFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="FundoFolha" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#F51B1E2E" Offset="0"/>
+            <GradientStop Color="#F21D2134" Offset="0"/>
             <GradientStop Color="#F5121422" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="Reflexo" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#40FFFFFF" Offset="0"/>
-            <GradientStop Color="#00FFFFFF" Offset="0.55"/>
+            <GradientStop Color="#52FFFFFF" Offset="0"/>
+            <GradientStop Color="#00FFFFFF" Offset="0.58"/>
         </LinearGradientBrush>
 
         <!-- raio do logo (o mesmo desenho do icone do .exe), numa caixa de 100x100 -->
@@ -599,18 +600,40 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Grid Background="Transparent">
-                            <Ellipse x:Name="Fundo" Fill="#14FFFFFF" Stroke="#1FFFFFFF" StrokeThickness="1" Opacity="0.7"/>
+                        <Grid Background="Transparent" RenderTransformOrigin="0.5,0.5">
+                            <Grid.RenderTransform><ScaleTransform/></Grid.RenderTransform>
+                            <Ellipse x:Name="Fundo" Fill="#16FFFFFF" Stroke="#2CFFFFFF" StrokeThickness="1" Opacity="0.8"/>
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Fundo" Property="Opacity" Value="1"/>
-                                <Setter TargetName="Fundo" Property="Fill" Value="#2BFFFFFF"/>
+                                <Setter TargetName="Fundo" Property="Fill" Value="#30FFFFFF"/>
+                                <Setter TargetName="Fundo" Property="Stroke" Value="#66FFFFFF"/>
                                 <Setter Property="Foreground" Value="White"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Fundo" Property="Fill" Value="#3DFFFFFF"/>
+                                <Setter TargetName="Fundo" Property="Fill" Value="#42FFFFFF"/>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0.91" Duration="0:0:0.07"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0.91" Duration="0:0:0.07"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="5"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="5"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

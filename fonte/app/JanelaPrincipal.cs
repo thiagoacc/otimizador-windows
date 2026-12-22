@@ -1051,7 +1051,9 @@ namespace Otimizador
                     Texto = "Vou criar um ponto de restauração e aplicar os ajustes das 14 etapas, removendo " +
                             Plural(rem, "app marcado", "apps marcados") + ". Tudo pode ser desfeito depois." +
                             " Windows Update, Defender e Edge não entram aqui: ficam nos controles individuais.",
-                    Primario = "Otimizar", Secundario = "Cancelar", AoPrimario = Executar
+                    Primario = "Otimizar", Secundario = "Cancelar",
+                    Deslizar = true, TextoDeslize = "Deslize para otimizar o Windows",
+                    AoPrimario = Executar
                 });
             }
             else if (_modo == "Desfazer")
@@ -1061,7 +1063,9 @@ namespace Otimizador
                     Icone = "\uE7A7", Cor = R("AcentoDesfazer"),
                     Titulo = "Desfazer as alterações?",
                     Texto = "Vou devolver cada ajuste ao valor que existia antes da otimização. Apps removidos não voltam sozinhos: reinstale pela Microsoft Store se precisar.",
-                    Primario = "Desfazer", Secundario = "Cancelar", AoPrimario = Executar
+                    Primario = "Desfazer", Secundario = "Cancelar",
+                    Deslizar = true, TextoDeslize = "Deslize para desfazer os ajustes",
+                    AoPrimario = Executar
                 });
             }
             else Executar();
