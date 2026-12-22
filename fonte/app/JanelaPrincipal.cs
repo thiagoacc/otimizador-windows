@@ -771,7 +771,7 @@ namespace Otimizador
         {
             _temLedger = tem;
             _modoDesfazer.IsEnabled = tem;
-            _tagDesfazer.Text = tem ? "Totalmente reversível" : "Nada aplicado ainda";
+            _tagDesfazer.Text = tem ? "Reverte ajustes" : "Nada aplicado ainda";
             if (tem) _modoDesfazer.ToolTip = _dicaDesfazer;
             else
             {
