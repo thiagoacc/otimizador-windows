@@ -94,8 +94,8 @@
             <GradientStop Color="#48FFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="FundoFolha" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#F21D2134" Offset="0"/>
-            <GradientStop Color="#F5121422" Offset="1"/>
+            <GradientStop Color="#CC161A2B" Offset="0"/>
+            <GradientStop Color="#D90F1220" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="Reflexo" StartPoint="0,0" EndPoint="0,1">
             <GradientStop Color="#52FFFFFF" Offset="0"/>
@@ -252,9 +252,14 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ContextMenu">
                         <Border x:Name="Caixa" Margin="12,4,12,16" Padding="6" CornerRadius="14"
-                                Background="#F8171A27" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1">
-                            <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
-                            <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="8" Direction="270" Opacity="0.5"/></Border.Effect>
+                                Background="#EB161A2A" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1"
+                                RenderTransformOrigin="0.5,0">
+                            <Border.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform ScaleX="0.97" ScaleY="0.97"/>
+                                    <TranslateTransform Y="-6"/>
+                                </TransformGroup>
+                            </Border.RenderTransform>
                             <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -262,7 +267,13 @@
                                 <BeginStoryboard>
                                     <Storyboard>
                                         <DoubleAnimation Storyboard.TargetName="Caixa" Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.14"/>
-                                        <DoubleAnimation Storyboard.TargetName="Caixa" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-6" To="0" Duration="0:0:0.26">
+                                        <DoubleAnimation Storyboard.TargetName="Caixa" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" From="0.97" To="1" Duration="0:0:0.2">
+                                            <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="5"/></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="Caixa" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" From="0.97" To="1" Duration="0:0:0.2">
+                                            <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="5"/></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="Caixa" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" From="-6" To="0" Duration="0:0:0.22">
                                             <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
                                         </DoubleAnimation>
                                     </Storyboard>
@@ -282,7 +293,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="MenuItem">
-                        <Border x:Name="Fundo" CornerRadius="9" Background="Transparent" Padding="10,0,14,0" MinHeight="36" MinWidth="236">
+                        <Border x:Name="Fundo" CornerRadius="9" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="10,0,14,0" MinHeight="36" MinWidth="236">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="30"/>
@@ -300,7 +311,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsHighlighted" Value="True">
-                                <Setter TargetName="Fundo" Property="Background" Value="#26FF8A3D"/>
+                                <Setter TargetName="Fundo" Property="Background" Value="#24FF8A3D"/>
+                                <Setter TargetName="Fundo" Property="BorderBrush" Value="#3EFF9A4A"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Fundo" Property="Background" Value="#36FF8A3D"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Visto" Property="Visibility" Value="Visible"/>
@@ -899,12 +914,18 @@
                     <TextBlock x:Name="TextoRotulo" Text="{Binding Rotulo}" Foreground="{Binding CorRotulo}" FontSize="10.5"
                                FontFamily="{DynamicResource FonteRotulo}" FontWeight="{DynamicResource PesoRotulo}" HorizontalAlignment="Center"/>
                 </Border>
-                <TextBlock x:Name="Texto" Grid.Column="2" Text="{Binding Texto}" TextWrapping="Wrap" FontSize="12.5"
-                           LineHeight="18" Foreground="{Binding CorTexto}" Margin="0,2,0,0"/>
+                <StackPanel Grid.Column="2" Margin="0,2,0,0" ToolTip="{Binding Detalhe}">
+                    <TextBlock x:Name="Texto" Text="{Binding Texto}" TextWrapping="Wrap" FontSize="12.5"
+                               LineHeight="18" Foreground="{Binding CorTexto}"/>
+                    <TextBlock x:Name="SubDetalhe" Text="{Binding Detalhe}" TextWrapping="Wrap" FontSize="10.5"
+                               LineHeight="14" Foreground="{StaticResource Texto3}" Margin="0,1,0,0"
+                               Visibility="{Binding TemDetalhe}"/>
+                </StackPanel>
             </Grid>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding Tipo}" Value="secao">
                     <Setter TargetName="Hora" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="SubDetalhe" Property="Visibility" Value="Collapsed"/>
                     <Setter TargetName="Rotulo" Property="Background" Value="#26FF8A3D"/>
                     <Setter TargetName="Rotulo" Property="MinWidth" Value="28"/>
                     <Setter TargetName="Rotulo" Property="Padding" Value="7,3,7,2"/>
@@ -923,6 +944,7 @@
                 <DataTrigger Binding="{Binding Tipo}" Value="marco">
                     <Setter TargetName="Hora" Property="Visibility" Value="Collapsed"/>
                     <Setter TargetName="Rotulo" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="SubDetalhe" Property="Visibility" Value="Collapsed"/>
                     <Setter TargetName="Texto" Property="FontSize" Value="14.5"/>
                     <Setter TargetName="Texto" Property="FontFamily" Value="{DynamicResource FonteForte}"/>
                     <Setter TargetName="Texto" Property="FontWeight" Value="{DynamicResource PesoForte}"/>
@@ -931,10 +953,8 @@
                 <EventTrigger RoutedEvent="FrameworkElement.Loaded">
                     <BeginStoryboard>
                         <Storyboard>
-                            <DoubleAnimation Storyboard.TargetName="Linha" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.25"/>
-                            <DoubleAnimation Storyboard.TargetName="Linha" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.4">
-                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetName="Linha" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12"/>
+                            <DoubleAnimation Storyboard.TargetName="Linha" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.12"/>
                         </Storyboard>
                     </BeginStoryboard>
                 </EventTrigger>
@@ -1545,7 +1565,7 @@
                                     <TextBlock x:Name="TextoTempo" Text="00:00" FontFamily="{StaticResource FonteNumero}" FontSize="12"
                                                Foreground="{StaticResource Texto3}" Margin="6,0,0,0"/>
                                     <TextBlock Text="·" FontSize="12" Foreground="{StaticResource Texto3}" Margin="8,0"/>
-                                    <TextBlock x:Name="TextoContagemEtapa" Text="Etapa 1 de 15" FontFamily="{StaticResource FonteNumero}" FontSize="12"
+                                    <TextBlock x:Name="TextoContagemEtapa" Text="Etapa 1 de 14" FontFamily="{StaticResource FonteNumero}" FontSize="12"
                                                Foreground="{StaticResource Texto3}"/>
                                 </StackPanel>
                                 <Border Height="1" Background="{StaticResource Linha}" Margin="4,18,10,12"/>
@@ -1715,7 +1735,6 @@
                     Background="{StaticResource FundoFolha}" BorderThickness="1" BorderBrush="{StaticResource VidroBorda}"
                     Opacity="0" KeyboardNavigation.TabNavigation="Cycle">
                 <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
-                <Border.Effect><DropShadowEffect BlurRadius="50" ShadowDepth="10" Direction="200" Opacity="0.5"/></Border.Effect>
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -1747,7 +1766,6 @@
                     Background="{StaticResource FundoFolha}" BorderThickness="1" BorderBrush="{StaticResource VidroBorda}"
                     Opacity="0" KeyboardNavigation.TabNavigation="Cycle">
                 <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
-                <Border.Effect><DropShadowEffect BlurRadius="50" ShadowDepth="10" Direction="200" Opacity="0.5"/></Border.Effect>
                 <Grid>
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                     <StackPanel Margin="28,24,20,0">
@@ -1872,7 +1890,6 @@
                     Background="{StaticResource FundoFolha}" BorderThickness="1" BorderBrush="{StaticResource VidroBorda}"
                     Opacity="0" KeyboardNavigation.TabNavigation="Cycle">
                 <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
-                <Border.Effect><DropShadowEffect BlurRadius="50" ShadowDepth="10" Direction="200" Opacity="0.5"/></Border.Effect>
                 <Grid>
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                     <StackPanel Margin="28,24,20,0">
@@ -1920,11 +1937,66 @@
                         <ItemsControl x:Name="ListaApps" ItemTemplate="{StaticResource ModeloApp}" Margin="0,8,14,16">
                             <ItemsControl.GroupStyle>
                                 <GroupStyle>
-                                    <GroupStyle.HeaderTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="{Binding Name}" Style="{StaticResource Etiqueta}" Margin="0,16,0,6"/>
-                                        </DataTemplate>
-                                    </GroupStyle.HeaderTemplate>
+                                    <GroupStyle.ContainerStyle>
+                                        <Style TargetType="{x:Type GroupItem}">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type GroupItem}">
+                                                        <Expander IsExpanded="True" Margin="0,10,0,4">
+                                                            <Expander.Template>
+                                                                <ControlTemplate TargetType="{x:Type Expander}">
+                                                                    <StackPanel>
+                                                                        <ToggleButton IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                                      Cursor="Hand" Background="Transparent" BorderThickness="0">
+                                                                            <ToggleButton.Template>
+                                                                                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                                                    <Border Background="#12FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1"
+                                                                                            CornerRadius="10" Padding="11,7" Margin="0,0,0,4">
+                                                                                        <Grid>
+                                                                                            <Grid.ColumnDefinitions>
+                                                                                                <ColumnDefinition Width="*"/>
+                                                                                                <ColumnDefinition Width="Auto"/>
+                                                                                                <ColumnDefinition Width="Auto"/>
+                                                                                            </Grid.ColumnDefinitions>
+                                                                                            <TextBlock Text="{Binding Name}" Style="{StaticResource Etiqueta}" VerticalAlignment="Center"/>
+                                                                                            <Border Grid.Column="1" Background="#1EFFFFFF" CornerRadius="7" Padding="7,1" Margin="8,0,8,0" VerticalAlignment="Center">
+                                                                                                <TextBlock Text="{Binding ItemCount}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource Texto2}"/>
+                                                                                            </Border>
+                                                                                            <TextBlock x:Name="Seta" Grid.Column="2" Text="&#xE70D;" Style="{StaticResource Icone}"
+                                                                                                       FontSize="10" Foreground="{StaticResource Texto3}" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                                                                <TextBlock.RenderTransform><RotateTransform Angle="180"/></TextBlock.RenderTransform>
+                                                                                            </TextBlock>
+                                                                                        </Grid>
+                                                                                    </Border>
+                                                                                    <ControlTemplate.Triggers>
+                                                                                        <Trigger Property="IsChecked" Value="False">
+                                                                                            <Setter TargetName="Seta" Property="RenderTransform">
+                                                                                                <Setter.Value><RotateTransform Angle="0"/></Setter.Value>
+                                                                                            </Setter>
+                                                                                        </Trigger>
+                                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                                            <Setter Property="Opacity" Value="0.92"/>
+                                                                                        </Trigger>
+                                                                                    </ControlTemplate.Triggers>
+                                                                                </ControlTemplate>
+                                                                            </ToggleButton.Template>
+                                                                        </ToggleButton>
+                                                                        <ContentPresenter x:Name="Conteudo" Visibility="Visible" Margin="2,0,0,0"/>
+                                                                    </StackPanel>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsExpanded" Value="False">
+                                                                            <Setter TargetName="Conteudo" Property="Visibility" Value="Collapsed"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Expander.Template>
+                                                            <ItemsPresenter/>
+                                                        </Expander>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </GroupStyle.ContainerStyle>
                                 </GroupStyle>
                             </ItemsControl.GroupStyle>
                         </ItemsControl>
@@ -1951,7 +2023,6 @@
                     Background="{StaticResource FundoFolha}" Padding="34,34,34,30" RenderTransformOrigin="0.5,0.5"
                     KeyboardNavigation.TabNavigation="Cycle">
                 <Border.RenderTransform><ScaleTransform/></Border.RenderTransform>
-                <Border.Effect><DropShadowEffect BlurRadius="60" ShadowDepth="10" Opacity="0.5" Color="Black"/></Border.Effect>
                 <StackPanel>
                     <Grid Width="76" Height="76" HorizontalAlignment="Center">
                         <Ellipse x:Name="ModalBrilho" Fill="{StaticResource Acento}" Opacity="0.5" Margin="-6">

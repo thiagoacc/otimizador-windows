@@ -346,12 +346,10 @@ namespace Otimizador
             _modalSecundario = N<Button>("ModalSecundario");
             _modalPrimario = N<Button>("ModalPrimario");
 
-            // Liquid Glass Spotlight especular na borda dos cartoes principais (idle zero-cost)
+            // Liquid Glass Spotlight especular na borda dos cartoes leves (evita flicker no registro e modal)
             VidroVivo.ConectarSpotlight(_cartaoPC);
             VidroVivo.ConectarSpotlight(_painelOpcoes);
             VidroVivo.ConectarSpotlight(_cartaoProgresso);
-            VidroVivo.ConectarSpotlight(_cartaoRegistro);
-            VidroVivo.ConectarSpotlight(_cartaoModal);
 
             _aviso = N<Border>("Aviso");
             _avisoIcone = N<TextBlock>("AvisoIcone");
@@ -1197,7 +1195,10 @@ namespace Otimizador
                 // aviso que e so informacao: a escolha do proprio usuario
                 if (nivel == "AVISO" && texto.StartsWith("Defender mantido")) nivel = "INFO";
                 if (_depoisConcluido && texto.StartsWith("Para reverter")) return;   // o app tem o proprio Desfazer
+                string brutaLinha = texto;
                 texto = Frase(texto, nivel);
+                string detalhe = null;
+                texto = TraduzirAcao(texto, out detalhe);
                 if (!_depoisConcluido)
                 {
                     Contar(nivel);
@@ -1209,7 +1210,7 @@ namespace Otimizador
                     }
                     if (nivel != "INFO") _etapaAtual.Text = Curta(texto);
                 }
-                Adicionar(ItemLog.De(nivel, hora, texto));
+                Adicionar(ItemLog.De(nivel, hora, texto, detalhe, brutaLinha));
                 Progredir();
                 return;
             }
@@ -2606,6 +2607,140 @@ namespace Otimizador
         static IEasingFunction Congelar(Curva c) { c.Freeze(); return c; }
 
         static string Plural(int n, string um, string varios) { return n + " " + (n == 1 ? um : varios); }
+
+        static Dictionary<string, string> Pares(params string[] kv)
+        {
+            Dictionary<string, string> d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i + 1 < kv.Length; i += 2) d[kv[i]] = kv[i + 1];
+            return d;
+        }
+
+        // Traduz linhas tecnicas (registro, servicos, tarefas) para portugues claro,
+        // mantendo o caminho/comando original em "detalhe" (sublinha + tooltip).
+        static readonly Dictionary<string, string> Descricoes = Pares(
+            "DisableAIDataAnalysis", "Desativa análise de dados por IA",
+            "AllowRecallEnablement", "Bloqueia ativação do Windows Recall",
+            "TurnOffSavingSnapshots", "Impede captura contínua de telas (Recall)",
+            "DisableClickToDo", "Desliga o recurso Click to Do (IA)",
+            "RemoveMicrosoftCopilotApp", "Marca remoção do app Copilot",
+            "DisableSettingsAgent", "Desliga agente de IA nas Configurações",
+            "TurnOffWindowsCopilot", "Desliga o Windows Copilot",
+            "ShowCopilotButton", "Oculta o botão do Copilot na barra",
+            "DisableCocreator", "Desliga Cocreator (IA) no Paint",
+            "DisableGenerativeFill", "Desliga preenchimento generativo no Paint",
+            "DisableImageCreator", "Desliga criador de imagens no Paint",
+            "DisableAIFeatures", "Desliga recursos de IA no Bloco de Notas",
+            "AllowTelemetry", "Reduz telemetria do Windows ao mínimo",
+            "MaxTelemetryAllowed", "Limita nível máximo de telemetria",
+            "DoNotShowFeedbackNotifications", "Desativa pedidos de feedback",
+            "DisableWindowsConsumerFeatures", "Bloqueia instalação automática de apps promocionais",
+            "DisableSoftLanding", "Desativa dicas e telas de boas-vindas",
+            "DisabledByGroupPolicy", "Desativa ID de propaganda por política",
+            "Start_IrisRecommendations", "Remove recomendações do Menu Iniciar",
+            "BingSearchEnabled", "Remove resultados do Bing na pesquisa local",
+            "CortanaConsent", "Revoga consentimento da Cortana",
+            "DisableSearchBoxSuggestions", "Desliga sugestões na barra de pesquisa",
+            "DisableWebSearch", "Desliga busca na web no Menu Iniciar",
+            "ConnectedSearchUseWeb", "Impede pesquisa local de consultar a web",
+            "DODownloadMode", "Desliga envio P2P do Windows Update",
+            "NoAutoRebootWithLoggedOnUsers", "Impede reinício automático com sessão aberta",
+            "PowerThrottlingOff", "Desliga limitação de energia de processos",
+            "HibernateEnabled", "Desliga hibernação (desktop)",
+            "HiberbootEnabled", "Desliga inicialização rápida (desktop)",
+            "EnableVirtualizationBasedSecurity", "Desliga VBS (virtualização de segurança)",
+            "HwSchMode", "Ativa agendamento de GPU por hardware (HAGS)",
+            "AutoGameModeEnabled", "Ativa o Modo de Jogo automaticamente",
+            "AllowAutoGameMode", "Permite o Modo de Jogo automático",
+            "GameDVR_Enabled", "Mantém captura manual da Game Bar",
+            "AppCaptureEnabled", "Mantém gravação manual (Win+Alt+R)",
+            "HistoricalCaptureEnabled", "Desliga gravação passiva em segundo plano",
+            "DirectXUserGlobalSettings", "Ativa otimizações para jogos em janela",
+            "TdrDelay", "Aumenta folga antes de reiniciar o driver de vídeo",
+            "SystemResponsiveness", "Reserva menos CPU para tarefas em segundo plano",
+            "NetworkThrottlingIndex", "Remove limitação de rede multimídia",
+            "EnableUlps", "Desliga economia extrema da GPU AMD (ULPS)",
+            "SvcHostSplitThresholdInKB", "Agrupa processos svchost conforme a RAM",
+            "NtfsDisable8dot3NameCreation", "Desliga nomes curtos antigos (8.3) no NTFS",
+            "NtfsDisableLastAccessUpdate", "Para de gravar data de último acesso em arquivos",
+            "NtfsMemoryUsage", "Amplia cache de metadados do NTFS",
+            "NonBestEffortLimit", "Libera reserva de banda QoS do sistema",
+            "StartupDelayInMSec", "Remove atraso na inicialização de apps",
+            "MenuShowDelay", "Remove atraso ao abrir menus",
+            "WaitToKillAppTimeout", "Reduz tempo de espera ao fechar apps",
+            "WaitToKillServiceTimeout", "Reduz tempo de espera ao parar serviços",
+            "MouseSpeed", "Desliga aceleração do mouse",
+            "LaunchTo", "Abre o Explorador em Este Computador",
+            "ShowTaskViewButton", "Oculta botão Visão de Tarefas",
+            "HideFileExt", "Mostra extensões de arquivos (.exe, .zip…)",
+            "ShowSyncProviderNotifications", "Oculta anúncios do OneDrive no Explorador",
+            "AllowClipboardHistory", "Remove bloqueio antigo do histórico Win+V",
+            "EnableClipboardHistory", "Ativa histórico da área de transferência (Win+V)",
+            "GlobalUserDisabled", "Impede apps UWP de rodar em segundo plano",
+            "BackgroundModeEnabled", "Impede Edge de rodar em segundo plano",
+            "StartupBoostEnabled", "Desliga pré-carregamento do Edge no boot",
+            "HubsSidebarEnabled", "Oculta barra lateral do Edge",
+            "EdgeShoppingAssistantEnabled", "Desliga assistente de compras do Edge",
+            "ShowRecommendationsEnabled", "Desliga recomendações no Edge",
+            "DisableFileSyncNGSC", "Bloqueia sincronização automática do OneDrive",
+            "PreventDeviceEncryption", "Impede criptografia automática do disco",
+            "SizReqBuf", "Remove sobra antiga de otimizador de rede",
+            "IRPStackSize", "Remove sobra antiga de otimizador de rede",
+            "EnableActiveProbing", "Garante detecção normal de internet",
+            "DiagTrack", "Serviço de telemetria e diagnóstico",
+            "dmwappushservice", "Serviço de envio de dados (push/WAP)",
+            "MapsBroker", "Serviço de mapas offline",
+            "RetailDemo", "Serviço de demonstração de loja",
+            "RemoteRegistry", "Acesso remoto ao Registro",
+            "Fax", "Serviço de fax",
+            "wisvc", "Serviço Windows Insider",
+            "WMPNetworkSvc", "Compartilhamento do Media Player",
+            "WerSvc", "Relatórios de erro do Windows",
+            "WSAIFabricSvc", "Serviço de IA do Windows",
+            "Microsoft Compatibility Appraiser", "Tarefa de telemetria de compatibilidade",
+            "ProgramDataUpdater", "Tarefa de envio de inventário de programas",
+            "Consolidator", "Tarefa do programa de aperfeiçoamento (CEIP)",
+            "UsbCeip", "Tarefa de coleta de dados USB (CEIP)",
+            "DmClient", "Tarefa de envio de feedback à Microsoft",
+            "QueueReporting", "Tarefa de envio de relatórios de erro",
+            "MapsUpdateTask", "Tarefa de atualização de mapas",
+            "MapsToastTask", "Tarefa de avisos de mapas"
+        );
+
+        static string TraduzirAcao(string texto, out string detalhe)
+        {
+            detalhe = null;
+            if (string.IsNullOrEmpty(texto)) return texto;
+            if (texto.IndexOf("HKLM:\\", StringComparison.OrdinalIgnoreCase) >= 0
+                || texto.IndexOf("HKCU:\\", StringComparison.OrdinalIgnoreCase) >= 0
+                || texto.IndexOf("HKCR:\\", StringComparison.OrdinalIgnoreCase) >= 0
+                || texto.IndexOf("\\Microsoft\\Windows\\", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                detalhe = texto;
+                foreach (KeyValuePair<string, string> kv in Descricoes)
+                {
+                    if (texto.IndexOf(kv.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+                        return kv.Value;
+                }
+                if (texto.StartsWith("Desativar tarefa", StringComparison.OrdinalIgnoreCase))
+                    return "Desativa tarefa: " + Curta(texto.Substring(16)).Trim();
+                if (texto.StartsWith("Definir ", StringComparison.OrdinalIgnoreCase))
+                    return "Ajuste: " + Curta(texto.Substring(8)).Trim();
+                if (texto.StartsWith("Remover valor ", StringComparison.OrdinalIgnoreCase))
+                    return "Remove ajuste antigo: " + Curta(texto.Substring(14)).Trim();
+            }
+            if (texto.StartsWith("Serviço ", StringComparison.OrdinalIgnoreCase))
+            {
+                foreach (KeyValuePair<string, string> kv in Descricoes)
+                {
+                    if (texto.IndexOf(kv.Key, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        detalhe = texto;
+                        return kv.Value + (texto.IndexOf("Manual", StringComparison.OrdinalIgnoreCase) >= 0 ? " → Manual" : "");
+                    }
+                }
+            }
+            return texto;
+        }
 
         // "OK HKLM:\..." perde o "OK" repetido (o selo ja diz), ganha acentos e comeca com maiuscula
         static string Frase(string t, string nivel)

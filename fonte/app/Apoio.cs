@@ -272,52 +272,39 @@ namespace Otimizador
     // ------------------------------------------------------------------ Liquid Glass nativo (WPF, idle zero-cost)
     public static class VidroVivo
     {
-        // Spotlight especular na borda E na superficie do card que segue o mouse (zero alocacao por frame e zero custo parado).
+        // Spotlight especular SO na borda do card (nao re-rasteriza o fundo/texto interno = zero flicker).
         public static void ConectarSpotlight(Border alvo)
         {
             if (alvo == null) return;
             Brush bordaOrig = alvo.BorderBrush;
-            Brush fundoOrig = alvo.Background;
 
             RadialGradientBrush luzBorda = new RadialGradientBrush();
             luzBorda.MappingMode = BrushMappingMode.Absolute;
-            luzBorda.RadiusX = 240;
-            luzBorda.RadiusY = 240;
-            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0xE6, 0xFF, 0xD0, 0x99), 0.0));
-            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x88, 0xFF, 0xFF, 0xFF), 0.42));
-            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x22, 0xFF, 0xFF, 0xFF), 1.0));
-
-            RadialGradientBrush luzFundo = new RadialGradientBrush();
-            luzFundo.MappingMode = BrushMappingMode.Absolute;
-            luzFundo.RadiusX = 260;
-            luzFundo.RadiusY = 260;
-            luzFundo.GradientStops.Add(new GradientStop(Color.FromArgb(0x36, 0xFF, 0xB8, 0x7A), 0.0));
-            luzFundo.GradientStops.Add(new GradientStop(Color.FromArgb(0x1E, 0xFF, 0xFF, 0xFF), 0.45));
-            luzFundo.GradientStops.Add(new GradientStop(Color.FromArgb(0x0D, 0xFF, 0xFF, 0xFF), 1.0));
+            luzBorda.RadiusX = 220;
+            luzBorda.RadiusY = 220;
+            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0xDC, 0xFF, 0xCC, 0x92), 0.0));
+            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x78, 0xFF, 0xFF, 0xFF), 0.45));
+            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x1E, 0xFF, 0xFF, 0xFF), 1.0));
 
             double ultX = -999, ultY = -999;
             alvo.MouseMove += delegate (object s, System.Windows.Input.MouseEventArgs e)
             {
                 if (Animar.Reduzir || alvo.Opacity <= 0.01) return;
                 Point p = e.GetPosition(alvo);
-                if (Math.Abs(p.X - ultX) < 2 && Math.Abs(p.Y - ultY) < 2) return;
+                if (Math.Abs(p.X - ultX) < 3 && Math.Abs(p.Y - ultY) < 3) return;
                 ultX = p.X; ultY = p.Y;
                 luzBorda.Center = p;
                 luzBorda.GradientOrigin = p;
-                luzFundo.Center = p;
-                luzFundo.GradientOrigin = p;
                 if (alvo.BorderBrush != luzBorda) alvo.BorderBrush = luzBorda;
-                if (alvo.Background != luzFundo) alvo.Background = luzFundo;
             };
             alvo.MouseLeave += delegate
             {
                 alvo.BorderBrush = bordaOrig;
-                alvo.Background = fundoOrig;
                 ultX = ultY = -999;
             };
             alvo.IsVisibleChanged += delegate
             {
-                if (!alvo.IsVisible) { alvo.BorderBrush = bordaOrig; alvo.Background = fundoOrig; ultX = ultY = -999; }
+                if (!alvo.IsVisible) { alvo.BorderBrush = bordaOrig; ultX = ultY = -999; }
             };
         }
     }
@@ -538,6 +525,9 @@ namespace Otimizador
         public string Hora { get; set; }
         public string Rotulo { get; set; }
         public string Texto { get; set; }
+        public string Detalhe { get; set; }
+        public string Bruta { get; set; }
+        public Visibility TemDetalhe { get { return string.IsNullOrEmpty(Detalhe) ? Visibility.Collapsed : Visibility.Visible; } }
         public Brush CorRotulo { get; set; }
         public Brush FundoRotulo { get; set; }
         public Brush CorTexto { get; set; }
@@ -556,12 +546,17 @@ namespace Otimizador
         // texto para copiar a linha
         public override string ToString()
         {
-            if (Tipo == "linha") return "[" + Hora + "] [" + Nivel + "] " + Texto;
+            if (Tipo == "linha") return "[" + Hora + "] [" + Nivel + "] " + (string.IsNullOrEmpty(Bruta) ? Texto : Bruta);
             if (Tipo == "secao") return "[" + Rotulo + "] " + Texto;
             return Texto;
         }
 
         public static ItemLog De(string nivel, string hora, string texto)
+        {
+            return De(nivel, hora, texto, null, null);
+        }
+
+        public static ItemLog De(string nivel, string hora, string texto, string detalhe, string bruta)
         {
             Brush cor, fundo = Pinceis.Ca(0x1A, 0xFF, 0xFF, 0xFF);
             string rot = nivel;
@@ -580,6 +575,8 @@ namespace Otimizador
                 Hora = hora,
                 Rotulo = rot,
                 Texto = texto,
+                Detalhe = detalhe,
+                Bruta = bruta,
                 CorRotulo = cor,
                 FundoRotulo = fundo,
                 CorTexto = nivel == "ERRO" ? Pinceis.Texto : Pinceis.Texto2
