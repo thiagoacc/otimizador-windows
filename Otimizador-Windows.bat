@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul 2>&1
-title Otimizador Windows 11 26H2
+title Otimizador Windows
 cd /d "%~dp0"
 
 :: Auto-elevacao para Administrador (duplo clique ja funciona)
@@ -12,7 +12,7 @@ if %errorlevel% neq 0 (
 )
 
 :: Extrai o script embutido (tudo depois da linha de marcador, no fim deste arquivo)
-set "PS1=%TEMP%\Otimizador-Win11-26H2.ps1"
+set "PS1=%TEMP%\Otimizador-Windows.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText('%~f0',[Text.Encoding]::UTF8); $i=$t.LastIndexOf([char]10+'::=====INICIO-DO-PS1====='); if($i -lt 0){exit 1}; $j=$t.IndexOf([char]10,$i+1); [IO.File]::WriteAllText('%PS1%',$t.Substring($j+1),(New-Object Text.UTF8Encoding $true))"
 if %errorlevel% neq 0 (
     echo ERRO: nao consegui extrair o script embutido.
@@ -23,7 +23,7 @@ if %errorlevel% neq 0 (
 :menu
 cls
 echo ===============================================================================
-echo   OTIMIZADOR WINDOWS 11 26H2
+echo   OTIMIZADOR WINDOWS
 echo ===============================================================================
 echo.
 echo   [1] MOSTRAR   - so lista o que faria (NAO altera nada) - comece por aqui
@@ -53,7 +53,7 @@ exit /b
 #Requires -Version 5.1
 <#
 ================================================================================
- OTIMIZADOR WINDOWS 11 26H2  —  Thiago
+ OTIMIZADOR WINDOWS  —  Thiago
  Um script, tres modos. Nao quebra o que esta na lista protegida.
 ================================================================================
  MODOS (-Modo):
@@ -83,7 +83,7 @@ param(
     [switch]$SemPausa,
     [switch]$ConfirmarDownload,  # o app (.exe) ja confirmou o download do defendnot na janela dele
     [string]$Config,             # JSON do app: quais apps remover (lista por PC)
-    [ValidateSet('','Estado','TravarUpdate','DestravarUpdate','DesativarDefender','AtivarDefender','RemoverEdge','InstalarEdge')]
+    [ValidateSet('','Estado','TravarUpdate','DestravarUpdate','DesativarDefender','AtivarDefender','RemoverEdge','InstalarEdge','LimparApps')]
     [string]$Acao = ''           # acao individual (Update/Defender/Edge), independente do Modo
 )
 if ($SimTudo) { $SemPausa = $true }
@@ -96,7 +96,7 @@ $ErrorActionPreference = 'Continue'
 $souAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
 ).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $souAdmin) {
-    Write-Host "Execute como Administrador (use o Otimizador-Win11-26H2.bat)." -ForegroundColor Red
+    Write-Host "Execute como Administrador (use o Otimizador-Windows.bat)." -ForegroundColor Red
     if (-not $SemPausa) { Read-Host "ENTER para sair" }
     exit 1
 }
@@ -188,7 +188,7 @@ $Arq = switch ((Get-CimInstance Win32_Processor -ErrorAction SilentlyContinue | 
 
 if (-not [Console]::IsOutputRedirected) { Clear-Host }   # no app (.exe) a saida vai para a janela
 Write-Host "===============================================================================" -ForegroundColor Cyan
-Write-Host "  OTIMIZADOR WINDOWS 11 26H2  —  MODO: $($Modo.ToUpper())" -ForegroundColor Green
+Write-Host "  OTIMIZADOR WINDOWS  —  MODO: $($Modo.ToUpper())" -ForegroundColor Green
 Write-Host "===============================================================================" -ForegroundColor Cyan
 Write-Log "Windows $($os.Caption) build $build | RAM ${RamGB}GB | Notebook=$ehNotebook | SSD=$ehSSD"
 Write-Log "Pasta desta execucao: $RunDir"
@@ -205,18 +205,31 @@ function Set-Reg {
     if (-not (Test-NoLedger 'reg' $alvo)) {
         $existia = $false; $antigoVal = $null; $antigoTipo = $null
         if (Test-Path $Path) {
-            $prop = Get-ItemProperty -Path $Path -Name $Name -ErrorAction SilentlyContinue
-            if ($null -ne $prop -and $null -ne $prop.$Name) {
-                $existia = $true; $antigoVal = $prop.$Name
-                $antigoTipo = (Get-Item $Path).GetValueKind($Name).ToString()
+            if ($Name -eq '(default)') {
+                $k = Get-Item $Path -ErrorAction SilentlyContinue
+                if ($k) {
+                    $dv = $k.GetValue('', $null)
+                    if ($null -ne $dv) { $existia = $true; $antigoVal = $dv; $antigoTipo = $k.GetValueKind('').ToString() }
+                }
+            } else {
+                $prop = Get-ItemProperty -Path $Path -Name $Name -ErrorAction SilentlyContinue
+                if ($null -ne $prop -and $null -ne $prop.$Name) {
+                    $existia = $true; $antigoVal = $prop.$Name
+                    $antigoTipo = (Get-Item $Path).GetValueKind($Name).ToString()
+                }
             }
         }
         $script:Ledger += [pscustomobject]@{ Tipo='reg'; Chave=$alvo; Path=$Path; Name=$Name; Existia=$existia; ValorAntigo=$antigoVal; TipoAntigo=$antigoTipo }
     }
     try {
         if (-not (Test-Path $Path)) { New-Item -Path $Path -Force -ErrorAction Stop | Out-Null }
-        New-ItemProperty -Path $Path -Name $Name -Value $Value -PropertyType $Type -Force -ErrorAction Stop | Out-Null
-        $lido = (Get-ItemProperty -Path $Path -Name $Name -ErrorAction SilentlyContinue).$Name
+        if ($Name -eq '(default)') {
+            Set-Item -Path $Path -Value $Value -ErrorAction Stop
+            $lido = (Get-Item $Path -ErrorAction SilentlyContinue).GetValue('', $null)
+        } else {
+            New-ItemProperty -Path $Path -Name $Name -Value $Value -PropertyType $Type -Force -ErrorAction Stop | Out-Null
+            $lido = (Get-ItemProperty -Path $Path -Name $Name -ErrorAction SilentlyContinue).$Name
+        }
         $igual = ("$lido" -eq "$Value")
         # DWord guarda 32 bits sem sinal: -1 vira 0xFFFFFFFF, que o Windows le como
         # 4294967295. Sao o mesmo valor; compara os dois como uint de 32 bits.
@@ -359,10 +372,11 @@ if ($Acao) {
             $t = Get-ScheduledTask -TaskPath $Caminho -TaskName $Nome -ErrorAction SilentlyContinue
             if (-not $t) { return }
             $acaoTxt = if ($Ligar) { 'ligar' } else { 'desligar' }
+            $acaoPass = if ($Ligar) { 'ligada' } else { 'desligada' }
             if ($prever) { Write-Log "$acaoTxt tarefa $Caminho$Nome" 'MOSTRAR'; return }
             if ($Ligar) { Enable-ScheduledTask -TaskPath $Caminho -TaskName $Nome -ErrorAction Stop | Out-Null }
             else { Disable-ScheduledTask -TaskPath $Caminho -TaskName $Nome -ErrorAction Stop | Out-Null }
-            Write-Log "tarefa $Nome $acaoTxt-ada" 'OK'
+            Write-Log "tarefa $Nome $acaoPass" 'OK'
         } catch {}
     }
     $tarefasWU = @(
@@ -462,7 +476,10 @@ if ($Acao) {
                 RegSet 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System' 'EnableSmartScreen' 0
                 try { Set-MpPreference -DisableRealtimeMonitoring $true -ErrorAction SilentlyContinue } catch {}
                 $wdPos = Get-Service WinDefend -ErrorAction SilentlyContinue
-                if ($wdPos -and $wdPos.Status -eq 'Running') { Write-Log "Se nao cair, desligue a Protecao contra Violacao na Seguranca do Windows e repita." 'AVISO' }
+                if ($wdPos -and $wdPos.Status -eq 'Running') {
+                    Write-Log "Se nao cair, desligue a Protecao contra Violacao na Seguranca do Windows e repita." 'AVISO'
+                    exit 1
+                }
                 else { Write-Log "Politicas aplicadas; Defender desativado (confirme ao reiniciar)." 'OK' }
             }
             exit 0
@@ -491,9 +508,9 @@ if ($Acao) {
             if ($setup) {
                 & $setup.FullName --uninstall --system-level --force-uninstall --verbose-logging 2>&1 | Out-Null
                 Start-Sleep 2
-                if (Test-Path $edgeExe) { Write-Log "O Windows bloqueou a desinstalacao do Edge neste build (melhor esforco)." 'AVISO' }
+                if (Test-Path $edgeExe) { Write-Log "O Windows bloqueou a desinstalacao do Edge neste build (melhor esforco)." 'AVISO'; exit 1 }
                 else { Write-Log "Edge desinstalado." 'OK' }
-            } else { Write-Log "Instalador do Edge nao encontrado; nada feito." 'AVISO' }
+            } else { Write-Log "Instalador do Edge nao encontrado; nada feito." 'AVISO'; exit 1 }
             exit 0
         }
 
@@ -508,8 +525,8 @@ if ($Acao) {
                     $tmp = Join-Path $env:TEMP 'MicrosoftEdgeSetup.exe'
                     Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/?linkid=2109047&Channel=Stable&language=pt-br' -OutFile $tmp -UseBasicParsing -ErrorAction Stop
                     Start-Process $tmp -ArgumentList '/silent /install' -Wait -ErrorAction SilentlyContinue
-                    if (Test-Path $edgeExe) { Write-Log "Edge instalado pelo instalador oficial." 'OK' } else { Write-Log "Instalador rodou, mas o Edge nao apareceu ainda." 'AVISO' }
-                } catch { Write-Log "nao consegui reinstalar o Edge automaticamente: $($_.Exception.Message)" 'AVISO' }
+                    if (Test-Path $edgeExe) { Write-Log "Edge instalado pelo instalador oficial." 'OK' } else { Write-Log "Instalador rodou, mas o Edge nao apareceu ainda." 'AVISO'; exit 1 }
+                } catch { Write-Log "nao consegui reinstalar o Edge automaticamente: $($_.Exception.Message)" 'AVISO'; exit 1 }
             }
             exit 0
         }
@@ -524,8 +541,12 @@ if ($Acao) {
             }
             foreach ($p in $lista) {
                 Get-AppxPackage -AllUsers "*$p*" -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch $ProtegidosApps } | ForEach-Object {
-                    Remove-AppxPackage -Package $_.PackageFullName -AllUsers -ErrorAction SilentlyContinue
-                    Write-Log "removido: $($_.Name)" 'OK'
+                    try {
+                        Remove-AppxPackage -Package $_.PackageFullName -AllUsers -ErrorAction Stop
+                        Write-Log "removido: $($_.Name)" 'OK'
+                    } catch {
+                        Write-Log "falha ao remover $($_.Name): $($_.Exception.Message)" 'AVISO'
+                    }
                 }
                 Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like "*$p*" -and $_.DisplayName -notmatch $ProtegidosApps } | ForEach-Object {
                     Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName -ErrorAction SilentlyContinue | Out-Null
@@ -547,17 +568,23 @@ if ($desfazendo) {
         if (-not $SemPausa) { Read-Host "ENTER para sair" }; exit 1
     }
     Write-Log "Revertendo pelo ledger ($($script:Ledger.Count) itens)..." 'TITULO'
+    New-PSDrive -Name HKCR -PSProvider Registry -Root HKEY_CLASSES_ROOT -ErrorAction SilentlyContinue | Out-Null
     foreach ($e in $script:Ledger) {
         switch ($e.Tipo) {
             'reg' {
                 if ($e.Existia) {
                     try {
                         if (-not (Test-Path $e.Path)) { New-Item -Path $e.Path -Force | Out-Null }
-                        New-ItemProperty -Path $e.Path -Name $e.Name -Value $e.ValorAntigo -PropertyType $e.TipoAntigo -Force -ErrorAction Stop | Out-Null
+                        if ($e.Name -eq '(default)') { Set-Item -Path $e.Path -Value $e.ValorAntigo -ErrorAction Stop }
+                        else { New-ItemProperty -Path $e.Path -Name $e.Name -Value $e.ValorAntigo -PropertyType $e.TipoAntigo -Force -ErrorAction Stop | Out-Null }
                         Write-Log "restaurado $($e.Chave) = $($e.ValorAntigo)" 'OK'
                     } catch { Write-Log "falha restaurar $($e.Chave): $($_.Exception.Message)" 'AVISO' }
                 } else {
-                    Remove-ItemProperty -Path $e.Path -Name $e.Name -Force -ErrorAction SilentlyContinue
+                    if ($e.Name -eq '(default)') {
+                        if (Test-Path $e.Path) { try { (Get-Item $e.Path).OpenSubKey('', $true).DeleteValue('', $false) } catch {} }
+                    } else {
+                        Remove-ItemProperty -Path $e.Path -Name $e.Name -Force -ErrorAction SilentlyContinue
+                    }
                     Write-Log "removido (era criado) $($e.Chave)" 'OK'
                 }
             }
@@ -566,7 +593,11 @@ if ($desfazendo) {
                 try { Set-Service -Name $e.Nome -StartupType $ini -ErrorAction Stop; Write-Log "servico $($e.Nome) -> $ini" 'OK' } catch {}
             }
             'task' {
-                try { Enable-ScheduledTask -TaskPath $e.Caminho -TaskName $e.Nome -ErrorAction SilentlyContinue | Out-Null; Write-Log "tarefa reativada $($e.Nome)" 'OK' } catch {}
+                if ($e.EstadoAntigo -eq 'Disabled') {
+                    Write-Log "tarefa mantida desativada (ja estava assim): $($e.Nome)" 'INFO'
+                } else {
+                    try { Enable-ScheduledTask -TaskPath $e.Caminho -TaskName $e.Nome -ErrorAction SilentlyContinue | Out-Null; Write-Log "tarefa reativada $($e.Nome)" 'OK' } catch {}
+                }
             }
             'defendnot' {
                 Write-Log "Revertendo Defender (defendnot)..." 'AVISO'
@@ -891,16 +922,20 @@ Write-Log "[14] Removendo bloatware (lista explicita)" 'TITULO'
 # players, Camera, Xbox e Terminal NAO estao aqui: o usuario pode marca-los para remover.
 $manter = $ProtegidosApps
 # Lista padrao de bloatware (usada quando o script roda pelo .bat, sem config do app).
-# Nao traz Outlook nem Notas Autoadesivas: viram "manter" por padrao, como voce pediu.
-$remover = @('Clipchamp','BingNews','BingWeather','BingFinance','BingSports','BingSearch','DevHome','GetHelp','Getstarted','Microsoft365','MicrosoftOfficeHub','MicrosoftTeams','MSTeams','People','PowerAutomate','QuickAssist','SkypeApp','SolitaireCollection','Todos','WindowsAlarms','WindowsFeedbackHub','WindowsMaps','WindowsSoundRecorder','YourPhone','CrossDevice','MixedReality','3DViewer','Paint','Wallet','Disney','PrimeVideo','Netflix','LinkedIn','Spotify','Family','OfficeHub','Copilot','StartExperiencesApp','WindowsTerminal','WindowsCamera','ZuneVideo','MicrosoftStickyNotes')
+# Mantem alinhada com o catalogo do app (.exe), usando nomes especificos para evitar falso positivo.
+$remover = @('Clipchamp','BingNews','BingWeather','Microsoft.BingFinance','Microsoft.BingSports','Microsoft.BingSearch','DevHome','GetHelp','Getstarted','Microsoft365','MicrosoftOfficeHub','MicrosoftTeams','MSTeams','People','PowerAutomate','QuickAssist','SkypeApp','SolitaireCollection','Todos','WindowsAlarms','WindowsFeedbackHub','WindowsMaps','WindowsSoundRecorder','YourPhone','CrossDevice','Microsoft.MixedReality.Portal','Microsoft.Microsoft3DViewer','Paint','Microsoft.Wallet','Disney','PrimeVideo','Netflix','LinkedIn','Spotify','MicrosoftCorporationII.MicrosoftFamily','OfficeHub','Copilot','Microsoft.StartExperiencesApp','WindowsTerminal','WindowsCamera','ZuneVideo','MicrosoftStickyNotes','Microsoft.WindowsCommunicationsApps','Microsoft.Whiteboard','Microsoft.MicrosoftJournal','Microsoft.549981C3F5F10','Microsoft.Office.OneNote','Microsoft.Messaging','BytedancePte.Ltd.TikTok','Facebook.Instagram','Facebook.Facebook','king.com.CandyCrush','king.com.BubbleWitch')
 # O app manda a lista escolhida por PC; sem ela, fica o padrao acima.
 if ($cfg -and ($cfg.PSObject.Properties.Name -contains 'Apps')) { $remover = @($cfg.Apps) }
 if ($aplicando) {
     foreach ($p in $remover) {
         Get-AppxPackage -AllUsers "*$p*" -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch $manter } | ForEach-Object {
-            if (-not (Test-NoLedger 'apps' $_.Name)) { $script:Ledger += [pscustomobject]@{ Tipo='apps'; Chave=$_.Name } }
-            Remove-AppxPackage -Package $_.PackageFullName -AllUsers -ErrorAction SilentlyContinue
-            Write-Log "removido: $($_.Name)" 'OK'
+            try {
+                Remove-AppxPackage -Package $_.PackageFullName -AllUsers -ErrorAction Stop
+                if (-not (Test-NoLedger 'apps' $_.Name)) { $script:Ledger += [pscustomobject]@{ Tipo='apps'; Chave=$_.Name } }
+                Write-Log "removido: $($_.Name)" 'OK'
+            } catch {
+                Write-Log "falha ao remover $($_.Name): $($_.Exception.Message)" 'AVISO'
+            }
         }
         Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like "*$p*" -and $_.DisplayName -notmatch $manter } | ForEach-Object {
             Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName -ErrorAction SilentlyContinue | Out-Null
@@ -932,7 +967,7 @@ if ($aplicando) { Save-Ledger }
 Write-Log "CONCLUIDO ($Modo)." 'TITULO'
 if ($aplicando) {
     Write-Log "Ledger de desfazer: $LedgerFile" 'OK'
-    Write-Log "Para reverter: rode o Otimizador-Win11-26H2.bat e escolha Desfazer (ou -Modo Desfazer)." 'OK'
+    Write-Log "Para reverter: rode o Otimizador-Windows.bat e escolha Desfazer (ou -Modo Desfazer)." 'OK'
     Write-Log "REINICIE o computador para aplicar tudo." 'AVISO'
 }
 if (-not $SemPausa) { Read-Host "ENTER para sair" }

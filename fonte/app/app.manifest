@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity version="1.0.0.0" name="Otimizador.Win11.26H2" type="win32"/>
+  <assemblyIdentity version="1.0.0.0" name="Otimizador.Windows" type="win32"/>
 
   <!-- Precisa de Administrador: pede a elevacao assim que abre (UAC). -->
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">

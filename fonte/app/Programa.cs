@@ -1,4 +1,4 @@
-// Otimizador Windows 11 26H2 - ponto de entrada, recursos embutidos e fontes.
+// Otimizador Windows - ponto de entrada, recursos embutidos e fontes.
 // Compilado pelo Montar-Exe.ps1 com o csc.exe do .NET Framework 4.8 (C# 5).
 using System;
 using System.IO;
@@ -6,8 +6,8 @@ using System.Reflection;
 using System.Text;
 using System.Windows;
 
-[assembly: AssemblyTitle("Otimizador Windows 11 26H2")]
-[assembly: AssemblyProduct("Otimizador Windows 11 26H2")]
+[assembly: AssemblyTitle("Otimizador Windows")]
+[assembly: AssemblyProduct("Otimizador Windows")]
 [assembly: AssemblyCompany("Thiago")]
 [assembly: AssemblyCopyright("Thiago 2026")]
 [assembly: AssemblyVersion("1.1.0.0")]
@@ -78,7 +78,7 @@ namespace Otimizador
             PastaTemp = Path.Combine(raiz, Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(PastaTemp);
 
-            CaminhoScript = Path.Combine(PastaTemp, "Otimizador-Win11-26H2.ps1");
+            CaminhoScript = Path.Combine(PastaTemp, "Otimizador-Windows.ps1");
             string texto;
             using (Stream s = Abrir("Script.ps1"))
             using (StreamReader r = new StreamReader(s, Encoding.UTF8, true))

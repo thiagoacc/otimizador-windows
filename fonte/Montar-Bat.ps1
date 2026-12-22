@@ -1,14 +1,14 @@
-# Junta o cabecalho .bat + o .ps1 num unico arquivo: Otimizador-Win11-26H2.bat
+# Junta o cabecalho .bat + o .ps1 num unico arquivo: Otimizador-Windows.bat
 # Uso: powershell -NoProfile -File Montar-Bat.ps1
 $ErrorActionPreference = 'Stop'
 $aqui  = $PSScriptRoot
-$ps1   = Join-Path $aqui 'Otimizador-Win11-26H2.ps1'
-$saida = Join-Path (Split-Path $aqui -Parent) 'Otimizador-Win11-26H2.bat'
+$ps1   = Join-Path $aqui 'Otimizador-Windows.ps1'
+$saida = Join-Path (Split-Path $aqui -Parent) 'Otimizador-Windows.bat'
 
 $cabecalho = @'
 @echo off
 chcp 65001 >nul 2>&1
-title Otimizador Windows 11 26H2
+title Otimizador Windows
 cd /d "%~dp0"
 
 :: Auto-elevacao para Administrador (duplo clique ja funciona)
@@ -20,7 +20,7 @@ if %errorlevel% neq 0 (
 )
 
 :: Extrai o script embutido (tudo depois da linha de marcador, no fim deste arquivo)
-set "PS1=%TEMP%\Otimizador-Win11-26H2.ps1"
+set "PS1=%TEMP%\Otimizador-Windows.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText('%~f0',[Text.Encoding]::UTF8); $i=$t.LastIndexOf([char]10+'::=====INICIO-DO-PS1====='); if($i -lt 0){exit 1}; $j=$t.IndexOf([char]10,$i+1); [IO.File]::WriteAllText('%PS1%',$t.Substring($j+1),(New-Object Text.UTF8Encoding $true))"
 if %errorlevel% neq 0 (
     echo ERRO: nao consegui extrair o script embutido.
@@ -31,7 +31,7 @@ if %errorlevel% neq 0 (
 :menu
 cls
 echo ===============================================================================
-echo   OTIMIZADOR WINDOWS 11 26H2
+echo   OTIMIZADOR WINDOWS
 echo ===============================================================================
 echo.
 echo   [1] MOSTRAR   - so lista o que faria (NAO altera nada) - comece por aqui

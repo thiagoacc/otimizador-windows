@@ -1,4 +1,4 @@
-// Otimizador Windows 11 26H2 - logica da janela.
+// Otimizador Windows - logica da janela.
 // Carrega o XAML, faz a abertura (le o PC enquanto o logo gira), mostra o inicio, dispara o
 // script PowerShell embutido e desenha o progresso lendo a saida linha a linha. Cuida tambem
 // dos menus, do painel "O que muda", das janelas de aviso e das cenas de teste (--cena=).
@@ -137,14 +137,17 @@ namespace Otimizador
                   _iconeInfoModo, _textoInfoModo, _textoBotaoComecar, _percentual, _titExec, _etapaAtual, _tempo,
                   _contagemEtapa, _contOk, _contAviso, _contErro, _aberturaMarca, _aberturaStatus,
                   _modalIcone, _modalTitulo, _modalTexto, _avisoIcone, _avisoTexto,
-                  _resumoApps, _contagemApps, _estadoUpdate, _estadoDefender, _estadoEdge;
+                  _resumoApps, _contagemApps, _placeholderBuscaApps, _textoRemoverApps, _estadoUpdate, _estadoDefender, _estadoEdge;
         Ellipse _pontoStatus, _pontoOk, _aberturaBrilho, _aberturaTrilho, _modalBrilho, _modalCirculo,
                 _pontoUpdate, _pontoDefender, _pontoEdge;
         Traco _arco, _arcoBrilho, _aberturaArco, _modalVisto;
         Button _botaoMais, _botaoMin, _botaoFechar, _botaoVerMudancas, _botaoComecar, _botaoPasta, _botaoCopiar,
                _botaoVoltar, _botaoFecharPainel, _modalPrimario, _modalSecundario,
                _botaoControles, _botaoEscolherApps, _botaoFecharControles,
-               _botaoFecharApps, _botaoRemoverApps, _botaoMarcarApps, _botaoLimparApps, _botaoPadraoApps;
+               _botaoFecharApps, _botaoRemoverApps, _botaoMarcarApps, _botaoLimparApps, _botaoPadraoApps, _botaoLimparBuscaApps;
+        TextBox _buscaApps;
+        System.Windows.Data.ListCollectionView _viewApps;
+        string _filtroAppsNorm = "";
         ContextMenu _menuMais, _menuRegistro;
         MenuItem _itemMudancas, _itemPasta, _itemSobre, _itemCopiarLinha, _itemCopiarTudo, _itemFiltro, _itemPastaRegistro,
                  _itemControles, _itemApps;
@@ -329,6 +332,10 @@ namespace Otimizador
             _botaoFecharApps = N<Button>("BotaoFecharApps");
             _listaApps = N<ItemsControl>("ListaApps");
             _contagemApps = N<TextBlock>("ContagemApps");
+            _buscaApps = N<TextBox>("BuscaApps");
+            _placeholderBuscaApps = N<TextBlock>("PlaceholderBuscaApps");
+            _botaoLimparBuscaApps = N<Button>("BotaoLimparBuscaApps");
+            _textoRemoverApps = N<TextBlock>("TextoRemoverApps");
             _botaoRemoverApps = N<Button>("BotaoRemoverApps");
             _botaoMarcarApps = N<Button>("BotaoMarcarApps");
             _botaoLimparApps = N<Button>("BotaoLimparApps");
@@ -404,6 +411,8 @@ namespace Otimizador
             // escolher apps
             _botaoFecharApps.Click += delegate { FecharApps(); };
             _fundoApps.MouseLeftButtonDown += delegate { FecharApps(); };
+            _buscaApps.TextChanged += delegate { AtualizarFiltroApps(); };
+            _botaoLimparBuscaApps.Click += delegate { _buscaApps.Text = ""; _buscaApps.Focus(); };
             _botaoRemoverApps.Click += delegate { RemoverAppsAgora(); };
             _botaoMarcarApps.Click += delegate { MarcarApps(true); };
             _botaoLimparApps.Click += delegate { MarcarApps(false); };
@@ -1295,8 +1304,8 @@ namespace Otimizador
             r.Add(new Chip(Fontes.TemHideout ? Pinceis.Verde : Pinceis.Texto3, null, Fontes.TemHideout ? "Fonte Hideout" : "Fonte Segoe UI Variable"));
             AbrirModal(new Modal
             {
-                Icone = "\uE945", Cor = R("Acento"), Titulo = "Otimizador Windows 11",
-                Texto = "Otimização segura para o Windows 11 26H2, com prévia antes e desfazer depois. Os registros e o ponto de desfazer ficam em " + PastaNoTexto + "." +
+                Icone = "\uE945", Cor = R("Acento"), Titulo = "Otimizador Windows",
+                Texto = "Otimização segura para Windows, com prévia antes e desfazer depois. Os registros e o ponto de desfazer ficam em " + PastaNoTexto + "." +
                         (Fontes.TemHideout ? "" : " A fonte Hideout não foi encontrada neste PC, então a interface usa a Segoe UI Variable."),
                 Resumo = r, Primario = "Fechar"
             });
@@ -1354,6 +1363,9 @@ namespace Otimizador
             Cat(LIMP, true, "Clipchamp", "Clipchamp", "Editor de vídeo da Microsoft.");
             Cat(LIMP, true, "Notícias", "BingNews", "Notícias do Bing.");
             Cat(LIMP, true, "Clima", "BingWeather", "Previsão do tempo do Bing.");
+            Cat(LIMP, true, "Finanças (Bing)", "Microsoft.BingFinance", "Notícias financeiras do Bing.");
+            Cat(LIMP, true, "Esportes (Bing)", "Microsoft.BingSports", "Notícias esportivas do Bing.");
+            Cat(LIMP, true, "Busca Bing", "Microsoft.BingSearch", "App de pesquisa do Bing.");
             Cat(LIMP, true, "Mapas", "WindowsMaps", "Mapas do Windows.");
             Cat(LIMP, true, "Solitaire", "SolitaireCollection", "Coleção de jogos de cartas com anúncios.");
             Cat(LIMP, true, "Gravador de Som", "WindowsSoundRecorder", "Gravador de voz.");
@@ -1364,6 +1376,7 @@ namespace Otimizador
             Cat(LIMP, true, "Vincular ao Celular", "YourPhone", "Conecta o PC ao celular.");
             Cat(LIMP, true, "Experiência entre Dispositivos", "CrossDevice", "Continuar tarefas entre aparelhos.");
             Cat(LIMP, true, "Microsoft Teams (pessoal)", "MSTeams", "Chat pessoal do Teams.");
+            Cat(LIMP, true, "Microsoft Teams (clássico)", "MicrosoftTeams", "Versão antiga do Teams pré-instalada.");
             Cat(LIMP, true, "Pessoas", "People", "Agenda de contatos antiga.");
             Cat(LIMP, true, "Assistência Rápida", "QuickAssist", "Acesso remoto de suporte.");
             Cat(LIMP, true, "Power Automate", "PowerAutomate", "Automação de tarefas.");
@@ -1372,19 +1385,69 @@ namespace Otimizador
             Cat(LIMP, true, "Microsoft 365 (Office)", "MicrosoftOfficeHub", "Atalho/hub do Office.");
             Cat(LIMP, true, "To Do", "Todos", "Lista de tarefas Microsoft To Do.");
             Cat(LIMP, true, "Skype", "SkypeApp", "Skype pré-instalado.");
+            Cat(LIMP, true, "Family Safety", "MicrosoftCorporationII.MicrosoftFamily", "Controle parental da Microsoft.");
+            Cat(LIMP, true, "Start Experiences", "Microsoft.StartExperiencesApp", "Feed e recomendações do Menu Iniciar.");
+            Cat(LIMP, true, "Realidade Mista", "Microsoft.MixedReality.Portal", "Portal legado de realidade mista.");
+            Cat(LIMP, true, "Visualizador 3D", "Microsoft.Microsoft3DViewer", "Visualizador legado de modelos 3D.");
+            Cat(LIMP, true, "Carteira", "Microsoft.Wallet", "Carteira digital legada do Windows.");
+            Cat(LIMP, true, "Email e Calendário (legado)", "Microsoft.WindowsCommunicationsApps", "App antigo de e-mail e calendário.");
+            Cat(LIMP, true, "Whiteboard", "Microsoft.Whiteboard", "Quadro branco colaborativo.");
+            Cat(LIMP, true, "Journal", "Microsoft.MicrosoftJournal", "Caderno digital da Microsoft.");
+            Cat(LIMP, true, "Cortana (residual)", "Microsoft.549981C3F5F10", "Sobra da Cortana em PCs atualizados.");
+            Cat(LIMP, true, "OneNote (Windows 10)", "Microsoft.Office.OneNote", "Versão Store antiga do OneNote.");
+            Cat(LIMP, true, "Mensagens (legado)", "Microsoft.Messaging", "App legado de mensagens.");
 
             Cat(PARC, true, "Spotify", "Spotify", "Atalho promocional que vem no Windows.");
             Cat(PARC, true, "LinkedIn", "LinkedIn", "Atalho promocional que vem no Windows.");
             Cat(PARC, true, "Prime Video", "PrimeVideo", "Atalho promocional que vem no Windows.");
             Cat(PARC, true, "Disney+", "Disney", "Atalho promocional que vem no Windows.");
             Cat(PARC, true, "Netflix", "Netflix", "Atalho promocional que vem no Windows.");
+            Cat(PARC, true, "TikTok", "BytedancePte.Ltd.TikTok", "Atalho promocional que vem em imagens OEM.");
+            Cat(PARC, true, "Instagram", "Facebook.Instagram", "Atalho promocional que vem em imagens OEM.");
+            Cat(PARC, true, "Facebook", "Facebook.Facebook", "Atalho promocional que vem em imagens OEM.");
+            Cat(PARC, true, "Candy Crush", "king.com.CandyCrush", "Jogo promocional pré-instalado.");
+            Cat(PARC, true, "Bubble Witch", "king.com.BubbleWitch", "Jogo promocional pré-instalado.");
 
             CarregarApps();   // aplica a seleção salva deste PC, se houver
 
-            System.Windows.Data.ListCollectionView v = new System.Windows.Data.ListCollectionView(_apps);
-            v.GroupDescriptions.Add(new System.Windows.Data.PropertyGroupDescription("Grupo"));
-            _listaApps.ItemsSource = v;
+            _viewApps = new System.Windows.Data.ListCollectionView(_apps);
+            _viewApps.GroupDescriptions.Add(new System.Windows.Data.PropertyGroupDescription("Grupo"));
+            _viewApps.Filter = FiltrarApp;
+            _listaApps.ItemsSource = _viewApps;
             foreach (ItemApp a in _apps) a.PropertyChanged += delegate { AtualizarContagemApps(); };
+            AtualizarContagemApps();
+        }
+
+        static string SemAcentos(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return "";
+            string d = s.Normalize(NormalizationForm.FormD);
+            StringBuilder b = new StringBuilder(d.Length);
+            foreach (char c in d)
+                if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
+                    b.Append(c);
+            return b.ToString().ToLowerInvariant();
+        }
+
+        bool FiltrarApp(object obj)
+        {
+            if (_filtroAppsNorm.Length == 0) return true;
+            ItemApp a = obj as ItemApp;
+            if (a == null) return false;
+            return SemAcentos(a.Nome).Contains(_filtroAppsNorm)
+                || SemAcentos(a.Token).Contains(_filtroAppsNorm)
+                || SemAcentos(a.Descricao).Contains(_filtroAppsNorm);
+        }
+
+        void AtualizarFiltroApps()
+        {
+            string txt = _buscaApps != null ? _buscaApps.Text.Trim() : "";
+            _filtroAppsNorm = SemAcentos(txt);
+            if (_placeholderBuscaApps != null)
+                _placeholderBuscaApps.Visibility = txt.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+            if (_botaoLimparBuscaApps != null)
+                _botaoLimparBuscaApps.Visibility = txt.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+            if (_viewApps != null) _viewApps.Refresh();
             AtualizarContagemApps();
         }
 
@@ -1398,7 +1461,13 @@ namespace Otimizador
         void AtualizarContagemApps()
         {
             int rem = ContarRemover();
-            if (_contagemApps != null) _contagemApps.Text = rem + " de " + _apps.Count + " marcados para remover";
+            if (_contagemApps != null)
+            {
+                string baseTxt = rem + " de " + _apps.Count + " marcados";
+                if (_filtroAppsNorm.Length > 0 && _viewApps != null)
+                    baseTxt += " · " + _viewApps.Count + " visíveis";
+                _contagemApps.Text = baseTxt;
+            }
             AtualizarResumoApps();
         }
 
@@ -1411,13 +1480,23 @@ namespace Otimizador
                 : Plural(rem, "app vai sair", "apps vão sair") + ". Toque para revisar o que fica.";
         }
 
-        void MarcarApps(bool v) { foreach (ItemApp a in _apps) a.Remover = v; AtualizarContagemApps(); }
+        void MarcarApps(bool v)
+        {
+            if (_filtroAppsNorm.Length > 0 && _viewApps != null)
+                foreach (ItemApp a in _viewApps) a.Remover = v;
+            else
+                foreach (ItemApp a in _apps) a.Remover = v;
+            AtualizarContagemApps();
+        }
         void MarcarPadraoApps() { foreach (ItemApp a in _apps) a.Remover = a.PadraoRemover; AtualizarContagemApps(); }
 
         void SetAppsBotoesEnabled(bool v)
         {
             _botaoRemoverApps.IsEnabled = _botaoMarcarApps.IsEnabled =
                 _botaoLimparApps.IsEnabled = _botaoPadraoApps.IsEnabled = v;
+            if (_listaApps != null) _listaApps.IsEnabled = v;
+            if (_buscaApps != null) _buscaApps.IsEnabled = v;
+            if (_botaoLimparBuscaApps != null) _botaoLimparBuscaApps.IsEnabled = v;
         }
 
         // Limpeza avulsa: remove AGORA só os apps marcados, sem rodar a otimização completa.
@@ -1427,7 +1506,6 @@ namespace Otimizador
             if (_acaoRodando) { MostrarAviso("", Pinceis.Ambar, "Espere a ação anterior terminar."); return; }
             int n = ContarRemover();
             if (n == 0) { MostrarAviso("", Pinceis.Ambar, "Marque ao menos um app para remover."); return; }
-            string caminho = EscreverConfig();   // salva a seleção deste PC e devolve o apps.json
             string corpo = "Vou remover agora " + Plural(n, "app marcado", "apps marcados") +
                 ", sem rodar a otimização completa. Eles voltam pela Microsoft Store se você precisar. " +
                 "Os apps que você instalou e o núcleo do Windows nunca são tocados.";
@@ -1435,7 +1513,7 @@ namespace Otimizador
             {
                 Icone = "", Cor = DegradeAmbar, Titulo = "Remover os apps marcados agora?",
                 Texto = corpo, Primario = "Remover agora", Secundario = "Cancelar",
-                AoPrimario = delegate { RodarLimparApps(caminho, n); },
+                AoPrimario = delegate { string caminho = EscreverConfig(); RodarLimparApps(caminho, n); },
                 AoSecundario = delegate { }
             });
         }
@@ -1450,19 +1528,25 @@ namespace Otimizador
             }
             _acaoRodando = true;
             SetAppsBotoesEnabled(false);
+            if (_textoRemoverApps != null) _textoRemoverApps.Text = "Removendo…";
             MostrarAviso("", R("Acento"), rotulo + "…");
             string caminhoF = caminho;
             ThreadPool.QueueUserWorkItem(delegate
             {
-                int cod = SaidaCodigo("-Acao LimparApps -Config \"" + caminhoF + "\" -SemPausa");
-                bool bom = cod == 0;
-                UI(delegate
+                int cod = -1;
+                try { cod = SaidaCodigo("-Acao LimparApps -Config \"" + caminhoF + "\" -SemPausa"); }
+                finally
                 {
-                    _acaoRodando = false;
-                    SetAppsBotoesEnabled(true);
-                    if (bom) MostrarAviso("", Pinceis.Verde, "Apps removidos. Voltam pela Microsoft Store se precisar.");
-                    else MostrarAviso("", Pinceis.Ambar, "Não consegui remover tudo. Veja a pasta de logs.");
-                });
+                    bool bom = cod == 0;
+                    UI(delegate
+                    {
+                        _acaoRodando = false;
+                        if (_textoRemoverApps != null) _textoRemoverApps.Text = "Remover agora";
+                        SetAppsBotoesEnabled(true);
+                        if (bom) MostrarAviso("", Pinceis.Verde, "Apps removidos. Voltam pela Microsoft Store se precisar.");
+                        else MostrarAviso("", Pinceis.Ambar, "Não consegui remover tudo. Veja a pasta de logs.");
+                    });
+                }
             });
         }
 
@@ -1529,6 +1613,7 @@ namespace Otimizador
             _chaveTeste.IsChecked = false;
             _ajustandoControles = false;
             AbrirGaveta(_camadaControles, _fundoControles, _gavetaControles, _botaoFecharControles);
+            SetControlesEnabled(false);
             LerEstadoControles();
         }
         void FecharControles()
@@ -1751,8 +1836,12 @@ namespace Otimizador
             }
         }
 
-        // roda o script e devolve a saida inteira (para -Acao Estado)
+        // roda o script e devolve a saida inteira (para -Acao Estado / -Modo Mostrar)
         static string SaidaDe(string args)
+        {
+            return SaidaDe(args, 30000);
+        }
+        static string SaidaDe(string args, int timeoutMs)
         {
             try
             {
@@ -1761,12 +1850,24 @@ namespace Otimizador
                 psi.UseShellExecute = false; psi.CreateNoWindow = true;
                 psi.RedirectStandardOutput = true; psi.RedirectStandardError = true;
                 psi.StandardOutputEncoding = Encoding.UTF8;
+                psi.StandardErrorEncoding = Encoding.UTF8;
                 using (Process p = Process.Start(psi))
                 {
-                    string o = p.StandardOutput.ReadToEnd();
-                    p.StandardError.ReadToEnd();
-                    p.WaitForExit();
-                    return o;
+                    StringBuilder sb = new StringBuilder();
+                    p.OutputDataReceived += delegate (object s, DataReceivedEventArgs e)
+                    {
+                        if (e.Data != null) lock (sb) sb.AppendLine(e.Data);
+                    };
+                    p.ErrorDataReceived += delegate { };
+                    p.BeginOutputReadLine();
+                    p.BeginErrorReadLine();
+                    if (!p.WaitForExit(timeoutMs))
+                    {
+                        try { p.Kill(); } catch { }
+                        return null;
+                    }
+                    p.WaitForExit(); // garante descarga dos buffers assincronos
+                    lock (sb) return sb.ToString();
                 }
             }
             catch { return null; }
@@ -1774,6 +1875,10 @@ namespace Otimizador
 
         // roda o script e devolve so o codigo de saida (para as acoes)
         static int SaidaCodigo(string args)
+        {
+            return SaidaCodigo(args, 180000);
+        }
+        static int SaidaCodigo(string args, int timeoutMs)
         {
             try
             {
@@ -1783,8 +1888,15 @@ namespace Otimizador
                 psi.RedirectStandardOutput = true; psi.RedirectStandardError = true;
                 using (Process p = Process.Start(psi))
                 {
-                    p.StandardOutput.ReadToEnd();
-                    p.StandardError.ReadToEnd();
+                    p.OutputDataReceived += delegate { };
+                    p.ErrorDataReceived += delegate { };
+                    p.BeginOutputReadLine();
+                    p.BeginErrorReadLine();
+                    if (!p.WaitForExit(timeoutMs))
+                    {
+                        try { p.Kill(); } catch { }
+                        return -1;
+                    }
                     p.WaitForExit();
                     return p.ExitCode;
                 }
@@ -2186,7 +2298,7 @@ namespace Otimizador
         static readonly string[][] SimSecoes =
         {
             new[] { "[1] Ponto de restauracao e backup",
-                "M:criaria ponto de restauracao + backup de BCD/Services|ponto de restauracao criado: Otimizador 26H2",
+                "M:criaria ponto de restauracao + backup de BCD/Services|ponto de restauracao criado: Otimizador Windows",
                 "M:|backup do BCD e dos servicos salvo" },
             new[] { "[2] Limpando restos de ajustes antigos (mitos/quebras)",
                 "M:apagaria regra de firewall StopThrottling e chaves TCP/memoria da era XP|regra de firewall StopThrottling removida",
@@ -2282,7 +2394,7 @@ namespace Otimizador
             DateTime h = DateTime.Now;
             bool previa = modo == "Mostrar";
             l.Add("===============================================================================");
-            l.Add("  OTIMIZADOR WINDOWS 11 26H2  —  MODO: " + modo.ToUpperInvariant());
+            l.Add("  OTIMIZADOR WINDOWS  —  MODO: " + modo.ToUpperInvariant());
             l.Add("===============================================================================");
             l.Add(Fmt(ref h, "INFO", "Windows Microsoft Windows 11 Home build 26300.7309 | RAM 16GB | Notebook=False | SSD=True"));
             l.Add(Fmt(ref h, "INFO", @"Pasta desta execucao: C:\OtimizadorWin11\" + DateTime.Now.ToString("yyyy-MM-dd_HHmmss", CultureInfo.InvariantCulture)));
@@ -2344,7 +2456,7 @@ namespace Otimizador
             if (!previa)
             {
                 l.Add(Fmt(ref h, "OK", @"Ledger de desfazer: C:\OtimizadorWin11\undo-ledger.json"));
-                l.Add(Fmt(ref h, "OK", "Para reverter: rode o Otimizador-Win11-26H2.bat e escolha Desfazer (ou -Modo Desfazer)."));
+                l.Add(Fmt(ref h, "OK", "Para reverter: rode o Otimizador-Windows.bat e escolha Desfazer (ou -Modo Desfazer)."));
                 l.Add(Fmt(ref h, "AVISO", "REINICIE o computador para aplicar tudo."));
             }
             return l.ToArray();

@@ -17,7 +17,7 @@ namespace Otimizador
     {
         public static readonly SolidColorBrush Texto = C(0xF5, 0xF7, 0xFF);
         public static readonly SolidColorBrush Texto2 = C(0xB6, 0xBC, 0xD3);
-        public static readonly SolidColorBrush Texto3 = C(0x8C, 0x93, 0xAD);
+        public static readonly SolidColorBrush Texto3 = C(0x9B, 0xA3, 0xBD);
         public static readonly SolidColorBrush Verde = C(0x34, 0xD3, 0x99);
         public static readonly SolidColorBrush Ambar = C(0xFB, 0xBF, 0x24);
         public static readonly SolidColorBrush Vermelho = C(0xF8, 0x71, 0x71);
@@ -127,57 +127,58 @@ namespace Otimizador
                 e.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.2, null, atraso * 0.3));
                 return;
             }
-            e.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.38, Chegada, atraso));
-            tt.BeginAnimation(TranslateTransform.YProperty, De(distancia, 0, 0.62, Chegada, atraso));
+            e.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.26, Chegada, atraso));
+            tt.BeginAnimation(TranslateTransform.YProperty, De(distancia, 0, 0.34, Chegada, atraso));
         }
 
         // some subindo
-        public static void Sair(FrameworkElement e, Action aoFim) { Sair(e, 0.24, -12, aoFim); }
+        public static void Sair(FrameworkElement e, Action aoFim) { Sair(e, 0.18, -10, aoFim); }
         public static void Sair(FrameworkElement e, double seg, double distancia, Action aoFim)
         {
             TranslateTransform tt = Deslocamento(e);
-            DoubleAnimation op = Para(0, seg, Partida, 0);
+            double dur = Reduzir ? 0.12 : seg;
+            DoubleAnimation op = Para(0, dur, Partida, 0);
             op.Completed += delegate { e.Visibility = Visibility.Collapsed; if (aoFim != null) aoFim(); };
             e.BeginAnimation(UIElement.OpacityProperty, op);
-            if (!Reduzir) tt.BeginAnimation(TranslateTransform.YProperty, Para(distancia, seg, Partida, 0));
+            if (!Reduzir) tt.BeginAnimation(TranslateTransform.YProperty, Para(distancia, dur, Partida, 0));
         }
 
         public static void Opacidade(UIElement e, double para, double seg, double atraso)
         {
-            e.BeginAnimation(UIElement.OpacityProperty, Para(para, seg, Chegada, atraso));
+            e.BeginAnimation(UIElement.OpacityProperty, Para(para, Reduzir ? Math.Min(seg, 0.14) : seg, Chegada, Reduzir ? 0 : atraso));
         }
 
         public static void Trocar(FrameworkElement sai, FrameworkElement entra)
         {
             if (sai != null)
             {
-                DoubleAnimation a = Para(0, 0.16, Partida, 0);
+                DoubleAnimation a = Para(0, Reduzir ? 0.1 : 0.14, Partida, 0);
                 a.Completed += delegate { sai.Visibility = Visibility.Collapsed; };
                 sai.BeginAnimation(UIElement.OpacityProperty, a);
             }
             if (entra != null)
             {
                 entra.Visibility = Visibility.Visible;
-                entra.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.3, Chegada, 0.06));
+                entra.BeginAnimation(UIElement.OpacityProperty, De(0, 1, Reduzir ? 0.14 : 0.22, Chegada, Reduzir ? 0 : 0.04));
             }
         }
 
         public static void AbrirModal(FrameworkElement camada, FrameworkElement cartao, Shape traco)
         {
             camada.Visibility = Visibility.Visible;
-            camada.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.22, null, 0));
+            camada.BeginAnimation(UIElement.OpacityProperty, De(0, 1, Reduzir ? 0.12 : 0.18, null, 0));
             ScaleTransform st = new ScaleTransform(1, 1);
             cartao.RenderTransformOrigin = new Point(0.5, 0.5);
             cartao.RenderTransform = st;
             if (!Reduzir)
             {
-                DoubleAnimation a = De(0.94, 1, 0.46, Chegada, 0);
+                DoubleAnimation a = De(0.95, 1, 0.26, Chegada, 0);
                 st.BeginAnimation(ScaleTransform.ScaleXProperty, a);
                 st.BeginAnimation(ScaleTransform.ScaleYProperty, a);
             }
-            cartao.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.24, null, 0.02));
+            cartao.BeginAnimation(UIElement.OpacityProperty, De(0, 1, Reduzir ? 0.12 : 0.18, null, 0));
             if (traco != null)
-                traco.BeginAnimation(Shape.StrokeDashOffsetProperty, De(9, 0, Reduzir ? 0.01 : 0.5, Enfase, 0.2));
+                traco.BeginAnimation(Shape.StrokeDashOffsetProperty, De(Reduzir ? 0 : 9, 0, Reduzir ? 0.01 : 0.36, Enfase, Reduzir ? 0 : 0.1));
         }
 
         public static void FecharModal(FrameworkElement camada, FrameworkElement cartao, Action aoFim)
@@ -186,11 +187,11 @@ namespace Otimizador
             if (st == null || st.IsFrozen) { st = new ScaleTransform(1, 1); cartao.RenderTransform = st; }
             if (!Reduzir)
             {
-                DoubleAnimation a = Para(0.97, 0.18, Partida, 0);
+                DoubleAnimation a = Para(0.97, 0.14, Partida, 0);
                 st.BeginAnimation(ScaleTransform.ScaleXProperty, a);
                 st.BeginAnimation(ScaleTransform.ScaleYProperty, a);
             }
-            DoubleAnimation o = Para(0, 0.2, Partida, 0);
+            DoubleAnimation o = Para(0, Reduzir ? 0.1 : 0.16, Partida, 0);
             o.Completed += delegate { camada.Visibility = Visibility.Collapsed; if (aoFim != null) aoFim(); };
             camada.BeginAnimation(UIElement.OpacityProperty, o);
         }

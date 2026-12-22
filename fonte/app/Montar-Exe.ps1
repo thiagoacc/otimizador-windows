@@ -1,12 +1,12 @@
-# Monta o Otimizador-Win11-26H2.exe (um unico arquivo, portatil).
+# Monta o Otimizador-Windows.exe (um unico arquivo, portatil).
 # Compila com o csc.exe que ja vem no Windows (.NET Framework 4.8). Nao baixa nada.
 # Uso: powershell -NoProfile -ExecutionPolicy Bypass -File Montar-Exe.ps1
 $ErrorActionPreference = 'Stop'
 $app   = $PSScriptRoot
 $proj  = Split-Path (Split-Path $app -Parent) -Parent   # ...\otimizador-windows
-$ps1   = Join-Path $proj 'fonte\Otimizador-Win11-26H2.ps1'
+$ps1   = Join-Path $proj 'fonte\Otimizador-Windows.ps1'
 $xaml  = Join-Path $app 'Janela.xaml'
-$exe   = Join-Path $proj 'Otimizador-Win11-26H2.exe'
+$exe   = Join-Path $proj 'Otimizador-Windows.exe'
 
 # 1. acha o compilador C# do Framework (64-bit de preferencia)
 $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
@@ -65,6 +65,6 @@ Write-Host "`nGerado: $exe ($kb KB)" -ForegroundColor Green
 # 4. copia para a Area de Trabalho
 try {
     $desk = [Environment]::GetFolderPath('Desktop')
-    Copy-Item $exe (Join-Path $desk 'Otimizador-Win11-26H2.exe') -Force
+    Copy-Item $exe (Join-Path $desk 'Otimizador-Windows.exe') -Force
     Write-Host "Copiado para a Area de Trabalho." -ForegroundColor Green
 } catch { Write-Host "Nao copiei para a Area de Trabalho: $($_.Exception.Message)" -ForegroundColor Yellow }

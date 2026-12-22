@@ -8,7 +8,7 @@
 
 ![Windows](https://img.shields.io/badge/Windows-11-ff7a2f)
 ![Portátil](https://img.shields.io/badge/instalação-não_precisa-ff7a2f)
-![Versão](https://img.shields.io/badge/versão-1.0.0-ff7a2f)
+![Versão](https://img.shields.io/badge/versão-1.1.0-ff7a2f)
 
 **[Baixar](#-download)** · **[O que faz](#-o-que-faz)** · **[Impacto](#-impacto-no-windows)** · **[Telas](#-telas)** · **[Segurança](#%EF%B8%8F-segurança-e-limites)**
 
@@ -67,7 +67,7 @@ O **Modo de teste** mostra o que cada controle faria, sem mexer no PC.
 
 ### Limpeza de apps
 
-Lista fixa de 39 apps que já vêm no Windows; você marca o que sai e toca em **Remover agora**. O app não examina o PC: programas que você instalou não aparecem. Store, Instalador de Apps, codecs, impressão e o núcleo do Windows são protegidos.
+Lista fixa de 59 apps que vêm no Windows, com busca sem acentos; você marca o que sai e toca em **Remover agora**. O app não examina o PC: programas que você instalou não aparecem. Store, Instalador de Apps, codecs, impressão e o núcleo do Windows são protegidos.
 
 ## 📊 Impacto no Windows
 
@@ -120,8 +120,8 @@ As telas foram geradas em modo de demonstração: os registros e contadores nela
 
 | Arquivo | Para quem |
 |---|---|
-| `Otimizador-Win11-26H2.exe` | Uso normal, com interface |
-| `Otimizador-Win11-26H2.bat` | Sem interface, pelo terminal |
+| `Otimizador-Windows.exe` | Uso normal, com interface |
+| `Otimizador-Windows.bat` | Sem interface, pelo terminal |
 
 1. Baixe o `.exe` e abra.
 2. Aceite o pedido de administrador.
@@ -134,7 +134,7 @@ O executável não tem assinatura digital, então o SmartScreen pode avisar na p
 - Antes de otimizar, o app cria um ponto de restauração e um registro de desfazer.
 - **Etapa 7 reduz a segurança:** desliga VBS e Integridade de Memória.
 - **Desligar o Defender deixa o PC sem antivírus.** Usa um programa de terceiros baixado do GitHub e não funciona em toda máquina.
-- O **Desfazer** não reinstala apps removidos e não mexe nos controles individuais (cada um tem o seu botão).
+- O **Desfazer** reverte registro (incluindo `HKCR:`), serviços, tarefas (respeitando o estado original) e compressão de memória. Não reinstala apps removidos, não restaura automaticamente `BCD`/`powercfg`/`netsh` e não mexe nos controles individuais (cada um tem o seu botão).
 - **Testado em:** um desktop com Windows 11 Home, build 26300. Outras versões e notebooks ainda não foram testados.
 - A limpeza avulsa de apps e as ações reais dos três controles ainda aguardam teste.
 
@@ -142,7 +142,7 @@ O executável não tem assinatura digital, então o SmartScreen pode avisar na p
 
 | Caminho | Conteúdo |
 |---|---|
-| `fonte/Otimizador-Win11-26H2.ps1` | Motor em PowerShell 5.1 |
+| `fonte/Otimizador-Windows.ps1` | Motor em PowerShell 5.1 |
 | `fonte/app/` | Interface WPF em C# |
 | `fonte/app/Montar-Exe.ps1` | Compila o `.exe` com o .NET Framework |
 | `fonte/Montar-Bat.ps1` | Gera o `.bat` |
@@ -152,4 +152,5 @@ O executável não tem assinatura digital, então o SmartScreen pode avisar na p
 
 - [ ] Medir antes e depois (boot, RAM, processos)
 - [ ] Testar em outras versões do Windows e em notebook
-- [ ] Nome e identidade definitivos
+- [ ] Atualizar capturas de tela da gaveta de apps e dos controles
+- [x] Nome e identidade definitivos (`Otimizador Windows`)
