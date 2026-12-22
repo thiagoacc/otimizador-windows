@@ -1783,7 +1783,7 @@
                                 </Grid>
                             </Border>
                             <!-- MICROSOFT EDGE -->
-                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="16,12">
+                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="16,12" Margin="0,0,0,10">
                                 <Grid>
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                     <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left" VerticalAlignment="Top">
@@ -1801,6 +1801,28 @@
                                     </StackPanel>
                                     <ToggleButton x:Name="ChaveEdge" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
                                                   ToolTip="Ligada: Edge desinstalado"/>
+                                </Grid>
+                            </Border>
+                            <!-- REPARO PROFUNDO DE REDE -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="16,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                        <TextBlock Text="&#xE839;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="0,0,14,0">
+                                        <TextBlock Text="Reparo profundo de rede" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="15"/>
+                                        <TextBlock Style="{StaticResource Corpo}" FontSize="12" Margin="0,2,0,0" LineHeight="17" TextWrapping="Wrap"
+                                                   Text="Reseta Winsock, pilha TCP/IP, rotas e renova IP/DNS. Preserva regras do Firewall e IP fixo."/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                                            <Ellipse x:Name="PontoRede" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="EstadoRede" Text="Pronto para usar" Margin="8,0,0,0" FontSize="12"
+                                                       Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Button x:Name="BotaoRepararRede" Grid.Column="2" Style="{StaticResource BotaoTexto}"
+                                            Content="Reparar" VerticalAlignment="Center"
+                                            ToolTip="Resetar Winsock, TCP/IP, rotas e renovar IP/DNS (exige reinício)"/>
                                 </Grid>
                             </Border>
                         </StackPanel>

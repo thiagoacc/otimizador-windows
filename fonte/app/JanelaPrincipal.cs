@@ -151,14 +151,14 @@ namespace Otimizador
                   _iconeInfoModo, _textoInfoModo, _textoBotaoComecar, _percentual, _titExec, _etapaAtual, _tempo,
                   _contagemEtapa, _contOk, _contAviso, _contErro, _aberturaMarca, _aberturaStatus,
                   _modalIcone, _modalTitulo, _modalTexto, _avisoIcone, _avisoTexto,
-                  _resumoApps, _contagemApps, _placeholderBuscaApps, _textoRemoverApps, _estadoUpdate, _estadoDefender, _estadoEdge;
+                  _resumoApps, _contagemApps, _placeholderBuscaApps, _textoRemoverApps, _estadoUpdate, _estadoDefender, _estadoEdge, _estadoRede;
         Ellipse _pontoStatus, _pontoOk, _aberturaBrilho, _aberturaTrilho, _modalBrilho, _modalCirculo,
-                _pontoUpdate, _pontoDefender, _pontoEdge;
+                _pontoUpdate, _pontoDefender, _pontoEdge, _pontoRede;
         Traco _arco, _arcoBrilho, _aberturaArco, _modalVisto;
         Button _botaoMais, _botaoMin, _botaoFechar, _botaoVerMudancas, _botaoComecar, _botaoPasta, _botaoCopiar,
                _botaoVoltar, _botaoFecharPainel, _modalPrimario, _modalSecundario,
                _botaoControles, _botaoEscolherApps, _botaoFecharControles,
-               _botaoFecharApps, _botaoRemoverApps, _botaoMarcarApps, _botaoLimparApps, _botaoPadraoApps, _botaoLimparBuscaApps;
+               _botaoFecharApps, _botaoRemoverApps, _botaoMarcarApps, _botaoLimparApps, _botaoPadraoApps, _botaoLimparBuscaApps, _botaoRepararRede;
         TextBox _buscaApps;
         System.Windows.Data.ListCollectionView _viewApps;
         string _filtroAppsNorm = "";
@@ -353,6 +353,9 @@ namespace Otimizador
             _chaveDefender = N<ToggleButton>("ChaveDefender");
             _chaveEdge = N<ToggleButton>("ChaveEdge");
             _chaveTeste = N<ToggleButton>("ChaveTeste");
+            _botaoRepararRede = N<Button>("BotaoRepararRede");
+            _pontoRede = N<Ellipse>("PontoRede");
+            _estadoRede = N<TextBlock>("EstadoRede");
             _pontoUpdate = N<Ellipse>("PontoUpdate");
             _pontoDefender = N<Ellipse>("PontoDefender");
             _pontoEdge = N<Ellipse>("PontoEdge");
@@ -443,6 +446,7 @@ namespace Otimizador
             _chaveUpdate.Click += delegate { AoVirarControle("Update", _chaveUpdate); };
             _chaveDefender.Click += delegate { AoVirarControle("Defender", _chaveDefender); };
             _chaveEdge.Click += delegate { AoVirarControle("Edge", _chaveEdge); };
+            _botaoRepararRede.Click += delegate { AoClicarRepararRede(); };
             _chaveTeste.Click += delegate { AoVirarTeste(); };
             _botaoFecharControles.Click += delegate { FecharControles(); };
             _fundoControles.MouseLeftButtonDown += delegate { FecharControles(); };
@@ -2097,7 +2101,96 @@ namespace Otimizador
             txt.Text = texto;
         }
 
-        void SetControlesEnabled(bool v) { _chaveUpdate.IsEnabled = _chaveDefender.IsEnabled = _chaveEdge.IsEnabled = v; }
+        void SetControlesEnabled(bool v)
+        {
+            _chaveUpdate.IsEnabled = _chaveDefender.IsEnabled = _chaveEdge.IsEnabled = v;
+            if (_botaoRepararRede != null) _botaoRepararRede.IsEnabled = v;
+        }
+
+        void AoClicarRepararRede()
+        {
+            if (_acaoRodando) { MostrarAviso("", Pinceis.Ambar, "Espere a ação anterior terminar."); return; }
+            string explicacao = "Remove sobras de otimizadores (StopThrottling, SizReqBuf, IRPStackSize), limpa rotas, reseta Winsock e pilha TCP/IP, e renova IP/DNS.\n\nAs regras do Firewall e seu IP fixo/DNS NÃO são apagados.";
+            if (_modoTeste)
+            {
+                _acaoRodando = true;
+                SetControlesEnabled(false);
+                _estadoRede.Text = "Testando…";
+                _pontoRede.Fill = Pinceis.Ambar;
+                MostrarAviso("", R("Laranja"), "Modo de teste: conferindo o reparo de rede…");
+                ThreadPool.QueueUserWorkItem(delegate
+                {
+                    string saida = SaidaDe("-Modo Mostrar -Acao RepararRede");
+                    int n = 0;
+                    if (saida != null) foreach (Match mm in Regex.Matches(saida, @"\[MOSTRAR\]")) n++;
+                    bool rodou = saida != null;
+                    int nF = n;
+                    UI(delegate
+                    {
+                        _acaoRodando = false;
+                        SetControlesEnabled(true);
+                        _estadoRede.Text = "Pronto para usar";
+                        _pontoRede.Fill = Pinceis.Verde;
+                        string corpo = explicacao + "\n\n";
+                        if (!rodou) corpo += "Não consegui rodar a prévia agora — nada foi alterado.";
+                        else corpo += "Prévia do teste: " + nF + " etapa(s) de rede seriam executadas. Nada foi mexido no PC.";
+                        AbrirModal(new Modal { Icone = "\uE839", Cor = R("Laranja"), Titulo = "Modo de teste · Rede", Texto = corpo, Primario = "Entendi" });
+                    });
+                });
+                return;
+            }
+            AbrirModal(new Modal
+            {
+                Icone = "\uE839", Cor = DegradeAmbar, Titulo = "Executar reparo profundo de rede?",
+                Texto = explicacao + "\n\nA conexão cai por alguns segundos e será necessário reiniciar o PC depois.",
+                Primario = "Reparar agora", Secundario = "Cancelar",
+                AoPrimario = delegate { RodarRepararRede(); },
+                AoSecundario = delegate { }
+            });
+        }
+
+        void RodarRepararRede()
+        {
+            if (_simular)
+            {
+                _estadoRede.Text = "Simulando…";
+                _pontoRede.Fill = Pinceis.Ambar;
+                MostrarAviso("", R("Laranja"), "Simulação: reparo profundo de rede (nada foi alterado).");
+                Depois(0.6, delegate { _estadoRede.Text = "Pronto para usar"; _pontoRede.Fill = Pinceis.Verde; });
+                return;
+            }
+            _acaoRodando = true;
+            SetControlesEnabled(false);
+            _estadoRede.Text = "Reparando…";
+            _pontoRede.Fill = Pinceis.Ambar;
+            MostrarAviso("", R("Acento"), "Reparando rede…");
+            ThreadPool.QueueUserWorkItem(delegate
+            {
+                int cod = -1;
+                try { cod = SaidaCodigo("-Acao RepararRede -SemPausa"); }
+                finally
+                {
+                    bool bom = cod == 0;
+                    UI(delegate
+                    {
+                        _acaoRodando = false;
+                        SetControlesEnabled(true);
+                        if (bom)
+                        {
+                            _estadoRede.Text = "Concluído — reinicie o PC";
+                            _pontoRede.Fill = Pinceis.Verde;
+                            MostrarAviso("", Pinceis.Verde, "Reparo de rede concluído. Reinicie o PC para finalizar.");
+                        }
+                        else
+                        {
+                            _estadoRede.Text = "Falha — veja os logs";
+                            _pontoRede.Fill = Pinceis.Ambar;
+                            MostrarAviso("", Pinceis.Ambar, "Não consegui concluir o reparo de rede.");
+                        }
+                    });
+                }
+            });
+        }
 
         void ReverterChave(ToggleButton chave, bool para)
         {

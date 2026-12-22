@@ -8,7 +8,7 @@
 
 ![Windows](https://img.shields.io/badge/Windows-11-ff7a2f)
 ![Portátil](https://img.shields.io/badge/instalação-não_precisa-ff7a2f)
-![Versão](https://img.shields.io/badge/versão-1.3.0-ff7a2f)
+![Versão](https://img.shields.io/badge/versão-1.4.0-ff7a2f)
 
 **[Baixar](#-download)** · **[O que faz](#-o-que-faz)** · **[Impacto](#-impacto-no-windows)** · **[Telas](#-telas)** · **[Segurança](#%EF%B8%8F-segurança-e-limites)**
 
@@ -49,7 +49,7 @@ As três frentes são **independentes**: dá para só limpar apps, só travar o 
 | 7 | VBS e Integridade de Memória | Desligadas (ver o custo em [Segurança](#%EF%B8%8F-segurança-e-limites)) |
 | 8 | GPU e jogos | Agendamento de GPU por hardware, Modo de Jogo, sem gravação passiva |
 | 9 | Memória e SSD | Menos processos `svchost`, TRIM garantido; SysMain conforme o hardware |
-| 10 | Rede | Janela TCP automática, RSS ligado, placa sem economia de energia |
+| 10 | Rede | Janela TCP automática, RSS ligado, EEE/economia de energia da placa off, limpeza de sobras e DNS |
 | 11 | Interface | Menus sem atraso, extensões visíveis, mouse sem aceleração |
 | 12 | Edge | Continua instalado, mas para de rodar escondido |
 | 13 | OneDrive | Desinstala sem apagar suas pastas; impede criptografia automática do disco |
@@ -62,6 +62,7 @@ As três frentes são **independentes**: dá para só limpar apps, só travar o 
 | Windows Update | Trava o download e a instalação automáticos | Destrava |
 | Windows Defender | Desliga o antivírus (via [defendnot](https://github.com/es3n1n/defendnot)) | Religa |
 | Microsoft Edge | Desinstala | Baixa e instala de novo |
+| Reparo profundo de rede | Reseta Winsock, TCP/IP, rotas e renova IP/DNS (preserva Firewall e IP fixo) | — |
 
 O **Modo de teste** mostra o que cada controle faria, sem mexer no PC.
 

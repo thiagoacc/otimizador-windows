@@ -31,7 +31,7 @@ param(
     [switch]$SemPausa,
     [switch]$ConfirmarDownload,  # o app (.exe) ja confirmou o download do defendnot na janela dele
     [string]$Config,             # JSON do app: quais apps remover (lista por PC)
-    [ValidateSet('','Estado','TravarUpdate','DestravarUpdate','DesativarDefender','AtivarDefender','RemoverEdge','InstalarEdge','LimparApps')]
+    [ValidateSet('','Estado','TravarUpdate','DestravarUpdate','DesativarDefender','AtivarDefender','RemoverEdge','InstalarEdge','LimparApps','RepararRede')]
     [string]$Acao = ''           # acao individual (Update/Defender/Edge), independente do Modo
 )
 if ($SimTudo) { $SemPausa = $true }
@@ -503,6 +503,28 @@ if ($Acao) {
             Write-Log "Apps removidos. Voltam pela Microsoft Store se precisar." 'OK'
             exit 0
         }
+
+        'RepararRede' {
+            Write-Log "Reparo profundo de rede (preserva Firewall e IP fixo/DNS)" 'TITULO'
+            if ($prever) {
+                Write-Log "apagaria regra StopThrottling e sobras SizReqBuf/IRPStackSize" 'MOSTRAR'
+                Write-Log "executaria route -f, netsh winsock reset e netsh int ip reset" 'MOSTRAR'
+                Write-Log "executaria ipconfig /release, /renew e /flushdns" 'MOSTRAR'
+                exit 0
+            }
+            & netsh.exe advfirewall firewall delete rule name="StopThrottling" 2>&1 | Out-Null
+            RegDel 'HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters' 'SizReqBuf'
+            RegDel 'HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters' 'IRPStackSize'
+            Write-Log "limpando rotas, Winsock e pilha TCP/IP..." 'INFO'
+            & route.exe -f 2>&1 | Out-Null
+            & netsh.exe winsock reset 2>&1 | Out-Null
+            & netsh.exe int ip reset 2>&1 | Out-Null
+            & ipconfig.exe /release 2>&1 | Out-Null
+            & ipconfig.exe /renew 2>&1 | Out-Null
+            & ipconfig.exe /flushdns 2>&1 | Out-Null
+            Write-Log "Reparo profundo de rede concluido. Reinicie o PC para finalizar." 'OK'
+            exit 0
+        }
     }
     exit 0
 }
@@ -792,16 +814,29 @@ if ($aplicando) {
 } else { Write-Log "SvcHost ajustado; SysMain/compressao conforme hardware; TRIM garantido" 'MOSTRAR' }
 
 # ---------------------------------------------------------------------------
-# 13. Rede (sem mitos; so o que ajuda e nao limita banda)
+# 13. Rede (sem mitos; otimizacao segura baseada em PC-Tuning/Atlas/ReviOS)
 # ---------------------------------------------------------------------------
 Write-Log "[10] Rede" 'TITULO'
+# Remove sobras antigas de otimizadores de rede (servidor de arquivos / era XP)
+Remove-Reg 'HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters' 'SizReqBuf'
+Remove-Reg 'HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters' 'IRPStackSize'
 if ($aplicando) {
     & netsh.exe int tcp set global autotuninglevel=normal 2>&1 | Out-Null   # NAO limita fibra
     & netsh.exe int tcp set global rss=enabled 2>&1 | Out-Null
     & netsh.exe int tcp set global rsc=disabled 2>&1 | Out-Null
-    Get-NetAdapter -Physical -ErrorAction SilentlyContinue | ForEach-Object { Disable-NetAdapterPowerManagement -Name $_.Name -NoRestart -ErrorAction SilentlyContinue }
-    Write-Log "autotuning=normal, rss on, rsc off, economia de energia da placa off" 'OK'
-} else { Write-Log "autotuning normal, rss on, rsc off, economia da placa de rede off" 'MOSTRAR' }
+    Get-NetAdapter -Physical -ErrorAction SilentlyContinue | ForEach-Object {
+        $ad = $_.Name
+        Disable-NetAdapterPowerManagement -Name $ad -NoRestart -ErrorAction SilentlyContinue
+        # Desliga Energy-Efficient Ethernet (EEE) / Green Ethernet (maior causa real de picos de ping)
+        Get-NetAdapterAdvancedProperty -Name $ad -ErrorAction SilentlyContinue |
+            Where-Object { $_.DisplayName -match 'Energy[- ]Efficient|Green Ethernet|Power Saving|Ultra Low Power' -or $_.RegistryKeyword -match 'EEE|GreenEthernet|EnableGreenEthernet|PowerSavingMode' } |
+            ForEach-Object {
+                Set-NetAdapterAdvancedProperty -Name $ad -DisplayName $_.DisplayName -RegistryValue 0 -NoRestart -ErrorAction SilentlyContinue
+            }
+    }
+    & ipconfig.exe /flushdns 2>&1 | Out-Null
+    Write-Log "autotuning=normal, rss on, rsc off, EEE/economia de energia off, DNS limpo" 'OK'
+} else { Write-Log "autotuning normal, rss on, rsc off, EEE/economia da placa off, flushdns e limpeza de sobras" 'MOSTRAR' }
 Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Psched' 'NonBestEffortLimit' 0
 
 # ---------------------------------------------------------------------------
