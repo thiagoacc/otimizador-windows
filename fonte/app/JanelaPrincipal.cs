@@ -35,7 +35,8 @@ namespace Otimizador
     // o que a abertura leu do PC
     class InfoPC
     {
-        public string Cpu = "Processador", Memoria = "—", Disco = "—", Windows = "Windows 11", Build = "";
+        public string Cpu = "Processador", PlacaMae = "—", Gpu = "—", GpuTip = "", Memoria = "—", Disco = "—", Windows = "Windows", Build = "";
+        public List<string> Discos = new List<string>();
         public bool Notebook, Ledger;
     }
 
@@ -125,15 +126,15 @@ namespace Otimizador
 
         // ---------------------------------------------------------------- elementos
         Grid _raiz, _logoBarra, _paginaInicio, _cabecalho, _painelInfo, _painelApps, _rodape, _paginaExec,
-             _camadaAbertura, _aberturaLogo, _camadaPainel, _camadaModal, _camadaControles, _camadaApps;
+             _camadaAbertura, _aberturaLogo, _camadaPainel, _camadaModal, _camadaControles, _camadaApps, _linhaDisco;
         Canvas _orbes;
         Border _tinta, _cartaoPC, _painelOpcoes, _cartaoProgresso, _cartaoRegistro, _seloFiltro,
                _painelFundo, _gaveta, _cartaoModal, _aviso,
                _fundoControles, _gavetaControles, _fundoApps, _gavetaApps;
-        StackPanel _marcaBarra, _registroVazio, _aberturaTextos;
+        StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra;
         RadioButton _modoMostrar, _modoAplicar, _modoDesfazer;
         ToggleButton _chaveDefender, _chaveUpdate, _chaveEdge, _chaveTeste;
-        TextBlock _textoStatus, _infoCpu, _infoMem, _infoDisco, _iconeTipo, _infoTipo, _infoWin, _tagDesfazer,
+        TextBlock _textoStatus, _infoCpu, _infoPlacaMae, _infoGpu, _infoMem, _infoDisco, _setaDiscos, _iconeTipo, _infoWin, _tagDesfazer,
                   _iconeInfoModo, _textoInfoModo, _textoBotaoComecar, _percentual, _titExec, _etapaAtual, _tempo,
                   _contagemEtapa, _contOk, _contAviso, _contErro, _aberturaMarca, _aberturaStatus,
                   _modalIcone, _modalTitulo, _modalTexto, _avisoIcone, _avisoTexto,
@@ -153,7 +154,7 @@ namespace Otimizador
                  _itemControles, _itemApps;
         ItemsControl _listaEtapas, _listaLog, _aberturaLista, _listaMudancas, _listaApps;
         readonly ObservableCollection<ItemApp> _apps = new ObservableCollection<ItemApp>();
-        bool _controlesAberto, _appsAberto, _ajustandoControles, _acaoRodando, _modoTeste;
+        bool _controlesAberto, _appsAberto, _ajustandoControles, _acaoRodando, _modoTeste, _discosAberto, _temMaisDiscos;
         ScrollViewer _rolagemEtapas, _rolagemLog;
         WrapPanel _listaProtegidos, _modalResumo;
 
@@ -225,10 +226,14 @@ namespace Otimizador
             _pontoStatus = N<Ellipse>("PontoStatus");
             _textoStatus = N<TextBlock>("TextoStatus");
             _infoCpu = N<TextBlock>("InfoCpu");
+            _infoPlacaMae = N<TextBlock>("InfoPlacaMae");
+            _infoGpu = N<TextBlock>("InfoGpu");
             _infoMem = N<TextBlock>("InfoMemoria");
             _infoDisco = N<TextBlock>("InfoDisco");
+            _linhaDisco = N<Grid>("LinhaDisco");
+            _setaDiscos = N<TextBlock>("SetaDiscos");
+            _listaDiscosExtra = N<StackPanel>("ListaDiscosExtra");
             _iconeTipo = N<TextBlock>("IconeTipo");
-            _infoTipo = N<TextBlock>("InfoTipo");
             _infoWin = N<TextBlock>("InfoWindows");
             _cabecalho = N<Grid>("Cabecalho");
             _botaoVerMudancas = N<Button>("BotaoVerMudancas");
@@ -390,6 +395,7 @@ namespace Otimizador
         void Eventos()
         {
             _botaoFechar.Click += delegate { PedirParaFechar(); };
+            _linhaDisco.MouseLeftButtonDown += delegate { AlternarDiscos(); };
             _botaoMin.Click += delegate { Janela.WindowState = WindowState.Minimized; };
             _botaoMais.Click += delegate { AbrirMenuMais(); };
             _itemMudancas.Click += delegate { AbrirPainel(); };
@@ -547,16 +553,84 @@ namespace Otimizador
         void FimDaLeitura(InfoPC i)
         {
             _infoCpu.Text = i.Cpu;
+            _infoCpu.ToolTip = i.Cpu;
+            _infoPlacaMae.Text = i.PlacaMae;
+            _infoPlacaMae.ToolTip = i.PlacaMae;
+            _infoGpu.Text = i.Gpu;
+            _infoGpu.ToolTip = i.GpuTip.Length > 0 ? i.GpuTip : i.Gpu;
             _infoMem.Text = i.Memoria;
+            _infoMem.ToolTip = i.Memoria;
             _infoDisco.Text = i.Disco;
             _iconeTipo.Text = i.Notebook ? "\uE770" : "\uE7F4";
-            _infoTipo.Text = i.Notebook ? "Notebook" : "Desktop";
-            _infoWin.Text = i.Windows + (i.Build.Length > 0 ? " · build " + i.Build : "");
+            string sis = i.Windows + (i.Build.Length > 0 ? " · build " + i.Build : "") + " · " + (i.Notebook ? "Notebook" : "Desktop");
+            _infoWin.Text = sis;
+            _infoWin.ToolTip = sis;
+
+            _listaDiscosExtra.Children.Clear();
+            _discosAberto = false;
+            _listaDiscosExtra.Visibility = Visibility.Collapsed;
+            RotateTransform rt = _setaDiscos.RenderTransform as RotateTransform;
+            if (rt != null) rt.Angle = 0;
+
+            _temMaisDiscos = i.Discos.Count > 1;
+            if (_temMaisDiscos)
+            {
+                _infoDisco.Text = i.Discos[0] + " (+" + (i.Discos.Count - 1) + ")";
+                _setaDiscos.Visibility = Visibility.Visible;
+                _linhaDisco.Cursor = Cursors.Hand;
+                _linhaDisco.ToolTip = "Clique para ver todos os " + i.Discos.Count + " discos";
+                foreach (string d in i.Discos)
+                {
+                    Border item = new Border();
+                    item.Background = Pinceis.Ca(0x12, 0xFF, 0xFF, 0xFF);
+                    item.BorderBrush = Pinceis.Ca(0x1A, 0xFF, 0xFF, 0xFF);
+                    item.BorderThickness = new Thickness(1);
+                    item.CornerRadius = new CornerRadius(9);
+                    item.Padding = new Thickness(9, 5, 9, 5);
+                    item.Margin = new Thickness(0, 0, 0, 5);
+                    TextBlock tb = new TextBlock();
+                    tb.Text = d;
+                    tb.FontSize = 11.5;
+                    tb.Foreground = Pinceis.Texto2;
+                    tb.TextTrimming = TextTrimming.CharacterEllipsis;
+                    tb.ToolTip = d;
+                    item.Child = tb;
+                    _listaDiscosExtra.Children.Add(item);
+                }
+            }
+            else
+            {
+                _setaDiscos.Visibility = Visibility.Collapsed;
+                _linhaDisco.Cursor = Cursors.Arrow;
+                _linhaDisco.ToolTip = i.Discos.Count == 1 ? i.Discos[0] : i.Disco;
+            }
+
             DefinirLedger(i.Ledger);
             _pontoStatus.Fill = Pinceis.Verde;
             _textoStatus.Text = i.Ledger ? "Pronto · já existe um ponto de desfazer" : "Pronto para otimizar";
             TrocarTexto(_aberturaStatus, "Tudo pronto");
             Depois(_pularAbertura || Animar.Reduzir ? 0.05 : 0.55, SairDaAbertura);
+        }
+
+        void AlternarDiscos()
+        {
+            if (!_temMaisDiscos) return;
+            _discosAberto = !_discosAberto;
+            RotateTransform rt = _setaDiscos.RenderTransform as RotateTransform;
+            if (rt != null)
+            {
+                if (Animar.Reduzir) rt.Angle = _discosAberto ? 180 : 0;
+                else rt.BeginAnimation(RotateTransform.AngleProperty, Animar.Para(_discosAberto ? 180 : 0, 0.2, Animar.Chegada, 0));
+            }
+            if (_discosAberto)
+            {
+                _listaDiscosExtra.Visibility = Visibility.Visible;
+                Animar.Entrar(_listaDiscosExtra, 0, 6);
+            }
+            else
+            {
+                Animar.Sair(_listaDiscosExtra, 0.14, -4, null);
+            }
         }
 
         void SairDaAbertura()
@@ -624,21 +698,69 @@ namespace Otimizador
         // ---------------------------------------------------------------- leitura do PC (WMI)
         static void LerCpu(InfoPC i)
         {
-            using (ManagementObjectSearcher s = new ManagementObjectSearcher("select Name from Win32_Processor"))
-                foreach (ManagementObject o in s.Get()) { i.Cpu = CpuCurta(Convert.ToString(o["Name"])); break; }
+            using (ManagementObjectSearcher s = new ManagementObjectSearcher("select Name, NumberOfCores, NumberOfLogicalProcessors from Win32_Processor"))
+                foreach (ManagementObject o in s.Get())
+                {
+                    string nome = CpuCurta(Convert.ToString(o["Name"]));
+                    int cores = 0, threads = 0;
+                    try { cores = Convert.ToInt32(o["NumberOfCores"] ?? 0); } catch { }
+                    try { threads = Convert.ToInt32(o["NumberOfLogicalProcessors"] ?? 0); } catch { }
+                    if (cores > 0 && threads > 0) nome += " · " + cores + "C/" + threads + "T";
+                    i.Cpu = nome;
+                    break;
+                }
+            try
+            {
+                using (ManagementObjectSearcher s = new ManagementObjectSearcher("select Manufacturer, Product from Win32_BaseBoard"))
+                    foreach (ManagementObject o in s.Get())
+                    {
+                        string fab = (Convert.ToString(o["Manufacturer"]) ?? "").Trim();
+                        fab = Regex.Replace(fab, @"\s+(Technology|Computer|Corporation|Corp\.?|Inc\.?|Co\.?,?\s*Ltd\.?)$", "", RegexOptions.IgnoreCase).Trim();
+                        string mod = (Convert.ToString(o["Product"]) ?? "").Trim();
+                        string junta = (fab.Length > 0 && mod.Length > 0 && mod.IndexOf(fab, StringComparison.OrdinalIgnoreCase) < 0)
+                            ? fab + " " + mod : (mod.Length > 0 ? mod : fab);
+                        if (junta.Length > 0) i.PlacaMae = junta;
+                        break;
+                    }
+            }
+            catch { }
+            try
+            {
+                List<string> gpus = new List<string>();
+                using (ManagementObjectSearcher s = new ManagementObjectSearcher("select Name, AdapterRAM from Win32_VideoController"))
+                    foreach (ManagementObject o in s.Get())
+                    {
+                        string n = (Convert.ToString(o["Name"]) ?? "").Trim();
+                        if (n.Length == 0) continue;
+                        ulong vram = 0;
+                        try { vram = Convert.ToUInt64(o["AdapterRAM"] ?? 0UL); } catch { }
+                        if (vram >= 536870912UL)
+                        {
+                            double gb = Math.Round(vram / 1073741824.0, 1);
+                            n += " · " + gb.ToString("0.#", PtBr) + " GB";
+                        }
+                        gpus.Add(n);
+                    }
+                if (gpus.Count > 0)
+                {
+                    i.Gpu = gpus[0] + (gpus.Count > 1 ? " (+" + (gpus.Count - 1) + ")" : "");
+                    i.GpuTip = string.Join("\n", gpus.ToArray());
+                }
+            }
+            catch { }
         }
 
         static void LerMemoria(InfoPC i)
         {
             ulong total = 0;
-            int tipo = 0, mts = 0;
+            int tipo = 0, mts = 0, pentes = 0;
             try
             {
                 using (ManagementObjectSearcher s = new ManagementObjectSearcher(
                     "select Capacity, SMBIOSMemoryType, ConfiguredClockSpeed, Speed from Win32_PhysicalMemory"))
                     foreach (ManagementObject o in s.Get())
                     {
-                        try { total += Convert.ToUInt64(o["Capacity"] ?? 0UL); } catch { }
+                        try { ulong cap = Convert.ToUInt64(o["Capacity"] ?? 0UL); total += cap; if (cap > 0) pentes++; } catch { }
                         try { int t = Convert.ToInt32(o["SMBIOSMemoryType"] ?? 0); if (t > 0) tipo = t; } catch { }
                         try
                         {
@@ -659,10 +781,11 @@ namespace Otimizador
             string txt = gb + " GB";
             if (ddr.Length > 0) txt += " · " + ddr;
             if (mts > 0) txt += (ddr.Length > 0 ? " " : " · ") + mts + " MT/s";
+            if (pentes > 0) txt += " · " + Plural(pentes, "pente", "pentes");
             i.Memoria = txt;
         }
 
-        // o disco onde o Windows esta (particao de boot), com tipo e tamanho
+        // todos os discos fisicos (disco do Windows vem primeiro)
         static void LerDisco(InfoPC i)
         {
             ManagementScope esc = new ManagementScope(@"\\.\root\Microsoft\Windows\Storage");
@@ -675,26 +798,27 @@ namespace Otimizador
             }
             catch { }
 
-            bool achou = false, primeiro = true;
-            int mt = 0, bt = 0;
-            ulong tam = 0;
-            using (ManagementObjectSearcher s = new ManagementObjectSearcher(esc, new ObjectQuery("select DeviceId, MediaType, BusType, Size from MSFT_PhysicalDisk")))
+            string boot = null;
+            List<string> outros = new List<string>();
+            using (ManagementObjectSearcher s = new ManagementObjectSearcher(esc, new ObjectQuery("select DeviceId, FriendlyName, MediaType, BusType, Size from MSFT_PhysicalDisk")))
                 foreach (ManagementObject o in s.Get())
                 {
                     bool este = numero != null && Convert.ToString(o["DeviceId"], CultureInfo.InvariantCulture) == numero;
-                    if (primeiro || este)
-                    {
-                        mt = o["MediaType"] != null ? Convert.ToInt32(o["MediaType"]) : 0;
-                        bt = o["BusType"] != null ? Convert.ToInt32(o["BusType"]) : 0;
-                        tam = o["Size"] != null ? Convert.ToUInt64(o["Size"]) : 0;
-                        achou = true;
-                        primeiro = false;
-                    }
-                    if (este) break;
+                    int mt = o["MediaType"] != null ? Convert.ToInt32(o["MediaType"]) : 0;
+                    int bt = o["BusType"] != null ? Convert.ToInt32(o["BusType"]) : 0;
+                    ulong tam = o["Size"] != null ? Convert.ToUInt64(o["Size"]) : 0;
+                    string mod = (Convert.ToString(o["FriendlyName"]) ?? "").Trim();
+                    string tipo = bt == 17 ? "SSD NVMe" : mt == 4 ? "SSD" : mt == 3 ? "HD" : "Disco";
+                    string linha = tam > 0 ? tipo + " · " + Tamanho(tam) : tipo;
+                    if (mod.Length > 0) linha += " · " + mod;
+                    if (este) boot = linha;
+                    else outros.Add(linha);
                 }
-            if (!achou) return;
-            string tipo = bt == 17 ? "SSD NVMe" : mt == 4 ? "SSD" : mt == 3 ? "HD" : "Disco";
-            i.Disco = tam > 0 ? tipo + " · " + Tamanho(tam) : tipo;
+
+            i.Discos.Clear();
+            if (boot != null) i.Discos.Add(boot);
+            foreach (string o in outros) i.Discos.Add(o);
+            if (i.Discos.Count > 0) i.Disco = i.Discos[0];
         }
 
         static void LerSistema(InfoPC i)
