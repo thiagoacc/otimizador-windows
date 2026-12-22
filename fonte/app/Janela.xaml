@@ -678,12 +678,14 @@
                                 <Border x:Name="Aura" CornerRadius="26" Background="{StaticResource Acento}" Opacity="0" Margin="12,20,12,-4">
                                     <Border.Effect><BlurEffect Radius="34"/></Border.Effect>
                                 </Border>
-                                <Border CornerRadius="24" Background="#E6121524"/>
+                                <Border CornerRadius="24" Background="#8C121524"/>
                                 <Border CornerRadius="24" Background="{StaticResource VidroFundo}" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1"/>
+                                <Border CornerRadius="23" Margin="1" BorderThickness="0,1,0,0" BorderBrush="#46FFFFFF" IsHitTestVisible="False"/>
                                 <Border x:Name="Luz" CornerRadius="24" Opacity="0">
                                     <Border.Background>
-                                        <RadialGradientBrush Center="0.5,0.3" GradientOrigin="0.5,0.3" RadiusX="0.8" RadiusY="0.55">
-                                            <GradientStop Color="#24FFB27A" Offset="0"/>
+                                        <RadialGradientBrush Center="0.5,0.3" GradientOrigin="0.5,0.3" RadiusX="0.82" RadiusY="0.58">
+                                            <GradientStop Color="#44FFC490" Offset="0"/>
+                                            <GradientStop Color="#14FFFFFF" Offset="0.45"/>
                                             <GradientStop Color="#00FFB27A" Offset="1"/>
                                         </RadialGradientBrush>
                                     </Border.Background>
@@ -1048,31 +1050,39 @@
     <!-- ======================================================================= -->
     <Grid x:Name="Raiz">
 
-        <!-- tinta escura por cima do acrilico (fica opaca se o vidro nao existir) -->
+        <!-- tinta escura translucida por cima do acrilico (deixa o papel de parede e os orbes vazarem) -->
         <Border x:Name="Tinta">
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#C20A0C16" Offset="0"/>
-                    <GradientStop Color="#D60D1020" Offset="1"/>
+                    <GradientStop Color="#9E090B15" Offset="0"/>
+                    <GradientStop Color="#B20B0F1E" Offset="1"/>
                 </LinearGradientBrush>
             </Border.Background>
         </Border>
 
-        <!-- luzes de fundo -->
+        <!-- luzes de fundo (contraste quente + frio para o vidro ganhar profundidade real) -->
         <Canvas x:Name="Orbes" ClipToBounds="True" IsHitTestVisible="False">
-            <Ellipse x:Name="Orbe1" Width="620" Height="620" Canvas.Left="-200" Canvas.Top="-260" Opacity="0.55">
+            <Ellipse x:Name="Orbe1" Width="620" Height="620" Canvas.Left="-200" Canvas.Top="-260" Opacity="0.72">
                 <Ellipse.Fill>
                     <RadialGradientBrush>
-                        <GradientStop Color="#B0FF8A3D" Offset="0"/>
+                        <GradientStop Color="#C4FF8A3D" Offset="0"/>
                         <GradientStop Color="#00FF8A3D" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
             </Ellipse>
-            <Ellipse x:Name="Orbe2" Width="680" Height="680" Canvas.Left="620" Canvas.Top="300" Opacity="0.42">
+            <Ellipse x:Name="Orbe2" Width="680" Height="680" Canvas.Left="620" Canvas.Top="280" Opacity="0.58">
                 <Ellipse.Fill>
                     <RadialGradientBrush>
-                        <GradientStop Color="#A0FFB347" Offset="0"/>
+                        <GradientStop Color="#B8FFB347" Offset="0"/>
                         <GradientStop Color="#00FFB347" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+            <Ellipse x:Name="Orbe4" Width="560" Height="560" Canvas.Left="460" Canvas.Top="-220" Opacity="0.34">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#994F7CFF" Offset="0"/>
+                        <GradientStop Color="#004F7CFF" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
             </Ellipse>
