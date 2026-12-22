@@ -229,8 +229,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="ToolTip">
                         <Border Margin="8,6,8,12" Padding="11,7,12,8" CornerRadius="10" MaxWidth="300"
-                                Background="#F71A1D2B" BorderBrush="#30FFFFFF" BorderThickness="1">
-                            <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.45"/></Border.Effect>
+                                Background="#EB161A2A" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1">
                             <ContentPresenter/>
                         </Border>
                     </ControlTemplate>
@@ -336,7 +335,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Separator">
-                        <Border Height="1" Margin="10,5" Background="#1CFFFFFF"/>
+                        <Border Height="1" Margin="10,5" Background="{StaticResource Linha}"/>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -1215,9 +1214,7 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBlock Text="RAM EM USO" FontFamily="{DynamicResource FonteRotulo}"
-                                                       FontWeight="{DynamicResource PesoRotulo}" FontSize="10"
-                                                       Foreground="{StaticResource Texto3}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="RAM EM USO" Style="{StaticResource Etiqueta}" FontSize="10" VerticalAlignment="Center"/>
                                             <TextBlock x:Name="LiveRamTexto" Grid.Column="1" Text="—"
                                                        FontFamily="{DynamicResource FonteMedia}" FontWeight="SemiBold"
                                                        FontSize="11.5" Foreground="{StaticResource Texto}"
@@ -1291,8 +1288,8 @@
                                                        Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
                                         </StackPanel>
                                         <Border x:Name="PilulaGpus" Grid.Column="2" Visibility="Collapsed"
-                                                Background="#14FFFFFF" BorderBrush="#24FFFFFF" BorderThickness="1"
-                                                CornerRadius="8" Padding="6,2" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                Background="#14FFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="1"
+                                                CornerRadius="9" Padding="7,3" Margin="6,0,0,0" VerticalAlignment="Center">
                                             <TextBlock x:Name="TextoMaisGpus" Text="+1" FontSize="10.5" FontWeight="SemiBold"
                                                        Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
                                         </Border>
@@ -1326,7 +1323,7 @@
                                                            Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
                                             </StackPanel>
                                             <Border x:Name="PilulaDiscos" Grid.Column="2" Visibility="Collapsed"
-                                                    Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"
+                                                    Background="#14FFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="1"
                                                     CornerRadius="9" Padding="7,3" Margin="6,0,0,0" VerticalAlignment="Center">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock x:Name="TextoMaisDiscos" Text="+1" FontSize="10.5" FontWeight="SemiBold"
@@ -1341,7 +1338,7 @@
                                         </Grid>
                                         <Border x:Name="ListaDiscosExtraWrap" Visibility="Collapsed"
                                                 Margin="16,6,0,0" Padding="24,0,0,0"
-                                                BorderBrush="#24FFFFFF" BorderThickness="1,0,0,0">
+                                                BorderBrush="{StaticResource Linha}" BorderThickness="1,0,0,0">
                                             <StackPanel x:Name="ListaDiscosExtra"/>
                                         </Border>
                                     </StackPanel>
@@ -2041,7 +2038,7 @@
                     <WrapPanel x:Name="ModalResumo" HorizontalAlignment="Center" Margin="0,16,0,0" Visibility="Collapsed"/>
                     <Border x:Name="ModalDeslizeHost" Margin="0,22,0,0" Visibility="Collapsed"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
-                        <Button x:Name="ModalSecundario" Style="{StaticResource BotaoVidro}" Height="50" Padding="22,0"
+                        <Button x:Name="ModalSecundario" Style="{StaticResource BotaoVidro}" Height="52" Padding="24,0"
                                 Margin="0,0,12,0" FontSize="14"/>
                         <Button x:Name="ModalPrimario" Style="{StaticResource BotaoPrimario}" Padding="26,0"/>
                     </StackPanel>
@@ -2051,10 +2048,9 @@
 
         <!-- ======================= AVISO RAPIDO (toast) ======================= -->
         <Border x:Name="Aviso" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,26"
-                CornerRadius="14" Padding="14,10,18,10" Background="#F71C1F2D" BorderBrush="{StaticResource VidroBorda}"
+                CornerRadius="14" Padding="14,10,18,10" Background="#EB161A2A" BorderBrush="{StaticResource VidroBorda}"
                 BorderThickness="1" Visibility="Collapsed" IsHitTestVisible="False">
             <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
-            <Border.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="6" Direction="270" Opacity="0.45"/></Border.Effect>
             <StackPanel Orientation="Horizontal">
                 <TextBlock x:Name="AvisoIcone" Text="&#xE73E;" FontFamily="{StaticResource Icones}" FontSize="14"
                            Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>

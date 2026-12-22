@@ -7,12 +7,13 @@
  MODOS (-Modo):
    Mostrar   (padrao)  So lista o que faria. NAO altera nada.
    Aplicar             Aplica tudo. Cria ponto de restauracao e ledger de desfazer.
-   Desfazer            Reverte tudo pelo ledger (valores originais, servicos, Defender).
+   Desfazer            Reverte registro (incl. HKCR), servicos, tarefas (estado original) e compressao de memoria.
+                       Nao reinstala apps nem reverte automaticamente BCD/powercfg/netsh/controles individuais.
 
- PROTEGIDOS (nunca desativados):
-   Impressao (Spooler/PrintNotify), Microsoft Store, Bloco de Notas, Ferramenta
-   de Captura, Calculadora, Fotos, reprodutores de video, Edge, Xbox/Game Bar
-   (gravacao e login do Game Pass 100%), Windows Update, Windows Search.
+ PROTEGIDOS DURO (nunca removiveis):
+   Store base (StorePurchaseApp), Instalador de Apps, Gaming Services, frameworks
+   (VCLibs, UI.Xaml, WindowsAppRuntime, NET.Native), Seguranca do Windows, codecs,
+   impressao e nucleo do shell. Outros apps ficam desmarcados por padrao na UI.
 
  DEFENDER: nao faz parte do fluxo Aplicar. E um controle a parte, pela acao
    -Acao DesativarDefender / AtivarDefender (independente, como no app).
@@ -906,7 +907,7 @@ Write-Log "[14] Removendo bloatware (lista explicita)" 'TITULO'
 $manter = $ProtegidosApps
 # Lista padrao de bloatware (usada quando o script roda pelo .bat, sem config do app).
 # Mantem alinhada com o catalogo do app (.exe), usando nomes especificos para evitar falso positivo.
-$remover = @('Clipchamp','BingNews','BingWeather','Microsoft.BingFinance','Microsoft.BingSports','Microsoft.BingSearch','DevHome','GetHelp','Getstarted','Microsoft365','MicrosoftOfficeHub','MicrosoftTeams','MSTeams','People','PowerAutomate','QuickAssist','SkypeApp','SolitaireCollection','Todos','WindowsAlarms','WindowsFeedbackHub','WindowsMaps','WindowsSoundRecorder','YourPhone','CrossDevice','Microsoft.MixedReality.Portal','Microsoft.Microsoft3DViewer','Paint','Microsoft.Wallet','Disney','PrimeVideo','Netflix','LinkedIn','Spotify','MicrosoftCorporationII.MicrosoftFamily','OfficeHub','Copilot','Microsoft.StartExperiencesApp','WindowsTerminal','WindowsCamera','ZuneVideo','MicrosoftStickyNotes','Microsoft.WindowsCommunicationsApps','Microsoft.Whiteboard','Microsoft.MicrosoftJournal','Microsoft.549981C3F5F10','Microsoft.Office.OneNote','Microsoft.Messaging','BytedancePte.Ltd.TikTok','Facebook.Instagram','Facebook.Facebook','king.com.CandyCrush','king.com.BubbleWitch')
+$remover = @('Clipchamp','BingNews','BingWeather','Microsoft.BingFinance','Microsoft.BingSports','Microsoft.BingSearch','DevHome','GetHelp','Getstarted','MicrosoftOfficeHub','MicrosoftTeams','MSTeams','People','PowerAutomate','QuickAssist','SkypeApp','SolitaireCollection','Todos','WindowsAlarms','WindowsFeedbackHub','WindowsMaps','WindowsSoundRecorder','YourPhone','CrossDevice','Microsoft.MixedReality.Portal','Microsoft.Microsoft3DViewer','Paint','Microsoft.Wallet','Disney','PrimeVideo','Netflix','LinkedIn','Spotify','MicrosoftCorporationII.MicrosoftFamily','Copilot','Microsoft.StartExperiencesApp','WindowsTerminal','WindowsCamera','ZuneVideo','MicrosoftStickyNotes','Microsoft.WindowsCommunicationsApps','Microsoft.Whiteboard','Microsoft.MicrosoftJournal','Microsoft.549981C3F5F10','Microsoft.Office.OneNote','Microsoft.Messaging','BytedancePte.Ltd.TikTok','Facebook.Instagram','Facebook.Facebook','king.com.CandyCrush','king.com.BubbleWitch')
 # O app manda a lista escolhida por PC; sem ela, fica o padrao acima.
 if ($cfg -and ($cfg.PSObject.Properties.Name -contains 'Apps')) { $remover = @($cfg.Apps) }
 if ($aplicando) {

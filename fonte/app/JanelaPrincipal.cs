@@ -81,7 +81,7 @@ namespace Otimizador
         // a pasta como aparece nos textos: o U+2060 (word joiner) impede a quebra de linha em "C:" | "\..."
         const string PastaNoTexto = "C:\u2060\\OtimizadorWin11";
         const string InfoMostrar = "Nada é alterado. A lista completa fica salva em " + PastaNoTexto + ".";
-        const string InfoDesfazer = "Volta cada ajuste ao valor de antes. Apps removidos voltam pela Microsoft Store.";
+        const string InfoDesfazer = "Reverte registro (incl. HKCR), serviços, tarefas e memória. Não reinstala apps nem reverte BCD/rede/energia.";
 
         static readonly CultureInfo PtBr = CultureInfo.GetCultureInfo("pt-BR");
         static readonly Regex RxLinha = new Regex(@"^\[(\d\d:\d\d:\d\d)\] \[([^\]]+)\] (.*)$", RegexOptions.Compiled);
@@ -100,8 +100,8 @@ namespace Otimizador
         static readonly string[] FasesDesfazer = { "Lendo o registro de desfazer", "Voltando os ajustes", "Concluindo" };
         static readonly string[] Protegidos =
         {
-            "Impressão", "Microsoft Store", "Windows Update", "Pesquisa", "Xbox e Game Bar", "Edge",
-            "Fotos", "Calculadora", "Bloco de Notas", "Ferramenta de Captura", "Player de mídia"
+            "Impressão", "Store base", "Instalador de Apps", "Codecs de vídeo/imagem",
+            "Gaming Services", "WinUI / VCLibs", "Segurança do Windows", "Núcleo do shell"
         };
 
         static readonly Brush DegradeVerde = Degrade(0x5E, 0xE3, 0xA8, 0x16, 0xA3, 0x7A);
@@ -420,7 +420,7 @@ namespace Otimizador
             m.Add(new ItemMudanca(9, "\uE964", "Memória e SSD",
                 "Menos processos svchost, mais cache para o NTFS e TRIM garantido. Com SSD e 16 GB ou mais, o SysMain desliga; a compressão de memória só desliga com 32 GB ou mais."));
             m.Add(new ItemMudanca(10, "\uE968", "Rede",
-                "Ajuste automático da janela TCP no normal (não limita fibra), RSS ligado, RSC desligado e sem economia de energia na placa de rede."));
+                "Ajuste automático da janela TCP no normal (não limita fibra), RSS ligado, RSC desligado, EEE/economia de energia da placa off, limpeza de sobras antigas (SizReqBuf/IRPStackSize) e descarga de DNS."));
             m.Add(new ItemMudanca(11, "\uE790", "Interface e aparência",
                 "Menus e programas na inicialização sem atraso, aceleração do mouse desligada, extensões de arquivo visíveis, Explorer abrindo em Este Computador e sem o botão de Visão de Tarefas. Garante o Win+V."));
             m.Add(new ItemMudanca(12, "\uE774", "Edge",
@@ -688,7 +688,8 @@ namespace Otimizador
 
         void AtualizarTelemetria()
         {
-            if (_liveRodando || Janela.WindowState == WindowState.Minimized || _paginaInicio.Visibility != Visibility.Visible) return;
+            if (_liveRodando || Janela.WindowState == WindowState.Minimized || _paginaInicio.Visibility != Visibility.Visible
+                || _painelAberto || _controlesAberto || _appsAberto || _modalAberto) return;
             _liveRodando = true;
             ThreadPool.QueueUserWorkItem(delegate
             {
@@ -1026,10 +1027,13 @@ namespace Otimizador
             if (modelo == null) return;
             RadialGradientBrush b = modelo.Clone();    // o do modelo vem congelado
             luz.Background = b;
+            double ultLX = -999, ultLY = -999;
             rb.MouseMove += delegate (object s, MouseEventArgs e)
             {
-                if (luz.ActualWidth <= 0 || luz.ActualHeight <= 0) return;
+                if (Animar.Reduzir || luz.ActualWidth <= 0 || luz.ActualHeight <= 0) return;
                 Point p = e.GetPosition(luz);
+                if (Math.Abs(p.X - ultLX) < 3 && Math.Abs(p.Y - ultLY) < 3) return;
+                ultLX = p.X; ultLY = p.Y;
                 Point c = new Point(Math.Max(0, Math.Min(1, p.X / luz.ActualWidth)), Math.Max(0, Math.Min(1, p.Y / luz.ActualHeight)));
                 b.Center = c;
                 b.GradientOrigin = c;
@@ -1732,28 +1736,14 @@ namespace Otimizador
         {
             if (_painelAberto || _naAbertura || _modalAberto || _controlesAberto || _appsAberto) return;
             _painelAberto = true;
-            _camadaPainel.Visibility = Visibility.Visible;
-            TranslateTransform tt = _gaveta.RenderTransform as TranslateTransform;
-            _painelFundo.BeginAnimation(UIElement.OpacityProperty, Animar.Para(1, 0.3, Animar.Chegada, 0));
-            _gaveta.BeginAnimation(UIElement.OpacityProperty, Animar.Para(1, 0.24, Animar.Chegada, 0));
-            if (tt != null)
-            {
-                if (Animar.Reduzir) { tt.BeginAnimation(TranslateTransform.XProperty, null); tt.X = 0; }
-                else tt.BeginAnimation(TranslateTransform.XProperty, Animar.De(48, 0, 0.5, Animar.Chegada, 0));
-            }
-            _botaoFecharPainel.Focus();
+            AbrirGaveta(_camadaPainel, _painelFundo, _gaveta, _botaoFecharPainel);
         }
 
         void FecharPainel()
         {
             if (!_painelAberto) return;
             _painelAberto = false;
-            TranslateTransform tt = _gaveta.RenderTransform as TranslateTransform;
-            DoubleAnimation f = Animar.Para(0, 0.22, Animar.Partida, 0);
-            f.Completed += delegate { if (!_painelAberto) _camadaPainel.Visibility = Visibility.Collapsed; };
-            _painelFundo.BeginAnimation(UIElement.OpacityProperty, f);
-            _gaveta.BeginAnimation(UIElement.OpacityProperty, Animar.Para(0, 0.2, Animar.Partida, 0));
-            if (tt != null && !Animar.Reduzir) tt.BeginAnimation(TranslateTransform.XProperty, Animar.Para(28, 0.22, Animar.Partida, 0));
+            FecharGaveta(_camadaPainel, _painelFundo, _gaveta, delegate { return _painelAberto; });
         }
 
         // ================================================================ apps (lista por PC)
@@ -2048,12 +2038,14 @@ namespace Otimizador
         {
             camada.Visibility = Visibility.Visible;
             TranslateTransform tt = gaveta.RenderTransform as TranslateTransform;
-            fundo.BeginAnimation(UIElement.OpacityProperty, Animar.Para(1, 0.3, Animar.Chegada, 0));
-            gaveta.BeginAnimation(UIElement.OpacityProperty, Animar.Para(1, 0.24, Animar.Chegada, 0));
+            double durF = Animar.Reduzir ? 0.1 : 0.24;
+            double durG = Animar.Reduzir ? 0.1 : 0.2;
+            fundo.BeginAnimation(UIElement.OpacityProperty, Animar.Para(1, durF, Animar.Chegada, 0));
+            gaveta.BeginAnimation(UIElement.OpacityProperty, Animar.Para(1, durG, Animar.Chegada, 0));
             if (tt != null)
             {
                 if (Animar.Reduzir) { tt.BeginAnimation(TranslateTransform.XProperty, null); tt.X = 0; }
-                else tt.BeginAnimation(TranslateTransform.XProperty, Animar.De(48, 0, 0.5, Animar.Chegada, 0));
+                else tt.BeginAnimation(TranslateTransform.XProperty, Animar.De(40, 0, 0.34, Animar.Chegada, 0));
             }
             if (foco != null) foco.Focus();
         }
@@ -2061,11 +2053,12 @@ namespace Otimizador
         void FecharGaveta(Grid camada, Border fundo, Border gaveta, Func<bool> aindaAberto)
         {
             TranslateTransform tt = gaveta.RenderTransform as TranslateTransform;
-            DoubleAnimation f = Animar.Para(0, 0.22, Animar.Partida, 0);
+            double dur = Animar.Reduzir ? 0.08 : 0.18;
+            DoubleAnimation f = Animar.Para(0, dur, Animar.Partida, 0);
             f.Completed += delegate { if (!aindaAberto()) camada.Visibility = Visibility.Collapsed; };
             fundo.BeginAnimation(UIElement.OpacityProperty, f);
-            gaveta.BeginAnimation(UIElement.OpacityProperty, Animar.Para(0, 0.2, Animar.Partida, 0));
-            if (tt != null && !Animar.Reduzir) tt.BeginAnimation(TranslateTransform.XProperty, Animar.Para(28, 0.22, Animar.Partida, 0));
+            gaveta.BeginAnimation(UIElement.OpacityProperty, Animar.Para(0, dur, Animar.Partida, 0));
+            if (tt != null && !Animar.Reduzir) tt.BeginAnimation(TranslateTransform.XProperty, Animar.Para(24, dur, Animar.Partida, 0));
         }
 
         // ================================================================ controles individuais
