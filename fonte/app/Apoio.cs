@@ -269,6 +269,198 @@ namespace Otimizador
         }
     }
 
+    // ------------------------------------------------------------------ Liquid Glass nativo (WPF, idle zero-cost)
+    public static class VidroVivo
+    {
+        // Spotlight especular na borda do card que segue o mouse (zero custo quando parado).
+        public static void ConectarSpotlight(Border alvo)
+        {
+            if (alvo == null) return;
+            Brush original = alvo.BorderBrush;
+            RadialGradientBrush luz = new RadialGradientBrush();
+            luz.MappingMode = BrushMappingMode.Absolute;
+            luz.RadiusX = 180;
+            luz.RadiusY = 180;
+            luz.GradientStops.Add(new GradientStop(Color.FromArgb(0x78, 0xFF, 0xC4, 0x8A), 0.0));
+            luz.GradientStops.Add(new GradientStop(Color.FromArgb(0x36, 0xFF, 0xFF, 0xFF), 0.45));
+            luz.GradientStops.Add(new GradientStop(Color.FromArgb(0x18, 0xFF, 0xFF, 0xFF), 1.0));
+
+            double ultX = -999, ultY = -999;
+            alvo.MouseMove += delegate (object s, System.Windows.Input.MouseEventArgs e)
+            {
+                if (Animar.Reduzir || alvo.Opacity <= 0.01) return;
+                Point p = e.GetPosition(alvo);
+                if (Math.Abs(p.X - ultX) < 2 && Math.Abs(p.Y - ultY) < 2) return;
+                ultX = p.X; ultY = p.Y;
+                luz.Center = p;
+                luz.GradientOrigin = p;
+                if (alvo.BorderBrush != luz) alvo.BorderBrush = luz;
+            };
+            alvo.MouseLeave += delegate
+            {
+                alvo.BorderBrush = original;
+                ultX = ultY = -999;
+            };
+            alvo.IsVisibleChanged += delegate
+            {
+                if (!alvo.IsVisible) { alvo.BorderBrush = original; ultX = ultY = -999; }
+            };
+        }
+    }
+
+    // Pilula "Deslize para confirmar" com arrasto real e mola de retorno (GlassSlideToConfirm).
+    public class DeslizeConfirmar : Grid
+    {
+        readonly Border _trilho, _preenchimento, _pino;
+        readonly TranslateTransform _tx;
+        readonly TextBlock _rotulo;
+        bool _arrastando, _disparou;
+        double _inicioX, _maxX;
+        Action _aoConfirmar;
+
+        public DeslizeConfirmar()
+        {
+            Height = 48;
+            HorizontalAlignment = HorizontalAlignment.Stretch;
+            Cursor = System.Windows.Input.Cursors.Hand;
+
+            _trilho = new Border();
+            _trilho.CornerRadius = new CornerRadius(24);
+            _trilho.Background = Pinceis.Ca(0x16, 0xFF, 0xFF, 0xFF);
+            _trilho.BorderBrush = Pinceis.Ca(0x30, 0xFF, 0xFF, 0xFF);
+            _trilho.BorderThickness = new Thickness(1);
+            _trilho.ClipToBounds = true;
+
+            Grid interno = new Grid();
+            _preenchimento = new Border();
+            _preenchimento.HorizontalAlignment = HorizontalAlignment.Left;
+            _preenchimento.Width = 0;
+            _preenchimento.CornerRadius = new CornerRadius(24);
+            LinearGradientBrush grad = new LinearGradientBrush(Color.FromRgb(0xFF, 0x9D, 0x4D), Color.FromRgb(0xFF, 0x5A, 0x3C), new Point(0, 0), new Point(1, 0));
+            grad.Freeze();
+            _preenchimento.Background = grad;
+            _preenchimento.Opacity = 0.85;
+            interno.Children.Add(_preenchimento);
+
+            _rotulo = new TextBlock();
+            _rotulo.Text = "Deslize para confirmar";
+            _rotulo.FontSize = 13;
+            _rotulo.FontWeight = FontWeights.SemiBold;
+            _rotulo.Foreground = Pinceis.Texto2;
+            _rotulo.HorizontalAlignment = HorizontalAlignment.Center;
+            _rotulo.VerticalAlignment = VerticalAlignment.Center;
+            _rotulo.IsHitTestVisible = false;
+            interno.Children.Add(_rotulo);
+
+            _pino = new Border();
+            _pino.Width = 40;
+            _pino.Height = 40;
+            _pino.CornerRadius = new CornerRadius(20);
+            _pino.HorizontalAlignment = HorizontalAlignment.Left;
+            _pino.VerticalAlignment = VerticalAlignment.Center;
+            _pino.Margin = new Thickness(4, 0, 0, 0);
+            _pino.Background = new SolidColorBrush(Color.FromArgb(0xF5, 0xFF, 0xFF, 0xFF));
+            _pino.BorderBrush = Pinceis.Ca(0x66, 0xFF, 0xFF, 0xFF);
+            _pino.BorderThickness = new Thickness(1);
+            _tx = new TranslateTransform(0, 0);
+            _pino.RenderTransform = _tx;
+
+            TextBlock seta = new TextBlock();
+            seta.Text = "\uE72A";
+            seta.FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets");
+            seta.FontSize = 14;
+            seta.Foreground = Pinceis.C(0x16, 0x18, 0x24);
+            seta.HorizontalAlignment = HorizontalAlignment.Center;
+            seta.VerticalAlignment = VerticalAlignment.Center;
+            _pino.Child = seta;
+            interno.Children.Add(_pino);
+
+            _trilho.Child = interno;
+            Children.Add(_trilho);
+
+            _pino.MouseLeftButtonDown += delegate (object s, System.Windows.Input.MouseButtonEventArgs e)
+            {
+                if (_disparou || ActualWidth <= 48) return;
+                LimparAnimacoes();
+                _arrastando = true;
+                _inicioX = e.GetPosition(this).X - _tx.X;
+                _maxX = ActualWidth - 48;
+                _pino.CaptureMouse();
+                e.Handled = true;
+            };
+            _pino.MouseMove += delegate (object s, System.Windows.Input.MouseEventArgs e)
+            {
+                if (!_arrastando || _disparou) return;
+                double x = Math.Max(0, Math.Min(_maxX, e.GetPosition(this).X - _inicioX));
+                _tx.X = x;
+                _preenchimento.Width = x + 44;
+                _rotulo.Opacity = Math.Max(0, 1.0 - (x / (_maxX * 0.7)));
+                e.Handled = true;
+            };
+            _pino.MouseLeftButtonUp += delegate (object s, System.Windows.Input.MouseButtonEventArgs e)
+            {
+                if (!_arrastando) return;
+                _arrastando = false;
+                _pino.ReleaseMouseCapture();
+                e.Handled = true;
+                if (ActualWidth > 48 && _tx.X >= _maxX * 0.86)
+                {
+                    _disparou = true;
+                    _tx.X = _maxX;
+                    _preenchimento.Width = ActualWidth;
+                    _rotulo.Opacity = 0;
+                    if (_aoConfirmar != null) _aoConfirmar();
+                }
+                else
+                {
+                    Voltar();
+                }
+            };
+            _pino.LostMouseCapture += delegate
+            {
+                if (_arrastando && !_disparou) { _arrastando = false; Voltar(); }
+            };
+        }
+
+        void LimparAnimacoes()
+        {
+            _tx.BeginAnimation(TranslateTransform.XProperty, null);
+            _preenchimento.BeginAnimation(FrameworkElement.WidthProperty, null);
+            _rotulo.BeginAnimation(UIElement.OpacityProperty, null);
+        }
+
+        public void Configurar(string texto, Action aoConfirmar)
+        {
+            _aoConfirmar = aoConfirmar;
+            _rotulo.Text = string.IsNullOrEmpty(texto) ? "Deslize para confirmar" : texto;
+            _disparou = false;
+            _arrastando = false;
+            if (_pino.IsMouseCaptured) _pino.ReleaseMouseCapture();
+            LimparAnimacoes();
+            _tx.X = 0;
+            _preenchimento.Width = 0;
+            _rotulo.Opacity = 1;
+        }
+
+        void Voltar()
+        {
+            if (Animar.Reduzir)
+            {
+                _tx.X = 0;
+                _preenchimento.Width = 0;
+                _rotulo.Opacity = 1;
+                return;
+            }
+            DoubleAnimation a = new DoubleAnimation(0, TimeSpan.FromSeconds(0.28));
+            a.EasingFunction = new ExponentialEase { EasingMode = EasingMode.EaseOut, Exponent = 5 };
+            _tx.BeginAnimation(TranslateTransform.XProperty, a);
+            DoubleAnimation w = new DoubleAnimation(0, TimeSpan.FromSeconds(0.28));
+            w.EasingFunction = new ExponentialEase { EasingMode = EasingMode.EaseOut, Exponent = 5 };
+            _preenchimento.BeginAnimation(FrameworkElement.WidthProperty, w);
+            _rotulo.BeginAnimation(UIElement.OpacityProperty, Animar.Para(1, 0.22, Animar.Chegada, 0));
+        }
+    }
+
     // ------------------------------------------------------------------ modelos
     public abstract class Notificador : INotifyPropertyChanged
     {

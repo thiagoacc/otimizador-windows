@@ -63,6 +63,8 @@ namespace Otimizador
         public string Icone, Titulo, Texto, Primario, Secundario;
         public Brush Cor;
         public bool Visto;                 // desenha o check animado no lugar do icone
+        public bool Deslizar;              // exige deslizar a pilula (GlassSlideToConfirm)
+        public string TextoDeslize;        // texto dentro da pilula
         public List<Chip> Resumo;          // chips abaixo do texto
         public Action AoPrimario, AoSecundario;
     }
@@ -139,9 +141,10 @@ namespace Otimizador
              _camadaAbertura, _aberturaLogo, _camadaPainel, _camadaModal, _camadaControles, _camadaApps, _linhaDisco;
         Canvas _orbes;
         Border _tinta, _cartaoPC, _painelOpcoes, _cartaoProgresso, _cartaoRegistro, _seloFiltro,
-               _painelFundo, _gaveta, _cartaoModal, _aviso,
+               _painelFundo, _gaveta, _cartaoModal, _modalDeslizeHost, _aviso,
                _fundoControles, _gavetaControles, _fundoApps, _gavetaApps,
                _pilulaGpus, _pilulaDiscos, _listaDiscosExtraWrap, _liveRamBarra, _painelTelemetria;
+        DeslizeConfirmar _deslize;
         StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra;
         RadioButton _modoMostrar, _modoAplicar, _modoDesfazer;
         ToggleButton _chaveDefender, _chaveUpdate, _chaveEdge, _chaveTeste;
@@ -337,8 +340,18 @@ namespace Otimizador
             _modalTitulo = N<TextBlock>("ModalTitulo");
             _modalTexto = N<TextBlock>("ModalTexto");
             _modalResumo = N<WrapPanel>("ModalResumo");
+            _modalDeslizeHost = N<Border>("ModalDeslizeHost");
+            _deslize = new DeslizeConfirmar();
+            _modalDeslizeHost.Child = _deslize;
             _modalSecundario = N<Button>("ModalSecundario");
             _modalPrimario = N<Button>("ModalPrimario");
+
+            // Liquid Glass Spotlight especular na borda dos cartoes principais (idle zero-cost)
+            VidroVivo.ConectarSpotlight(_cartaoPC);
+            VidroVivo.ConectarSpotlight(_painelOpcoes);
+            VidroVivo.ConectarSpotlight(_cartaoProgresso);
+            VidroVivo.ConectarSpotlight(_cartaoRegistro);
+            VidroVivo.ConectarSpotlight(_cartaoModal);
 
             _aviso = N<Border>("Aviso");
             _avisoIcone = N<TextBlock>("AvisoIcone");
@@ -1911,6 +1924,7 @@ namespace Otimizador
             {
                 Icone = "", Cor = DegradeAmbar, Titulo = "Remover os apps marcados agora?",
                 Texto = corpo, Primario = "Remover agora", Secundario = "Cancelar",
+                Deslizar = true, TextoDeslize = "Deslize para remover " + Plural(n, "app", "apps"),
                 AoPrimario = delegate { string caminho = EscreverConfig(); RodarLimparApps(caminho, n); },
                 AoSecundario = delegate { }
             });
@@ -1939,7 +1953,11 @@ namespace Otimizador
                     UI(delegate
                     {
                         _acaoRodando = false;
-                        if (_textoRemoverApps != null) _textoRemoverApps.Text = "Remover agora";
+                        if (_textoRemoverApps != null)
+                        {
+                            _textoRemoverApps.Text = bom ? "✓ Removidos" : "Remover agora";
+                            if (bom) Depois(2.5, delegate { if (!_acaoRodando && _textoRemoverApps != null) _textoRemoverApps.Text = "Remover agora"; });
+                        }
                         SetAppsBotoesEnabled(true);
                         if (bom) MostrarAviso("", Pinceis.Verde, "Apps removidos. Voltam pela Microsoft Store se precisar.");
                         else MostrarAviso("", Pinceis.Ambar, "Não consegui remover tudo. Veja a pasta de logs.");
@@ -2144,6 +2162,7 @@ namespace Otimizador
                 Icone = "\uE839", Cor = DegradeAmbar, Titulo = "Executar reparo profundo de rede?",
                 Texto = explicacao + "\n\nA conexão cai por alguns segundos e será necessário reiniciar o PC depois.",
                 Primario = "Reparar agora", Secundario = "Cancelar",
+                Deslizar = true, TextoDeslize = "Deslize para reparar a rede",
                 AoPrimario = delegate { RodarRepararRede(); },
                 AoSecundario = delegate { }
             });
@@ -2179,6 +2198,8 @@ namespace Otimizador
                         {
                             _estadoRede.Text = "Concluído — reinicie o PC";
                             _pontoRede.Fill = Pinceis.Verde;
+                            _botaoRepararRede.Content = "✓ Pronto";
+                            Depois(2.5, delegate { if (!_acaoRodando && _botaoRepararRede != null) _botaoRepararRede.Content = "Reparar"; });
                             MostrarAviso("", Pinceis.Verde, "Reparo de rede concluído. Reinicie o PC para finalizar.");
                         }
                         else
@@ -2434,6 +2455,19 @@ namespace Otimizador
             _modalPrimario.Content = m.Primario;
             _modalSecundario.Content = m.Secundario;
             _modalSecundario.Visibility = string.IsNullOrEmpty(m.Secundario) ? Visibility.Collapsed : Visibility.Visible;
+            if (m.Deslizar)
+            {
+                _modalPrimario.Visibility = Visibility.Collapsed;
+                _modalDeslizeHost.Visibility = Visibility.Visible;
+                _deslize.Configurar(m.TextoDeslize, delegate { Modal mm = _modalAtual; FecharModal(mm != null ? mm.AoPrimario : null); });
+            }
+            else
+            {
+                _modalDeslizeHost.Visibility = Visibility.Collapsed;
+                _modalPrimario.Visibility = Visibility.Visible;
+            }
+            if (m.Deslizar) _modalSecundario.Margin = new Thickness(0);
+            else _modalSecundario.Margin = new Thickness(0, 0, 12, 0);
 
             bool jaAberto = _modalAberto;
             _modalAberto = true;
@@ -2441,7 +2475,11 @@ namespace Otimizador
                 Animar.AbrirModal(_camadaModal, _cartaoModal, m.Visto ? _modalVisto : null);
             else if (m.Visto)
                 _modalVisto.BeginAnimation(Shape.StrokeDashOffsetProperty, Animar.De(9, 0, Animar.Reduzir ? 0.01 : 0.5, Animar.Enfase, 0.1));
-            Janela.Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(delegate { _modalPrimario.Focus(); }));
+            Janela.Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(delegate
+            {
+                if (m.Deslizar) { if (_modalSecundario.Visibility == Visibility.Visible) _modalSecundario.Focus(); }
+                else _modalPrimario.Focus();
+            }));
         }
 
         void FecharModal(Action depois)
@@ -2488,7 +2526,7 @@ namespace Otimizador
             if (_modalAberto)
             {
                 if (e.Key == Key.Escape) { FecharModal(null); e.Handled = true; }
-                else if (e.Key == Key.Enter && !(Keyboard.FocusedElement is ButtonBase))
+                else if (e.Key == Key.Enter && !(Keyboard.FocusedElement is ButtonBase) && (_modalAtual == null || !_modalAtual.Deslizar))
                 {
                     Modal m = _modalAtual;
                     FecharModal(m != null ? m.AoPrimario : null);

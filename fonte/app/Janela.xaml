@@ -392,6 +392,7 @@
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BordaVidro" Property="BorderBrush" Value="#5CFFFFFF"/>
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
@@ -460,7 +461,7 @@
                         <Grid Background="Transparent">
                             <Grid x:Name="Corpo" RenderTransformOrigin="0.5,0.5">
                                 <Grid.RenderTransform><ScaleTransform/></Grid.RenderTransform>
-                                <Border CornerRadius="20" Background="#12FFFFFF" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1"/>
+                                <Border x:Name="BordaVidro" CornerRadius="20" Background="#12FFFFFF" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1"/>
                                 <Border x:Name="Realce" CornerRadius="20" Background="#1CFFFFFF" Opacity="0"/>
                                 <ContentPresenter Margin="{TemplateBinding Padding}"
                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -468,6 +469,7 @@
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BordaVidro" Property="BorderBrush" Value="#5CFFFFFF"/>
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
@@ -677,6 +679,7 @@
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BordaVidro" Property="BorderBrush" Value="#5CFFFFFF"/>
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
@@ -1934,7 +1937,8 @@
                                TextWrapping="Wrap" Margin="0,22,0,10"/>
                     <TextBlock x:Name="ModalTexto" Style="{StaticResource Corpo}" TextAlignment="Center" FontSize="14" LineHeight="21"/>
                     <WrapPanel x:Name="ModalResumo" HorizontalAlignment="Center" Margin="0,16,0,0" Visibility="Collapsed"/>
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,26,0,0">
+                    <Border x:Name="ModalDeslizeHost" Margin="0,22,0,0" Visibility="Collapsed"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
                         <Button x:Name="ModalSecundario" Style="{StaticResource BotaoVidro}" Height="50" Padding="22,0"
                                 Margin="0,0,12,0" FontSize="14"/>
                         <Button x:Name="ModalPrimario" Style="{StaticResource BotaoPrimario}" Padding="26,0"/>
