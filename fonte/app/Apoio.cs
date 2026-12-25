@@ -79,8 +79,8 @@ namespace Otimizador
     // ------------------------------------------------------------------ animacoes
     public static class Animar
     {
-        // "Efeitos de animacao" desligado no Windows = movimento reduzido
-        public static bool Reduzir = !SystemParameters.ClientAreaAnimation;
+        // Animacoes Liquid Glass sempre ativas mesmo em Windows otimizado com efeitos desligados
+        public static bool Reduzir = false;
 
         public static readonly IEasingFunction Chegada = Pronta(new Curva(0.16, 1, 0.3, 1));  // chega decidido e assenta
         public static readonly IEasingFunction Enfase = Pronta(new Curva(0.2, 0, 0, 1));     // viagens maiores
@@ -106,41 +106,67 @@ namespace Otimizador
             return a;
         }
 
-        static TranslateTransform Deslocamento(FrameworkElement e)
+        static TransformGroup GrupoTransform(FrameworkElement e, out ScaleTransform st, out TranslateTransform tt)
         {
-            TranslateTransform tt = e.RenderTransform as TranslateTransform;
-            if (tt == null || tt.IsFrozen) { tt = new TranslateTransform(); e.RenderTransform = tt; }
-            return tt;
+            TransformGroup tg = e.RenderTransform as TransformGroup;
+            if (tg != null && !tg.IsFrozen && tg.Children.Count == 2 && tg.Children[0] is ScaleTransform && tg.Children[1] is TranslateTransform)
+            {
+                st = (ScaleTransform)tg.Children[0];
+                tt = (TranslateTransform)tg.Children[1];
+                return tg;
+            }
+            st = new ScaleTransform(1, 1);
+            tt = new TranslateTransform(0, 0);
+            tg = new TransformGroup();
+            tg.Children.Add(st);
+            tg.Children.Add(tt);
+            e.RenderTransformOrigin = new Point(0.5, 0.5);
+            e.RenderTransform = tg;
+            return tg;
         }
 
-        // aparece subindo um pouco
-        public static void Entrar(FrameworkElement e) { Entrar(e, 0, 16); }
+        // aparece subindo com zoom suave Liquid Glass
+        public static void Entrar(FrameworkElement e) { Entrar(e, 0, 24); }
         public static void Entrar(FrameworkElement e, double atraso, double distancia)
         {
             if (e == null) return;
             e.Visibility = Visibility.Visible;
             e.Opacity = 0;
-            TranslateTransform tt = Deslocamento(e);
+            ScaleTransform st;
+            TranslateTransform tt;
+            GrupoTransform(e, out st, out tt);
             if (Reduzir)
             {
+                st.BeginAnimation(ScaleTransform.ScaleXProperty, null); st.ScaleX = 1;
+                st.BeginAnimation(ScaleTransform.ScaleYProperty, null); st.ScaleY = 1;
                 tt.BeginAnimation(TranslateTransform.YProperty, null); tt.Y = 0;
                 e.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.2, null, atraso * 0.3));
                 return;
             }
-            e.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.26, Chegada, atraso));
-            tt.BeginAnimation(TranslateTransform.YProperty, De(distancia, 0, 0.34, Chegada, atraso));
+            double dist = distancia < 18 ? 22 : distancia;
+            e.BeginAnimation(UIElement.OpacityProperty, De(0, 1, 0.30, Chegada, atraso));
+            tt.BeginAnimation(TranslateTransform.YProperty, De(dist, 0, 0.40, Chegada, atraso));
+            st.BeginAnimation(ScaleTransform.ScaleXProperty, De(0.96, 1.0, 0.40, Chegada, atraso));
+            st.BeginAnimation(ScaleTransform.ScaleYProperty, De(0.96, 1.0, 0.40, Chegada, atraso));
         }
 
-        // some subindo
-        public static void Sair(FrameworkElement e, Action aoFim) { Sair(e, 0.18, -10, aoFim); }
+        // some subindo com recuo suave
+        public static void Sair(FrameworkElement e, Action aoFim) { Sair(e, 0.18, -12, aoFim); }
         public static void Sair(FrameworkElement e, double seg, double distancia, Action aoFim)
         {
-            TranslateTransform tt = Deslocamento(e);
+            ScaleTransform st;
+            TranslateTransform tt;
+            GrupoTransform(e, out st, out tt);
             double dur = Reduzir ? 0.12 : seg;
             DoubleAnimation op = Para(0, dur, Partida, 0);
             op.Completed += delegate { e.Visibility = Visibility.Collapsed; if (aoFim != null) aoFim(); };
             e.BeginAnimation(UIElement.OpacityProperty, op);
-            if (!Reduzir) tt.BeginAnimation(TranslateTransform.YProperty, Para(distancia, dur, Partida, 0));
+            if (!Reduzir)
+            {
+                tt.BeginAnimation(TranslateTransform.YProperty, Para(distancia, dur, Partida, 0));
+                st.BeginAnimation(ScaleTransform.ScaleXProperty, Para(0.975, dur, Partida, 0));
+                st.BeginAnimation(ScaleTransform.ScaleYProperty, Para(0.975, dur, Partida, 0));
+            }
         }
 
         public static void Opacidade(UIElement e, double para, double seg, double atraso)

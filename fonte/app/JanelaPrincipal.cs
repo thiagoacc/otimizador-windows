@@ -138,16 +138,20 @@ namespace Otimizador
 
         // ---------------------------------------------------------------- elementos
         Grid _raiz, _logoBarra, _paginaInicio, _cabecalho, _painelInfo, _painelApps, _rodape, _paginaExec,
-             _camadaAbertura, _aberturaLogo, _camadaPainel, _camadaModal, _camadaControles, _camadaApps, _linhaDisco;
+             _camadaAbertura, _aberturaLogo, _camadaModal, _linhaDisco,
+             _paginaControles, _cabecalhoControles, _paginaApps, _rodapeApps,
+             _paginaMudancas, _cabecalhoMudancas, _paginaSistema, _cabecalhoSistema, _cartaoSisUso;
+        UniformGrid _gridControles, _cartaoSisHardware;
         Canvas _orbes;
         Border _tinta, _cartaoPC, _painelOpcoes, _cartaoProgresso, _cartaoRegistro, _seloFiltro,
-               _painelFundo, _gaveta, _cartaoModal, _modalDeslizeHost, _aviso,
-               _fundoControles, _gavetaControles, _fundoApps, _gavetaApps,
+               _cartaoModal, _modalDeslizeHost, _aviso,
+               _cartaoAppsLista, _cartaoMudancasEsq, _cartaoMudancasDir, _sisRamBarra,
                _pilulaGpus, _pilulaDiscos, _listaDiscosExtraWrap, _liveRamBarra, _painelTelemetria;
         DeslizeConfirmar _deslize;
-        StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra;
+        StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra,
+                   _rodapeControles, _cabecalhoApps, _sisListaGpus, _sisListaDiscos;
         RadioButton _modoMostrar, _modoAplicar, _modoDesfazer;
-        Button _modoViVe;
+        Button _modoViVe, _botaoVoltarSistema, _botaoDiagSistema;
         ToggleButton _chaveDefender, _chaveUpdate, _chaveEdge, _chaveTeste;
         TextBlock _textoStatus, _infoCpu, _subCpu, _infoPlacaMae, _infoGpu, _subGpu, _textoMaisGpus,
                   _infoMem, _subMem, _infoDisco, _subDisco, _textoMaisDiscos, _setaDiscos, _iconeTipo, _infoWin, _subWin,
@@ -156,7 +160,16 @@ namespace Otimizador
                   _contagemEtapa, _contOk, _contAviso, _contErro, _aberturaMarca, _aberturaStatus,
                   _modalIcone, _modalTitulo, _modalTexto, _avisoIcone, _avisoTexto,
                   _resumoApps, _contagemApps, _placeholderBuscaApps, _textoRemoverApps, _estadoUpdate, _estadoDefender, _estadoEdge, _estadoRede,
-                  _heroLinha1, _heroLinha2, _heroSub, _tituloInicio, _subInicio, _textoBotaoControles, _textoBotaoMudancas;
+                  _heroLinha1, _heroLinha2, _heroSub, _tituloInicio, _subInicio, _textoBotaoControles, _textoBotaoMudancas,
+                  _textoVoltarControles, _tituloControles, _subControles, _tituloModoTeste, _subModoTeste,
+                  _textoVoltarApps, _tituloApps, _subApps,
+                  _textoVoltarMudancas, _tituloMudancas, _subMudancas, _rotuloProtegidosMudancas, _descProtegidosMudancas, _tituloGarantiaMudancas, _textoGarantiaMudancas,
+                  _textoVoltarSistema, _tituloSistema, _subSistema, _textoDiagSistema,
+                  _rotuloSisCpu, _rotuloSisPlaca, _rotuloSisGpu, _rotuloSisWin, _rotuloSisDiscos,
+                  _sisCpu, _sisSubCpu, _sisPlacaMae, _sisSubPlacaMae, _sisIconeTipo, _sisWin, _sisSubWin,
+                  _sisMemTitulo, _sisMemSub, _sisRamPct, _sisRamDetalhe, _sisProcs, _sisSvcs;
+        InfoPC _infoPc;
+        bool _sistemaAberto;
         string _idioma = "pt";
         Ellipse _pontoStatus, _pontoOk, _aberturaBrilho, _aberturaTrilho, _modalBrilho, _modalCirculo,
                 _pontoUpdate, _pontoDefender, _pontoEdge, _pontoRede;
@@ -339,12 +352,54 @@ namespace Otimizador
             _aberturaLista = N<ItemsControl>("AberturaLista");
             _aberturaStatus = N<TextBlock>("AberturaStatus");
 
-            _camadaPainel = N<Grid>("CamadaPainel");
-            _painelFundo = N<Border>("PainelFundo");
-            _gaveta = N<Border>("Gaveta");
+            // pagina cheia "O que muda"
+            _paginaMudancas = N<Grid>("PaginaMudancas");
+            _cabecalhoMudancas = N<Grid>("CabecalhoMudancas");
+            _cartaoMudancasEsq = N<Border>("CartaoMudancasEsq");
+            _cartaoMudancasDir = N<Border>("CartaoMudancasDir");
             _botaoFecharPainel = N<Button>("BotaoFecharPainel");
+            _textoVoltarMudancas = N<TextBlock>("TextoVoltarMudancas");
+            _tituloMudancas = N<TextBlock>("TituloMudancas");
+            _subMudancas = N<TextBlock>("SubMudancas");
+            _rotuloProtegidosMudancas = N<TextBlock>("RotuloProtegidosMudancas");
+            _descProtegidosMudancas = N<TextBlock>("DescProtegidosMudancas");
+            _tituloGarantiaMudancas = N<TextBlock>("TituloGarantiaMudancas");
+            _textoGarantiaMudancas = N<TextBlock>("TextoGarantiaMudancas");
             _listaProtegidos = N<WrapPanel>("ListaProtegidos");
             _listaMudancas = N<ItemsControl>("ListaMudancas");
+
+            // pagina cheia "Painel do Sistema"
+            _paginaSistema = N<Grid>("PaginaSistema");
+            _cabecalhoSistema = N<Grid>("CabecalhoSistema");
+            _cartaoSisHardware = N<UniformGrid>("CartaoSisHardware");
+            _cartaoSisUso = N<Grid>("CartaoSisUso");
+            _botaoVoltarSistema = N<Button>("BotaoVoltarSistema");
+            _botaoDiagSistema = N<Button>("BotaoDiagSistema");
+            _textoVoltarSistema = N<TextBlock>("TextoVoltarSistema");
+            _tituloSistema = N<TextBlock>("TituloSistema");
+            _subSistema = N<TextBlock>("SubSistema");
+            _textoDiagSistema = N<TextBlock>("TextoDiagSistema");
+            _rotuloSisCpu = N<TextBlock>("RotuloSisCpu");
+            _rotuloSisPlaca = N<TextBlock>("RotuloSisPlaca");
+            _rotuloSisGpu = N<TextBlock>("RotuloSisGpu");
+            _rotuloSisWin = N<TextBlock>("RotuloSisWin");
+            _rotuloSisDiscos = N<TextBlock>("RotuloSisDiscos");
+            _sisCpu = N<TextBlock>("SisCpu");
+            _sisSubCpu = N<TextBlock>("SisSubCpu");
+            _sisPlacaMae = N<TextBlock>("SisPlacaMae");
+            _sisSubPlacaMae = N<TextBlock>("SisSubPlacaMae");
+            _sisListaGpus = N<StackPanel>("SisListaGpus");
+            _sisIconeTipo = N<TextBlock>("SisIconeTipo");
+            _sisWin = N<TextBlock>("SisWin");
+            _sisSubWin = N<TextBlock>("SisSubWin");
+            _sisMemTitulo = N<TextBlock>("SisMemTitulo");
+            _sisMemSub = N<TextBlock>("SisMemSub");
+            _sisRamPct = N<TextBlock>("SisRamPct");
+            _sisRamBarra = N<Border>("SisRamBarra");
+            _sisRamDetalhe = N<TextBlock>("SisRamDetalhe");
+            _sisProcs = N<TextBlock>("SisProcs");
+            _sisSvcs = N<TextBlock>("SisSvcs");
+            _sisListaDiscos = N<StackPanel>("SisListaDiscos");
 
             _camadaModal = N<Grid>("CamadaModal");
             _cartaoModal = N<Border>("CartaoModal");
@@ -370,11 +425,17 @@ namespace Otimizador
             _avisoIcone = N<TextBlock>("AvisoIcone");
             _avisoTexto = N<TextBlock>("AvisoTexto");
 
-            // gaveta dos controles individuais (Update, Defender, Edge)
-            _camadaControles = N<Grid>("CamadaControles");
-            _fundoControles = N<Border>("FundoControles");
-            _gavetaControles = N<Border>("GavetaControles");
+            // pagina cheia dos controles individuais (Update, Defender, Edge, Rede)
+            _paginaControles = N<Grid>("PaginaControles");
+            _cabecalhoControles = N<Grid>("CabecalhoControles");
+            _gridControles = N<UniformGrid>("GridControles");
+            _rodapeControles = N<StackPanel>("RodapeControles");
             _botaoFecharControles = N<Button>("BotaoFecharControles");
+            _textoVoltarControles = N<TextBlock>("TextoVoltarControles");
+            _tituloControles = N<TextBlock>("TituloControles");
+            _subControles = N<TextBlock>("SubControles");
+            _tituloModoTeste = N<TextBlock>("TituloModoTeste");
+            _subModoTeste = N<TextBlock>("SubModoTeste");
             _chaveUpdate = N<ToggleButton>("ChaveUpdate");
             _chaveDefender = N<ToggleButton>("ChaveDefender");
             _chaveEdge = N<ToggleButton>("ChaveEdge");
@@ -389,11 +450,15 @@ namespace Otimizador
             _estadoDefender = N<TextBlock>("EstadoDefender");
             _estadoEdge = N<TextBlock>("EstadoEdge");
 
-            // gaveta de escolher apps
-            _camadaApps = N<Grid>("CamadaApps");
-            _fundoApps = N<Border>("FundoApps");
-            _gavetaApps = N<Border>("GavetaApps");
+            // pagina cheia de escolher apps
+            _paginaApps = N<Grid>("PaginaApps");
+            _cabecalhoApps = N<StackPanel>("CabecalhoApps");
+            _cartaoAppsLista = N<Border>("CartaoAppsLista");
+            _rodapeApps = N<Grid>("RodapeApps");
             _botaoFecharApps = N<Button>("BotaoFecharApps");
+            _textoVoltarApps = N<TextBlock>("TextoVoltarApps");
+            _tituloApps = N<TextBlock>("TituloApps");
+            _subApps = N<TextBlock>("SubApps");
             _listaApps = N<ItemsControl>("ListaApps");
             _contagemApps = N<TextBlock>("ContagemApps");
             _buscaApps = N<TextBox>("BuscaApps");
@@ -455,7 +520,7 @@ namespace Otimizador
         void Eventos()
         {
             _botaoFechar.Click += delegate { PedirParaFechar(); };
-            _linhaDisco.MouseLeftButtonDown += delegate { AlternarDiscos(); };
+            // clique em CartaoPC abre o Painel do Sistema completo (com todos os discos e volumes)
             _botaoMin.Click += delegate { Janela.WindowState = WindowState.Minimized; };
             _botaoMais.Click += delegate { AbrirMenuMais(); };
             _botaoIdiomaPT.Click += delegate { AplicarIdioma("pt", true); };
@@ -466,7 +531,9 @@ namespace Otimizador
             _itemPasta.Click += delegate { AbrirPasta(); };
             _itemLimparLogs.Click += delegate { ConfirmarLimparLogs(); };
             _itemDiagnostico.Click += delegate { MostrarDiagnostico(); };
-            _painelTelemetria.MouseLeftButtonDown += delegate { MostrarDiagnostico(); };
+            _cartaoPC.MouseLeftButtonDown += delegate { AbrirSistema(); };
+            _botaoVoltarSistema.Click += delegate { FecharSistema(); };
+            _botaoDiagSistema.Click += delegate { MostrarDiagnostico(); };
             _itemSobre.Click += delegate { MostrarSobre(); };
             _botaoVerMudancas.Click += delegate { AbrirPainel(); };
             _itemControles.Click += delegate { AbrirControles(); };
@@ -481,11 +548,9 @@ namespace Otimizador
             _botaoRepararRede.Click += delegate { AoClicarRepararRede(); };
             _chaveTeste.Click += delegate { AoVirarTeste(); };
             _botaoFecharControles.Click += delegate { FecharControles(); };
-            _fundoControles.MouseLeftButtonDown += delegate { FecharControles(); };
 
             // escolher apps
             _botaoFecharApps.Click += delegate { FecharApps(); };
-            _fundoApps.MouseLeftButtonDown += delegate { FecharApps(); };
             _buscaApps.TextChanged += delegate { AtualizarFiltroApps(); };
             _botaoLimparBuscaApps.Click += delegate { _buscaApps.Text = ""; _buscaApps.Focus(); };
             _botaoRemoverApps.Click += delegate { RemoverAppsAgora(); };
@@ -514,7 +579,6 @@ namespace Otimizador
             _itemPastaRegistro.Click += delegate { AbrirPasta(); };
 
             _botaoFecharPainel.Click += delegate { FecharPainel(); };
-            _painelFundo.MouseLeftButtonDown += delegate { FecharPainel(); };
 
             _modalPrimario.Click += delegate { Modal m = _modalAtual; FecharModal(m != null ? m.AoPrimario : null); };
             _modalSecundario.Click += delegate { Modal m = _modalAtual; FecharModal(m != null ? m.AoSecundario : null); };
@@ -622,6 +686,7 @@ namespace Otimizador
 
         void FimDaLeitura(InfoPC i)
         {
+            _infoPc = i;
             _infoCpu.Text = i.Cpu; _infoCpu.ToolTip = i.Cpu;
             _subCpu.Text = i.CpuSub; _subCpu.Visibility = i.CpuSub.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
@@ -712,8 +777,8 @@ namespace Otimizador
 
         void AtualizarTelemetria()
         {
-            if (_liveRodando || Janela.WindowState == WindowState.Minimized || _paginaInicio.Visibility != Visibility.Visible
-                || _painelAberto || _controlesAberto || _appsAberto || _modalAberto) return;
+            bool visivelInicio = _paginaInicio.Visibility == Visibility.Visible && !_painelAberto && !_controlesAberto && !_appsAberto && !_viveAberto && !_sistemaAberto;
+            if (_liveRodando || Janela.WindowState == WindowState.Minimized || _modalAberto || (!visivelInicio && !_sistemaAberto)) return;
             _liveRodando = true;
             ThreadPool.QueueUserWorkItem(delegate
             {
@@ -724,15 +789,39 @@ namespace Otimizador
                     _liveRodando = false;
                     if (!ok || ramT <= 0) return;
                     double pct = Math.Max(0, Math.Min(1, ramU / ramT));
+                    Brush corBarra = pct < 0.60 ? Pinceis.Verde : (pct < 0.80 ? Pinceis.Ambar : Pinceis.Vermelho);
                     _liveRamTexto.Text = ramU.ToString("0.0", PtBr) + " / " + ramT.ToString("0", PtBr) + " GB";
                     double larg = (_liveRamBarra.Parent as FrameworkElement) != null ? ((FrameworkElement)_liveRamBarra.Parent).ActualWidth : 0;
                     if (larg <= 0) larg = 260;
                     double alvo = larg * pct;
-                    _liveRamBarra.Background = pct < 0.60 ? Pinceis.Verde : (pct < 0.80 ? Pinceis.Ambar : Pinceis.Vermelho);
+                    _liveRamBarra.Background = corBarra;
                     if (Animar.Reduzir) _liveRamBarra.Width = alvo;
                     else _liveRamBarra.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(alvo, 0.35, Animar.Chegada, 0));
-                    _liveProcs.Text = procs + " processos";
-                    _liveSvcs.Text = svcs + " serviços ativos";
+                    string txtProcs = procs + (_idioma == "en" ? " processes" : (_idioma == "es" ? " procesos" : " processos"));
+                    string txtSvcs = svcs + (_idioma == "en" ? " active services" : (_idioma == "es" ? " servicios activos" : " serviços ativos"));
+                    _liveProcs.Text = txtProcs;
+                    _liveSvcs.Text = txtSvcs;
+
+                    if (_sisRamBarra != null)
+                    {
+                        int pctInt = (int)Math.Round(pct * 100);
+                        double livre = Math.Max(0, ramT - ramU);
+                        _sisRamPct.Text = pctInt + "%";
+                        _sisRamPct.Foreground = corBarra;
+                        _sisRamBarra.Background = corBarra;
+                        double largS = (_sisRamBarra.Parent as FrameworkElement) != null ? ((FrameworkElement)_sisRamBarra.Parent).ActualWidth : 0;
+                        if (largS <= 0) largS = 440;
+                        double alvoS = largS * pct;
+                        if (Animar.Reduzir) _sisRamBarra.Width = alvoS;
+                        else _sisRamBarra.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(alvoS, 0.4, Animar.Chegada, 0));
+                        _sisRamDetalhe.Text = _idioma == "en"
+                            ? (ramU.ToString("0.0", PtBr) + " GB used · " + livre.ToString("0.0", PtBr) + " GB free (" + ramT.ToString("0", PtBr) + " GB total)")
+                            : (_idioma == "es"
+                            ? (ramU.ToString("0.0", PtBr) + " GB en uso · " + livre.ToString("0.0", PtBr) + " GB libres (" + ramT.ToString("0", PtBr) + " GB total)")
+                            : (ramU.ToString("0.0", PtBr) + " GB em uso · " + livre.ToString("0.0", PtBr) + " GB livres (" + ramT.ToString("0", PtBr) + " GB total)"));
+                        _sisProcs.Text = txtProcs;
+                        _sisSvcs.Text = txtSvcs;
+                    }
                 });
             });
         }
@@ -1755,19 +1844,205 @@ namespace Otimizador
             });
         }
 
-        // ================================================================ painel "O que muda"
+        // ================================================================ pagina cheia "O que muda" & "Painel do Sistema"
+        Grid PaginaAtual()
+        {
+            if (_viveAberto) return _paginaViVe;
+            if (_controlesAberto) return _paginaControles;
+            if (_appsAberto) return _paginaApps;
+            if (_painelAberto) return _paginaMudancas;
+            if (_sistemaAberto) return _paginaSistema;
+            return _paginaInicio;
+        }
+
+        void ZerarPaginasSecundarias()
+        {
+            _controlesAberto = false;
+            _appsAberto = false;
+            _viveAberto = false;
+            _painelAberto = false;
+            _sistemaAberto = false;
+        }
+
+        FrameworkElement[] FilhosInicio()
+        {
+            return new FrameworkElement[] { _cartaoPC, _cabecalho, _modoMostrar, _modoAplicar, _modoDesfazer, _modoViVe, _painelOpcoes, _rodape };
+        }
+
         void AbrirPainel()
         {
-            if (_painelAberto || _naAbertura || _modalAberto || _controlesAberto || _appsAberto) return;
+            if (_painelAberto || _naAbertura || _modalAberto || _rodando || _acaoRodando || _viveRodando || _paginaExec.Visibility == Visibility.Visible) return;
+            Grid origem = PaginaAtual();
+            ZerarPaginasSecundarias();
             _painelAberto = true;
-            AbrirGaveta(_camadaPainel, _painelFundo, _gaveta, _botaoFecharPainel);
+            IrPara(origem, _paginaMudancas, new FrameworkElement[] { _cabecalhoMudancas, _cartaoMudancasEsq, _cartaoMudancasDir });
         }
 
         void FecharPainel()
         {
             if (!_painelAberto) return;
             _painelAberto = false;
-            FecharGaveta(_camadaPainel, _painelFundo, _gaveta, delegate { return _painelAberto; });
+            IrPara(_paginaMudancas, _paginaInicio, FilhosInicio());
+        }
+
+        void AbrirSistema()
+        {
+            if (_sistemaAberto || _naAbertura || _modalAberto || _rodando || _acaoRodando || _viveRodando || _paginaExec.Visibility == Visibility.Visible) return;
+            Grid origem = PaginaAtual();
+            ZerarPaginasSecundarias();
+            _sistemaAberto = true;
+            PreencherSistema();
+            IrPara(origem, _paginaSistema, new FrameworkElement[] { _cabecalhoSistema, _cartaoSisHardware, _cartaoSisUso });
+            AtualizarTelemetria();
+        }
+
+        void FecharSistema()
+        {
+            if (!_sistemaAberto) return;
+            _sistemaAberto = false;
+            IrPara(_paginaSistema, _paginaInicio, FilhosInicio());
+        }
+
+        void PreencherSistema()
+        {
+            InfoPC i = _infoPc;
+            if (i != null)
+            {
+                _sisCpu.Text = i.Cpu;
+                _sisSubCpu.Text = i.CpuSub;
+                _sisPlacaMae.Text = i.PlacaMae;
+                _sisIconeTipo.Text = i.Notebook ? "\uE770" : "\uE7F4";
+                _sisWin.Text = i.Windows;
+                _sisSubWin.Text = i.WindowsSub;
+                _sisMemTitulo.Text = i.Memoria;
+                _sisMemSub.Text = i.MemoriaSub;
+
+                _sisListaGpus.Children.Clear();
+                string gpusRaw = !string.IsNullOrEmpty(i.GpuTip) ? i.GpuTip : i.Gpu;
+                string[] linhasGpu = (gpusRaw ?? "—").Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                for (int g = 0; g < linhasGpu.Length; g++)
+                {
+                    TextBlock tg = new TextBlock();
+                    tg.Text = linhasGpu[g].Trim();
+                    tg.FontSize = g == 0 ? 14.5 : 12.5;
+                    tg.FontWeight = g == 0 ? FontWeights.SemiBold : FontWeights.Normal;
+                    tg.Foreground = g == 0 ? Pinceis.Texto : Pinceis.Texto2;
+                    tg.TextWrapping = TextWrapping.Wrap;
+                    if (g > 0) tg.Margin = new Thickness(0, 5, 0, 0);
+                    _sisListaGpus.Children.Add(tg);
+                }
+                if (!string.IsNullOrEmpty(i.GpuSub) && linhasGpu.Length == 1)
+                {
+                    TextBlock ts = new TextBlock();
+                    ts.Text = i.GpuSub;
+                    ts.FontSize = 12;
+                    ts.Foreground = Pinceis.Texto3;
+                    ts.Margin = new Thickness(0, 4, 0, 0);
+                    _sisListaGpus.Children.Add(ts);
+                }
+            }
+
+            _sisListaDiscos.Children.Clear();
+            // Discos fisicos (SSDs / NVMe / HDs)
+            if (i != null && i.Discos.Count > 0)
+            {
+                for (int d = 0; d < i.Discos.Count; d++)
+                {
+                    DiscoInfo di = i.Discos[d];
+                    Border card = new Border();
+                    card.Background = Pinceis.Ca(0x10, 0xFF, 0xFF, 0xFF);
+                    card.BorderBrush = Pinceis.Ca(0x1E, 0xFF, 0xFF, 0xFF);
+                    card.BorderThickness = new Thickness(1);
+                    card.CornerRadius = new CornerRadius(12);
+                    card.Padding = new Thickness(12, 9, 12, 9);
+                    card.Margin = new Thickness(0, 0, 0, 8);
+
+                    Grid row = new Grid();
+                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+                    StackPanel sp = new StackPanel();
+                    TextBlock t1 = new TextBlock { Text = di.Titulo, FontSize = 13.5, FontWeight = FontWeights.SemiBold, Foreground = Pinceis.Texto };
+                    sp.Children.Add(t1);
+                    if (!string.IsNullOrEmpty(di.Modelo))
+                    {
+                        TextBlock t2 = new TextBlock { Text = di.Modelo, FontSize = 11.5, Foreground = Pinceis.Texto3, Margin = new Thickness(0, 2, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
+                        sp.Children.Add(t2);
+                    }
+                    Grid.SetColumn(sp, 0);
+                    row.Children.Add(sp);
+
+                    if (d == 0)
+                    {
+                        Border badge = new Border
+                        {
+                            Background = Pinceis.Ca(0x24, 0x34, 0xD3, 0x99),
+                            CornerRadius = new CornerRadius(7),
+                            Padding = new Thickness(8, 2, 8, 2),
+                            VerticalAlignment = VerticalAlignment.Center
+                        };
+                        badge.Child = new TextBlock
+                        {
+                            Text = _idioma == "en" ? "System drive" : (_idioma == "es" ? "Disco del sistema" : "Disco do Windows"),
+                            FontSize = 10.5, FontWeight = FontWeights.SemiBold, Foreground = Pinceis.Verde
+                        };
+                        Grid.SetColumn(badge, 1);
+                        row.Children.Add(badge);
+                    }
+                    card.Child = row;
+                    _sisListaDiscos.Children.Add(card);
+                }
+            }
+
+            // Volumes logicos (C:\, D:\, ...) com barra de espaco usado/livre
+            try
+            {
+                DriveInfo[] drives = DriveInfo.GetDrives();
+                foreach (DriveInfo dr in drives)
+                {
+                    if (!dr.IsReady || dr.DriveType != DriveType.Fixed || dr.TotalSize <= 0) continue;
+                    double totGb = dr.TotalSize / 1073741824.0;
+                    double livreGb = dr.AvailableFreeSpace / 1073741824.0;
+                    double usadoGb = Math.Max(0, totGb - livreGb);
+                    double frac = Math.Max(0, Math.Min(1, usadoGb / totGb));
+                    Brush cor = frac < 0.72 ? Pinceis.Verde : (frac < 0.88 ? Pinceis.Ambar : Pinceis.Vermelho);
+
+                    Border card = new Border();
+                    card.Background = Pinceis.Ca(0x0C, 0xFF, 0xFF, 0xFF);
+                    card.BorderBrush = Pinceis.Ca(0x18, 0xFF, 0xFF, 0xFF);
+                    card.BorderThickness = new Thickness(1);
+                    card.CornerRadius = new CornerRadius(12);
+                    card.Padding = new Thickness(12, 8, 12, 9);
+                    card.Margin = new Thickness(0, 0, 0, 7);
+
+                    StackPanel sp = new StackPanel();
+                    Grid top = new Grid();
+                    string nomeVol = string.IsNullOrWhiteSpace(dr.VolumeLabel) ? dr.Name.TrimEnd('\\') : (dr.Name.TrimEnd('\\') + " (" + dr.VolumeLabel + ")");
+                    top.Children.Add(new TextBlock { Text = nomeVol, FontSize = 12.5, FontWeight = FontWeights.SemiBold, Foreground = Pinceis.Texto });
+                    string esp = _idioma == "en"
+                        ? (livreGb.ToString("0.0", PtBr) + " GB free / " + totGb.ToString("0", PtBr) + " GB")
+                        : (_idioma == "es"
+                        ? (livreGb.ToString("0.0", PtBr) + " GB libres / " + totGb.ToString("0", PtBr) + " GB")
+                        : (livreGb.ToString("0.0", PtBr) + " GB livres / " + totGb.ToString("0", PtBr) + " GB"));
+                    top.Children.Add(new TextBlock { Text = esp, FontSize = 11.5, Foreground = Pinceis.Texto2, HorizontalAlignment = HorizontalAlignment.Right });
+                    sp.Children.Add(top);
+
+                    Grid track = new Grid { Height = 5, Margin = new Thickness(0, 6, 0, 0) };
+                    track.Children.Add(new Border { CornerRadius = new CornerRadius(2.5), Background = Pinceis.Ca(0x1F, 0xFF, 0xFF, 0xFF) });
+                    Grid barGrid = new Grid();
+                    barGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(Math.Max(0.02, frac), GridUnitType.Star) });
+                    barGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(Math.Max(0.001, 1.0 - frac), GridUnitType.Star) });
+                    Border fill = new Border { CornerRadius = new CornerRadius(2.5), Background = cor };
+                    Grid.SetColumn(fill, 0);
+                    barGrid.Children.Add(fill);
+                    track.Children.Add(barGrid);
+                    sp.Children.Add(track);
+
+                    card.Child = sp;
+                    _sisListaDiscos.Children.Add(card);
+                }
+            }
+            catch { }
         }
 
         // ================================================================ apps (lista por PC)
@@ -2024,38 +2299,42 @@ namespace Otimizador
             catch { }
         }
 
-        // ================================================================ gavetas (controles e apps)
+        // ================================================================ paginas cheias (controles e apps)
         void AbrirApps()
         {
-            if (_appsAberto || _naAbertura || _modalAberto || _painelAberto || _controlesAberto || _viveAberto) return;
+            if (_appsAberto || _naAbertura || _modalAberto || _rodando || _acaoRodando || _viveRodando || _paginaExec.Visibility == Visibility.Visible) return;
+            Grid origem = PaginaAtual();
+            ZerarPaginasSecundarias();
             _appsAberto = true;
-            AbrirGaveta(_camadaApps, _fundoApps, _gavetaApps, _botaoFecharApps);
+            IrPara(origem, _paginaApps, new FrameworkElement[] { _cabecalhoApps, _cartaoAppsLista, _rodapeApps });
         }
         void FecharApps()
         {
-            if (!_appsAberto) return;
+            if (!_appsAberto || _acaoRodando) return;
             _appsAberto = false;
-            FecharGaveta(_camadaApps, _fundoApps, _gavetaApps, delegate { return _appsAberto; });
+            IrPara(_paginaApps, _paginaInicio, FilhosInicio());
             if (_modo == "Aplicar") AtualizarResumoApps();
         }
 
         void AbrirControles()
         {
-            if (_controlesAberto || _naAbertura || _modalAberto || _painelAberto || _appsAberto || _viveAberto) return;
+            if (_controlesAberto || _naAbertura || _modalAberto || _rodando || _acaoRodando || _viveRodando || _paginaExec.Visibility == Visibility.Visible) return;
+            Grid origem = PaginaAtual();
+            ZerarPaginasSecundarias();
             _controlesAberto = true;
             _modoTeste = false;                      // cada abertura começa agindo de verdade
             _ajustandoControles = true;
             _chaveTeste.IsChecked = false;
             _ajustandoControles = false;
-            AbrirGaveta(_camadaControles, _fundoControles, _gavetaControles, _botaoFecharControles);
+            IrPara(origem, _paginaControles, new FrameworkElement[] { _cabecalhoControles, _gridControles, _rodapeControles });
             SetControlesEnabled(false);
             LerEstadoControles();
         }
         void FecharControles()
         {
-            if (!_controlesAberto) return;
+            if (!_controlesAberto || _acaoRodando) return;
             _controlesAberto = false;
-            FecharGaveta(_camadaControles, _fundoControles, _gavetaControles, delegate { return _controlesAberto; });
+            IrPara(_paginaControles, _paginaInicio, FilhosInicio());
         }
 
         void AbrirGaveta(Grid camada, Border fundo, Border gaveta, Button foco)
@@ -2572,6 +2851,11 @@ namespace Otimizador
                 if (e.Key == Key.Escape) { FecharViVe(); e.Handled = true; }
                 return;
             }
+            if (_sistemaAberto)
+            {
+                if (e.Key == Key.Escape) { FecharSistema(); e.Handled = true; }
+                return;
+            }
             if (_painelAberto)
             {
                 if (e.Key == Key.Escape || e.Key == Key.F1) { FecharPainel(); e.Handled = true; }
@@ -2690,6 +2974,30 @@ namespace Otimizador
                 _itemPasta.Header = "Carpeta de registros";
                 _itemLimparLogs.Header = "Limpiar logs antiguos";
                 _itemSobre.Header = "Acerca del Optimizador";
+                _textoVoltarControles.Text = "Volver";
+                _tituloControles.Text = "Controles individuales";
+                _subControles.Text = "Cada ajuste actúa al instante y es independiente de Optimizar y Deshacer. Toca de nuevo para revertir.";
+                _tituloModoTeste.Text = "Modo de prueba";
+                _subModoTeste.Text = "Simula sin cambiar nada";
+                _textoVoltarApps.Text = "Volver";
+                _tituloApps.Text = "Elegir apps para quitar";
+                _subApps.Text = "Solo apps integradas de Windows — lo que instalaste nunca se toca.";
+                _textoVoltarMudancas.Text = "Volver";
+                _tituloMudancas.Text = "Qué cambia en tu PC";
+                _subMudancas.Text = "Las 14 etapas en el orden en que se ejecutan. Todo guarda el valor anterior para Deshacer.";
+                _rotuloProtegidosMudancas.Text = "SIEMPRE PROTEGIDOS";
+                _descProtegidosMudancas.Text = "Estos componentes esenciales de Windows nunca se desactivan ni eliminan:";
+                _tituloGarantiaMudancas.Text = "Completamente reversible";
+                _textoGarantiaMudancas.Text = "Antes de aplicar, se crea un Punto de Restauración y un registro de deshacer. Las apps vuelven desde Microsoft Store.";
+                _textoVoltarSistema.Text = "Volver";
+                _tituloSistema.Text = "Panel del Sistema";
+                _subSistema.Text = "Especificaciones completas de hardware, todos los discos y uso en tiempo real.";
+                _textoDiagSistema.Text = "Diagnóstico antes/después";
+                _rotuloSisCpu.Text = "PROCESADOR";
+                _rotuloSisPlaca.Text = "PLACA BASE";
+                _rotuloSisGpu.Text = "TARJETA GRÁFICA";
+                _rotuloSisWin.Text = "WINDOWS";
+                _rotuloSisDiscos.Text = "ALMACENAMIENTO (SSDs, HDDs y VOLÚMENES)";
                 _textoBotaoComecar.Text = TextoBotaoPrincipalPorModo(_modo);
             }
             else if (cod == "en")
@@ -2708,6 +3016,30 @@ namespace Otimizador
                 _itemPasta.Header = "Logs folder";
                 _itemLimparLogs.Header = "Clean old logs";
                 _itemSobre.Header = "About Optimizer";
+                _textoVoltarControles.Text = "Back";
+                _tituloControles.Text = "Individual controls";
+                _subControles.Text = "Each toggle acts immediately and is independent of Optimize and Undo. Toggle again to revert.";
+                _tituloModoTeste.Text = "Test mode";
+                _subModoTeste.Text = "Simulates without changes";
+                _textoVoltarApps.Text = "Back";
+                _tituloApps.Text = "Choose apps to remove";
+                _subApps.Text = "Built-in Windows apps only — apps you installed are never touched.";
+                _textoVoltarMudancas.Text = "Back";
+                _tituloMudancas.Text = "What changes on your PC";
+                _subMudancas.Text = "All 14 steps in execution order. Everything saves its previous value for Undo.";
+                _rotuloProtegidosMudancas.Text = "ALWAYS PROTECTED";
+                _descProtegidosMudancas.Text = "These core Windows components are never disabled or removed:";
+                _tituloGarantiaMudancas.Text = "Fully reversible";
+                _textoGarantiaMudancas.Text = "Before applying, a Restore Point and undo ledger are saved. Removed apps can be reinstalled from Microsoft Store.";
+                _textoVoltarSistema.Text = "Back";
+                _tituloSistema.Text = "System Dashboard";
+                _subSistema.Text = "Full hardware specs, all storage drives and real-time system usage.";
+                _textoDiagSistema.Text = "Before/after diagnostics";
+                _rotuloSisCpu.Text = "PROCESSOR";
+                _rotuloSisPlaca.Text = "MOTHERBOARD";
+                _rotuloSisGpu.Text = "GRAPHICS";
+                _rotuloSisWin.Text = "WINDOWS";
+                _rotuloSisDiscos.Text = "STORAGE (SSDs, HDDs & VOLUMES)";
                 _textoBotaoComecar.Text = TextoBotaoPrincipalPorModo(_modo);
             }
             else
@@ -2726,6 +3058,30 @@ namespace Otimizador
                 _itemPasta.Header = "Pasta dos registros";
                 _itemLimparLogs.Header = "Limpar logs antigos";
                 _itemSobre.Header = "Sobre o Otimizador";
+                _textoVoltarControles.Text = "Voltar";
+                _tituloControles.Text = "Controles individuais";
+                _subControles.Text = "Cada ajuste age na hora e é independente do Otimizar e do Desfazer. Toque de novo para reverter.";
+                _tituloModoTeste.Text = "Modo de teste";
+                _subModoTeste.Text = "Simula sem alterar o PC";
+                _textoVoltarApps.Text = "Voltar";
+                _tituloApps.Text = "Escolher apps para remover";
+                _subApps.Text = "Só apps que já vêm no Windows — o que você instalou nunca é tocado.";
+                _textoVoltarMudancas.Text = "Voltar";
+                _tituloMudancas.Text = "O que muda no seu PC";
+                _subMudancas.Text = "As 14 etapas na ordem em que rodam. Tudo guarda o valor anterior para o Desfazer.";
+                _rotuloProtegidosMudancas.Text = "SEMPRE PROTEGIDOS";
+                _descProtegidosMudancas.Text = "Estes componentes essenciais do Windows nunca são desativados nem removidos:";
+                _tituloGarantiaMudancas.Text = "Reversível por completo";
+                _textoGarantiaMudancas.Text = "Antes de aplicar, um Ponto de Restauração e um registro de desfazer são gravados. Apps removidos voltam pela Microsoft Store.";
+                _textoVoltarSistema.Text = "Voltar";
+                _tituloSistema.Text = "Painel do Sistema";
+                _subSistema.Text = "Especificações completas de hardware, todos os discos e uso em tempo real.";
+                _textoDiagSistema.Text = "Diagnóstico antes/depois";
+                _rotuloSisCpu.Text = "PROCESSADOR";
+                _rotuloSisPlaca.Text = "PLACA-MÃE";
+                _rotuloSisGpu.Text = "PLACA DE VÍDEO";
+                _rotuloSisWin.Text = "WINDOWS";
+                _rotuloSisDiscos.Text = "ARMAZENAMENTO (SSDs, HDs e VOLUMES)";
                 _textoBotaoComecar.Text = TextoBotaoPrincipalPorModo(_modo);
             }
             AplicarIdiomaViVe(cod);
@@ -2985,7 +3341,7 @@ namespace Otimizador
             else e.BeginAnimation(UIElement.OpacityProperty, Animar.Para(opacidade, seg, Animar.Chegada, 0));
         }
 
-        // devolve um elemento ao estado normal (sem animacao segurando opacidade ou deslocamento)
+        // devolve um elemento ao estado normal (sem animacao segurando opacidade, escala ou deslocamento)
         static void Restaurar(FrameworkElement e)
         {
             e.BeginAnimation(UIElement.OpacityProperty, null);
@@ -2993,15 +3349,30 @@ namespace Otimizador
             e.Visibility = Visibility.Visible;
             TranslateTransform tt = e.RenderTransform as TranslateTransform;
             if (tt != null && !tt.IsFrozen) { tt.BeginAnimation(TranslateTransform.YProperty, null); tt.Y = 0; }
+            TransformGroup tg = e.RenderTransform as TransformGroup;
+            if (tg != null && !tg.IsFrozen)
+            {
+                foreach (Transform t in tg.Children)
+                {
+                    ScaleTransform st = t as ScaleTransform;
+                    if (st != null && !st.IsFrozen)
+                    {
+                        st.BeginAnimation(ScaleTransform.ScaleXProperty, null); st.ScaleX = 1;
+                        st.BeginAnimation(ScaleTransform.ScaleYProperty, null); st.ScaleY = 1;
+                    }
+                    TranslateTransform tt2 = t as TranslateTransform;
+                    if (tt2 != null && !tt2.IsFrozen) { tt2.BeginAnimation(TranslateTransform.YProperty, null); tt2.Y = 0; }
+                }
+            }
         }
 
-        // troca de pagina: a atual sobe e some, os cartoes da nova entram um depois do outro
+        // troca de pagina: a atual recua suavemente, os cartoes da nova entram em cascata com zoom Liquid Glass
         static void IrPara(FrameworkElement sai, FrameworkElement entra, FrameworkElement[] filhos)
         {
-            Animar.Sair(sai, 0.2, -10, delegate
+            Animar.Sair(sai, 0.18, -12, delegate
             {
                 Restaurar(entra);
-                for (int n = 0; n < filhos.Length; n++) Animar.Entrar(filhos[n], n * 0.055, 18);
+                for (int n = 0; n < filhos.Length; n++) Animar.Entrar(filhos[n], n * 0.05, 24);
             });
         }
 
@@ -3092,6 +3463,7 @@ namespace Otimizador
             {
                 case "menu": AbrirMenuMais(); break;
                 case "painel": AbrirPainel(); break;
+                case "sistema": AbrirSistema(); break;
                 case "controles": AbrirControles(); break;
                 case "apps": AbrirApps(); break;
                 case "vive": AbrirViVe(); break;

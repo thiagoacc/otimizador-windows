@@ -1224,19 +1224,19 @@
             </Grid>
         </DataTemplate>
 
-        <!-- app da tela "Escolher apps": nome + descricao + chave (ligada = sai) -->
+        <!-- app da tela "Escolher apps": cartao leve em grade 2 colunas + chave (ligada = sai) -->
         <DataTemplate x:Key="ModeloApp">
-            <Border Background="Transparent" Padding="0,8">
+            <Border Background="#0DFFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" CornerRadius="14" Padding="14,10" Margin="0,4,10,4">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <StackPanel Margin="0,0,16,0">
-                        <TextBlock Text="{Binding Nome}" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="14"/>
-                        <TextBlock Text="{Binding Descricao}" Style="{StaticResource Corpo}" FontSize="12" LineHeight="17" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                    <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Nome}" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="13.5" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Descricao}" Style="{StaticResource Corpo}" FontSize="11.5" LineHeight="16" Margin="0,2,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
-                    <ToggleButton Grid.Column="1" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                    <ToggleButton Grid.Column="1" Style="{StaticResource ChaveLeve}" VerticalAlignment="Center"
                                   IsChecked="{Binding Remover, Mode=TwoWay}"
                                   ToolTip="Ligada: este app sai na otimização"/>
                 </Grid>
@@ -1436,16 +1436,24 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- cartao do PC -->
-                    <Border x:Name="CartaoPC" Style="{StaticResource Vidro}" Padding="22,20,22,18" Opacity="0">
+                    <!-- cartao do PC (clicavel: abre painel completo de hardware e uso em tela cheia) -->
+                    <Border x:Name="CartaoPC" Style="{StaticResource Vidro}" Padding="22,20,22,18" Opacity="0" Cursor="Hand"
+                            ToolTip="Clique para abrir o painel completo de hardware, discos e uso do Windows">
                         <DockPanel LastChildFill="True">
                             <StackPanel DockPanel.Dock="Top">
-                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
-                                    <StackPanel>
-                                        <TextBlock x:Name="HeroLinha1" Text="Seu Windows," Style="{StaticResource Display}"/>
-                                        <TextBlock x:Name="HeroLinha2" Text="mais leve." Style="{StaticResource Display}" Foreground="{StaticResource Acento}"/>
-                                    </StackPanel>
-                                </Viewbox>
+                                <Grid>
+                                    <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,0,34,0">
+                                        <StackPanel>
+                                            <TextBlock x:Name="HeroLinha1" Text="Seu Windows," Style="{StaticResource Display}"/>
+                                            <TextBlock x:Name="HeroLinha2" Text="mais leve." Style="{StaticResource Display}" Foreground="{StaticResource Acento}"/>
+                                        </StackPanel>
+                                    </Viewbox>
+                                    <Border Width="28" Height="28" CornerRadius="14" Background="#16FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"
+                                            HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="Ver painel completo do PC">
+                                        <TextBlock Text="&#xE740;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="{StaticResource Texto2}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
                                 <TextBlock x:Name="HeroSub" Style="{StaticResource Corpo}" Margin="0,8,0,0" FontSize="12.5" LineHeight="17"
                                            Text="Otimização segura para o Windows, com prévia antes e desfazer depois."/>
                             </StackPanel>
@@ -1711,7 +1719,7 @@
                             <!-- FUNCOES NOVAS (WIN 11 & FLAGS - 1 CLIQUE ABRE DIRETO) -->
                             <Button x:Name="ModoViVe" Style="{StaticResource CartaoAcao}" Margin="7,7,0,0" Opacity="0">
                                 <Button.ToolTip>
-                                    <TextBlock TextWrapping="Wrap" Text="Clique para abrir: novidades oficiais do Windows 11, ajustes visuais seguros 2026–2027 e flags manuais com backup."/>
+                                    <TextBlock TextWrapping="Wrap" Text="Clique para abrir: recursos extras, ajustes visuais seguros e flags do Windows 11 com backup."/>
                                 </Button.ToolTip>
                                 <DockPanel>
                                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
@@ -1725,7 +1733,7 @@
                                                    FontWeight="{DynamicResource PesoTexto}" FontSize="11.5" Foreground="#9EC5FF"/>
                                     </Border>
                                     <TextBlock x:Name="DescModoViVe" Style="{StaticResource Corpo}" Margin="0,12,0,8" FontSize="12.5" LineHeight="17.5"
-                                               Text="Destrava novidades oficiais, visual seguro e flags com blindagem."/>
+                                               Text="Ativa recursos extras, ajustes visuais e flags do Windows 11."/>
                                 </DockPanel>
                             </Button>
                         </UniformGrid>
@@ -1976,7 +1984,7 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock x:Name="TituloViVe" Text="Funções Novas do Windows 11" Style="{StaticResource Titulo1}" FontSize="22"/>
                                 <TextBlock x:Name="SubViVe" Style="{StaticResource Corpo}" Margin="0,2,0,0" FontSize="12"
-                                           Text="Destrave oficial Microsoft, ajustes visuais seguros 2026–2027 e campo de ID manual blindado."/>
+                                           Text="Ative recursos extras e ajustes visuais do Windows 11 com backup automático."/>
                             </StackPanel>
                             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
                                 <Border x:Name="BordaChipCanal" Background="#2434D399" CornerRadius="9" Padding="10,4" Margin="0,0,6,0">
@@ -2085,7 +2093,7 @@
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="TituloPacoteVisual" Text="Interface &amp; Layout Seguros (2026–2027)" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="16" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TituloPacoteVisual" Text="Interface &amp; Layout Seguros" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="16" VerticalAlignment="Center"/>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
                                             <Button x:Name="BotaoMarcarTodosViVe" Style="{StaticResource BotaoTexto}" Height="28" Padding="10,0" FontSize="11.5" Content="Marcar todos"/>
                                             <Button x:Name="BotaoLimparViVe" Style="{StaticResource BotaoTexto}" Height="28" Padding="10,0" FontSize="11.5" Margin="6,0,0,0" Content="Limpar"/>
@@ -2135,6 +2143,570 @@
                         </Button>
                     </Grid>
                 </Grid>
+
+                <!-- ================ PAGINA 4: CONTROLES INDIVIDUAIS (TELA CHEIA 2x2) ================ -->
+                <Grid x:Name="PaginaControles" Visibility="Collapsed" Opacity="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- cabecalho -->
+                    <Grid x:Name="CabecalhoControles" Grid.Row="0" Margin="0,2,0,16" Opacity="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="BotaoFecharControles" Style="{StaticResource BotaoVidro}" Height="38" Padding="14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TextoVoltarControles" Text="Voltar" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="TituloControles" Text="Controles individuais" Style="{StaticResource Titulo1}" FontSize="22"/>
+                            <TextBlock x:Name="SubControles" Style="{StaticResource Corpo}" Margin="0,2,0,0" FontSize="12"
+                                       Text="Cada ajuste age na hora e é independente do Otimizar e do Desfazer. Toque de novo para reverter."/>
+                        </StackPanel>
+                        <Border Grid.Column="2" Style="{StaticResource Vidro}" CornerRadius="16" Padding="14,8" Margin="14,0,0,0" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="TituloModoTeste" Text="Modo de teste" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="13"/>
+                                    <TextBlock x:Name="SubModoTeste" Text="Simula sem alterar o PC" FontSize="11" Foreground="{StaticResource Texto3}"/>
+                                </StackPanel>
+                                <ToggleButton x:Name="ChaveTeste" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                              ToolTip="Experimentar os controles sem alterar o PC"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- grade 2x2 ampla -->
+                    <UniformGrid x:Name="GridControles" Grid.Row="1" Columns="2" Rows="2" Opacity="0">
+                        <!-- WINDOWS UPDATE -->
+                        <Border Style="{StaticResource Vidro}" CornerRadius="22" Padding="22,20" Margin="0,0,9,9">
+                            <DockPanel>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" Width="44" Height="44" CornerRadius="14">
+                                        <TextBlock Text="&#xE895;" Style="{StaticResource Icone}" FontSize="19" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,12,0">
+                                        <TextBlock Text="Windows Update" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="17"/>
+                                        <TextBlock Text="Atualizações automáticas" FontSize="11.5" Foreground="{StaticResource Texto3}" Margin="0,1,0,0"/>
+                                    </StackPanel>
+                                    <ToggleButton x:Name="ChaveUpdate" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                                  ToolTip="Ligada: Windows Update travado"/>
+                                </Grid>
+                                <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="11,5">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="PontoUpdate" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="EstadoUpdate" Text="Verificando…" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Style="{StaticResource Corpo}" FontSize="13" Margin="0,16,0,12" LineHeight="19" TextWrapping="Wrap"
+                                           Text="Trava o download e a instalação automáticos de atualizações. Toque de novo na chave para destravar e voltar ao padrão do Windows."/>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- WINDOWS DEFENDER -->
+                        <Border Style="{StaticResource Vidro}" CornerRadius="22" Padding="22,20" Margin="9,0,0,9">
+                            <DockPanel>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" Width="44" Height="44" CornerRadius="14">
+                                        <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="19" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,12,0">
+                                        <TextBlock Text="Windows Defender" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="17"/>
+                                        <TextBlock Text="Proteção antivírus nativa" FontSize="11.5" Foreground="{StaticResource Texto3}" Margin="0,1,0,0"/>
+                                    </StackPanel>
+                                    <ToggleButton x:Name="ChaveDefender" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                                  ToolTip="Ligada: Defender desligado"/>
+                                </Grid>
+                                <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="11,5">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="PontoDefender" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="EstadoDefender" Text="Verificando…" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Style="{StaticResource Corpo}" FontSize="13" Margin="0,16,0,12" LineHeight="19" TextWrapping="Wrap"
+                                           Text="Desliga o antivírus nativo (via defendnot, do GitHub). O PC fica sem proteção até você religar. Toque de novo para restaurar."/>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- MICROSOFT EDGE -->
+                        <Border Style="{StaticResource Vidro}" CornerRadius="22" Padding="22,20" Margin="0,9,9,0">
+                            <DockPanel>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" Width="44" Height="44" CornerRadius="14">
+                                        <TextBlock Text="&#xE774;" Style="{StaticResource Icone}" FontSize="19" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,12,0">
+                                        <TextBlock Text="Microsoft Edge" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="17"/>
+                                        <TextBlock Text="Navegador pré-instalado" FontSize="11.5" Foreground="{StaticResource Texto3}" Margin="0,1,0,0"/>
+                                    </StackPanel>
+                                    <ToggleButton x:Name="ChaveEdge" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                                  ToolTip="Ligada: Edge desinstalado"/>
+                                </Grid>
+                                <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="11,5">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="PontoEdge" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="EstadoEdge" Text="Verificando…" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Style="{StaticResource Corpo}" FontSize="13" Margin="0,16,0,12" LineHeight="19" TextWrapping="Wrap"
+                                           Text="Desinstala o Microsoft Edge do Windows. Toque de novo na chave para baixar e reinstalar via winget / instalador oficial."/>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- REPARO PROFUNDO DE REDE -->
+                        <Border Style="{StaticResource Vidro}" CornerRadius="22" Padding="22,20" Margin="9,9,0,0">
+                            <DockPanel>
+                                <Grid DockPanel.Dock="Top">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" Width="44" Height="44" CornerRadius="14">
+                                        <TextBlock Text="&#xE839;" Style="{StaticResource Icone}" FontSize="19" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,12,0">
+                                        <TextBlock Text="Reparo profundo de rede" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="17"/>
+                                        <TextBlock Text="Winsock, TCP/IP e DNS" FontSize="11.5" Foreground="{StaticResource Texto3}" Margin="0,1,0,0"/>
+                                    </StackPanel>
+                                    <Button x:Name="BotaoRepararRede" Grid.Column="2" Style="{StaticResource BotaoTexto}"
+                                            Content="Reparar" VerticalAlignment="Center"
+                                            ToolTip="Resetar Winsock, TCP/IP, rotas e renovar IP/DNS (exige reinício)"/>
+                                </Grid>
+                                <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="11,5">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="PontoRede" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="EstadoRede" Text="Pronto para usar" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Style="{StaticResource Corpo}" FontSize="13" Margin="0,16,0,12" LineHeight="19" TextWrapping="Wrap"
+                                           Text="Reseta Winsock, pilha TCP/IP, rotas e renova IP/DNS. Preserva regras do Firewall e configurações de IP fixo."/>
+                            </DockPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- rodape -->
+                    <StackPanel x:Name="RodapeControles" Grid.Row="2" Orientation="Horizontal" Margin="2,14,0,0" Opacity="0">
+                        <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="13" Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>
+                        <TextBlock Margin="9,0,0,0" FontSize="12" Foreground="{StaticResource Texto3}" VerticalAlignment="Center"
+                                   Text="Ações individuais e reversíveis — não mexem nos ajustes da otimização principal."/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- ================ PAGINA 5: ESCOLHER APPS (TELA CHEIA 2 COLUNAS) ================ -->
+                <Grid x:Name="PaginaApps" Visibility="Collapsed" Opacity="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- cabecalho + busca + atalhos -->
+                    <StackPanel x:Name="CabecalhoApps" Grid.Row="0" Margin="0,2,0,12" Opacity="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="310"/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="BotaoFecharApps" Style="{StaticResource BotaoVidro}" Height="38" Padding="14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="TextoVoltarApps" Text="Voltar" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock x:Name="TituloApps" Text="Escolher apps para remover" Style="{StaticResource Titulo1}" FontSize="22"/>
+                                <TextBlock x:Name="SubApps" Style="{StaticResource Corpo}" Margin="0,2,0,0" FontSize="12"
+                                           Text="Só apps que já vêm no Windows — o que você instalou nunca é tocado."/>
+                            </StackPanel>
+                            <Border Grid.Column="2" CornerRadius="14" Background="#12FFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="1" Height="38" VerticalAlignment="Center" Margin="14,0,0,0">
+                                <Grid Margin="12,0,6,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="&#xE721;" Style="{StaticResource Icone}" FontSize="13"
+                                               Foreground="{StaticResource Texto3}" Margin="0,0,9,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="PlaceholderBuscaApps" Grid.Column="1" Text="Buscar app ou pacote…"
+                                               FontFamily="{StaticResource FonteCorpo}" FontSize="13"
+                                               Foreground="{StaticResource Texto3}" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                    <TextBox x:Name="BuscaApps" Grid.Column="1" Background="Transparent" BorderThickness="0"
+                                             Foreground="{StaticResource Texto}" CaretBrush="{StaticResource Laranja}"
+                                             FontFamily="{StaticResource FonteCorpo}" FontSize="13"
+                                             VerticalContentAlignment="Center" Padding="0"/>
+                                    <Button x:Name="BotaoLimparBuscaApps" Grid.Column="2" Style="{StaticResource BotaoJanela}"
+                                            Width="28" Height="28" Content="&#xE711;" FontSize="9.5"
+                                            Visibility="Collapsed" ToolTip="Limpar busca"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <Grid Margin="0,12,0,0">
+                            <TextBlock x:Name="ContagemApps" Text="" Foreground="{StaticResource Texto2}" FontSize="12.5" VerticalAlignment="Center"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="BotaoMarcarApps" Style="{StaticResource BotaoTexto}" Height="30" Padding="12,0" FontSize="12" Content="Marcar todos"/>
+                                <Button x:Name="BotaoLimparApps" Style="{StaticResource BotaoTexto}" Height="30" Padding="12,0" FontSize="12" Margin="8,0,0,0" Content="Limpar"/>
+                                <Button x:Name="BotaoPadraoApps" Style="{StaticResource BotaoTexto}" Height="30" Padding="12,0" FontSize="12" Margin="8,0,0,0" Content="Padrão"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- grade 2 colunas dentro de cartao vidro amplo -->
+                    <Border x:Name="CartaoAppsLista" Grid.Row="1" Style="{StaticResource Vidro}" CornerRadius="22" Padding="18,12,8,12" Opacity="0">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <ScrollViewer.OpacityMask>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="Transparent" Offset="0"/>
+                                    <GradientStop Color="Black" Offset="0.03"/>
+                                    <GradientStop Color="Black" Offset="0.96"/>
+                                    <GradientStop Color="Transparent" Offset="1"/>
+                                </LinearGradientBrush>
+                            </ScrollViewer.OpacityMask>
+                            <ItemsControl x:Name="ListaApps" ItemTemplate="{StaticResource ModeloApp}" Margin="0,4,10,12">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="2"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.GroupStyle>
+                                    <GroupStyle>
+                                        <GroupStyle.ContainerStyle>
+                                            <Style TargetType="{x:Type GroupItem}">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="{x:Type GroupItem}">
+                                                            <Expander IsExpanded="True" Margin="0,8,0,6">
+                                                                <Expander.Template>
+                                                                    <ControlTemplate TargetType="{x:Type Expander}">
+                                                                        <StackPanel>
+                                                                            <ToggleButton IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                                          Cursor="Hand" Background="Transparent" BorderThickness="0">
+                                                                                <ToggleButton.Template>
+                                                                                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                                                        <Border Background="#12FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1"
+                                                                                                CornerRadius="10" Padding="12,7" Margin="0,0,10,6">
+                                                                                            <Grid>
+                                                                                                <Grid.ColumnDefinitions>
+                                                                                                    <ColumnDefinition Width="*"/>
+                                                                                                    <ColumnDefinition Width="Auto"/>
+                                                                                                    <ColumnDefinition Width="Auto"/>
+                                                                                                </Grid.ColumnDefinitions>
+                                                                                                <TextBlock Text="{Binding Name}" Style="{StaticResource Etiqueta}" VerticalAlignment="Center"/>
+                                                                                                <Border Grid.Column="1" Background="#1EFFFFFF" CornerRadius="7" Padding="7,1" Margin="8,0,8,0" VerticalAlignment="Center">
+                                                                                                    <TextBlock Text="{Binding ItemCount}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource Texto2}"/>
+                                                                                                </Border>
+                                                                                                <TextBlock x:Name="Seta" Grid.Column="2" Text="&#xE70D;" Style="{StaticResource Icone}"
+                                                                                                           FontSize="10" Foreground="{StaticResource Texto3}" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                                                                                    <TextBlock.RenderTransform><RotateTransform Angle="180"/></TextBlock.RenderTransform>
+                                                                                                </TextBlock>
+                                                                                            </Grid>
+                                                                                        </Border>
+                                                                                        <ControlTemplate.Triggers>
+                                                                                            <Trigger Property="IsChecked" Value="False">
+                                                                                                <Setter TargetName="Seta" Property="RenderTransform">
+                                                                                                    <Setter.Value><RotateTransform Angle="0"/></Setter.Value>
+                                                                                                </Setter>
+                                                                                            </Trigger>
+                                                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                                                <Setter Property="Opacity" Value="0.92"/>
+                                                                                            </Trigger>
+                                                                                        </ControlTemplate.Triggers>
+                                                                                    </ControlTemplate>
+                                                                                </ToggleButton.Template>
+                                                                            </ToggleButton>
+                                                                            <ContentPresenter x:Name="Conteudo" Visibility="Visible"/>
+                                                                        </StackPanel>
+                                                                        <ControlTemplate.Triggers>
+                                                                            <Trigger Property="IsExpanded" Value="False">
+                                                                                <Setter TargetName="Conteudo" Property="Visibility" Value="Collapsed"/>
+                                                                            </Trigger>
+                                                                        </ControlTemplate.Triggers>
+                                                                    </ControlTemplate>
+                                                                </Expander.Template>
+                                                                <ItemsPresenter/>
+                                                            </Expander>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </GroupStyle.ContainerStyle>
+                                    </GroupStyle>
+                                </ItemsControl.GroupStyle>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- rodape -->
+                    <Grid x:Name="RodapeApps" Grid.Row="2" Margin="0,14,0,0" Opacity="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="2,0,16,0">
+                            <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="13" Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>
+                            <TextBlock Margin="9,0,0,0" FontSize="12" Foreground="{StaticResource Texto3}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                       Text="Remove só os apps marcados (sem rodar a otimização completa). Podem voltar pela Microsoft Store."/>
+                        </StackPanel>
+                        <Button Grid.Column="1" x:Name="BotaoRemoverApps" Style="{StaticResource BotaoPrimario}" HorizontalAlignment="Right"
+                                ToolTip="Remove agora só os apps marcados, sem a otimização completa.">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE74D;" FontFamily="{StaticResource Icones}" FontSize="14" Margin="0,1,10,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TextoRemoverApps" Text="Remover agora" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Grid>
+
+                <!-- ================ PAGINA 6: O QUE MUDA NO SEU PC (TELA CHEIA 2 COLUNAS) ================ -->
+                <Grid x:Name="PaginaMudancas" Visibility="Collapsed" Opacity="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid x:Name="CabecalhoMudancas" Grid.Row="0" Margin="0,2,0,16" Opacity="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="BotaoFecharPainel" Style="{StaticResource BotaoVidro}" Height="38" Padding="14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TextoVoltarMudancas" Text="Voltar" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="TituloMudancas" Text="O que muda no seu PC" Style="{StaticResource Titulo1}" FontSize="22"/>
+                            <TextBlock x:Name="SubMudancas" Style="{StaticResource Corpo}" Margin="0,2,0,0" FontSize="12"
+                                       Text="As 14 etapas na ordem em que rodam. Tudo guarda o valor anterior para o Desfazer."/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="340"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- coluna esquerda: sempre protegidos + garantia -->
+                        <Border x:Name="CartaoMudancasEsq" Grid.Column="0" Style="{StaticResource Vidro}" CornerRadius="22" Padding="22,20" Opacity="0">
+                            <DockPanel>
+                                <Border DockPanel.Dock="Bottom" Background="#1434D399" BorderBrush="#3334D399" BorderThickness="1" CornerRadius="14" Padding="14,12">
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="TituloGarantiaMudancas" Text="Reversível por completo" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="13.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="TextoGarantiaMudancas" Style="{StaticResource Corpo}" FontSize="12" LineHeight="17.5" Margin="0,6,0,0" TextWrapping="Wrap"
+                                                   Text="Antes de aplicar, um Ponto de Restauração e um registro de desfazer são gravados. Apps removidos voltam pela Microsoft Store."/>
+                                    </StackPanel>
+                                </Border>
+                                <StackPanel>
+                                    <TextBlock x:Name="RotuloProtegidosMudancas" Text="SEMPRE PROTEGIDOS" Style="{StaticResource Etiqueta}"/>
+                                    <TextBlock x:Name="DescProtegidosMudancas" Style="{StaticResource Corpo}" FontSize="12.5" LineHeight="18" Margin="0,6,0,14" TextWrapping="Wrap"
+                                               Text="Estes componentes essenciais do Windows nunca são desativados nem removidos:"/>
+                                    <WrapPanel x:Name="ListaProtegidos"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- coluna direita: as 14 etapas -->
+                        <Border x:Name="CartaoMudancasDir" Grid.Column="2" Style="{StaticResource Vidro}" CornerRadius="22" Padding="22,14,10,14" Opacity="0">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <ScrollViewer.OpacityMask>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="Transparent" Offset="0"/>
+                                        <GradientStop Color="Black" Offset="0.035"/>
+                                        <GradientStop Color="Black" Offset="0.95"/>
+                                        <GradientStop Color="Transparent" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </ScrollViewer.OpacityMask>
+                                <ItemsControl x:Name="ListaMudancas" ItemTemplate="{StaticResource ModeloMudanca}" Margin="0,10,14,8"/>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <!-- ================ PAGINA 7: PAINEL DO SISTEMA (TELA CHEIA HARDWARE & USO) ================ -->
+                <Grid x:Name="PaginaSistema" Visibility="Collapsed" Opacity="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- cabecalho -->
+                    <Grid x:Name="CabecalhoSistema" Grid.Row="0" Margin="0,2,0,16" Opacity="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="BotaoVoltarSistema" Style="{StaticResource BotaoVidro}" Height="38" Padding="14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TextoVoltarSistema" Text="Voltar" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="TituloSistema" Text="Painel do Sistema" Style="{StaticResource Titulo1}" FontSize="22"/>
+                            <TextBlock x:Name="SubSistema" Style="{StaticResource Corpo}" Margin="0,2,0,0" FontSize="12"
+                                       Text="Especificações completas de hardware, todos os discos e uso em tempo real."/>
+                        </StackPanel>
+                        <Button x:Name="BotaoDiagSistema" Grid.Column="2" Style="{StaticResource BotaoVidro}" Height="38" Padding="16,0" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TextoDiagSistema" Text="Diagnóstico antes/depois" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- corpo 2 colunas: esquerda Hardware (2x2), direita Memoria ao vivo + Todos os Discos -->
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="480"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- coluna esquerda: 4 cartoes de hardware -->
+                        <UniformGrid x:Name="CartaoSisHardware" Grid.Column="0" Columns="2" Rows="2" Opacity="0">
+                            <!-- CPU -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,16" Margin="0,0,7,7">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                        <Border Style="{StaticResource QuadroIcone}" Width="38" Height="38" CornerRadius="12">
+                                            <TextBlock Text="&#xEEA1;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                        </Border>
+                                        <TextBlock x:Name="RotuloSisCpu" Text="PROCESSADOR" Style="{StaticResource Etiqueta}" Margin="11,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <StackPanel VerticalAlignment="Bottom" Margin="0,12,0,0">
+                                        <TextBlock x:Name="SisCpu" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="15.5" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="SisSubCpu" Text="" Style="{StaticResource Corpo}" FontSize="12" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <!-- PLACA-MAE -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,16" Margin="7,0,0,7">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                        <Border Style="{StaticResource QuadroIcone}" Width="38" Height="38" CornerRadius="12">
+                                            <TextBlock Text="&#xE950;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                        </Border>
+                                        <TextBlock x:Name="RotuloSisPlaca" Text="PLACA-MÃE" Style="{StaticResource Etiqueta}" Margin="11,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <StackPanel VerticalAlignment="Bottom" Margin="0,12,0,0">
+                                        <TextBlock x:Name="SisPlacaMae" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="15.5" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="SisSubPlacaMae" Text="Motherboard / BIOS" Style="{StaticResource Corpo}" FontSize="12" Margin="0,5,0,0"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <!-- PLACAS DE VIDEO -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,16" Margin="0,7,7,0">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                        <Border Style="{StaticResource QuadroIcone}" Width="38" Height="38" CornerRadius="12">
+                                            <TextBlock Text="&#xE7F8;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                        </Border>
+                                        <TextBlock x:Name="RotuloSisGpu" Text="PLACA DE VÍDEO" Style="{StaticResource Etiqueta}" Margin="11,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,12,0,0">
+                                        <StackPanel x:Name="SisListaGpus" VerticalAlignment="Bottom"/>
+                                    </ScrollViewer>
+                                </DockPanel>
+                            </Border>
+
+                            <!-- WINDOWS -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,16" Margin="7,7,0,0">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                        <Border Style="{StaticResource QuadroIcone}" Width="38" Height="38" CornerRadius="12">
+                                            <TextBlock x:Name="SisIconeTipo" Text="&#xE7F4;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                        </Border>
+                                        <TextBlock x:Name="RotuloSisWin" Text="WINDOWS" Style="{StaticResource Etiqueta}" Margin="11,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <StackPanel VerticalAlignment="Bottom" Margin="0,12,0,0">
+                                        <TextBlock x:Name="SisWin" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="15.5" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="SisSubWin" Text="" Style="{StaticResource Corpo}" FontSize="12" Margin="0,5,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <!-- coluna direita: Uso de Memoria ao vivo + Todos os SSDs/HDs e Volumes -->
+                        <Grid x:Name="CartaoSisUso" Grid.Column="2" Opacity="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- MEMORIA EM TEMPO REAL -->
+                            <Border Grid.Row="0" Style="{StaticResource Vidro}" CornerRadius="20" Padding="20,16" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Border Style="{StaticResource QuadroIcone}" Width="36" Height="36" CornerRadius="11">
+                                                <TextBlock Text="&#xE964;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
+                                            </Border>
+                                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock x:Name="SisMemTitulo" Text="Memória RAM" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="15.5"/>
+                                                <TextBlock x:Name="SisMemSub" Text="" FontSize="11.5" Foreground="{StaticResource Texto3}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                        <TextBlock x:Name="SisRamPct" Text="—" FontFamily="{StaticResource FonteNumero}" FontWeight="Bold" FontSize="22"
+                                                   Foreground="{StaticResource Verde}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <Border Height="8" CornerRadius="4" Background="#1FFFFFFF" Margin="0,14,0,10" ClipToBounds="True">
+                                        <Border x:Name="SisRamBarra" HorizontalAlignment="Left" Width="0" CornerRadius="4" Background="{StaticResource Verde}"/>
+                                    </Border>
+                                    <Grid>
+                                        <TextBlock x:Name="SisRamDetalhe" Text="Lendo uso…" FontSize="12" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <Border Style="{StaticResource Chip}" Padding="9,3" Margin="0,0,6,0">
+                                                <TextBlock x:Name="SisProcs" Text="— processos" FontSize="11.5" Foreground="{StaticResource Texto2}"/>
+                                            </Border>
+                                            <Border Style="{StaticResource Chip}" Padding="9,3">
+                                                <TextBlock x:Name="SisSvcs" Text="— serviços" FontSize="11.5" Foreground="{StaticResource Texto2}"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- TODOS OS DISCOS E VOLUMES -->
+                            <Border Grid.Row="1" Style="{StaticResource Vidro}" CornerRadius="20" Padding="20,16,12,12">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Top" Margin="0,0,8,10">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xEDA2;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="RotuloSisDiscos" Text="ARMAZENAMENTO (SSDs, HDs e VOLUMES)" Style="{StaticResource Etiqueta}" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <Border Height="1" Background="{StaticResource Linha}" Margin="0,10,0,0"/>
+                                    </StackPanel>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <ScrollViewer.OpacityMask>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="Transparent" Offset="0"/>
+                                                <GradientStop Color="Black" Offset="0.04"/>
+                                                <GradientStop Color="Black" Offset="0.94"/>
+                                                <GradientStop Color="Transparent" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </ScrollViewer.OpacityMask>
+                                        <StackPanel x:Name="SisListaDiscos" Margin="0,2,10,8"/>
+                                    </ScrollViewer>
+                                </DockPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </Grid>
             </Grid>
 
             <!-- ======================= ABERTURA (le o PC) ======================= -->
@@ -2173,293 +2745,6 @@
                                Foreground="{StaticResource Texto3}" HorizontalAlignment="Center" Margin="0,18,0,0" Opacity="0"/>
                 </StackPanel>
             </Grid>
-        </Grid>
-
-        <!-- ======================= PAINEL "O QUE MUDA" ======================= -->
-        <Grid x:Name="CamadaPainel" Visibility="Collapsed">
-            <Border x:Name="PainelFundo" Background="#99070810" Opacity="0"/>
-            <Border x:Name="Gaveta" Width="450" HorizontalAlignment="Right" Margin="12" CornerRadius="26"
-                    Background="{StaticResource FundoFolha}" BorderThickness="1" BorderBrush="{StaticResource VidroBorda}"
-                    Opacity="0" KeyboardNavigation.TabNavigation="Cycle">
-                <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <StackPanel Margin="28,24,20,0">
-                        <Grid>
-                            <TextBlock Text="O que muda no seu PC" Style="{StaticResource Titulo1}" FontSize="23" VerticalAlignment="Center"/>
-                            <Button x:Name="BotaoFecharPainel" Style="{StaticResource BotaoJanela}" Content="&#xE8BB;"
-                                    HorizontalAlignment="Right" ToolTip="Fechar (Esc)"/>
-                        </Grid>
-                        <TextBlock Style="{StaticResource Corpo}" Margin="0,8,10,0"
-                                   Text="As 14 etapas, na ordem em que rodam. Registro, serviços e tarefas guardam o valor antigo para o Desfazer; apps removidos voltam pela Microsoft Store."/>
-                        <TextBlock Text="SEMPRE PROTEGIDOS" Style="{StaticResource Etiqueta}" Margin="0,18,0,8"/>
-                        <WrapPanel x:Name="ListaProtegidos" Margin="0,0,6,0"/>
-                        <Border Height="1" Background="{StaticResource Linha}" Margin="0,16,8,0"/>
-                    </StackPanel>
-                    <ScrollViewer Grid.Row="1" Margin="28,0,8,16" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <ItemsControl x:Name="ListaMudancas" ItemTemplate="{StaticResource ModeloMudanca}" Margin="0,18,14,0"/>
-                    </ScrollViewer>
-                </Grid>
-            </Border>
-        </Grid>
-
-        <!-- ======================= CONTROLES INDIVIDUAIS (gaveta) ======================= -->
-        <Grid x:Name="CamadaControles" Visibility="Collapsed">
-            <Border x:Name="FundoControles" Background="#99070810" Opacity="0"/>
-            <Border x:Name="GavetaControles" Width="486" HorizontalAlignment="Right" Margin="12" CornerRadius="26"
-                    Background="{StaticResource FundoFolha}" BorderThickness="1" BorderBrush="{StaticResource VidroBorda}"
-                    Opacity="0" KeyboardNavigation.TabNavigation="Cycle">
-                <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
-                <Grid>
-                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                    <StackPanel Margin="28,24,20,0">
-                        <Grid>
-                            <TextBlock Text="Controles individuais" Style="{StaticResource Titulo1}" FontSize="23" VerticalAlignment="Center"/>
-                            <Button x:Name="BotaoFecharControles" Style="{StaticResource BotaoJanela}" Content="&#xE8BB;"
-                                    HorizontalAlignment="Right" ToolTip="Fechar (Esc)"/>
-                        </Grid>
-                        <TextBlock Style="{StaticResource Corpo}" Margin="0,8,10,0"
-                                   Text="Cada um age na hora e é independente do Otimizar e do Desfazer. Para voltar, toque de novo no mesmo botão."/>
-                        <Border Style="{StaticResource Vidro}" CornerRadius="14" Padding="14,10" Margin="0,12,8,0">
-                            <Grid>
-                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0" Margin="0,0,14,0">
-                                    <TextBlock Text="Modo de teste" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="14"/>
-                                    <TextBlock Style="{StaticResource Corpo}" FontSize="12" Margin="0,2,0,0" LineHeight="16.5" TextWrapping="Wrap"
-                                               Text="Ligado, cada botão só mostra o que faria — nada muda no PC. Ótimo para experimentar sem risco."/>
-                                </StackPanel>
-                                <ToggleButton x:Name="ChaveTeste" Grid.Column="1" Style="{StaticResource Chave}" VerticalAlignment="Center"
-                                              ToolTip="Experimentar os controles sem alterar o PC"/>
-                            </Grid>
-                        </Border>
-                        <Border Height="1" Background="{StaticResource Linha}" Margin="0,12,8,0"/>
-                    </StackPanel>
-                    <ScrollViewer Grid.Row="1" Margin="28,0,8,14" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <StackPanel Margin="0,12,14,0">
-                            <!-- WINDOWS UPDATE -->
-                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="16,12" Margin="0,0,0,10">
-                                <Grid>
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left" VerticalAlignment="Top">
-                                        <TextBlock Text="&#xE895;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
-                                    </Border>
-                                    <StackPanel Grid.Column="1" Margin="0,0,14,0">
-                                        <TextBlock Text="Windows Update" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="15"/>
-                                        <TextBlock Style="{StaticResource Corpo}" FontSize="12" Margin="0,2,0,0" LineHeight="17" TextWrapping="Wrap"
-                                                   Text="Trava o download e a instalação automáticos. Toque de novo para destravar e voltar ao padrão do Windows."/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
-                                            <Ellipse x:Name="PontoUpdate" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="EstadoUpdate" Text="Verificando…" Margin="8,0,0,0" FontSize="12"
-                                                       Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </StackPanel>
-                                    <ToggleButton x:Name="ChaveUpdate" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
-                                                  ToolTip="Ligada: Windows Update travado"/>
-                                </Grid>
-                            </Border>
-                            <!-- WINDOWS DEFENDER -->
-                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="16,12" Margin="0,0,0,10">
-                                <Grid>
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left" VerticalAlignment="Top">
-                                        <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
-                                    </Border>
-                                    <StackPanel Grid.Column="1" Margin="0,0,14,0">
-                                        <TextBlock Text="Windows Defender" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="15"/>
-                                        <TextBlock Style="{StaticResource Corpo}" FontSize="12" Margin="0,2,0,0" LineHeight="17" TextWrapping="Wrap"
-                                                   Text="Desliga o antivírus (via defendnot, do GitHub). O PC fica sem proteção até você religar. Toque de novo para religar."/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
-                                            <Ellipse x:Name="PontoDefender" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="EstadoDefender" Text="Verificando…" Margin="8,0,0,0" FontSize="12"
-                                                       Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </StackPanel>
-                                    <ToggleButton x:Name="ChaveDefender" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
-                                                  ToolTip="Ligada: Defender desligado"/>
-                                </Grid>
-                            </Border>
-                            <!-- MICROSOFT EDGE -->
-                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="16,12" Margin="0,0,0,10">
-                                <Grid>
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left" VerticalAlignment="Top">
-                                        <TextBlock Text="&#xE774;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
-                                    </Border>
-                                    <StackPanel Grid.Column="1" Margin="0,0,14,0">
-                                        <TextBlock Text="Microsoft Edge" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="15"/>
-                                        <TextBlock Style="{StaticResource Corpo}" FontSize="12" Margin="0,2,0,0" LineHeight="17" TextWrapping="Wrap"
-                                                   Text="Desinstala o Edge do Windows. Toque de novo para baixar e instalar de novo (winget / instalador oficial)."/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
-                                            <Ellipse x:Name="PontoEdge" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="EstadoEdge" Text="Verificando…" Margin="8,0,0,0" FontSize="12"
-                                                       Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </StackPanel>
-                                    <ToggleButton x:Name="ChaveEdge" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
-                                                  ToolTip="Ligada: Edge desinstalado"/>
-                                </Grid>
-                            </Border>
-                            <!-- REPARO PROFUNDO DE REDE -->
-                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="16,12">
-                                <Grid>
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left" VerticalAlignment="Top">
-                                        <TextBlock Text="&#xE839;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
-                                    </Border>
-                                    <StackPanel Grid.Column="1" Margin="0,0,14,0">
-                                        <TextBlock Text="Reparo profundo de rede" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="15"/>
-                                        <TextBlock Style="{StaticResource Corpo}" FontSize="12" Margin="0,2,0,0" LineHeight="17" TextWrapping="Wrap"
-                                                   Text="Reseta Winsock, pilha TCP/IP, rotas e renova IP/DNS. Preserva regras do Firewall e IP fixo."/>
-                                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
-                                            <Ellipse x:Name="PontoRede" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="EstadoRede" Text="Pronto para usar" Margin="8,0,0,0" FontSize="12"
-                                                       Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </StackPanel>
-                                    <Button x:Name="BotaoRepararRede" Grid.Column="2" Style="{StaticResource BotaoTexto}"
-                                            Content="Reparar" VerticalAlignment="Center"
-                                            ToolTip="Resetar Winsock, TCP/IP, rotas e renovar IP/DNS (exige reinício)"/>
-                                </Grid>
-                            </Border>
-                        </StackPanel>
-                    </ScrollViewer>
-                </Grid>
-            </Border>
-        </Grid>
-
-        <!-- ======================= ESCOLHER APPS (gaveta) ======================= -->
-        <Grid x:Name="CamadaApps" Visibility="Collapsed">
-            <Border x:Name="FundoApps" Background="#99070810" Opacity="0"/>
-            <Border x:Name="GavetaApps" Width="520" HorizontalAlignment="Right" Margin="12" CornerRadius="26"
-                    Background="{StaticResource FundoFolha}" BorderThickness="1" BorderBrush="{StaticResource VidroBorda}"
-                    Opacity="0" KeyboardNavigation.TabNavigation="Cycle">
-                <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
-                <Grid>
-                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                    <StackPanel Margin="28,24,20,0">
-                        <Grid>
-                            <TextBlock Text="Escolher apps" Style="{StaticResource Titulo1}" FontSize="23" VerticalAlignment="Center"/>
-                            <Button x:Name="BotaoFecharApps" Style="{StaticResource BotaoJanela}" Content="&#xE8BB;"
-                                    HorizontalAlignment="Right" ToolTip="Fechar (Esc)"/>
-                        </Grid>
-                        <TextBlock Style="{StaticResource Corpo}" Margin="0,8,10,0"
-                                   Text="Marque os que quer tirar e toque em “Remover agora”. Isso não roda a otimização. Só apps que já vêm no Windows — o que você instalou nunca é tocado."/>
-                        <Grid Margin="0,14,8,0">
-                            <Border CornerRadius="14" Background="#12FFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="1" Height="38">
-                                <Grid Margin="12,0,6,0">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="&#xE721;" Style="{StaticResource Icone}" FontSize="13"
-                                               Foreground="{StaticResource Texto3}" Margin="0,0,9,0" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="PlaceholderBuscaApps" Grid.Column="1" Text="Buscar app ou pacote…"
-                                               FontFamily="{StaticResource FonteCorpo}" FontSize="13"
-                                               Foreground="{StaticResource Texto3}" VerticalAlignment="Center" IsHitTestVisible="False"/>
-                                    <TextBox x:Name="BuscaApps" Grid.Column="1" Background="Transparent" BorderThickness="0"
-                                             Foreground="{StaticResource Texto}" CaretBrush="{StaticResource Laranja}"
-                                             FontFamily="{StaticResource FonteCorpo}" FontSize="13"
-                                             VerticalContentAlignment="Center" Padding="0"/>
-                                    <Button x:Name="BotaoLimparBuscaApps" Grid.Column="2" Style="{StaticResource BotaoJanela}"
-                                            Width="28" Height="28" Content="&#xE711;" FontSize="9.5"
-                                            Visibility="Collapsed" ToolTip="Limpar busca"/>
-                                </Grid>
-                            </Border>
-                        </Grid>
-                        <Grid Margin="0,12,8,0">
-                            <TextBlock x:Name="ContagemApps" Text="" Foreground="{StaticResource Texto2}" FontSize="12.5" VerticalAlignment="Center"/>
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button x:Name="BotaoMarcarApps" Style="{StaticResource BotaoTexto}" Content="Marcar todos"/>
-                                <Button x:Name="BotaoLimparApps" Style="{StaticResource BotaoTexto}" Margin="12,0,0,0" Content="Limpar"/>
-                                <Button x:Name="BotaoPadraoApps" Style="{StaticResource BotaoTexto}" Margin="12,0,0,0" Content="Padrão"/>
-                            </StackPanel>
-                        </Grid>
-                        <Border Height="1" Background="{StaticResource Linha}" Margin="0,14,8,0"/>
-                    </StackPanel>
-                    <ScrollViewer Grid.Row="1" Margin="28,0,8,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <ItemsControl x:Name="ListaApps" ItemTemplate="{StaticResource ModeloApp}" Margin="0,8,14,16">
-                            <ItemsControl.GroupStyle>
-                                <GroupStyle>
-                                    <GroupStyle.ContainerStyle>
-                                        <Style TargetType="{x:Type GroupItem}">
-                                            <Setter Property="Template">
-                                                <Setter.Value>
-                                                    <ControlTemplate TargetType="{x:Type GroupItem}">
-                                                        <Expander IsExpanded="True" Margin="0,10,0,4">
-                                                            <Expander.Template>
-                                                                <ControlTemplate TargetType="{x:Type Expander}">
-                                                                    <StackPanel>
-                                                                        <ToggleButton IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
-                                                                                      Cursor="Hand" Background="Transparent" BorderThickness="0">
-                                                                            <ToggleButton.Template>
-                                                                                <ControlTemplate TargetType="{x:Type ToggleButton}">
-                                                                                    <Border Background="#12FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1"
-                                                                                            CornerRadius="10" Padding="11,7" Margin="0,0,0,4">
-                                                                                        <Grid>
-                                                                                            <Grid.ColumnDefinitions>
-                                                                                                <ColumnDefinition Width="*"/>
-                                                                                                <ColumnDefinition Width="Auto"/>
-                                                                                                <ColumnDefinition Width="Auto"/>
-                                                                                            </Grid.ColumnDefinitions>
-                                                                                            <TextBlock Text="{Binding Name}" Style="{StaticResource Etiqueta}" VerticalAlignment="Center"/>
-                                                                                            <Border Grid.Column="1" Background="#1EFFFFFF" CornerRadius="7" Padding="7,1" Margin="8,0,8,0" VerticalAlignment="Center">
-                                                                                                <TextBlock Text="{Binding ItemCount}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource Texto2}"/>
-                                                                                            </Border>
-                                                                                            <TextBlock x:Name="Seta" Grid.Column="2" Text="&#xE70D;" Style="{StaticResource Icone}"
-                                                                                                       FontSize="10" Foreground="{StaticResource Texto3}" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
-                                                                                                <TextBlock.RenderTransform><RotateTransform Angle="180"/></TextBlock.RenderTransform>
-                                                                                            </TextBlock>
-                                                                                        </Grid>
-                                                                                    </Border>
-                                                                                    <ControlTemplate.Triggers>
-                                                                                        <Trigger Property="IsChecked" Value="False">
-                                                                                            <Setter TargetName="Seta" Property="RenderTransform">
-                                                                                                <Setter.Value><RotateTransform Angle="0"/></Setter.Value>
-                                                                                            </Setter>
-                                                                                        </Trigger>
-                                                                                        <Trigger Property="IsMouseOver" Value="True">
-                                                                                            <Setter Property="Opacity" Value="0.92"/>
-                                                                                        </Trigger>
-                                                                                    </ControlTemplate.Triggers>
-                                                                                </ControlTemplate>
-                                                                            </ToggleButton.Template>
-                                                                        </ToggleButton>
-                                                                        <ContentPresenter x:Name="Conteudo" Visibility="Visible" Margin="2,0,0,0"/>
-                                                                    </StackPanel>
-                                                                    <ControlTemplate.Triggers>
-                                                                        <Trigger Property="IsExpanded" Value="False">
-                                                                            <Setter TargetName="Conteudo" Property="Visibility" Value="Collapsed"/>
-                                                                        </Trigger>
-                                                                    </ControlTemplate.Triggers>
-                                                                </ControlTemplate>
-                                                            </Expander.Template>
-                                                            <ItemsPresenter/>
-                                                        </Expander>
-                                                    </ControlTemplate>
-                                                </Setter.Value>
-                                            </Setter>
-                                        </Style>
-                                    </GroupStyle.ContainerStyle>
-                                </GroupStyle>
-                            </ItemsControl.GroupStyle>
-                        </ItemsControl>
-                    </ScrollViewer>
-                    <Border Grid.Row="2" VerticalAlignment="Top" Height="1" Background="{StaticResource Linha}" Margin="28,0,28,0"/>
-                    <Grid Grid.Row="2" Margin="28,15,22,18">
-                        <Button x:Name="BotaoRemoverApps" Style="{StaticResource BotaoPrimario}" HorizontalAlignment="Right"
-                                ToolTip="Remove agora só os apps marcados, sem a otimização completa.">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE74D;" FontFamily="{StaticResource Icones}" FontSize="14" Margin="0,1,10,0" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="TextoRemoverApps" Text="Remover agora" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Button>
-                    </Grid>
-                </Grid>
-            </Border>
         </Grid>
 
         <!-- ======================= JANELA DE AVISO (modal) ======================= -->

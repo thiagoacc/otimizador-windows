@@ -177,12 +177,11 @@ namespace Otimizador
 
         void AbrirViVe()
         {
-            if (_viveAberto || _naAbertura || _modalAberto || _rodando || _paginaExec.Visibility == Visibility.Visible) return;
-            if (_controlesAberto) FecharControles();
-            if (_appsAberto) FecharApps();
-            if (_painelAberto) FecharPainel();
+            if (_viveAberto || _naAbertura || _modalAberto || _rodando || _acaoRodando || _paginaExec.Visibility == Visibility.Visible) return;
+            Grid origem = PaginaAtual();
+            ZerarPaginasSecundarias();
             _viveAberto = true;
-            IrPara(_paginaInicio, _paginaViVe,
+            IrPara(origem, _paginaViVe,
                 new FrameworkElement[] { _cabecalhoViVe, _cartaoViVeEsq, _cartaoViVeDir, _rodapeViVe });
             CarregarDiagnosticoViVe();
         }
@@ -404,7 +403,7 @@ namespace Otimizador
                 switch (item.Id)
                 {
                     case "start_26h2_custom": nome = "Customizable Start Menu (26H2)"; desc = "Small/Large/Auto layout, Pinned/Recent toggles and hide profile picture."; break;
-                    case "explorer_dark_extra": nome = "Extra Dark Mode (2026–2027)"; desc = "Dark theme in Task Manager 'Run new task' and white-flash fix in Open/Save."; break;
+                    case "explorer_dark_extra": nome = "Extra Dark Mode"; desc = "Dark theme in Task Manager 'Run new task' and white-flash fix in Open/Save."; break;
                     case "taskbar_compacta": nome = "Compact Taskbar"; desc = "Smaller buttons on the Windows 11 taskbar."; break;
                     case "taskbar_animacoes": nome = "Smooth Taskbar Thumbnail Animations"; desc = "Updated preview transitions when hovering taskbar icons."; break;
                     case "contexto_limpo_gerenciar": nome = "Clean Context Menu ('Manage')"; desc = "Groups secondary options under Manage and refreshes 'Open with' icons."; break;
@@ -420,7 +419,7 @@ namespace Otimizador
                 switch (item.Id)
                 {
                     case "start_26h2_custom": nome = "Menú Inicio personalizable (26H2)"; desc = "Tamaños Pequeño/Grande/Auto, control de Fijados/Recientes y ocultar foto."; break;
-                    case "explorer_dark_extra": nome = "Modo Oscuro extra (2026–2027)"; desc = "Tema oscuro en 'Ejecutar nueva tarea' y menos destello blanco al Abrir/Guardar."; break;
+                    case "explorer_dark_extra": nome = "Modo Oscuro extra"; desc = "Tema oscuro en 'Ejecutar nueva tarea' y menos destello blanco al Abrir/Guardar."; break;
                     case "taskbar_compacta": nome = "Barra de tareas compacta"; desc = "Botones más pequeños en la barra de tareas."; break;
                     case "taskbar_animacoes": nome = "Animaciones suaves en miniaturas"; desc = "Transiciones modernas al pasar el mouse sobre la barra."; break;
                     case "contexto_limpo_gerenciar": nome = "Menú contextual limpio ('Administrar')"; desc = "Agrupa opciones secundarias e iconos modernos en 'Abrir con'."; break;
@@ -436,7 +435,7 @@ namespace Otimizador
                 switch (item.Id)
                 {
                     case "start_26h2_custom": nome = "Menu Iniciar personalizável (26H2)"; desc = "Tamanhos Pequeno/Grande/Auto, controle de Fixados/Recentes e ocultar foto."; break;
-                    case "explorer_dark_extra": nome = "Modo Escuro extra (2026–2027)"; desc = "Tema escuro no 'Criar nova tarefa' do Gerenciador e fix de flash branco em Abrir/Salvar."; break;
+                    case "explorer_dark_extra": nome = "Modo Escuro extra"; desc = "Tema escuro no 'Criar nova tarefa' do Gerenciador e fix de flash branco em Abrir/Salvar."; break;
                     case "taskbar_compacta": nome = "Barra de Tarefas compacta"; desc = "Botões menores na barra de tarefas do Windows 11."; break;
                     case "taskbar_animacoes": nome = "Animações suaves nas miniaturas"; desc = "Novas transições ao passar o mouse nos ícones da barra."; break;
                     case "contexto_limpo_gerenciar": nome = "Menu de contexto limpo ('Gerenciar')"; desc = "Agrupa itens secundários e moderniza ícones do 'Abrir com'."; break;
@@ -458,9 +457,12 @@ namespace Otimizador
             }
             else if (!item.Aplicavel)
             {
-                item.BadgeTexto = string.IsNullOrEmpty(item.Motivo)
+                string mot = item.Motivo ?? "";
+                if (mot.IndexOf("bateria", StringComparison.OrdinalIgnoreCase) >= 0)
+                    mot = _idioma == "en" ? "Battery devices only" : (_idioma == "es" ? "Solo dispositivos con batería" : "Apenas dispositivos com bateria");
+                item.BadgeTexto = string.IsNullOrEmpty(mot)
                     ? (_idioma == "en" ? "Unavailable" : (_idioma == "es" ? "No disponible" : "Indisponível"))
-                    : item.Motivo;
+                    : mot;
                 item.CorBadge = Pinceis.Ambar;
                 item.FundoBadge = Pinceis.Ca(0x22, 0xFB, 0xBF, 0x24);
             }
@@ -783,17 +785,17 @@ namespace Otimizador
             {
                 _itemViVe.Header = "Funciones Nuevas (Win 11)";
                 _tituloModoViVe.Text = "Funciones Nuevas";
-                _descModoViVe.Text = "Desbloquea novedades oficiales, interfaz segura y flags con protección.";
+                _descModoViVe.Text = "Activa funciones extra, ajustes visuales y flags de Windows 11.";
                 _tagModoViVe.Text = "Windows 11 · Flags";
                 _textoVoltarViVe.Text = "Volver";
                 _tituloViVe.Text = "Funciones Nuevas de Windows 11";
-                _subViVe.Text = "Desbloqueo oficial Microsoft, interfaz segura 2026–2027 y campo de ID manual blindado.";
+                _subViVe.Text = "Activa funciones extra y ajustes visuales de Windows 11 con respaldo automático.";
                 _tituloPilar1.Text = "1. Desbloqueo Oficial Microsoft";
                 _subPilar1.Text = "100% offline, sin ViVeTool y cero riesgo. Coloca el PC en la primera fila oficial de Microsoft.";
                 _rotuloCfrCi.Text = "Anticipar novedades oficiales";
                 _rotuloCfrTe.Text = "Liberar funciones integradas de la compilación";
                 _botaoSalvarCfr.Content = "Guardar oficiales";
-                _tituloPacoteVisual.Text = "Interfaz y diseño seguros (2026–2027)";
+                _tituloPacoteVisual.Text = "Interfaz y diseño seguros";
                 _subPacoteVisual.Text = "Los ajustes seguros y compatibles ya vienen marcados para aplicar directo. Lo ya nativo queda bloqueado.";
                 _botaoMarcarTodosViVe.Content = "Marcar todos";
                 _botaoLimparViVe.Content = "Limpiar";
@@ -814,17 +816,17 @@ namespace Otimizador
             {
                 _itemViVe.Header = "New Features (Win 11)";
                 _tituloModoViVe.Text = "New Features";
-                _descModoViVe.Text = "Unlock official Microsoft rollouts, safe UI tweaks and shielded flags.";
+                _descModoViVe.Text = "Enable extra features, visual tweaks and Windows 11 flags.";
                 _tagModoViVe.Text = "Windows 11 · Flags";
                 _textoVoltarViVe.Text = "Back";
                 _tituloViVe.Text = "Windows 11 New Features";
-                _subViVe.Text = "Official Microsoft unlock, safe 2026–2027 UI pack and shielded manual ID input.";
+                _subViVe.Text = "Enable extra Windows 11 features and visual tweaks with automatic backup.";
                 _tituloPilar1.Text = "1. Official Microsoft Unlock";
                 _subPilar1.Text = "100% offline, no ViVeTool, zero risk. Places your PC in Microsoft's official early rollout queue.";
                 _rotuloCfrCi.Text = "Get latest official updates early";
                 _rotuloCfrTe.Text = "Unlock built-in build features";
                 _botaoSalvarCfr.Content = "Save official";
-                _tituloPacoteVisual.Text = "Safe Interface & Layout (2026–2027)";
+                _tituloPacoteVisual.Text = "Safe Interface & Layout";
                 _subPacoteVisual.Text = "Safe & compatible items are pre-selected so you can apply right away. Native features stay locked.";
                 _botaoMarcarTodosViVe.Content = "Select all";
                 _botaoLimparViVe.Content = "Clear";
@@ -845,17 +847,17 @@ namespace Otimizador
             {
                 _itemViVe.Header = "Funções Novas (Win 11)";
                 _tituloModoViVe.Text = "Funções Novas";
-                _descModoViVe.Text = "Destrava novidades oficiais, visual seguro e flags com blindagem.";
+                _descModoViVe.Text = "Ativa recursos extras, ajustes visuais e flags do Windows 11.";
                 _tagModoViVe.Text = "Windows 11 · Flags";
                 _textoVoltarViVe.Text = "Voltar";
                 _tituloViVe.Text = "Funções Novas do Windows 11";
-                _subViVe.Text = "Destrave oficial Microsoft, ajustes visuais seguros 2026–2027 e campo de ID manual blindado.";
+                _subViVe.Text = "Ative recursos extras e ajustes visuais do Windows 11 com backup automático.";
                 _tituloPilar1.Text = "1. Destrave Oficial da Microsoft";
                 _subPilar1.Text = "100% offline, sem ViVeTool e risco zero. Coloca o PC na primeira fila oficial da Microsoft.";
                 _rotuloCfrCi.Text = "Antecipar novidades oficiais";
                 _rotuloCfrTe.Text = "Liberar recursos embarcados da build";
                 _botaoSalvarCfr.Content = "Salvar oficiais";
-                _tituloPacoteVisual.Text = "Interface & Layout Seguros (2026–2027)";
+                _tituloPacoteVisual.Text = "Interface & Layout Seguros";
                 _subPacoteVisual.Text = "Os itens seguros e compatíveis já vêm pré-marcados para aplicar direto. Itens já nativos ficam bloqueados.";
                 _botaoMarcarTodosViVe.Content = "Marcar todos";
                 _botaoLimparViVe.Content = "Limpar";
