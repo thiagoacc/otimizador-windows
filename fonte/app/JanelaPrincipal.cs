@@ -69,7 +69,7 @@ namespace Otimizador
         public Action AoPrimario, AoSecundario;
     }
 
-    public class JanelaPrincipal
+    public partial class JanelaPrincipal
     {
         public Window Janela;
 
@@ -402,6 +402,8 @@ namespace Otimizador
             _botaoMarcarApps = N<Button>("BotaoMarcarApps");
             _botaoLimparApps = N<Button>("BotaoLimparApps");
             _botaoPadraoApps = N<Button>("BotaoPadraoApps");
+
+            LigarViVe();
         }
 
         void PrepararListas()
@@ -488,6 +490,8 @@ namespace Otimizador
             _botaoMarcarApps.Click += delegate { MarcarApps(true); };
             _botaoLimparApps.Click += delegate { MarcarApps(false); };
             _botaoPadraoApps.Click += delegate { MarcarPadraoApps(); };
+
+            EventosViVe();
 
             _modoMostrar.Checked += delegate { TrocarModo("Mostrar"); };
             _modoAplicar.Checked += delegate { TrocarModo("Aplicar"); };
@@ -2020,7 +2024,7 @@ namespace Otimizador
         // ================================================================ gavetas (controles e apps)
         void AbrirApps()
         {
-            if (_appsAberto || _naAbertura || _modalAberto || _painelAberto || _controlesAberto) return;
+            if (_appsAberto || _naAbertura || _modalAberto || _painelAberto || _controlesAberto || _viveAberto) return;
             _appsAberto = true;
             AbrirGaveta(_camadaApps, _fundoApps, _gavetaApps, _botaoFecharApps);
         }
@@ -2034,7 +2038,7 @@ namespace Otimizador
 
         void AbrirControles()
         {
-            if (_controlesAberto || _naAbertura || _modalAberto || _painelAberto || _appsAberto) return;
+            if (_controlesAberto || _naAbertura || _modalAberto || _painelAberto || _appsAberto || _viveAberto) return;
             _controlesAberto = true;
             _modoTeste = false;                      // cada abertura começa agindo de verdade
             _ajustandoControles = true;
@@ -2560,6 +2564,11 @@ namespace Otimizador
                 if (e.Key == Key.Escape) { FecharApps(); e.Handled = true; }
                 return;
             }
+            if (_viveAberto)
+            {
+                if (e.Key == Key.Escape) { FecharViVe(); e.Handled = true; }
+                return;
+            }
             if (_painelAberto)
             {
                 if (e.Key == Key.Escape || e.Key == Key.F1) { FecharPainel(); e.Handled = true; }
@@ -2716,6 +2725,7 @@ namespace Otimizador
                 _itemSobre.Header = "Sobre o Otimizador";
                 _textoBotaoComecar.Text = _modo == "Mostrar" ? "Ver prévia" : (_modo == "Desfazer" ? "Desfazer agora" : "Otimizar agora");
             }
+            AplicarIdiomaViVe(cod);
         }
 
         // Traduz TODAS as chaves tecnicas (registro, servicos, tarefas) para portugues claro,
@@ -3081,6 +3091,7 @@ namespace Otimizador
                 case "painel": AbrirPainel(); break;
                 case "controles": AbrirControles(); break;
                 case "apps": AbrirApps(); break;
+                case "vive": AbrirViVe(); break;
                 case "sobre": MostrarSobre(); break;
                 case "otimizar": _modoAplicar.IsChecked = true; break;
                 case "confirmar": _modoAplicar.IsChecked = true; Depois(0.5, AoClicarComecar); break;

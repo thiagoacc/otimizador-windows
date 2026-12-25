@@ -516,6 +516,33 @@ namespace Otimizador
         public bool Remover { get { return _remover; } set { if (_remover != value) { _remover = value; Av("Remover"); } } }
     }
 
+    // item visual seguro da gaveta Recursos Win 11 & ViVeTool
+    public class ItemViVe : Notificador
+    {
+        bool _marcado, _podeMarcar;
+        string _nome, _descricao, _badgeTexto, _motivo;
+        Brush _corBadge, _fundoBadge;
+        double _opacidadeItem = 1.0;
+
+        public string Id { get; set; }
+        public string Grupo { get; set; }
+        public string Risco { get; set; }
+        public long[] Ids { get; set; }
+        public long[] PrereqIds { get; set; }
+        public string IdsTexto { get; set; }
+        public bool Aplicavel { get; set; }
+        public bool JaNativo { get; set; }
+        public string Nome { get { return _nome; } set { if (_nome != value) { _nome = value; Av("Nome"); } } }
+        public string Descricao { get { return _descricao; } set { if (_descricao != value) { _descricao = value; Av("Descricao"); } } }
+        public string Motivo { get { return _motivo; } set { if (_motivo != value) { _motivo = value; Av("Motivo"); } } }
+        public string BadgeTexto { get { return _badgeTexto; } set { if (_badgeTexto != value) { _badgeTexto = value; Av("BadgeTexto"); } } }
+        public Brush CorBadge { get { return _corBadge; } set { if (_corBadge != value) { _corBadge = value; Av("CorBadge"); } } }
+        public Brush FundoBadge { get { return _fundoBadge; } set { if (_fundoBadge != value) { _fundoBadge = value; Av("FundoBadge"); } } }
+        public bool PodeMarcar { get { return _podeMarcar; } set { if (_podeMarcar != value) { _podeMarcar = value; Av("PodeMarcar"); } } }
+        public double OpacidadeItem { get { return _opacidadeItem; } set { if (Math.Abs(_opacidadeItem - value) > 0.001) { _opacidadeItem = value; Av("OpacidadeItem"); } } }
+        public bool Marcado { get { return _marcado; } set { if (_marcado != value) { _marcado = value; Av("Marcado"); } } }
+    }
+
     public class ItemLog
     {
         // propriedades (e nao campos): o XAML so enxerga propriedades nas ligacoes {Binding}

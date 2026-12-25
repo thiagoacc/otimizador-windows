@@ -820,6 +820,86 @@
             </Setter>
         </Style>
 
+        <!-- Chave leve (sem DropShadowEffect na bolinha: rolagem 60 fps na gaveta ViVe) -->
+        <Style x:Key="ChaveLeve" TargetType="ToggleButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocoChave}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid Width="48" Height="28" Background="Transparent">
+                            <Border CornerRadius="14" Background="#24FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1"/>
+                            <Border x:Name="Ligado" CornerRadius="14" Background="{StaticResource AcentoDesfazer}" Opacity="0"/>
+                            <Ellipse x:Name="Bolinha" Width="22" Height="22" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0">
+                                <Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform>
+                            </Ellipse>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.38"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Ligado" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18"/>
+                                            <DoubleAnimation Storyboard.TargetName="Bolinha" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="20" Duration="0:0:0.24">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="5"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Ligado" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18"/>
+                                            <DoubleAnimation Storyboard.TargetName="Bolinha" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="0" Duration="0:0:0.24">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="5"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Pilula de selecao (RadioButton compacto em vidro escuro) -->
+        <Style x:Key="PilulaOpcao" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="{StaticResource Texto2}"/>
+            <Setter Property="FontFamily" Value="{DynamicResource FonteMedia}"/>
+            <Setter Property="FontWeight" Value="{DynamicResource PesoMedia}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Fundo" Background="#12FFFFFF" BorderBrush="#24FFFFFF" BorderThickness="1"
+                                CornerRadius="10" Padding="11,6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Fundo" Property="Background" Value="#2EFF8A3D"/>
+                                <Setter TargetName="Fundo" Property="BorderBrush" Value="#88FF9E55"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fundo" Property="BorderBrush" Value="#55FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.4"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <!-- ============================ MODELOS DE LISTA ============================ -->
         <!-- etapa (coluna da esquerda na execucao): numero no circulo, anel laranja na atual, check verde no fim -->
         <DataTemplate x:Key="ModeloEtapa">
@@ -1064,6 +1144,32 @@
                 </Grid>
             </Border>
         </DataTemplate>
+
+        <DataTemplate x:Key="ModeloViVe">
+            <Border Background="#0EFFFFFF" BorderBrush="#1CFFFFFF" BorderThickness="1" CornerRadius="14" Padding="12,10" Margin="0,0,0,8"
+                    Opacity="{Binding OpacidadeItem}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,12,0">
+                        <WrapPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Nome}" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}"
+                                       FontSize="13.5" VerticalAlignment="Center" Margin="0,0,8,2"/>
+                            <Border Background="{Binding FundoBadge}" CornerRadius="6" Padding="6,1" VerticalAlignment="Center" Margin="0,0,0,2">
+                                <TextBlock Text="{Binding BadgeTexto}" Foreground="{Binding CorBadge}" FontSize="10.5" FontWeight="SemiBold"/>
+                            </Border>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding Descricao}" Style="{StaticResource Corpo}" FontSize="11.5" LineHeight="16" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding IdsTexto}" FontFamily="{StaticResource FonteNumero}" FontSize="10.5"
+                                   Foreground="{StaticResource Texto3}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <ToggleButton Grid.Column="1" Style="{StaticResource ChaveLeve}" VerticalAlignment="Center"
+                                  IsChecked="{Binding Marcado, Mode=TwoWay}" IsEnabled="{Binding PodeMarcar}"/>
+                </Grid>
+            </Border>
+        </DataTemplate>
     </Window.Resources>
 
     <!-- ======================================================================= -->
@@ -1193,6 +1299,9 @@
                                 </MenuItem>
                                 <MenuItem x:Name="ItemApps" Header="Escolher apps para remover">
                                     <MenuItem.Icon><TextBlock Text="&#xECAA;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem x:Name="ItemViVe" Header="Recursos Win 11 &amp; ViVeTool">
+                                    <MenuItem.Icon><TextBlock Text="&#xE771;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
                                 </MenuItem>
                                 <Separator/>
                                 <MenuItem x:Name="ItemDiagnostico" Header="Diagnóstico (antes e depois)">
@@ -1914,6 +2023,28 @@
                                             ToolTip="Resetar Winsock, TCP/IP, rotas e renovar IP/DNS (exige reinício)"/>
                                 </Grid>
                             </Border>
+
+                            <!-- RECURSOS WIN 11 & VIVETOOL (ISOLADO, ZERO MANUTENCAO) -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="16,12" Margin="0,12,0,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                        <TextBlock Text="&#xE771;" Style="{StaticResource Icone}" FontSize="16" Foreground="{StaticResource Quente}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="0,0,14,0">
+                                        <TextBlock x:Name="TituloCardViVe" Text="Recursos Win 11 &amp; ViVeTool" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="15"/>
+                                        <TextBlock x:Name="DescCardViVe" Style="{StaticResource Corpo}" FontSize="12" Margin="0,2,0,0" LineHeight="17" TextWrapping="Wrap"
+                                                   Text="Destrave oficial Microsoft, visual seguro 2026-2027 e ID manual blindado com resgate WinRE."/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                                            <Ellipse x:Name="PontoViVeCard" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="EstadoViVeCard" Text="Módulo isolado (opcional)" Margin="8,0,0,0" FontSize="12"
+                                                       Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Button x:Name="BotaoAbrirViVe" Grid.Column="2" Style="{StaticResource BotaoTexto}"
+                                            Content="Abrir" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
                         </StackPanel>
                     </ScrollViewer>
                 </Grid>
@@ -2045,6 +2176,142 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE74D;" FontFamily="{StaticResource Icones}" FontSize="14" Margin="0,1,10,0" VerticalAlignment="Center"/>
                                 <TextBlock x:Name="TextoRemoverApps" Text="Remover agora" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- ======================= RECURSOS WIN 11 & VIVETOOL (gaveta) ======================= -->
+        <Grid x:Name="CamadaViVe" Visibility="Collapsed">
+            <Border x:Name="FundoViVe" Background="#99070810" Opacity="0"/>
+            <Border x:Name="GavetaViVe" Width="560" HorizontalAlignment="Right" Margin="12" CornerRadius="26"
+                    Background="{StaticResource FundoFolha}" BorderThickness="1" BorderBrush="{StaticResource VidroBorda}"
+                    Opacity="0" KeyboardNavigation.TabNavigation="Cycle">
+                <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel Margin="26,22,20,0">
+                        <Grid>
+                            <TextBlock x:Name="TituloViVe" Text="Recursos Win 11 &amp; ViVeTool" Style="{StaticResource Titulo1}" FontSize="22" VerticalAlignment="Center"/>
+                            <Button x:Name="BotaoFecharViVe" Style="{StaticResource BotaoJanela}" Content="&#xE8BB;"
+                                    HorizontalAlignment="Right" ToolTip="Fechar (Esc)"/>
+                        </Grid>
+                        <TextBlock x:Name="SubViVe" Style="{StaticResource Corpo}" Margin="0,6,10,0" FontSize="12.5" LineHeight="17"
+                                   Text="Arquitetura zero-manutenção: destrave oficial da Microsoft + visual seguro 2026–2027 + campo de ID manual blindado."/>
+                        <WrapPanel Margin="0,12,8,0">
+                            <Border x:Name="BordaChipCanal" Background="#2434D399" CornerRadius="8" Padding="9,3" Margin="0,0,6,6">
+                                <TextBlock x:Name="TextoChipCanal" Text="Detectando build…" FontFamily="{StaticResource FonteNumero}" FontSize="11.5" Foreground="{StaticResource Verde}"/>
+                            </Border>
+                            <Border Background="#18FFFFFF" CornerRadius="8" Padding="9,3" Margin="0,0,6,6">
+                                <TextBlock x:Name="TextoChipFerramenta" Text="ViVeTool: verificando…" FontSize="11.5" Foreground="{StaticResource Texto2}"/>
+                            </Border>
+                            <Border Background="#18FFFFFF" CornerRadius="8" Padding="9,3" Margin="0,0,6,6">
+                                <TextBlock x:Name="TextoChipOverrides" Text="Overrides\8: —" FontFamily="{StaticResource FonteNumero}" FontSize="11.5" Foreground="{StaticResource Texto2}"/>
+                            </Border>
+                        </WrapPanel>
+                        <Border x:Name="BannerViVe" Visibility="Collapsed" Background="#28FBBF24" BorderBrush="#66FBBF24" BorderThickness="1"
+                                CornerRadius="12" Padding="11,8" Margin="0,4,8,0">
+                            <TextBlock x:Name="TextoBannerViVe" Text="" FontSize="11.5" Foreground="{StaticResource Ambar}" TextWrapping="Wrap" LineHeight="16"/>
+                        </Border>
+                        <Border Height="1" Background="{StaticResource Linha}" Margin="0,10,8,0"/>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" Margin="26,0,8,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,12,14,16">
+                            <!-- PILAR 1: DESTRAVE OFICIAL MICROSOFT -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="15,13" Margin="0,0,0,12">
+                                <StackPanel>
+                                    <Grid>
+                                        <StackPanel Margin="0,0,10,0">
+                                            <TextBlock x:Name="TituloPilar1" Text="1. Destrave Oficial da Microsoft (Zero Risco)" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="14.5"/>
+                                            <TextBlock x:Name="SubPilar1" Style="{StaticResource Corpo}" FontSize="11.5" LineHeight="16" Margin="0,3,0,0" TextWrapping="Wrap"
+                                                       Text="100% offline, sem ViVeTool e válido para sempre (2026–2035+). Coloca o PC na primeira fila oficial da Microsoft."/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,12,0">
+                                            <TextBlock x:Name="RotuloCfrCi" Text="Antecipar novidades oficiais" FontSize="13" Foreground="{StaticResource Texto}"/>
+                                            <TextBlock Text="IsContinuousInnovationOptedIn" FontFamily="{StaticResource FonteNumero}" FontSize="10.5" Foreground="{StaticResource Texto3}"/>
+                                        </StackPanel>
+                                        <ToggleButton x:Name="ChaveCfrCi" Grid.Column="1" Style="{StaticResource ChaveLeve}" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,12,0">
+                                            <TextBlock x:Name="RotuloCfrTe" Text="Liberar recursos embarcados da build" FontSize="13" Foreground="{StaticResource Texto}"/>
+                                            <TextBlock Text="AllowTemporaryEnterpriseFeatureControl" FontFamily="{StaticResource FonteNumero}" FontSize="10.5" Foreground="{StaticResource Texto3}"/>
+                                        </StackPanel>
+                                        <ToggleButton x:Name="ChaveCfrTe" Grid.Column="1" Style="{StaticResource ChaveLeve}" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <Grid Margin="0,12,0,0">
+                                        <TextBlock x:Name="AvisoCfrUpdate" Text="" FontSize="11" Foreground="{StaticResource Ambar}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,10,0"/>
+                                        <Button x:Name="BotaoSalvarCfr" Style="{StaticResource BotaoTexto}" Content="Salvar oficiais" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- PACOTE VISUAL SEGURO 2026-2027 -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="15,13" Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock x:Name="TituloPacoteVisual" Text="2. Interface &amp; Layout Seguros (2026–2027)" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="14.5"/>
+                                    <TextBlock x:Name="SubPacoteVisual" Style="{StaticResource Corpo}" FontSize="11.5" LineHeight="16" Margin="0,3,0,10" TextWrapping="Wrap"
+                                               Text="Atalhos embutidos com trava automática de Build + UBR. Itens já nativos na sua build ficam bloqueados."/>
+                                    <ItemsControl x:Name="ListaViVe" ItemTemplate="{StaticResource ModeloViVe}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- PILAR 2: ID MANUAL BLINDADO -->
+                            <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="15,13">
+                                <StackPanel>
+                                    <TextBlock x:Name="TituloPilar2" Text="3. Campo ID Manual Blindado (Avançado)" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="14.5"/>
+                                    <TextBlock x:Name="SubPilar2" Style="{StaticResource Corpo}" FontSize="11.5" LineHeight="16" Margin="0,3,0,10" TextWrapping="Wrap"
+                                               Text="Cole 1 ou mais Feature IDs (ex.: 62261462, 61372722). Blacklist de proteção ativa, backup de Overrides\8 e resgate WinRE automáticos."/>
+                                    <Border CornerRadius="12" Background="#12FFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="1" Padding="10,7">
+                                        <Grid>
+                                            <TextBlock x:Name="PlaceholderIdsViVe" Text="Ex.: 62261462, 61372722" FontFamily="{StaticResource FonteNumero}" FontSize="12.5"
+                                                       Foreground="{StaticResource Texto3}" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                            <TextBox x:Name="EntradaIdsViVe" Background="Transparent" BorderThickness="0"
+                                                     Foreground="{StaticResource Texto}" CaretBrush="{StaticResource Laranja}"
+                                                     FontFamily="{StaticResource FonteNumero}" FontSize="12.5"
+                                                     AcceptsReturn="False" VerticalContentAlignment="Center" Padding="0"/>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock x:Name="TextoValidacaoIds" Text="" FontSize="11.5" Foreground="{StaticResource Texto3}" Margin="2,6,0,0" TextWrapping="Wrap"/>
+
+                                    <TextBlock x:Name="RotuloPersistencia" Text="Persistência:" FontSize="11.5" Foreground="{StaticResource Texto2}" Margin="0,10,0,5"/>
+                                    <WrapPanel>
+                                        <RadioButton x:Name="ModoViVeRuntime" GroupName="ViVeStore" Style="{StaticResource PilulaOpcao}"
+                                                     Content="Teste em memória (some ao reiniciar)" IsChecked="True" Margin="0,0,8,6"/>
+                                        <RadioButton x:Name="ModoViVeBoth" GroupName="ViVeStore" Style="{StaticResource PilulaOpcao}"
+                                                     Content="Persistente (boot)" Margin="0,0,0,6"/>
+                                    </WrapPanel>
+
+                                    <TextBlock x:Name="RotuloOperacao" Text="Operação:" FontSize="11.5" Foreground="{StaticResource Texto2}" Margin="0,6,0,5"/>
+                                    <WrapPanel>
+                                        <RadioButton x:Name="AcaoViVeAtivar" GroupName="ViVeOp" Style="{StaticResource PilulaOpcao}"
+                                                     Content="Ativar IDs" IsChecked="True" Margin="0,0,8,0"/>
+                                        <RadioButton x:Name="AcaoViVeResetar" GroupName="ViVeOp" Style="{StaticResource PilulaOpcao}"
+                                                     Content="Resetar IDs ao padrão"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Border Grid.Row="2" VerticalAlignment="Top" Height="1" Background="{StaticResource Linha}" Margin="26,0,26,0"/>
+                    <Grid Grid.Row="2" Margin="26,14,22,18">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="BotaoRepararShellViVe" Style="{StaticResource BotaoTexto}" Content="Reparar Shell"/>
+                            <Button x:Name="BotaoResetViVe" Style="{StaticResource BotaoTexto}" Foreground="{StaticResource Vermelho}"
+                                    Content="Reset Seguro" Margin="14,0,0,0"/>
+                        </StackPanel>
+                        <Button x:Name="BotaoAplicarViVe" Style="{StaticResource BotaoPrimario}" HorizontalAlignment="Right" IsEnabled="False">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE768;" FontFamily="{StaticResource Icones}" FontSize="13" Margin="0,1,9,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TextoAplicarViVe" Text="Aplicar (0)" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                     </Grid>
