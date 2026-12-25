@@ -190,8 +190,7 @@ namespace Otimizador
         {
             if (!_viveAberto || _viveRodando) return;
             _viveAberto = false;
-            IrPara(_paginaViVe, _paginaInicio,
-                new FrameworkElement[] { _cartaoPC, _cabecalho, _modoMostrar, _modoAplicar, _modoDesfazer, _modoViVe, _painelOpcoes, _rodape });
+            IrPara(_paginaViVe, _paginaInicio, FilhosInicio());
         }
 
         void SetViVeBotoesEnabled(bool ativo)

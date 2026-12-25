@@ -137,47 +137,52 @@ namespace Otimizador
         readonly StringBuilder _logTexto = new StringBuilder();
 
         // ---------------------------------------------------------------- elementos
-        Grid _raiz, _logoBarra, _paginaInicio, _cabecalho, _painelInfo, _painelApps, _rodape, _paginaExec,
+        Grid _raiz, _logoBarra, _paginaInicio, _colunaDireitaInicio, _cabecalho, _paginaExec,
              _camadaAbertura, _aberturaLogo, _camadaModal, _linhaDisco,
              _paginaControles, _cabecalhoControles, _paginaApps, _rodapeApps,
-             _paginaMudancas, _cabecalhoMudancas, _paginaSistema, _cabecalhoSistema, _cartaoSisUso;
-        UniformGrid _gridControles, _cartaoSisHardware;
+             _paginaMudancas, _cabecalhoMudancas, _painelSistemaExpandido;
+        UniformGrid _gridControles;
         Canvas _orbes;
-        Border _tinta, _cartaoPC, _painelOpcoes, _cartaoProgresso, _cartaoRegistro, _seloFiltro,
+        Border _tinta, _cartaoPC, _rodape, _cartaoProgresso, _cartaoRegistro, _barraPreviaApps, _seloFiltro,
                _cartaoModal, _modalDeslizeHost, _aviso,
                _cartaoAppsLista, _cartaoMudancasEsq, _cartaoMudancasDir, _sisRamBarra,
                _pilulaGpus, _pilulaDiscos, _listaDiscosExtraWrap, _liveRamBarra, _painelTelemetria;
         DeslizeConfirmar _deslize;
         StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra,
                    _rodapeControles, _cabecalhoApps, _sisListaGpus, _sisListaDiscos;
-        RadioButton _modoMostrar, _modoAplicar, _modoDesfazer;
-        Button _modoViVe, _botaoVoltarSistema, _botaoDiagSistema;
+        Button _modoAplicar, _modoDesfazer, _modoViVe, _modoApps, _botaoDiagSistema,
+               _botaoEscolherAppsExec, _botaoOtimizarAgora;
         ToggleButton _chaveDefender, _chaveUpdate, _chaveEdge, _chaveTeste;
         TextBlock _textoStatus, _infoCpu, _subCpu, _infoPlacaMae, _infoGpu, _subGpu, _textoMaisGpus,
                   _infoMem, _subMem, _infoDisco, _subDisco, _textoMaisDiscos, _setaDiscos, _iconeTipo, _infoWin, _subWin,
-                  _liveRamTexto, _liveProcs, _liveSvcs, _tagDesfazer,
-                  _iconeInfoModo, _textoInfoModo, _textoBotaoComecar, _percentual, _titExec, _etapaAtual, _tempo,
+                  _liveRamTexto, _liveProcs, _liveSvcs, _iconeExpandirPC,
+                  _tituloModoAplicar, _descModoAplicar, _tagModoAplicar,
+                  _tituloModoDesfazer, _descModoDesfazer, _tagDesfazer,
+                  _tituloModoApps, _descModoApps, _tagModoApps, _textoProtegidosRodape,
+                  _tituloPreviaApps, _listaPreviaApps, _textoBotaoAppsExec,
+                  _textoPastaLogs, _textoCopiarLog, _textoVoltarExec, _textoOtimizarAgora,
+                  _percentual, _titExec, _etapaAtual, _tempo,
                   _contagemEtapa, _contOk, _contAviso, _contErro, _aberturaMarca, _aberturaStatus,
                   _modalIcone, _modalTitulo, _modalTexto, _avisoIcone, _avisoTexto,
-                  _resumoApps, _contagemApps, _placeholderBuscaApps, _textoRemoverApps, _estadoUpdate, _estadoDefender, _estadoEdge, _estadoRede,
+                  _contagemApps, _placeholderBuscaApps, _textoRemoverApps, _estadoUpdate, _estadoDefender, _estadoEdge, _estadoRede,
                   _heroLinha1, _heroLinha2, _heroSub, _tituloInicio, _subInicio, _textoBotaoControles, _textoBotaoMudancas,
                   _textoVoltarControles, _tituloControles, _subControles, _tituloModoTeste, _subModoTeste,
                   _textoVoltarApps, _tituloApps, _subApps,
                   _textoVoltarMudancas, _tituloMudancas, _subMudancas, _rotuloProtegidosMudancas, _descProtegidosMudancas, _tituloGarantiaMudancas, _textoGarantiaMudancas,
-                  _textoVoltarSistema, _tituloSistema, _subSistema, _textoDiagSistema,
+                  _tituloSistema, _subSistema, _textoDiagSistema,
                   _rotuloSisCpu, _rotuloSisPlaca, _rotuloSisGpu, _rotuloSisWin, _rotuloSisDiscos,
                   _sisCpu, _sisSubCpu, _sisPlacaMae, _sisSubPlacaMae, _sisIconeTipo, _sisWin, _sisSubWin,
                   _sisMemTitulo, _sisMemSub, _sisRamPct, _sisRamDetalhe, _sisProcs, _sisSvcs;
         InfoPC _infoPc;
-        bool _sistemaAberto;
+        bool _sistemaAberto, _appsVeioExec;
         string _idioma = "pt";
         Ellipse _pontoStatus, _pontoOk, _aberturaBrilho, _aberturaTrilho, _modalBrilho, _modalCirculo,
                 _pontoUpdate, _pontoDefender, _pontoEdge, _pontoRede;
         Traco _arco, _arcoBrilho, _aberturaArco, _modalVisto;
-        Button _botaoMais, _botaoMin, _botaoFechar, _botaoVerMudancas, _botaoComecar, _botaoPasta, _botaoCopiar,
+        Button _botaoMais, _botaoMin, _botaoFechar, _botaoVerMudancas, _botaoPasta, _botaoCopiar,
                _botaoIdiomaPT, _botaoIdiomaES, _botaoIdiomaEN,
                _botaoVoltar, _botaoFecharPainel, _modalPrimario, _modalSecundario,
-               _botaoControles, _botaoEscolherApps, _botaoFecharControles,
+               _botaoControles, _botaoFecharControles,
                _botaoFecharApps, _botaoRemoverApps, _botaoMarcarApps, _botaoLimparApps, _botaoPadraoApps, _botaoLimparBuscaApps, _botaoRepararRede;
         TextBox _buscaApps;
         System.Windows.Data.ListCollectionView _viewApps;
@@ -210,6 +215,8 @@ namespace Otimizador
             Ligar();
             PrepararListas();
             PrepararApps();
+            _dicaDesfazer = _modoDesfazer.ToolTip;
+            ToolTipService.SetShowOnDisabled(_modoDesfazer, true);
             Eventos();
 
             _progresso = new Animado(delegate (double v)
@@ -224,8 +231,6 @@ namespace Otimizador
             _barraTarefas = new TaskbarItemInfo();
             Janela.TaskbarItemInfo = _barraTarefas;
 
-            _dicaDesfazer = _modoDesfazer.ToolTip;
-            ToolTipService.SetShowOnDisabled(_modoDesfazer, true);
             if (!_pularAbertura) _orbes.Opacity = 0;   // as luzes do fundo acendem na abertura
         }
 
@@ -266,7 +271,10 @@ namespace Otimizador
             _botaoFechar = N<Button>("BotaoFechar");
 
             _paginaInicio = N<Grid>("PaginaInicio");
+            _colunaDireitaInicio = N<Grid>("ColunaDireitaInicio");
             _cartaoPC = N<Border>("CartaoPC");
+            _iconeExpandirPC = N<TextBlock>("IconeExpandirPC");
+            _painelSistemaExpandido = N<Grid>("PainelSistemaExpandido");
             _pontoStatus = N<Ellipse>("PontoStatus");
             _textoStatus = N<TextBlock>("TextoStatus");
             _infoCpu = N<TextBlock>("InfoCpu");
@@ -296,22 +304,22 @@ namespace Otimizador
             _liveSvcs = N<TextBlock>("LiveSvcs");
             _cabecalho = N<Grid>("Cabecalho");
             _botaoVerMudancas = N<Button>("BotaoVerMudancas");
-            _modoMostrar = N<RadioButton>("ModoMostrar");
-            _modoAplicar = N<RadioButton>("ModoAplicar");
-            _modoDesfazer = N<RadioButton>("ModoDesfazer");
+            _modoAplicar = N<Button>("ModoAplicar");
+            _modoDesfazer = N<Button>("ModoDesfazer");
             _modoViVe = N<Button>("ModoViVe");
+            _modoApps = N<Button>("ModoApps");
+            _tituloModoAplicar = N<TextBlock>("TituloModoAplicar");
+            _descModoAplicar = N<TextBlock>("DescModoAplicar");
+            _tagModoAplicar = N<TextBlock>("TagModoAplicar");
+            _tituloModoDesfazer = N<TextBlock>("TituloModoDesfazer");
+            _descModoDesfazer = N<TextBlock>("DescModoDesfazer");
             _tagDesfazer = N<TextBlock>("TagDesfazer");
-            _painelOpcoes = N<Border>("PainelOpcoes");
-            _painelInfo = N<Grid>("PainelInfo");
-            _iconeInfoModo = N<TextBlock>("IconeInfoModo");
-            _textoInfoModo = N<TextBlock>("TextoInfoModo");
-            _painelApps = N<Grid>("PainelApps");
-            _resumoApps = N<TextBlock>("ResumoApps");
-            _botaoEscolherApps = N<Button>("BotaoEscolherApps");
+            _tituloModoApps = N<TextBlock>("TituloModoApps");
+            _descModoApps = N<TextBlock>("DescModoApps");
+            _tagModoApps = N<TextBlock>("TagModoApps");
+            _textoProtegidosRodape = N<TextBlock>("TextoProtegidosRodape");
             _botaoControles = N<Button>("BotaoControles");
-            _rodape = N<Grid>("Rodape");
-            _botaoComecar = N<Button>("BotaoComecar");
-            _textoBotaoComecar = N<TextBlock>("TextoBotaoComecar");
+            _rodape = N<Border>("Rodape");
 
             _paginaExec = N<Grid>("PaginaExecucao");
             _cartaoProgresso = N<Border>("CartaoProgresso");
@@ -325,6 +333,11 @@ namespace Otimizador
             _rolagemEtapas = N<ScrollViewer>("RolagemEtapas");
             _listaEtapas = N<ItemsControl>("ListaEtapas");
             _cartaoRegistro = N<Border>("CartaoRegistro");
+            _barraPreviaApps = N<Border>("BarraPreviaApps");
+            _tituloPreviaApps = N<TextBlock>("TituloPreviaApps");
+            _listaPreviaApps = N<TextBlock>("ListaPreviaApps");
+            _botaoEscolherAppsExec = N<Button>("BotaoEscolherAppsExec");
+            _textoBotaoAppsExec = N<TextBlock>("TextoBotaoAppsExec");
             _seloFiltro = N<Border>("SeloFiltro");
             _pontoOk = N<Ellipse>("PontoOk");
             _contOk = N<TextBlock>("ContOk");
@@ -339,8 +352,13 @@ namespace Otimizador
             _listaLog = N<ItemsControl>("ListaLog");
             _registroVazio = N<StackPanel>("RegistroVazio");
             _botaoPasta = N<Button>("BotaoPastaLogs");
+            _textoPastaLogs = N<TextBlock>("TextoPastaLogs");
             _botaoCopiar = N<Button>("BotaoCopiarLog");
+            _textoCopiarLog = N<TextBlock>("TextoCopiarLog");
             _botaoVoltar = N<Button>("BotaoVoltar");
+            _textoVoltarExec = N<TextBlock>("TextoVoltarExec");
+            _botaoOtimizarAgora = N<Button>("BotaoOtimizarAgora");
+            _textoOtimizarAgora = N<TextBlock>("TextoOtimizarAgora");
 
             _camadaAbertura = N<Grid>("CamadaAbertura");
             _aberturaMarca = N<TextBlock>("AberturaMarca");
@@ -368,14 +386,8 @@ namespace Otimizador
             _listaProtegidos = N<WrapPanel>("ListaProtegidos");
             _listaMudancas = N<ItemsControl>("ListaMudancas");
 
-            // pagina cheia "Painel do Sistema"
-            _paginaSistema = N<Grid>("PaginaSistema");
-            _cabecalhoSistema = N<Grid>("CabecalhoSistema");
-            _cartaoSisHardware = N<UniformGrid>("CartaoSisHardware");
-            _cartaoSisUso = N<Grid>("CartaoSisUso");
-            _botaoVoltarSistema = N<Button>("BotaoVoltarSistema");
+            // painel inline "Painel do Sistema" (dentro do CartaoPC expandido)
             _botaoDiagSistema = N<Button>("BotaoDiagSistema");
-            _textoVoltarSistema = N<TextBlock>("TextoVoltarSistema");
             _tituloSistema = N<TextBlock>("TituloSistema");
             _subSistema = N<TextBlock>("SubSistema");
             _textoDiagSistema = N<TextBlock>("TextoDiagSistema");
@@ -418,7 +430,7 @@ namespace Otimizador
 
             // Liquid Glass Spotlight especular na borda dos cartoes leves (evita flicker no registro e modal)
             VidroVivo.ConectarSpotlight(_cartaoPC);
-            VidroVivo.ConectarSpotlight(_painelOpcoes);
+            VidroVivo.ConectarSpotlight(_rodape);
             VidroVivo.ConectarSpotlight(_cartaoProgresso);
 
             _aviso = N<Border>("Aviso");
@@ -531,15 +543,20 @@ namespace Otimizador
             _itemPasta.Click += delegate { AbrirPasta(); };
             _itemLimparLogs.Click += delegate { ConfirmarLimparLogs(); };
             _itemDiagnostico.Click += delegate { MostrarDiagnostico(); };
-            _cartaoPC.MouseLeftButtonDown += delegate { AbrirSistema(); };
-            _botaoVoltarSistema.Click += delegate { FecharSistema(); };
+            _cartaoPC.MouseLeftButtonDown += delegate (object s, MouseButtonEventArgs e)
+            {
+                if (VeioDeControleInterativo(e.OriginalSource as DependencyObject)) return;
+                AlternarSistema();
+                e.Handled = true;
+            };
             _botaoDiagSistema.Click += delegate { MostrarDiagnostico(); };
             _itemSobre.Click += delegate { MostrarSobre(); };
             _botaoVerMudancas.Click += delegate { AbrirPainel(); };
             _itemControles.Click += delegate { AbrirControles(); };
             _itemApps.Click += delegate { AbrirApps(); };
             _botaoControles.Click += delegate { AbrirControles(); };
-            _botaoEscolherApps.Click += delegate { AbrirApps(); };
+            _botaoEscolherAppsExec.Click += delegate { AbrirApps(); };
+            _botaoOtimizarAgora.Click += delegate { ConfirmarOtimizar(); };
 
             // controles individuais: cada chave dispara sua acao (ou a reversao)
             _chaveUpdate.Click += delegate { AoVirarControle("Update", _chaveUpdate); };
@@ -560,11 +577,20 @@ namespace Otimizador
 
             EventosViVe();
 
-            _modoMostrar.Checked += delegate { TrocarModo("Mostrar"); };
-            _modoAplicar.Checked += delegate { TrocarModo("Aplicar"); };
-            _modoDesfazer.Checked += delegate { TrocarModo("Desfazer"); };
+            _modoAplicar.Click += delegate
+            {
+                if (_rodando || _naAbertura || _modalAberto || _acaoRodando || _viveRodando) return;
+                _modo = "Mostrar";
+                Executar();
+            };
+            _modoDesfazer.Click += delegate
+            {
+                if (_rodando || _naAbertura || _modalAberto || _acaoRodando || _viveRodando || !_temLedger) return;
+                _modo = "Desfazer";
+                ConfirmarDesfazer();
+            };
             _modoViVe.Click += delegate { AbrirViVe(); };
-            _botaoComecar.Click += delegate { AoClicarComecar(); };
+            _modoApps.Click += delegate { AbrirApps(); };
 
             _botaoVoltar.Click += delegate { VoltarInicio(null); };
             _botaoPasta.Click += delegate { AbrirPasta(); };
@@ -586,7 +612,7 @@ namespace Otimizador
             _camadaAbertura.MouseLeftButtonDown += delegate { _pularAbertura = true; };
 
             Janela.SourceInitialized += delegate { Vidro.Aplicar(Janela, _tinta); };
-            Janela.Loaded += delegate { LigarLuz(_modoMostrar); LigarLuz(_modoAplicar); LigarLuz(_modoDesfazer); LigarLuz(_modoViVe); };
+            Janela.Loaded += delegate { LigarLuz(_modoAplicar); LigarLuz(_modoViVe); LigarLuz(_modoDesfazer); LigarLuz(_modoApps); };
             Janela.ContentRendered += delegate { IniciarAbertura(); };
             Janela.PreviewKeyDown += AoTeclar;
             Janela.Closing += AoFechar;
@@ -905,7 +931,7 @@ namespace Otimizador
         void MostrarInicio(double atraso)
         {
             Restaurar(_paginaInicio);
-            FrameworkElement[] ordem = { _cartaoPC, _cabecalho, _modoMostrar, _modoAplicar, _modoDesfazer, _modoViVe, _painelOpcoes, _rodape };
+            FrameworkElement[] ordem = FilhosInicio();
             for (int n = 0; n < ordem.Length; n++) Animar.Entrar(ordem[n], atraso + n * 0.055, 18);
         }
 
@@ -1091,43 +1117,25 @@ namespace Otimizador
         }
 
         // ================================================================ inicio
-        void TrocarModo(string modo)
-        {
-            if (modo == _modo) return;
-            string antes = _modo;
-            _modo = modo;
-            bool defAntes = antes == "Aplicar", defAgora = modo == "Aplicar";
-            if (defAgora) { AtualizarResumoApps(); Animar.Trocar(_painelInfo, _painelApps); }
-            else
-            {
-                string icone = modo == "Desfazer" ? "\uE7A7" : "\uE946";
-                string texto = modo == "Desfazer" ? InfoDesfazer : InfoMostrar;
-                if (defAntes)
-                {
-                    // o painel inteiro volta com o texto certo; nada de trocar o texto em cima da troca
-                    Fixar(_iconeInfoModo, icone);
-                    Fixar(_textoInfoModo, texto);
-                    Animar.Trocar(_painelApps, _painelInfo);
-                }
-                else { TrocarTexto(_iconeInfoModo, icone); TrocarTexto(_textoInfoModo, texto); }
-            }
-            TrocarTexto(_textoBotaoComecar, TextoBotaoPrincipalPorModo(modo));
-        }
-
         void DefinirLedger(bool tem)
         {
             _temLedger = tem;
             _modoDesfazer.IsEnabled = tem;
-            _tagDesfazer.Text = tem ? "Reverte ajustes" : "Nada aplicado ainda";
+            _tagDesfazer.Text = tem
+                ? (_idioma == "en" ? "Reverts tweaks" : (_idioma == "es" ? "Revierte ajustes" : "Reverte ajustes"))
+                : (_idioma == "en" ? "Nothing applied yet" : (_idioma == "es" ? "Nada aplicado aún" : "Nada aplicado ainda"));
             if (tem) _modoDesfazer.ToolTip = _dicaDesfazer;
             else
             {
                 TextBlock dica = new TextBlock();
                 dica.TextWrapping = TextWrapping.Wrap;
-                dica.Text = "Ainda não há o que desfazer neste PC. O Desfazer fica disponível depois da primeira otimização.";
+                dica.Text = _idioma == "en"
+                    ? "Nothing to undo on this PC yet. Undo becomes available after your first optimization."
+                    : (_idioma == "es"
+                    ? "Aún no hay nada que deshacer en este PC. Deshacer estará disponible tras la primera optimización."
+                    : "Ainda não há o que desfazer neste PC. O Desfazer fica disponível depois da primeira otimização.");
                 _modoDesfazer.ToolTip = dica;
             }
-            if (!tem && _modoDesfazer.IsChecked == true) _modoMostrar.IsChecked = true;
         }
 
         // o brilho do cartao de modo segue o mouse
@@ -1153,45 +1161,48 @@ namespace Otimizador
             };
         }
 
-        void AoClicarComecar()
+        void ConfirmarOtimizar()
         {
-            if (_rodando || _naAbertura) return;
-            if (_modo == "Aplicar")
+            if (_rodando || _naAbertura || _modalAberto) return;
+            int rem = ContarRemover();
+            AbrirModal(new Modal
             {
-                int rem = ContarRemover();
-                AbrirModal(new Modal
-                {
-                    Icone = "", Cor = R("Acento"),
-                    Titulo = "Otimizar o Windows agora?",
-                    Texto = "Vou criar um ponto de restauração e aplicar os ajustes das 14 etapas, removendo " +
-                            Plural(rem, "app marcado", "apps marcados") + ". Tudo pode ser desfeito depois." +
-                            " Windows Update, Defender e Edge não entram aqui: ficam nos controles individuais.",
-                    Primario = "Otimizar", Secundario = "Cancelar",
-                    Deslizar = true, TextoDeslize = "Deslize para otimizar o Windows",
-                    AoPrimario = Executar
-                });
-            }
-            else if (_modo == "Desfazer")
+                Icone = "\uE945", Cor = R("Acento"),
+                Titulo = _idioma == "en" ? "Optimize Windows now?" : (_idioma == "es" ? "¿Optimizar Windows ahora?" : "Otimizar o Windows agora?"),
+                Texto = "Vou criar um ponto de restauração e aplicar os ajustes das 14 etapas, removendo " +
+                        Plural(rem, "app marcado", "apps marcados") + ". Tudo pode ser desfeito depois." +
+                        " Windows Update, Defender e Edge não entram aqui: ficam nos controles individuais.",
+                Primario = _idioma == "en" ? "Optimize" : (_idioma == "es" ? "Optimizar" : "Otimizar"),
+                Secundario = _idioma == "en" ? "Cancel" : "Cancelar",
+                Deslizar = true,
+                TextoDeslize = _idioma == "en" ? "Slide to optimize Windows" : (_idioma == "es" ? "Desliza para optimizar Windows" : "Deslize para otimizar o Windows"),
+                AoPrimario = delegate { _modo = "Aplicar"; Executar(); }
+            });
+        }
+
+        void ConfirmarDesfazer()
+        {
+            if (_rodando || _naAbertura || _modalAberto) return;
+            AbrirModal(new Modal
             {
-                AbrirModal(new Modal
-                {
-                    Icone = "\uE7A7", Cor = R("AcentoDesfazer"),
-                    Titulo = "Desfazer as alterações?",
-                    Texto = "Vou devolver cada ajuste ao valor que existia antes da otimização. Apps removidos não voltam sozinhos: reinstale pela Microsoft Store se precisar.",
-                    Primario = "Desfazer", Secundario = "Cancelar",
-                    Deslizar = true, TextoDeslize = "Deslize para desfazer os ajustes",
-                    AoPrimario = Executar
-                });
-            }
-            else Executar();
+                Icone = "\uE7A7", Cor = R("AcentoDesfazer"),
+                Titulo = _idioma == "en" ? "Undo changes?" : (_idioma == "es" ? "¿Deshacer los cambios?" : "Desfazer as alterações?"),
+                Texto = "Vou devolver cada ajuste ao valor que existia antes da otimização. Apps removidos não voltam sozinhos: reinstale pela Microsoft Store se precisar.",
+                Primario = _idioma == "en" ? "Undo" : (_idioma == "es" ? "Deshacer" : "Desfazer"),
+                Secundario = _idioma == "en" ? "Cancel" : "Cancelar",
+                Deslizar = true,
+                TextoDeslize = _idioma == "en" ? "Slide to undo tweaks" : (_idioma == "es" ? "Desliza para deshacer ajustes" : "Deslize para desfazer os ajustes"),
+                AoPrimario = delegate { _modo = "Desfazer"; Executar(); }
+            });
         }
 
         void VoltarInicio(string modo)
         {
             if (_rodando) return;
-            if (modo == "Aplicar") _modoAplicar.IsChecked = true;
-            IrPara(_paginaExec, _paginaInicio,
-                new FrameworkElement[] { _cartaoPC, _cabecalho, _modoMostrar, _modoAplicar, _modoDesfazer, _modoViVe, _painelOpcoes, _rodape });
+            _appsVeioExec = false;
+            _barraPreviaApps.Visibility = Visibility.Collapsed;
+            _botaoOtimizarAgora.Visibility = Visibility.Collapsed;
+            IrPara(_paginaExec, _paginaInicio, FilhosInicio());
         }
 
         void AtualizarStatus(bool ok)
@@ -1234,10 +1245,21 @@ namespace Otimizador
             _rolagemSuave.Definir(0);
             _tempo.Text = "00:00";
             _botaoVoltar.IsEnabled = false;
+            _barraPreviaApps.Visibility = Visibility.Collapsed;
+            _barraPreviaApps.Opacity = 0;
+            _botaoOtimizarAgora.Visibility = Visibility.Collapsed;
+            _botaoOtimizarAgora.Opacity = 0;
             _barraTarefas.ProgressState = TaskbarItemProgressState.Normal;
             _barraTarefas.ProgressValue = 0;
 
-            IrPara(_paginaInicio, _paginaExec, new FrameworkElement[] { _cartaoProgresso, _cartaoRegistro });
+            ColapsarSistemaImediato();
+            if (_paginaExec.Visibility != Visibility.Visible)
+                IrPara(PaginaAtual(), _paginaExec, new FrameworkElement[] { _cartaoProgresso, _cartaoRegistro });
+            else
+            {
+                Animar.Entrar(_cartaoProgresso, 0, 10);
+                Animar.Entrar(_cartaoRegistro, 0.05, 10);
+            }
 
             _inicio = DateTime.Now;
             _relogio.Start();
@@ -1500,13 +1522,17 @@ namespace Otimizador
             }
 
             if (_modo == "Mostrar")
-                AbrirModal(new Modal
-                {
-                    Icone = "\uE890", Cor = R("AcentoPrevia"), Titulo = "Prévia pronta",
-                    Texto = "Nada foi alterado. A lista completa ficou salva em " + PastaNoTexto + ".",
-                    Resumo = Resumo(), Primario = "Ir para Otimizar", Secundario = "Fechar",
-                    AoPrimario = delegate { VoltarInicio("Aplicar"); }
-                });
+            {
+                AtualizarResumoApps();
+                _barraPreviaApps.Visibility = Visibility.Visible;
+                Animar.Entrar(_barraPreviaApps, 0.04, 12);
+                _botaoOtimizarAgora.Visibility = Visibility.Visible;
+                Animar.Entrar(_botaoOtimizarAgora, 0.10, 10);
+                MostrarAviso("\uE930", Pinceis.Verde,
+                    _idioma == "en" ? "Preview ready · review apps below and click Optimize now"
+                    : (_idioma == "es" ? "Vista previa lista · revisa los apps abajo y pulsa Optimizar ahora"
+                    : "Prévia pronta · revise os apps abaixo e clique em Otimizar agora"));
+            }
             else if (_modo == "Aplicar" && _erro == 0)
                 AbrirModal(new Modal
                 {
@@ -1851,7 +1877,7 @@ namespace Otimizador
             if (_controlesAberto) return _paginaControles;
             if (_appsAberto) return _paginaApps;
             if (_painelAberto) return _paginaMudancas;
-            if (_sistemaAberto) return _paginaSistema;
+            if (_paginaExec.Visibility == Visibility.Visible) return _paginaExec;
             return _paginaInicio;
         }
 
@@ -1861,12 +1887,44 @@ namespace Otimizador
             _appsAberto = false;
             _viveAberto = false;
             _painelAberto = false;
-            _sistemaAberto = false;
+            ColapsarSistemaImediato();
         }
 
         FrameworkElement[] FilhosInicio()
         {
-            return new FrameworkElement[] { _cartaoPC, _cabecalho, _modoMostrar, _modoAplicar, _modoDesfazer, _modoViVe, _painelOpcoes, _rodape };
+            return new FrameworkElement[] { _cartaoPC, _cabecalho, _modoAplicar, _modoViVe, _modoDesfazer, _modoApps, _rodape };
+        }
+
+        bool VeioDeControleInterativo(DependencyObject src)
+        {
+            DependencyObject cur = src;
+            while (cur != null && cur != _cartaoPC)
+            {
+                if (cur is ButtonBase || cur is System.Windows.Controls.Primitives.ScrollBar) return true;
+                cur = VisualTreeHelper.GetParent(cur);
+            }
+            return false;
+        }
+
+        void AlternarSistema()
+        {
+            if (_sistemaAberto) FecharSistema();
+            else AbrirSistema();
+        }
+
+        void ColapsarSistemaImediato()
+        {
+            if (!_sistemaAberto) return;
+            _sistemaAberto = false;
+            _iconeExpandirPC.Text = "\uE740";
+            _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, null);
+            _cartaoPC.Width = 340;
+            _painelSistemaExpandido.BeginAnimation(UIElement.OpacityProperty, null);
+            _painelSistemaExpandido.Visibility = Visibility.Collapsed;
+            _painelSistemaExpandido.Opacity = 0;
+            _colunaDireitaInicio.BeginAnimation(UIElement.OpacityProperty, null);
+            _colunaDireitaInicio.Opacity = 1;
+            _colunaDireitaInicio.IsHitTestVisible = true;
         }
 
         void AbrirPainel()
@@ -1887,20 +1945,36 @@ namespace Otimizador
 
         void AbrirSistema()
         {
-            if (_sistemaAberto || _naAbertura || _modalAberto || _rodando || _acaoRodando || _viveRodando || _paginaExec.Visibility == Visibility.Visible) return;
-            Grid origem = PaginaAtual();
-            ZerarPaginasSecundarias();
+            if (_sistemaAberto || _naAbertura || _modalAberto || _rodando || _acaoRodando || _viveRodando || _paginaInicio.Visibility != Visibility.Visible) return;
             _sistemaAberto = true;
             PreencherSistema();
-            IrPara(origem, _paginaSistema, new FrameworkElement[] { _cabecalhoSistema, _cartaoSisHardware, _cartaoSisUso });
-            AtualizarTelemetria();
+            _iconeExpandirPC.Text = "\uE73F";
+
+            _colunaDireitaInicio.IsHitTestVisible = false;
+            _colunaDireitaInicio.BeginAnimation(UIElement.OpacityProperty, Animar.Para(0, 0.2, Animar.Partida, 0));
+
+            double alvo = _paginaInicio.ActualWidth > 400 ? _paginaInicio.ActualWidth : 948;
+            _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(alvo, 0.42, Animar.Chegada, 0));
+
+            _painelSistemaExpandido.Visibility = Visibility.Visible;
+            Animar.Entrar(_painelSistemaExpandido, 0.10, 16);
+            Depois(0.20, AtualizarTelemetria);
         }
 
         void FecharSistema()
         {
             if (!_sistemaAberto) return;
             _sistemaAberto = false;
-            IrPara(_paginaSistema, _paginaInicio, FilhosInicio());
+            _iconeExpandirPC.Text = "\uE740";
+
+            Animar.Sair(_painelSistemaExpandido, delegate
+            {
+                if (!_sistemaAberto) _painelSistemaExpandido.Visibility = Visibility.Collapsed;
+            });
+
+            _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(340, 0.38, Animar.Chegada, 0));
+            _colunaDireitaInicio.IsHitTestVisible = true;
+            _colunaDireitaInicio.BeginAnimation(UIElement.OpacityProperty, Animar.Para(1, 0.28, Animar.Chegada, 0.12));
         }
 
         void PreencherSistema()
@@ -2178,11 +2252,29 @@ namespace Otimizador
 
         void AtualizarResumoApps()
         {
-            if (_resumoApps == null) return;
-            int rem = ContarRemover();
-            _resumoApps.Text = rem == 0
-                ? "Nenhum app marcado — nada será removido. Toque para escolher."
-                : Plural(rem, "app vai sair", "apps vão sair") + ". Toque para revisar o que fica.";
+            List<string> nomes = new List<string>();
+            foreach (ItemApp a in _apps) if (a.Remover) nomes.Add(a.Nome);
+            int rem = nomes.Count;
+            if (_tagModoApps != null)
+            {
+                _tagModoApps.Text = rem == 0
+                    ? (_idioma == "en" ? "None selected" : (_idioma == "es" ? "Ninguno seleccionado" : "Nenhum marcado"))
+                    : (_idioma == "en" ? (rem + " selected") : (_idioma == "es" ? (rem + " seleccionados") : (rem + " marcados")));
+            }
+            if (_tituloPreviaApps != null)
+            {
+                _tituloPreviaApps.Text = rem == 0
+                    ? (_idioma == "en" ? "No apps will be removed" : (_idioma == "es" ? "No se quitará ninguna app" : "Nenhum app será removido"))
+                    : (_idioma == "en" ? ("Apps to remove (" + rem + ")") : (_idioma == "es" ? ("Apps que se quitarán (" + rem + ")") : ("Apps que vão sair (" + rem + ")")));
+            }
+            if (_listaPreviaApps != null)
+            {
+                _listaPreviaApps.Text = rem == 0
+                    ? (_idioma == "en" ? "Click Choose apps to select built-in Windows apps."
+                        : (_idioma == "es" ? "Pulsa Elegir apps para seleccionar apps de Windows."
+                        : "Clique em Escolher apps para marcar apps nativos do Windows."))
+                    : string.Join(", ", nomes.ToArray());
+            }
         }
 
         void MarcarApps(bool v)
@@ -2302,9 +2394,11 @@ namespace Otimizador
         // ================================================================ paginas cheias (controles e apps)
         void AbrirApps()
         {
-            if (_appsAberto || _naAbertura || _modalAberto || _rodando || _acaoRodando || _viveRodando || _paginaExec.Visibility == Visibility.Visible) return;
-            Grid origem = PaginaAtual();
+            if (_appsAberto || _naAbertura || _modalAberto || _rodando || _acaoRodando || _viveRodando) return;
+            bool veioExec = _paginaExec.Visibility == Visibility.Visible;
+            Grid origem = veioExec ? _paginaExec : PaginaAtual();
             ZerarPaginasSecundarias();
+            _appsVeioExec = veioExec;
             _appsAberto = true;
             IrPara(origem, _paginaApps, new FrameworkElement[] { _cabecalhoApps, _cartaoAppsLista, _rodapeApps });
         }
@@ -2312,8 +2406,16 @@ namespace Otimizador
         {
             if (!_appsAberto || _acaoRodando) return;
             _appsAberto = false;
-            IrPara(_paginaApps, _paginaInicio, FilhosInicio());
-            if (_modo == "Aplicar") AtualizarResumoApps();
+            AtualizarResumoApps();
+            if (_appsVeioExec)
+            {
+                _appsVeioExec = false;
+                IrPara(_paginaApps, _paginaExec, new FrameworkElement[] { _cartaoProgresso, _cartaoRegistro });
+            }
+            else
+            {
+                IrPara(_paginaApps, _paginaInicio, FilhosInicio());
+            }
         }
 
         void AbrirControles()
@@ -2964,7 +3066,20 @@ namespace Otimizador
                 _heroLinha2.Text = "más ligero.";
                 _heroSub.Text = "Optimización segura para Windows, con vista previa antes y deshacer después.";
                 _tituloInicio.Text = "¿Qué hacemos hoy?";
-                _subInicio.Text = "Empieza por la vista previa: muestra cada cambio sin tocar nada.";
+                _subInicio.Text = "Haz clic en cualquier tarjeta para empezar — Optimizar genera la vista previa automática.";
+                _tituloModoAplicar.Text = "Optimizar";
+                _descModoAplicar.Text = "Analiza tu PC primero y muestra todo antes de aplicar.";
+                _tagModoAplicar.Text = "Vista previa automática";
+                _tituloModoDesfazer.Text = "Deshacer";
+                _descModoDesfazer.Text = "Devuelve cada ajuste al valor que existía antes.";
+                _tituloModoApps.Text = "Elegir apps";
+                _descModoApps.Text = "Revisa qué apps de Windows se quitan o se quedan antes de optimizar.";
+                _textoProtegidosRodape.Text = "Nunca eliminados: impresión, Store, Instalador de Apps, Búsqueda y el núcleo de Windows.";
+                _textoBotaoAppsExec.Text = "Elegir apps";
+                _textoPastaLogs.Text = "Carpeta";
+                _textoCopiarLog.Text = "Copiar";
+                _textoVoltarExec.Text = "Volver";
+                _textoOtimizarAgora.Text = "Optimizar ahora";
                 _textoBotaoControles.Text = "Controles";
                 _textoBotaoMudancas.Text = "Qué cambia";
                 _itemMudancas.Header = "Qué cambia en tu PC";
@@ -2989,16 +3104,14 @@ namespace Otimizador
                 _descProtegidosMudancas.Text = "Estos componentes esenciales de Windows nunca se desactivan ni eliminan:";
                 _tituloGarantiaMudancas.Text = "Completamente reversible";
                 _textoGarantiaMudancas.Text = "Antes de aplicar, se crea un Punto de Restauración y un registro de deshacer. Las apps vuelven desde Microsoft Store.";
-                _textoVoltarSistema.Text = "Volver";
                 _tituloSistema.Text = "Panel del Sistema";
-                _subSistema.Text = "Especificaciones completas de hardware, todos los discos y uso en tiempo real.";
+                _subSistema.Text = "Hardware completo, discos y uso en tiempo real · clic para contraer";
                 _textoDiagSistema.Text = "Diagnóstico antes/después";
                 _rotuloSisCpu.Text = "PROCESADOR";
                 _rotuloSisPlaca.Text = "PLACA BASE";
                 _rotuloSisGpu.Text = "TARJETA GRÁFICA";
                 _rotuloSisWin.Text = "WINDOWS";
                 _rotuloSisDiscos.Text = "ALMACENAMIENTO (SSDs, HDDs y VOLÚMENES)";
-                _textoBotaoComecar.Text = TextoBotaoPrincipalPorModo(_modo);
             }
             else if (cod == "en")
             {
@@ -3006,7 +3119,20 @@ namespace Otimizador
                 _heroLinha2.Text = "lighter.";
                 _heroSub.Text = "Safe Windows optimization, with preview before and undo after.";
                 _tituloInicio.Text = "What are we doing today?";
-                _subInicio.Text = "Start with preview: it shows every change without touching anything.";
+                _subInicio.Text = "Click any card to begin — Optimize runs an automatic preview first.";
+                _tituloModoAplicar.Text = "Optimize";
+                _descModoAplicar.Text = "Scans your PC first and previews every change before applying.";
+                _tagModoAplicar.Text = "Auto preview";
+                _tituloModoDesfazer.Text = "Undo";
+                _descModoDesfazer.Text = "Restores every tweak back to its previous value.";
+                _tituloModoApps.Text = "Choose apps";
+                _descModoApps.Text = "Pick which built-in Windows apps to remove or keep before optimizing.";
+                _textoProtegidosRodape.Text = "Never removed: printing, Store, App Installer, Search, and Windows core.";
+                _textoBotaoAppsExec.Text = "Choose apps";
+                _textoPastaLogs.Text = "Folder";
+                _textoCopiarLog.Text = "Copy";
+                _textoVoltarExec.Text = "Back";
+                _textoOtimizarAgora.Text = "Optimize now";
                 _textoBotaoControles.Text = "Controls";
                 _textoBotaoMudancas.Text = "What changes";
                 _itemMudancas.Header = "What changes on your PC";
@@ -3031,16 +3157,14 @@ namespace Otimizador
                 _descProtegidosMudancas.Text = "These core Windows components are never disabled or removed:";
                 _tituloGarantiaMudancas.Text = "Fully reversible";
                 _textoGarantiaMudancas.Text = "Before applying, a Restore Point and undo ledger are saved. Removed apps can be reinstalled from Microsoft Store.";
-                _textoVoltarSistema.Text = "Back";
                 _tituloSistema.Text = "System Dashboard";
-                _subSistema.Text = "Full hardware specs, all storage drives and real-time system usage.";
+                _subSistema.Text = "Full hardware specs, drives and live usage · click to collapse";
                 _textoDiagSistema.Text = "Before/after diagnostics";
                 _rotuloSisCpu.Text = "PROCESSOR";
                 _rotuloSisPlaca.Text = "MOTHERBOARD";
                 _rotuloSisGpu.Text = "GRAPHICS";
                 _rotuloSisWin.Text = "WINDOWS";
                 _rotuloSisDiscos.Text = "STORAGE (SSDs, HDDs & VOLUMES)";
-                _textoBotaoComecar.Text = TextoBotaoPrincipalPorModo(_modo);
             }
             else
             {
@@ -3048,7 +3172,20 @@ namespace Otimizador
                 _heroLinha2.Text = "mais leve.";
                 _heroSub.Text = "Otimização segura para o Windows, com prévia antes e desfazer depois.";
                 _tituloInicio.Text = "O que vamos fazer hoje?";
-                _subInicio.Text = "Comece pela prévia: ela mostra cada ajuste sem mexer em nada.";
+                _subInicio.Text = "Clique em qualquer cartão para começar — Otimizar já gera a prévia automática.";
+                _tituloModoAplicar.Text = "Otimizar";
+                _descModoAplicar.Text = "Analisa o seu PC primeiro e mostra tudo antes de aplicar.";
+                _tagModoAplicar.Text = "Prévia automática";
+                _tituloModoDesfazer.Text = "Desfazer";
+                _descModoDesfazer.Text = "Volta cada ajuste para o valor que existia antes.";
+                _tituloModoApps.Text = "Escolher apps";
+                _descModoApps.Text = "Revise quais apps do Windows saem ou ficam antes de otimizar.";
+                _textoProtegidosRodape.Text = "Nunca removidos: impressão, Store, Instalador de Apps, Busca e o núcleo do Windows.";
+                _textoBotaoAppsExec.Text = "Escolher apps";
+                _textoPastaLogs.Text = "Pasta";
+                _textoCopiarLog.Text = "Copiar";
+                _textoVoltarExec.Text = "Voltar";
+                _textoOtimizarAgora.Text = "Otimizar agora";
                 _textoBotaoControles.Text = "Controles";
                 _textoBotaoMudancas.Text = "O que muda";
                 _itemMudancas.Header = "O que muda no seu PC";
@@ -3073,17 +3210,17 @@ namespace Otimizador
                 _descProtegidosMudancas.Text = "Estes componentes essenciais do Windows nunca são desativados nem removidos:";
                 _tituloGarantiaMudancas.Text = "Reversível por completo";
                 _textoGarantiaMudancas.Text = "Antes de aplicar, um Ponto de Restauração e um registro de desfazer são gravados. Apps removidos voltam pela Microsoft Store.";
-                _textoVoltarSistema.Text = "Voltar";
                 _tituloSistema.Text = "Painel do Sistema";
-                _subSistema.Text = "Especificações completas de hardware, todos os discos e uso em tempo real.";
+                _subSistema.Text = "Hardware completo, discos e uso em tempo real · clique para recolher";
                 _textoDiagSistema.Text = "Diagnóstico antes/depois";
                 _rotuloSisCpu.Text = "PROCESSADOR";
                 _rotuloSisPlaca.Text = "PLACA-MÃE";
                 _rotuloSisGpu.Text = "PLACA DE VÍDEO";
                 _rotuloSisWin.Text = "WINDOWS";
                 _rotuloSisDiscos.Text = "ARMAZENAMENTO (SSDs, HDs e VOLUMES)";
-                _textoBotaoComecar.Text = TextoBotaoPrincipalPorModo(_modo);
             }
+            AtualizarResumoApps();
+            DefinirLedger(_temLedger);
             AplicarIdiomaViVe(cod);
         }
 
@@ -3468,16 +3605,16 @@ namespace Otimizador
                 case "apps": AbrirApps(); break;
                 case "vive": AbrirViVe(); break;
                 case "sobre": MostrarSobre(); break;
-                case "otimizar": _modoAplicar.IsChecked = true; break;
-                case "confirmar": _modoAplicar.IsChecked = true; Depois(0.5, AoClicarComecar); break;
-                case "desfazer": DefinirLedger(true); _modoDesfazer.IsChecked = true; break;
-                case "exec": case "final": Executar(); break;
+                case "otimizar": _modo = "Mostrar"; Executar(); break;
+                case "confirmar": Depois(0.5, ConfirmarOtimizar); break;
+                case "desfazer": DefinirLedger(true); Depois(0.5, ConfirmarDesfazer); break;
+                case "exec": case "final": _modo = "Mostrar"; Executar(); break;
                 case "exec-aplicar": case "final-aplicar": case "registro":
-                    _modoAplicar.IsChecked = true; Depois(0.35, Executar); break;
+                    _modo = "Aplicar"; Depois(0.35, Executar); break;
                 case "final-erro": case "filtro":
-                    _simErro = true; _modoAplicar.IsChecked = true; Depois(0.35, Executar); break;
+                    _simErro = true; _modo = "Aplicar"; Depois(0.35, Executar); break;
                 case "exec-desfazer": case "final-desfazer":
-                    DefinirLedger(true); _modoDesfazer.IsChecked = true; Depois(0.35, Executar); break;
+                    DefinirLedger(true); _modo = "Desfazer"; Depois(0.35, Executar); break;
                 case "fechar": Executar(); Depois(2.5, PedirParaFechar); break;
             }
         }
