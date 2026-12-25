@@ -980,7 +980,7 @@ if ($Acao) {
                 }
                 if ($idsValidos -notcontains $chk.Id) { $idsValidos += $chk.Id }
             }
-            $limiteIds = if ($amb.Canal -eq 'Beta') { 3 } else { 10 }
+            $limiteIds = if ($amb.Canal -eq 'Beta') { 3 } else { 20 }
             if ($idsValidos.Count -gt $limiteIds) {
                 Write-Log "Bloqueado: maximo de $limiteIds IDs por execucao no canal $($amb.Canal) (recebido: $($idsValidos.Count))." 'ERRO'
                 exit 2

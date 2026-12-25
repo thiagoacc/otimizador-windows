@@ -20,7 +20,8 @@ namespace Otimizador
     public partial class JanelaPrincipal
     {
         MenuItem _itemViVe;
-        Button _botaoVoltarViVe, _botaoSalvarCfr, _botaoRepararShellViVe, _botaoResetViVe, _botaoAplicarViVe;
+        Button _botaoVoltarViVe, _botaoSalvarCfr, _botaoRepararShellViVe, _botaoResetViVe, _botaoAplicarViVe,
+               _botaoMarcarTodosViVe, _botaoLimparViVe;
         Grid _paginaViVe, _rodapeViVe;
         StackPanel _cabecalhoViVe;
         ScrollViewer _cartaoViVeEsq;
@@ -88,6 +89,8 @@ namespace Otimizador
 
             _tituloPacoteVisual = N<TextBlock>("TituloPacoteVisual");
             _subPacoteVisual = N<TextBlock>("SubPacoteVisual");
+            _botaoMarcarTodosViVe = N<Button>("BotaoMarcarTodosViVe");
+            _botaoLimparViVe = N<Button>("BotaoLimparViVe");
             _listaViVe = N<ItemsControl>("ListaViVe");
             _listaViVe.ItemsSource = _itensViVe;
 
@@ -115,6 +118,8 @@ namespace Otimizador
         {
             _itemViVe.Click += delegate { AbrirViVe(); };
             _botaoVoltarViVe.Click += delegate { FecharViVe(); };
+            _botaoMarcarTodosViVe.Click += delegate { MarcarReceitasViVe(true); };
+            _botaoLimparViVe.Click += delegate { MarcarReceitasViVe(false); };
             _botaoSalvarCfr.Click += delegate { AoClicarSalvarCfr(); };
             _entradaIdsViVe.TextChanged += delegate
             {
@@ -130,11 +135,25 @@ namespace Otimizador
             _botaoRepararShellViVe.Click += delegate { AoClicarRepararShellViVe(); };
         }
 
-        string InfoViVeIdioma()
+        void MarcarReceitasViVe(bool marcar)
         {
-            if (_idioma == "en") return "Official Microsoft early unlock, safe 2026–2027 visual tweaks and shielded manual IDs with WinRE rescue.";
-            if (_idioma == "es") return "Desbloqueo oficial Microsoft, interfaz segura 2026–2027 e IDs manuales con respaldo y rescate WinRE.";
-            return "Destrave oficial Microsoft, ajustes visuais seguros 2026–2027 e flags manuais com backup e resgate WinRE.";
+            if (_viveRodando) return;
+            int limite = _viveCanal == "Beta" ? 3 : 20;
+            HashSet<long> usados = new HashSet<long>();
+            foreach (ItemViVe it in _itensViVe)
+            {
+                if (!marcar || !it.PodeMarcar) { it.Marcado = false; continue; }
+                HashSet<long> teste = new HashSet<long>(usados);
+                if (it.PrereqIds != null) foreach (long p in it.PrereqIds) teste.Add(p);
+                if (it.Ids != null) foreach (long f in it.Ids) teste.Add(f);
+                if (teste.Count <= limite)
+                {
+                    it.Marcado = true;
+                    usados = teste;
+                }
+                else it.Marcado = false;
+            }
+            AtualizarValidacaoViVe();
         }
 
         string TextoBotaoPrincipalPorModo(string modo)
@@ -143,19 +162,16 @@ namespace Otimizador
             {
                 if (modo == "Aplicar") return "Optimizar ahora";
                 if (modo == "Desfazer") return "Deshacer ahora";
-                if (modo == "ViVe") return "Abrir funciones nuevas";
                 return "Ver vista previa";
             }
             if (_idioma == "en")
             {
                 if (modo == "Aplicar") return "Optimize now";
                 if (modo == "Desfazer") return "Undo now";
-                if (modo == "ViVe") return "Open new features";
                 return "View preview";
             }
             if (modo == "Aplicar") return "Otimizar agora";
             if (modo == "Desfazer") return "Desfazer agora";
-            if (modo == "ViVe") return "Abrir funções novas";
             return "Ver prévia";
         }
 
@@ -166,7 +182,6 @@ namespace Otimizador
             if (_appsAberto) FecharApps();
             if (_painelAberto) FecharPainel();
             _viveAberto = true;
-            _modoViVe.IsChecked = true;
             IrPara(_paginaInicio, _paginaViVe,
                 new FrameworkElement[] { _cabecalhoViVe, _cartaoViVeEsq, _cartaoViVeDir, _rodapeViVe });
             CarregarDiagnosticoViVe();
@@ -188,6 +203,8 @@ namespace Otimizador
             _chaveCfrTe.IsEnabled = podeCfr;
             _botaoSalvarCfr.IsEnabled = podeCfr;
             _entradaIdsViVe.IsEnabled = podeExec;
+            _botaoMarcarTodosViVe.IsEnabled = podeExec;
+            _botaoLimparViVe.IsEnabled = podeExec;
             _modoViVeRuntime.IsEnabled = podeExec;
             _modoViVeBoth.IsEnabled = podeExec;
             _acaoViVeAtivar.IsEnabled = podeExec;
@@ -314,8 +331,10 @@ namespace Otimizador
                    "Windows Update travado: destrave para receber novidades oficiais."))
                 : "";
 
-            // Popular receitas visuais
+            // Popular receitas visuais (seguras e compativeis ja vem pre-marcadas dentro do limite do canal)
             _itensViVe.Clear();
+            int limitePre = _viveCanal == "Beta" ? 3 : 20;
+            HashSet<long> preIds = new HashSet<long>();
             Match mRec = Regex.Match(json, "\"Receitas\"\\s*:\\s*\\[(.*)\\]\\s*,\\s*\"BlacklistIds\"");
             if (mRec.Success)
             {
@@ -344,6 +363,17 @@ namespace Otimizador
                     item.Motivo = motivo;
                     item.PodeMarcar = aplic && _viveCanal != "Win10" && _viveCanal != "Experimental";
                     item.OpacidadeItem = item.PodeMarcar ? 1.0 : 0.56;
+                    if (item.PodeMarcar)
+                    {
+                        HashSet<long> teste = new HashSet<long>(preIds);
+                        if (prereqs != null) foreach (long p in prereqs) teste.Add(p);
+                        if (ids != null) foreach (long f in ids) teste.Add(f);
+                        if (teste.Count <= limitePre)
+                        {
+                            item.Marcado = true;
+                            preIds = teste;
+                        }
+                    }
                     AplicarTextoReceitaViVe(item);
                     item.PropertyChanged += delegate (object sender, PropertyChangedEventArgs e)
                     {
@@ -482,7 +512,7 @@ namespace Otimizador
                 }
             }
 
-            int limite = _viveCanal == "Beta" ? 3 : 10;
+            int limite = _viveCanal == "Beta" ? 3 : 20;
             if (lista.Count > limite)
             {
                 erro = (_idioma == "en" ? "Limit exceeded: max " : (_idioma == "es" ? "Límite excedido: máximo " : "Limite excedido: máximo ")) + limite + " IDs (" + _viveCanal + ").";
@@ -585,22 +615,38 @@ namespace Otimizador
 
             List<Chip> resumo = new List<Chip>();
             resumo.Add(new Chip(Pinceis.Verde, null, ids.Count + " ID(s)"));
-            resumo.Add(new Chip(store == "runtime" ? Pinceis.Verde : Pinceis.Ambar, null, store == "runtime" ? "Runtime (memória)" : "Persistente (boot)"));
-            resumo.Add(new Chip(Pinceis.Texto2, null, "Overrides\\8 apenas"));
+            string chipModo = store == "runtime"
+                ? (_idioma == "en" ? "Runtime (memory)" : (_idioma == "es" ? "En memoria (runtime)" : "Runtime (memória)"))
+                : (_idioma == "en" ? "Persistent (boot)" : (_idioma == "es" ? "Persistente (arranque)" : "Persistente (boot)"));
+            resumo.Add(new Chip(store == "runtime" ? Pinceis.Verde : Pinceis.Ambar, null, chipModo));
+            resumo.Add(new Chip(Pinceis.Texto2, null, _idioma == "en" ? "Overrides\\8 only" : (_idioma == "es" ? "Solo Overrides\\8" : "Overrides\\8 apenas")));
 
-            string dlNota = _viveToolInstalado ? "" : "\n\nO ViVeTool v0.3.4 oficial será baixado do GitHub (validado por SHA-256).";
-            string texto = "IDs: " + idsStr + "\n\nAntes de alterar qualquer flag, o app cria Ponto de Restauração, backup exclusivo de Overrides\\8 e o script offline " +
-                           PastaNoTexto + "\\RESGATE-WINRE-VIVE.bat (Overrides\\4 e LastKnownGood nunca são tocados)." + dlNota;
+            string dlNota = _viveToolInstalado ? "" :
+                (_idioma == "en" ? "\n\nOfficial ViVeTool v0.3.4 will be downloaded from GitHub (SHA-256 verified)." :
+                (_idioma == "es" ? "\n\nViVeTool v0.3.4 oficial se descargará de GitHub (verificado por SHA-256)." :
+                 "\n\nO ViVeTool v0.3.4 oficial será baixado do GitHub (validado por SHA-256)."));
+            string texto = _idioma == "en"
+                ? ("IDs: " + idsStr + "\n\nBefore changing any flag, the app creates a Restore Point, an exclusive Overrides\\8 backup and the offline rescue script " + PastaNoTexto + "\\RESGATE-WINRE-VIVE.bat (Overrides\\4 and LastKnownGood are never touched)." + dlNota)
+                : (_idioma == "es"
+                ? ("IDs: " + idsStr + "\n\nAntes de cambiar cualquier flag, la app crea un Punto de Restauración, respaldo exclusivo de Overrides\\8 y el script offline " + PastaNoTexto + "\\RESGATE-WINRE-VIVE.bat (Overrides\\4 y LastKnownGood nunca se tocan)." + dlNota)
+                : ("IDs: " + idsStr + "\n\nAntes de alterar qualquer flag, o app cria Ponto de Restauração, backup exclusivo de Overrides\\8 e o script offline " + PastaNoTexto + "\\RESGATE-WINRE-VIVE.bat (Overrides\\4 e LastKnownGood nunca são tocados)." + dlNota));
+
+            string tit = op == "reset"
+                ? (_idioma == "en" ? "Reset selected IDs?" : (_idioma == "es" ? "¿Restablecer IDs seleccionados?" : "Resetar IDs selecionados?"))
+                : (_idioma == "en" ? "Apply IDs with protection?" : (_idioma == "es" ? "¿Aplicar IDs con protección?" : "Aplicar IDs com blindagem?"));
+            string desl = op == "reset"
+                ? (_idioma == "en" ? "Slide to reset IDs" : (_idioma == "es" ? "Desliza para restablecer IDs" : "Deslize para resetar IDs"))
+                : (_idioma == "en" ? "Slide to apply with backup" : (_idioma == "es" ? "Desliza para aplicar con respaldo" : "Deslize para aplicar com backup"));
 
             AbrirModal(new Modal
             {
                 Icone = "\uE771",
                 Cor = store == "both" ? DegradeAmbar : R("Acento"),
-                Titulo = op == "reset" ? "Resetar IDs selecionados?" : "Aplicar IDs com blindagem?",
+                Titulo = tit,
                 Texto = texto,
                 Resumo = resumo,
                 Deslizar = true,
-                TextoDeslize = op == "reset" ? "Deslize para resetar IDs" : "Deslize para aplicar com backup",
+                TextoDeslize = desl,
                 Secundario = _idioma == "en" ? "Cancel" : (_idioma == "es" ? "Cancelar" : "Cancelar"),
                 AoPrimario = delegate { ExecutarAplicarViVe(op, store, ids); },
                 AoSecundario = delegate { }
@@ -748,7 +794,9 @@ namespace Otimizador
                 _rotuloCfrTe.Text = "Liberar funciones integradas de la compilación";
                 _botaoSalvarCfr.Content = "Guardar oficiales";
                 _tituloPacoteVisual.Text = "Interfaz y diseño seguros (2026–2027)";
-                _subPacoteVisual.Text = "Atajos visuales con bloqueo automático por Build + UBR. Lo que ya es nativo queda desactivado.";
+                _subPacoteVisual.Text = "Los ajustes seguros y compatibles ya vienen marcados para aplicar directo. Lo ya nativo queda bloqueado.";
+                _botaoMarcarTodosViVe.Content = "Marcar todos";
+                _botaoLimparViVe.Content = "Limpiar";
                 _tituloPilar2.Text = "2. Campo ID Manual Blindado";
                 _subPilar2.Text = "Pega 1 o más Feature IDs (ej.: 62261462, 61372722). Blacklist activa, respaldo de Overrides\\8 y rescate WinRE automáticos.";
                 _placeholderIdsViVe.Text = "Ej.: 62261462, 61372722";
@@ -777,7 +825,9 @@ namespace Otimizador
                 _rotuloCfrTe.Text = "Unlock built-in build features";
                 _botaoSalvarCfr.Content = "Save official";
                 _tituloPacoteVisual.Text = "Safe Interface & Layout (2026–2027)";
-                _subPacoteVisual.Text = "Visual shortcuts with strict Build + UBR locks. Features already native on your build are disabled.";
+                _subPacoteVisual.Text = "Safe & compatible items are pre-selected so you can apply right away. Native features stay locked.";
+                _botaoMarcarTodosViVe.Content = "Select all";
+                _botaoLimparViVe.Content = "Clear";
                 _tituloPilar2.Text = "2. Shielded Manual ID Input";
                 _subPilar2.Text = "Paste 1 or more Feature IDs (e.g. 62261462, 61372722). Active safety Blacklist, Overrides\\8 backup and WinRE rescue.";
                 _placeholderIdsViVe.Text = "e.g. 62261462, 61372722";
@@ -806,7 +856,9 @@ namespace Otimizador
                 _rotuloCfrTe.Text = "Liberar recursos embarcados da build";
                 _botaoSalvarCfr.Content = "Salvar oficiais";
                 _tituloPacoteVisual.Text = "Interface & Layout Seguros (2026–2027)";
-                _subPacoteVisual.Text = "Atalhos visuais com trava automática de Build + UBR. Itens já nativos na sua build ficam bloqueados.";
+                _subPacoteVisual.Text = "Os itens seguros e compatíveis já vêm pré-marcados para aplicar direto. Itens já nativos ficam bloqueados.";
+                _botaoMarcarTodosViVe.Content = "Marcar todos";
+                _botaoLimparViVe.Content = "Limpar";
                 _tituloPilar2.Text = "2. Campo ID Manual Blindado";
                 _subPilar2.Text = "Cole 1 ou mais Feature IDs (ex.: 62261462, 61372722). Blacklist ativa, backup de Overrides\\8 e resgate WinRE automáticos.";
                 _placeholderIdsViVe.Text = "Ex.: 62261462, 61372722";

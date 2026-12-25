@@ -780,6 +780,100 @@
             </Setter>
         </Style>
 
+        <!-- cartao de acao direta na tela inicial (1 clique abre direto) -->
+        <Style x:Key="CartaoAcao" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocoCartao}"/>
+            <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="650"/>
+            <Setter Property="ToolTipService.Placement" Value="Bottom"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid Background="Transparent">
+                            <Grid x:Name="Corpo" RenderTransformOrigin="0.5,0.5">
+                                <Grid.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform/>
+                                        <TranslateTransform/>
+                                    </TransformGroup>
+                                </Grid.RenderTransform>
+                                <Border CornerRadius="24" Background="#8C121524"/>
+                                <Border CornerRadius="24" Background="{StaticResource VidroFundo}" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1"/>
+                                <Border CornerRadius="23" Margin="1" BorderThickness="0,1,0,0" BorderBrush="#46FFFFFF" IsHitTestVisible="False"/>
+                                <Border x:Name="Luz" CornerRadius="24" Opacity="0">
+                                    <Border.Background>
+                                        <RadialGradientBrush Center="0.5,0.3" GradientOrigin="0.5,0.3" RadiusX="0.82" RadiusY="0.58">
+                                            <GradientStop Color="#448AB4FF" Offset="0"/>
+                                            <GradientStop Color="#16FFFFFF" Offset="0.45"/>
+                                            <GradientStop Color="#007C5CFF" Offset="1"/>
+                                        </RadialGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                                <Border x:Name="AnelHover" CornerRadius="24" BorderBrush="{StaticResource AcentoViVe}" BorderThickness="1.4" Opacity="0"/>
+                                <ContentPresenter Margin="20,18,20,16"/>
+                                <Border x:Name="SetaAbrir" Width="26" Height="26" CornerRadius="13" Background="#16FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"
+                                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0">
+                                    <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icones}" FontSize="10.5" Foreground="#C8D6FF"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="SetaAbrir" Property="Background" Value="#304F9CFF"/>
+                                <Setter TargetName="SetaAbrir" Property="BorderBrush" Value="#708AB4FF"/>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Luz" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.25"/>
+                                            <DoubleAnimation Storyboard.TargetName="AnelHover" Storyboard.TargetProperty="Opacity" To="0.75" Duration="0:0:0.22"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="-3" Duration="0:0:0.4">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Luz" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.35"/>
+                                            <DoubleAnimation Storyboard.TargetName="AnelHover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.28"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="0" Duration="0:0:0.45">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="0.97" Duration="0:0:0.08"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="0.97" Duration="0:0:0.08"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.28">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.28">
+                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <!-- ============================ CHAVE (switch) ============================ -->
         <Style x:Key="Chave" TargetType="ToggleButton">
             <Setter Property="Cursor" Value="Hand"/>
@@ -1614,13 +1708,13 @@
                                 </DockPanel>
                             </RadioButton>
 
-                            <!-- FUNCOES NOVAS (WIN 11 & FLAGS) -->
-                            <RadioButton x:Name="ModoViVe" GroupName="Modo" Style="{StaticResource CartaoModo}" Margin="7,7,0,0" Opacity="0">
-                                <RadioButton.ToolTip>
-                                    <TextBlock TextWrapping="Wrap" Text="Habilita novidades oficiais do Windows 11, ajustes visuais seguros 2026–2027 e flags manuais com backup e resgate WinRE."/>
-                                </RadioButton.ToolTip>
+                            <!-- FUNCOES NOVAS (WIN 11 & FLAGS - 1 CLIQUE ABRE DIRETO) -->
+                            <Button x:Name="ModoViVe" Style="{StaticResource CartaoAcao}" Margin="7,7,0,0" Opacity="0">
+                                <Button.ToolTip>
+                                    <TextBlock TextWrapping="Wrap" Text="Clique para abrir: novidades oficiais do Windows 11, ajustes visuais seguros 2026–2027 e flags manuais com backup."/>
+                                </Button.ToolTip>
                                 <DockPanel>
-                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
                                         <Border Width="42" Height="42" CornerRadius="14" Background="{StaticResource AcentoViVe}">
                                             <TextBlock Text="&#xE771;" Style="{StaticResource Icone}" FontSize="19" Foreground="White"/>
                                         </Border>
@@ -1633,7 +1727,7 @@
                                     <TextBlock x:Name="DescModoViVe" Style="{StaticResource Corpo}" Margin="0,12,0,8" FontSize="12.5" LineHeight="17.5"
                                                Text="Destrava novidades oficiais, visual seguro e flags com blindagem."/>
                                 </DockPanel>
-                            </RadioButton>
+                            </Button>
                         </UniformGrid>
 
                         <!-- faixa de opcoes (muda conforme o modo) -->
@@ -1986,10 +2080,20 @@
                         <Border x:Name="CartaoViVeDir" Grid.Column="2" Style="{StaticResource Vidro}" CornerRadius="22" Padding="20,16,12,12" Opacity="0">
                             <DockPanel>
                                 <StackPanel DockPanel.Dock="Top" Margin="0,0,10,10">
-                                    <TextBlock x:Name="TituloPacoteVisual" Text="Interface &amp; Layout Seguros (2026–2027)" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="16"/>
-                                    <TextBlock x:Name="SubPacoteVisual" Style="{StaticResource Corpo}" FontSize="12" LineHeight="16.5" Margin="0,3,0,0" TextWrapping="Wrap"
-                                               Text="Atalhos visuais com trava automática de Build + UBR. Itens já nativos na sua build ficam bloqueados."/>
-                                    <Border Height="1" Background="{StaticResource Linha}" Margin="0,12,0,0"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="TituloPacoteVisual" Text="Interface &amp; Layout Seguros (2026–2027)" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="16" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                                            <Button x:Name="BotaoMarcarTodosViVe" Style="{StaticResource BotaoTexto}" Height="28" Padding="10,0" FontSize="11.5" Content="Marcar todos"/>
+                                            <Button x:Name="BotaoLimparViVe" Style="{StaticResource BotaoTexto}" Height="28" Padding="10,0" FontSize="11.5" Margin="6,0,0,0" Content="Limpar"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <TextBlock x:Name="SubPacoteVisual" Style="{StaticResource Corpo}" FontSize="12" LineHeight="16.5" Margin="0,4,0,0" TextWrapping="Wrap"
+                                               Text="Os itens seguros e compatíveis já vêm pré-marcados para aplicar direto. Itens já nativos ficam bloqueados."/>
+                                    <Border Height="1" Background="{StaticResource Linha}" Margin="0,10,0,0"/>
                                 </StackPanel>
                                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                     <ScrollViewer.OpacityMask>

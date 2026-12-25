@@ -146,7 +146,8 @@ namespace Otimizador
                _pilulaGpus, _pilulaDiscos, _listaDiscosExtraWrap, _liveRamBarra, _painelTelemetria;
         DeslizeConfirmar _deslize;
         StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra;
-        RadioButton _modoMostrar, _modoAplicar, _modoDesfazer, _modoViVe;
+        RadioButton _modoMostrar, _modoAplicar, _modoDesfazer;
+        Button _modoViVe;
         ToggleButton _chaveDefender, _chaveUpdate, _chaveEdge, _chaveTeste;
         TextBlock _textoStatus, _infoCpu, _subCpu, _infoPlacaMae, _infoGpu, _subGpu, _textoMaisGpus,
                   _infoMem, _subMem, _infoDisco, _subDisco, _textoMaisDiscos, _setaDiscos, _iconeTipo, _infoWin, _subWin,
@@ -285,7 +286,7 @@ namespace Otimizador
             _modoMostrar = N<RadioButton>("ModoMostrar");
             _modoAplicar = N<RadioButton>("ModoAplicar");
             _modoDesfazer = N<RadioButton>("ModoDesfazer");
-            _modoViVe = N<RadioButton>("ModoViVe");
+            _modoViVe = N<Button>("ModoViVe");
             _tagDesfazer = N<TextBlock>("TagDesfazer");
             _painelOpcoes = N<Border>("PainelOpcoes");
             _painelInfo = N<Grid>("PainelInfo");
@@ -497,8 +498,7 @@ namespace Otimizador
             _modoMostrar.Checked += delegate { TrocarModo("Mostrar"); };
             _modoAplicar.Checked += delegate { TrocarModo("Aplicar"); };
             _modoDesfazer.Checked += delegate { TrocarModo("Desfazer"); };
-            _modoViVe.Checked += delegate { TrocarModo("ViVe"); };
-            _modoViVe.MouseDoubleClick += delegate { AbrirViVe(); };
+            _modoViVe.Click += delegate { AbrirViVe(); };
             _botaoComecar.Click += delegate { AoClicarComecar(); };
 
             _botaoVoltar.Click += delegate { VoltarInicio(null); };
@@ -1011,8 +1011,8 @@ namespace Otimizador
             if (defAgora) { AtualizarResumoApps(); Animar.Trocar(_painelInfo, _painelApps); }
             else
             {
-                string icone = modo == "Desfazer" ? "\uE7A7" : (modo == "ViVe" ? "\uE771" : "\uE946");
-                string texto = modo == "Desfazer" ? InfoDesfazer : (modo == "ViVe" ? InfoViVeIdioma() : InfoMostrar);
+                string icone = modo == "Desfazer" ? "\uE7A7" : "\uE946";
+                string texto = modo == "Desfazer" ? InfoDesfazer : InfoMostrar;
                 if (defAntes)
                 {
                     // o painel inteiro volta com o texto certo; nada de trocar o texto em cima da troca
@@ -1042,7 +1042,7 @@ namespace Otimizador
         }
 
         // o brilho do cartao de modo segue o mouse
-        static void LigarLuz(RadioButton rb)
+        static void LigarLuz(Control rb)
         {
             rb.ApplyTemplate();
             Border luz = rb.Template != null ? rb.Template.FindName("Luz", rb) as Border : null;
@@ -1067,7 +1067,6 @@ namespace Otimizador
         void AoClicarComecar()
         {
             if (_rodando || _naAbertura) return;
-            if (_modo == "ViVe") { AbrirViVe(); return; }
             if (_modo == "Aplicar")
             {
                 int rem = ContarRemover();
@@ -2729,7 +2728,6 @@ namespace Otimizador
                 _itemSobre.Header = "Sobre o Otimizador";
                 _textoBotaoComecar.Text = TextoBotaoPrincipalPorModo(_modo);
             }
-            if (_modo == "ViVe") Fixar(_textoInfoModo, InfoViVeIdioma());
             AplicarIdiomaViVe(cod);
         }
 
