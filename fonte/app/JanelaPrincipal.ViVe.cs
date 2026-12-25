@@ -20,11 +20,13 @@ namespace Otimizador
     public partial class JanelaPrincipal
     {
         MenuItem _itemViVe;
-        Button _botaoAbrirViVe, _botaoFecharViVe, _botaoSalvarCfr, _botaoRepararShellViVe, _botaoResetViVe, _botaoAplicarViVe;
-        Grid _camadaViVe;
-        Border _fundoViVe, _gavetaViVe, _bordaChipCanal, _bannerViVe;
-        Ellipse _pontoViVeCard;
-        TextBlock _tituloCardViVe, _descCardViVe, _estadoViVeCard, _tituloViVe, _subViVe,
+        Button _botaoVoltarViVe, _botaoSalvarCfr, _botaoRepararShellViVe, _botaoResetViVe, _botaoAplicarViVe;
+        Grid _paginaViVe, _rodapeViVe;
+        StackPanel _cabecalhoViVe;
+        ScrollViewer _cartaoViVeEsq;
+        Border _cartaoViVeDir, _bordaChipCanal, _bannerViVe;
+        TextBlock _tituloModoViVe, _descModoViVe, _tagModoViVe, _textoVoltarViVe, _notaSegurancaViVe,
+                  _tituloViVe, _subViVe,
                   _textoChipCanal, _textoChipFerramenta, _textoChipOverrides, _textoBannerViVe,
                   _tituloPilar1, _subPilar1, _rotuloCfrCi, _rotuloCfrTe, _avisoCfrUpdate,
                   _tituloPacoteVisual, _subPacoteVisual, _tituloPilar2, _subPilar2,
@@ -54,16 +56,18 @@ namespace Otimizador
         void LigarViVe()
         {
             _itemViVe = N<MenuItem>("ItemViVe");
-            _botaoAbrirViVe = N<Button>("BotaoAbrirViVe");
-            _tituloCardViVe = N<TextBlock>("TituloCardViVe");
-            _descCardViVe = N<TextBlock>("DescCardViVe");
-            _pontoViVeCard = N<Ellipse>("PontoViVeCard");
-            _estadoViVeCard = N<TextBlock>("EstadoViVeCard");
+            _tituloModoViVe = N<TextBlock>("TituloModoViVe");
+            _descModoViVe = N<TextBlock>("DescModoViVe");
+            _tagModoViVe = N<TextBlock>("TagModoViVe");
 
-            _camadaViVe = N<Grid>("CamadaViVe");
-            _fundoViVe = N<Border>("FundoViVe");
-            _gavetaViVe = N<Border>("GavetaViVe");
-            _botaoFecharViVe = N<Button>("BotaoFecharViVe");
+            _paginaViVe = N<Grid>("PaginaViVe");
+            _cabecalhoViVe = N<StackPanel>("CabecalhoViVe");
+            _cartaoViVeEsq = N<ScrollViewer>("CartaoViVeEsq");
+            _cartaoViVeDir = N<Border>("CartaoViVeDir");
+            _rodapeViVe = N<Grid>("RodapeViVe");
+            _botaoVoltarViVe = N<Button>("BotaoVoltarViVe");
+            _textoVoltarViVe = N<TextBlock>("TextoVoltarViVe");
+            _notaSegurancaViVe = N<TextBlock>("NotaSegurancaViVe");
             _tituloViVe = N<TextBlock>("TituloViVe");
             _subViVe = N<TextBlock>("SubViVe");
             _bordaChipCanal = N<Border>("BordaChipCanal");
@@ -110,13 +114,7 @@ namespace Otimizador
         void EventosViVe()
         {
             _itemViVe.Click += delegate { AbrirViVe(); };
-            _botaoAbrirViVe.Click += delegate
-            {
-                if (_controlesAberto) FecharControles();
-                Depois(0.18, AbrirViVe);
-            };
-            _botaoFecharViVe.Click += delegate { FecharViVe(); };
-            _fundoViVe.MouseLeftButtonDown += delegate { FecharViVe(); };
+            _botaoVoltarViVe.Click += delegate { FecharViVe(); };
             _botaoSalvarCfr.Click += delegate { AoClicarSalvarCfr(); };
             _entradaIdsViVe.TextChanged += delegate
             {
@@ -132,19 +130,54 @@ namespace Otimizador
             _botaoRepararShellViVe.Click += delegate { AoClicarRepararShellViVe(); };
         }
 
+        string InfoViVeIdioma()
+        {
+            if (_idioma == "en") return "Official Microsoft early unlock, safe 2026–2027 visual tweaks and shielded manual IDs with WinRE rescue.";
+            if (_idioma == "es") return "Desbloqueo oficial Microsoft, interfaz segura 2026–2027 e IDs manuales con respaldo y rescate WinRE.";
+            return "Destrave oficial Microsoft, ajustes visuais seguros 2026–2027 e flags manuais com backup e resgate WinRE.";
+        }
+
+        string TextoBotaoPrincipalPorModo(string modo)
+        {
+            if (_idioma == "es")
+            {
+                if (modo == "Aplicar") return "Optimizar ahora";
+                if (modo == "Desfazer") return "Deshacer ahora";
+                if (modo == "ViVe") return "Abrir funciones nuevas";
+                return "Ver vista previa";
+            }
+            if (_idioma == "en")
+            {
+                if (modo == "Aplicar") return "Optimize now";
+                if (modo == "Desfazer") return "Undo now";
+                if (modo == "ViVe") return "Open new features";
+                return "View preview";
+            }
+            if (modo == "Aplicar") return "Otimizar agora";
+            if (modo == "Desfazer") return "Desfazer agora";
+            if (modo == "ViVe") return "Abrir funções novas";
+            return "Ver prévia";
+        }
+
         void AbrirViVe()
         {
-            if (_viveAberto || _naAbertura || _modalAberto || _painelAberto || _appsAberto || _controlesAberto) return;
+            if (_viveAberto || _naAbertura || _modalAberto || _rodando || _paginaExec.Visibility == Visibility.Visible) return;
+            if (_controlesAberto) FecharControles();
+            if (_appsAberto) FecharApps();
+            if (_painelAberto) FecharPainel();
             _viveAberto = true;
-            AbrirGaveta(_camadaViVe, _fundoViVe, _gavetaViVe, _botaoFecharViVe);
+            _modoViVe.IsChecked = true;
+            IrPara(_paginaInicio, _paginaViVe,
+                new FrameworkElement[] { _cabecalhoViVe, _cartaoViVeEsq, _cartaoViVeDir, _rodapeViVe });
             CarregarDiagnosticoViVe();
         }
 
         void FecharViVe()
         {
-            if (!_viveAberto) return;
+            if (!_viveAberto || _viveRodando) return;
             _viveAberto = false;
-            FecharGaveta(_camadaViVe, _fundoViVe, _gavetaViVe, delegate { return _viveAberto; });
+            IrPara(_paginaViVe, _paginaInicio,
+                new FrameworkElement[] { _cartaoPC, _cabecalho, _modoMostrar, _modoAplicar, _modoDesfazer, _modoViVe, _painelOpcoes, _rodape });
         }
 
         void SetViVeBotoesEnabled(bool ativo)
@@ -242,22 +275,18 @@ namespace Otimizador
             {
                 _bordaChipCanal.Background = Pinceis.Ca(0x24, 0x34, 0xD3, 0x99);
                 _textoChipCanal.Foreground = Pinceis.Verde;
-                _pontoViVeCard.Fill = Pinceis.Verde;
             }
             else if (_viveCanal == "ReleasePreview" || _viveCanal == "Beta")
             {
                 _bordaChipCanal.Background = Pinceis.Ca(0x28, 0xFB, 0xBF, 0x24);
                 _textoChipCanal.Foreground = Pinceis.Ambar;
-                _pontoViVeCard.Fill = Pinceis.Ambar;
             }
             else
             {
                 _bordaChipCanal.Background = Pinceis.Ca(0x2A, 0xF8, 0x71, 0x71);
                 _textoChipCanal.Foreground = Pinceis.Vermelho;
-                _pontoViVeCard.Fill = Pinceis.Vermelho;
             }
 
-            _estadoViVeCard.Text = canalTxt + " · Overrides\\8: " + _viveOverrides8;
             _textoChipOverrides.Text = "Overrides\\8: " + _viveOverrides8;
             AtualizarTextoChipsViVe();
 
@@ -706,47 +735,50 @@ namespace Otimizador
             if (_itemViVe == null) return;
             if (cod == "es")
             {
-                _itemViVe.Header = "Funciones Win 11 y ViVeTool";
-                _tituloCardViVe.Text = "Funciones Win 11 y ViVeTool";
-                _descCardViVe.Text = "Desbloqueo oficial de Microsoft, interfaz segura 2026–2027 e ID manual blindado con rescate WinRE.";
-                _botaoAbrirViVe.Content = "Abrir";
-                _tituloViVe.Text = "Funciones Win 11 y ViVeTool";
-                _subViVe.Text = "Arquitectura sin mantenimiento: desbloqueo oficial Microsoft + interfaz segura 2026–2027 + campo de ID manual blindado.";
-                _tituloPilar1.Text = "1. Desbloqueo Oficial Microsoft (Cero Riesgo)";
-                _subPilar1.Text = "100% offline, sin ViVeTool y válido para siempre (2026–2035+). Coloca el PC en la primera fila oficial de Microsoft.";
+                _itemViVe.Header = "Funciones Nuevas (Win 11)";
+                _tituloModoViVe.Text = "Funciones Nuevas";
+                _descModoViVe.Text = "Desbloquea novedades oficiales, interfaz segura y flags con protección.";
+                _tagModoViVe.Text = "Windows 11 · Flags";
+                _textoVoltarViVe.Text = "Volver";
+                _tituloViVe.Text = "Funciones Nuevas de Windows 11";
+                _subViVe.Text = "Desbloqueo oficial Microsoft, interfaz segura 2026–2027 y campo de ID manual blindado.";
+                _tituloPilar1.Text = "1. Desbloqueo Oficial Microsoft";
+                _subPilar1.Text = "100% offline, sin ViVeTool y cero riesgo. Coloca el PC en la primera fila oficial de Microsoft.";
                 _rotuloCfrCi.Text = "Anticipar novedades oficiales";
                 _rotuloCfrTe.Text = "Liberar funciones integradas de la compilación";
                 _botaoSalvarCfr.Content = "Guardar oficiales";
-                _tituloPacoteVisual.Text = "2. Interfaz y diseño seguros (2026–2027)";
-                _subPacoteVisual.Text = "Atajos integrados con bloqueo automático por Build + UBR. Lo que ya es nativo queda desactivado.";
-                _tituloPilar2.Text = "3. Campo ID Manual Blindado (Avanzado)";
+                _tituloPacoteVisual.Text = "Interfaz y diseño seguros (2026–2027)";
+                _subPacoteVisual.Text = "Atajos visuales con bloqueo automático por Build + UBR. Lo que ya es nativo queda desactivado.";
+                _tituloPilar2.Text = "2. Campo ID Manual Blindado";
                 _subPilar2.Text = "Pega 1 o más Feature IDs (ej.: 62261462, 61372722). Blacklist activa, respaldo de Overrides\\8 y rescate WinRE automáticos.";
                 _placeholderIdsViVe.Text = "Ej.: 62261462, 61372722";
                 _rotuloPersistencia.Text = "Persistencia:";
-                _modoViVeRuntime.Content = "Prueba en memoria (se borra al reiniciar)";
+                _modoViVeRuntime.Content = "Prueba en memoria (vuelve al reiniciar)";
                 _modoViVeBoth.Content = "Persistente (arranque)";
                 _rotuloOperacao.Text = "Operación:";
                 _acaoViVeAtivar.Content = "Activar IDs";
                 _acaoViVeResetar.Content = "Restablecer IDs";
                 _botaoRepararShellViVe.Content = "Reparar Shell";
                 _botaoResetViVe.Content = "Reset Seguro";
+                _notaSegurancaViVe.Text = "Solo Overrides\\8 · Respaldo + Rescate WinRE automáticos.";
             }
             else if (cod == "en")
             {
-                _itemViVe.Header = "Win 11 Features & ViVeTool";
-                _tituloCardViVe.Text = "Win 11 Features & ViVeTool";
-                _descCardViVe.Text = "Official Microsoft unlock, safe 2026–2027 UI tweaks and shielded manual ID input with WinRE rescue.";
-                _botaoAbrirViVe.Content = "Open";
-                _tituloViVe.Text = "Win 11 Features & ViVeTool";
-                _subViVe.Text = "Zero-maintenance design: official Microsoft unlock + safe 2026–2027 UI pack + shielded manual ID field.";
-                _tituloPilar1.Text = "1. Official Microsoft Unlock (Zero Risk)";
-                _subPilar1.Text = "100% offline, no ViVeTool, future-proof (2026–2035+). Places your PC in Microsoft's official early rollout queue.";
+                _itemViVe.Header = "New Features (Win 11)";
+                _tituloModoViVe.Text = "New Features";
+                _descModoViVe.Text = "Unlock official Microsoft rollouts, safe UI tweaks and shielded flags.";
+                _tagModoViVe.Text = "Windows 11 · Flags";
+                _textoVoltarViVe.Text = "Back";
+                _tituloViVe.Text = "Windows 11 New Features";
+                _subViVe.Text = "Official Microsoft unlock, safe 2026–2027 UI pack and shielded manual ID input.";
+                _tituloPilar1.Text = "1. Official Microsoft Unlock";
+                _subPilar1.Text = "100% offline, no ViVeTool, zero risk. Places your PC in Microsoft's official early rollout queue.";
                 _rotuloCfrCi.Text = "Get latest official updates early";
                 _rotuloCfrTe.Text = "Unlock built-in build features";
                 _botaoSalvarCfr.Content = "Save official";
-                _tituloPacoteVisual.Text = "2. Safe Interface & Layout (2026–2027)";
-                _subPacoteVisual.Text = "Built-in shortcuts with strict Build + UBR locks. Features already native on your build are disabled.";
-                _tituloPilar2.Text = "3. Shielded Manual ID Input (Advanced)";
+                _tituloPacoteVisual.Text = "Safe Interface & Layout (2026–2027)";
+                _subPacoteVisual.Text = "Visual shortcuts with strict Build + UBR locks. Features already native on your build are disabled.";
+                _tituloPilar2.Text = "2. Shielded Manual ID Input";
                 _subPilar2.Text = "Paste 1 or more Feature IDs (e.g. 62261462, 61372722). Active safety Blacklist, Overrides\\8 backup and WinRE rescue.";
                 _placeholderIdsViVe.Text = "e.g. 62261462, 61372722";
                 _rotuloPersistencia.Text = "Persistence:";
@@ -757,33 +789,36 @@ namespace Otimizador
                 _acaoViVeResetar.Content = "Reset IDs to default";
                 _botaoRepararShellViVe.Content = "Repair Shell";
                 _botaoResetViVe.Content = "Safe Reset";
+                _notaSegurancaViVe.Text = "Overrides\\8 only · Automatic backup + WinRE rescue.";
             }
             else
             {
-                _itemViVe.Header = "Recursos Win 11 & ViVeTool";
-                _tituloCardViVe.Text = "Recursos Win 11 & ViVeTool";
-                _descCardViVe.Text = "Destrave oficial Microsoft, visual seguro 2026–2027 e ID manual blindado com resgate WinRE.";
-                _botaoAbrirViVe.Content = "Abrir";
-                _tituloViVe.Text = "Recursos Win 11 & ViVeTool";
-                _subViVe.Text = "Arquitetura zero-manutenção: destrave oficial da Microsoft + visual seguro 2026–2027 + campo de ID manual blindado.";
-                _tituloPilar1.Text = "1. Destrave Oficial da Microsoft (Zero Risco)";
-                _subPilar1.Text = "100% offline, sem ViVeTool e válido para sempre (2026–2035+). Coloca o PC na primeira fila oficial da Microsoft.";
+                _itemViVe.Header = "Funções Novas (Win 11)";
+                _tituloModoViVe.Text = "Funções Novas";
+                _descModoViVe.Text = "Destrava novidades oficiais, visual seguro e flags com blindagem.";
+                _tagModoViVe.Text = "Windows 11 · Flags";
+                _textoVoltarViVe.Text = "Voltar";
+                _tituloViVe.Text = "Funções Novas do Windows 11";
+                _subViVe.Text = "Destrave oficial Microsoft, ajustes visuais seguros 2026–2027 e campo de ID manual blindado.";
+                _tituloPilar1.Text = "1. Destrave Oficial da Microsoft";
+                _subPilar1.Text = "100% offline, sem ViVeTool e risco zero. Coloca o PC na primeira fila oficial da Microsoft.";
                 _rotuloCfrCi.Text = "Antecipar novidades oficiais";
                 _rotuloCfrTe.Text = "Liberar recursos embarcados da build";
                 _botaoSalvarCfr.Content = "Salvar oficiais";
-                _tituloPacoteVisual.Text = "2. Interface & Layout Seguros (2026–2027)";
-                _subPacoteVisual.Text = "Atalhos embutidos com trava automática de Build + UBR. Itens já nativos na sua build ficam bloqueados.";
-                _tituloPilar2.Text = "3. Campo ID Manual Blindado (Avançado)";
-                _subPilar2.Text = "Cole 1 ou mais Feature IDs (ex.: 62261462, 61372722). Blacklist de proteção ativa, backup de Overrides\\8 e resgate WinRE automáticos.";
+                _tituloPacoteVisual.Text = "Interface & Layout Seguros (2026–2027)";
+                _subPacoteVisual.Text = "Atalhos visuais com trava automática de Build + UBR. Itens já nativos na sua build ficam bloqueados.";
+                _tituloPilar2.Text = "2. Campo ID Manual Blindado";
+                _subPilar2.Text = "Cole 1 ou mais Feature IDs (ex.: 62261462, 61372722). Blacklist ativa, backup de Overrides\\8 e resgate WinRE automáticos.";
                 _placeholderIdsViVe.Text = "Ex.: 62261462, 61372722";
                 _rotuloPersistencia.Text = "Persistência:";
-                _modoViVeRuntime.Content = "Teste em memória (some ao reiniciar)";
+                _modoViVeRuntime.Content = "Teste em memória (reinicia e volta)";
                 _modoViVeBoth.Content = "Persistente (boot)";
                 _rotuloOperacao.Text = "Operação:";
                 _acaoViVeAtivar.Content = "Ativar IDs";
                 _acaoViVeResetar.Content = "Resetar IDs ao padrão";
                 _botaoRepararShellViVe.Content = "Reparar Shell";
                 _botaoResetViVe.Content = "Reset Seguro";
+                _notaSegurancaViVe.Text = "Overrides\\8 apenas · Backup + Resgate WinRE automáticos.";
             }
 
             AtualizarTextoChipsViVe();
