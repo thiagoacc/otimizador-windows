@@ -32,8 +32,8 @@ param(
     [switch]$SemPausa,
     [switch]$ConfirmarDownload,  # o app (.exe) ja confirmou o download do defendnot na janela dele
     [string]$Config,             # JSON do app: quais apps remover (lista por PC)
-    [ValidateSet('','Estado','TravarUpdate','DestravarUpdate','DesativarDefender','AtivarDefender','RemoverEdge','InstalarEdge','LimparApps','RepararRede')]
-    [string]$Acao = ''           # acao individual (Update/Defender/Edge), independente do Modo
+    [ValidateSet('','Estado','TravarUpdate','DestravarUpdate','DesativarDefender','AtivarDefender','RemoverEdge','InstalarEdge','LimparApps','RepararRede','DiagnosticarViVe','AplicarCfrOficial','AplicarViVe','ResetarViVe','RepararShellViVe')]
+    [string]$Acao = ''           # acao individual (Update/Defender/Edge/ViVe), independente do Modo
 )
 if ($SimTudo) { $SemPausa = $true }
 
@@ -56,7 +56,7 @@ if (-not $souAdmin) {
 $BaseDir   = 'C:\OtimizadorWin11'
 $LedgerFile = Join-Path $BaseDir 'undo-ledger.json'
 $Stamp     = Get-Date -Format 'yyyyMMdd_HHmmss'
-$RunDir    = if ($Acao -eq 'Estado') { Join-Path $BaseDir 'estado' } else { Join-Path $BaseDir "run_$Stamp" }
+$RunDir    = if ($Acao -in @('Estado','DiagnosticarViVe')) { Join-Path $BaseDir 'estado' } else { Join-Path $BaseDir "run_$Stamp" }
 $LogFile   = Join-Path $RunDir 'log.txt'
 New-Item -ItemType Directory -Path $RunDir -Force | Out-Null
 
@@ -283,6 +283,353 @@ function Invoke-DefendnotLoader {
     } finally {
         Remove-Item $fin.FullName, $fout.FullName, $ferr.FullName -Force -ErrorAction SilentlyContinue
     }
+}
+
+# ---------------------------------------------------------------------------
+# 3B. Modulo Recursos Win 11 & ViVeTool (Zero Manutencao — 2 Pilares)
+# ---------------------------------------------------------------------------
+$script:ViVeToolDir = Join-Path $BaseDir 'tools\vivetool'
+$script:ViVeBackupDir = Join-Path $BaseDir 'vive-backup'
+$script:ViVeResgateBat = Join-Path $BaseDir 'RESGATE-WINRE-VIVE.bat'
+$script:ViVeToolVersao = '0.3.4'
+$script:ViVeToolRelease = @{
+    'x64'   = @{
+        Url    = 'https://github.com/thebookisclosed/ViVe/releases/download/v0.3.4/ViVeTool-v0.3.4-IntelAmd.zip'
+        Sha256 = 'CC27F073F3FE5DD2C3D947FAF558FD4B2F8E34454F812689B0D65EE8A52E4147'
+        Zip    = 'ViVeTool-v0.3.4-IntelAmd.zip'
+    }
+    'ARM64' = @{
+        Url    = 'https://github.com/thebookisclosed/ViVe/releases/download/v0.3.4/ViVeTool-v0.3.4-SnapdragonArm64.zip'
+        Sha256 = '30AD9A4912686355BFCE60E1D7BEF608735475B7E2160D67418EED8F5E3BA8C7'
+        Zip    = 'ViVeTool-v0.3.4-SnapdragonArm64.zip'
+    }
+}
+
+# Blacklist blindada hard-coded (rejeita mesmo no campo de ID manual)
+$script:ViVeBlacklist = @{
+    # UCPD / protecao de kernel
+    44860385   = 'Driver ucpd.sys (conflito de kernel/Taskbar)'
+    46591190   = 'Driver ucpd.sys (conflito de kernel/Taskbar)'
+    47080059   = 'Driver ucpd.sys (conflito de kernel/Taskbar)'
+    47508383   = 'Driver ucpd.sys (conflito de kernel/Taskbar)'
+    47443885   = 'Driver ucpd.sys (conflito de kernel/Taskbar)'
+    48789334   = 'Driver ucpd.sys (conflito de kernel/Taskbar)'
+    50910371   = 'Driver ucpd.sys (conflito de kernel/Taskbar)'
+    # Barra de Tarefas quebrada
+    49124644   = 'TaskbarStuckWorkAreas (quebra barra de tarefas)'
+    49559611   = 'SearchBoxOnTaskbarShyTaskbar (quebra auto-ocultar)'
+    # Bugs conhecidos do Explorer / Menu Iniciar
+    51960011   = 'FileExplorerTabLineFix (bug menu ... do Explorer)'
+    37634385   = 'TIFE Explorer (risco de crash-loop Win+E)'
+    29785184   = 'Relato de Menu Iniciar irrecuperavel (ViVe #143)'
+    # Conflitos de Shell / Win+V / Calendario / Notificacoes
+    49381526   = 'Conflito historico de Shell/Win+V'
+    49082522   = 'Conflito historico de Shell/Win+V'
+    48525682   = 'Conflito historico de Shell/Win+V'
+    46560374   = 'Conflito historico de Shell/Notificacoes'
+    42490626   = 'Conflito historico de Shell/Notificacoes'
+    39894504   = 'Conflito historico de Shell/Calendario'
+    43340570   = 'Conflito historico de Shell/Clipboard'
+    52580348   = 'Conflito historico de Shell/Clipboard'
+    54621264   = 'Conflito historico de Shell/Notificacoes'
+    54621188   = 'Conflito historico de Shell/Notificacoes'
+    57751666   = 'Conflito historico de Shell'
+    57751687   = 'Conflito historico de Shell'
+    52799658   = 'Conflito historico de Shell'
+    # Armazenamento NVMe / Boot / Kernel / Debug
+    735209102  = 'NVMe nativo (risco INACCESSIBLE_BOOT_DEVICE)'
+    1853569164 = 'NVMe nativo (risco INACCESSIBLE_BOOT_DEVICE)'
+    156965516  = 'NVMe nativo (risco INACCESSIBLE_BOOT_DEVICE)'
+    35681102   = 'Subsistema critico de boot/kernel'
+    3800498    = 'Subsistema critico de kernel/debug'
+    38016753   = 'Subsistema critico de kernel/debug'
+    38029549   = 'Subsistema critico de kernel/debug'
+    38042933   = 'Subsistema critico de kernel/debug'
+    38042981   = 'Subsistema critico de kernel/debug'
+    38043368   = 'Subsistema critico de kernel/debug'
+    # Master bundles mensais (ativacao em massa oculta)
+    61161244   = 'Bundle mensal em massa (proibido)'
+    61160789   = 'Bundle mensal em massa (proibido)'
+    61161304   = 'Bundle mensal em massa (proibido)'
+    57048216   = 'Bundle mensal em massa (proibido)'
+    57048237   = 'Bundle mensal em massa (proibido)'
+    58988972   = 'Bundle mensal em massa (proibido)'
+    58989177   = 'Bundle mensal em massa (proibido)'
+}
+
+function Get-ViVeCatalogoEmbutido {
+    @(
+        # 7 itens visuais/interface seguros 2026-2027
+        [pscustomobject]@{ Id='start_26h2_custom'; Grupo='iniciar'; Ids=@(61754985,61225604,61596616,61596617,61596618,61596619); PrereqIds=@(); MinBuild=26300; MaxBuild=26399; MinUbr=8553; MaxUbr=0; NativeFromBuild=26400; RequerBateria=$false; ConflitaMenuClassico=$false; Risco='baixo-medio' }
+        [pscustomobject]@{ Id='explorer_dark_extra'; Grupo='explorer'; Ids=@(62261462,61372722); PrereqIds=@(); MinBuild=26300; MaxBuild=26399; MinUbr=9000; MaxUbr=0; NativeFromBuild=26400; RequerBateria=$false; ConflitaMenuClassico=$false; Risco='baixo' }
+        [pscustomobject]@{ Id='taskbar_compacta'; Grupo='barra'; Ids=@(61090762); PrereqIds=@(); MinBuild=26200; MaxBuild=26399; MinUbr=0; MaxUbr=0; NativeFromBuild=26400; RequerBateria=$false; ConflitaMenuClassico=$false; Risco='baixo-medio' }
+        [pscustomobject]@{ Id='taskbar_animacoes'; Grupo='barra'; Ids=@(60511437); PrereqIds=@(); MinBuild=26200; MaxBuild=26399; MinUbr=0; MaxUbr=0; NativeFromBuild=26400; RequerBateria=$false; ConflitaMenuClassico=$false; Risco='baixo' }
+        [pscustomobject]@{ Id='contexto_limpo_gerenciar'; Grupo='contexto'; Ids=@(58423575,59764273); PrereqIds=@(); MinBuild=26200; MaxBuild=26399; MinUbr=0; MaxUbr=0; NativeFromBuild=26400; RequerBateria=$false; ConflitaMenuClassico=$false; Risco='baixo' }
+        [pscustomobject]@{ Id='explorer_propriedades_winui'; Grupo='explorer'; Ids=@(61483244,60490208); PrereqIds=@(); MinBuild=26200; MaxBuild=26399; MinUbr=0; MaxUbr=0; NativeFromBuild=26400; RequerBateria=$false; ConflitaMenuClassico=$false; Risco='baixo-medio' }
+        [pscustomobject]@{ Id='taskbar_bateria_pct'; Grupo='barra'; Ids=@(56328729); PrereqIds=@(); MinBuild=26100; MaxBuild=26399; MinUbr=0; MaxUbr=0; NativeFromBuild=26400; RequerBateria=$true; ConflitaMenuClassico=$false; Risco='baixo' }
+        # 3 equivalentes legados (24H2/25H2 — marcados automaticamente como ja nativos na 26H2+)
+        [pscustomobject]@{ Id='start_unificado_24h2'; Grupo='iniciar'; Ids=@(47205210,49221331,49402389,49820095,55495322); PrereqIds=@(48433719); MinBuild=26100; MaxBuild=26200; MinUbr=6899; MaxUbr=8654; NativeFromBuild=26300; RequerBateria=$false; ConflitaMenuClassico=$false; Risco='baixo' }
+        [pscustomobject]@{ Id='explorer_dark_legado'; Grupo='explorer'; Ids=@(57857165,57994323,58383338,59203365,59270880); PrereqIds=@(48433719,49453572); MinBuild=26100; MaxBuild=26200; MinUbr=0; MaxUbr=9999; NativeFromBuild=26300; RequerBateria=$false; ConflitaMenuClassico=$false; Risco='baixo' }
+        [pscustomobject]@{ Id='explorer_drag_tray'; Grupo='explorer'; Ids=@(45624564,53397005); PrereqIds=@(48433719); MinBuild=26100; MaxBuild=26200; MinUbr=0; MaxUbr=9999; NativeFromBuild=26300; RequerBateria=$false; ConflitaMenuClassico=$false; Risco='baixo' }
+    )
+}
+
+function Test-ViVeIdPermitido {
+    param([string]$ValorBruto)
+    $txt = "$ValorBruto".Trim()
+    if ($txt -notmatch '^\d+$') {
+        return [pscustomobject]@{ Ok=$false; Id=[int64]0; Motivo="Formato invalido: '$txt'" }
+    }
+    $num = [int64]0
+    if (-not [int64]::TryParse($txt, [ref]$num)) {
+        return [pscustomobject]@{ Ok=$false; Id=[int64]0; Motivo="Numero fora do intervalo: '$txt'" }
+    }
+    if ($num -lt 100000 -or $num -gt 4294967295) {
+        return [pscustomobject]@{ Ok=$false; Id=$num; Motivo="ID $num fora da faixa valida (100000..4294967295)" }
+    }
+    $chaveInt = if ($num -le 2147483647) { [int]$num } else { $num }
+    if ($script:ViVeBlacklist.ContainsKey($chaveInt)) {
+        return [pscustomobject]@{ Ok=$false; Id=$num; Motivo="ID $num bloqueado pela Blacklist: $($script:ViVeBlacklist[$chaveInt])" }
+    }
+    if ($script:ViVeBlacklist.ContainsKey($num)) {
+        return [pscustomobject]@{ Ok=$false; Id=$num; Motivo="ID $num bloqueado pela Blacklist: $($script:ViVeBlacklist[$num])" }
+    }
+    return [pscustomobject]@{ Ok=$true; Id=$num; Motivo='' }
+}
+
+function Get-ViVeToolExe {
+    $exe = Join-Path $script:ViVeToolDir 'ViVeTool.exe'
+    if (Test-Path $exe) {
+        $pe = Get-PeArq $exe
+        if ($pe -eq $Arq) { return $exe }
+    }
+    return $null
+}
+
+function Get-ViVeAmbiente {
+    $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction SilentlyContinue
+    $buildNum = 0; $ubrNum = 0
+    if ($cv -and $cv.CurrentBuild) { [int]::TryParse("$($cv.CurrentBuild)", [ref]$buildNum) | Out-Null }
+    if ($buildNum -eq 0 -and $os) { [int]::TryParse("$($os.BuildNumber)", [ref]$buildNum) | Out-Null }
+    if ($cv -and $null -ne $cv.UBR) { [int]::TryParse("$($cv.UBR)", [ref]$ubrNum) | Out-Null }
+    $dispVer = if ($cv -and $cv.DisplayVersion) { "$($cv.DisplayVersion)" } else { '' }
+    $buildBranch = if ($cv -and $cv.BuildBranch) { "$($cv.BuildBranch)" } else { '' }
+
+    $sh = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\WindowsSelfHost\Applicability' -ErrorAction SilentlyContinue
+    $previewOn = ($sh -and $sh.EnablePreviewBuilds -eq 1)
+    $shBranch = if ($sh -and $sh.BranchName) { "$($sh.BranchName)" } else { '' }
+
+    $canal = 'Retail'
+    if ($buildNum -lt 22000) { $canal = 'Win10' }
+    elseif ($shBranch -match 'Canary|Dev' -or $buildNum -ge 28020) { $canal = 'Experimental' }
+    elseif ($shBranch -eq 'Beta' -or $buildNum -eq 26320) { $canal = 'Beta' }
+    elseif ($shBranch -eq 'ReleasePreview' -or $previewOn) { $canal = 'ReleasePreview' }
+
+    $uxPath = 'HKLM:\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings'
+    $wuPath = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'
+    $auPath = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU'
+    $ciVal = (Get-ItemProperty $uxPath -Name 'IsContinuousInnovationOptedIn' -ErrorAction SilentlyContinue).IsContinuousInnovationOptedIn
+    $teVal = (Get-ItemProperty $wuPath -Name 'AllowTemporaryEnterpriseFeatureControl' -ErrorAction SilentlyContinue).AllowTemporaryEnterpriseFeatureControl
+
+    $updTravado = $false
+    $swu = Get-Service wuauserv -ErrorAction SilentlyContinue
+    if ($swu -and "$($swu.StartType)" -eq 'Disabled') { $updTravado = $true }
+    if ((Get-ItemProperty $auPath -Name 'NoAutoUpdate' -ErrorAction SilentlyContinue).NoAutoUpdate -eq 1) { $updTravado = $true }
+    if ((Get-ItemProperty $wuPath -Name 'DoNotConnectToWindowsUpdateInternetLocations' -ErrorAction SilentlyContinue).DoNotConnectToWindowsUpdateInternetLocations -eq 1) { $updTravado = $true }
+
+    $ov8Path = 'HKLM:\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8'
+    $ov4Path = 'HKLM:\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\4'
+    $ov8Count = if (Test-Path $ov8Path) { @(Get-ChildItem $ov8Path -ErrorAction SilentlyContinue).Count } else { 0 }
+    $ov4Count = if (Test-Path $ov4Path) { @(Get-ChildItem $ov4Path -ErrorAction SilentlyContinue).Count } else { 0 }
+
+    $temBateria = $ehNotebook
+    if (-not $temBateria) {
+        try { if (@(Get-CimInstance Win32_Battery -ErrorAction SilentlyContinue).Count -gt 0) { $temBateria = $true } } catch {}
+    }
+    $menuClassico = Test-Path 'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'
+    $dtSvc = Get-Service DiagTrack -ErrorAction SilentlyContinue
+    $diagOff = ($null -ne $dtSvc -and "$($dtSvc.StartType)" -eq 'Disabled')
+    $bootStatOk = Test-Path "$env:SystemRoot\BootStat.dat"
+    $viveExe = Get-ViVeToolExe
+    $ledgerViVe = @($script:Ledger | Where-Object { $_.Tipo -eq 'vive' } | ForEach-Object { [int64]$_.FeatureId } | Select-Object -Unique)
+
+    [pscustomobject]@{
+        Build                    = $buildNum
+        Ubr                      = $ubrNum
+        DisplayVersion           = $dispVer
+        BuildBranch              = $buildBranch
+        Canal                    = $canal
+        Arq                      = $Arq
+        RamGB                    = $RamGB
+        TemBateria               = [bool]$temBateria
+        MenuClassicoAtivo        = [bool]$menuClassico
+        CfrContinuousInnovation  = ($ciVal -eq 1)
+        CfrTempEnterpriseControl = ($teVal -eq 1)
+        UpdateTravado            = [bool]$updTravado
+        Overrides8Count          = [int]$ov8Count
+        Overrides4Count          = [int]$ov4Count
+        DiagTrackDesligado       = [bool]$diagOff
+        BootStatExiste           = [bool]$bootStatOk
+        ViVeToolInstalado        = ($null -ne $viveExe)
+        ViVeToolVersao           = $script:ViVeToolVersao
+        ResgateWinREExiste       = [bool](Test-Path $script:ViVeResgateBat)
+        LedgerViVeIds            = [object[]]$ledgerViVe
+    }
+}
+
+function Install-ViVeToolSeguro {
+    $ja = Get-ViVeToolExe
+    if ($ja) { return $ja }
+    if ($Arq -notin @('x64','ARM64')) {
+        throw "Arquitetura '$Arq' nao suportada pelo ViVeTool oficial (apenas x64 e ARM64)."
+    }
+    if (-not ($ConfirmarDownload -or $SimTudo)) {
+        throw "Download do ViVeTool.exe v$($script:ViVeToolVersao) nao confirmado (use -ConfirmarDownload)."
+    }
+    $info = $script:ViVeToolRelease[$Arq]
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    New-Item -ItemType Directory -Path $script:ViVeToolDir -Force | Out-Null
+    $zipTmp = Join-Path $env:TEMP ("otimizador_" + $info.Zip)
+    try {
+        Write-Log "Baixando ViVeTool v$($script:ViVeToolVersao) ($Arq) do GitHub oficial..." 'INFO'
+        Invoke-WebRequest -Uri $info.Url -OutFile $zipTmp -UseBasicParsing -ErrorAction Stop
+        $hash = (Get-FileHash -Path $zipTmp -Algorithm SHA256 -ErrorAction Stop).Hash.ToUpperInvariant()
+        if ($hash -ne $info.Sha256) {
+            throw "SHA-256 invalido para $($info.Zip): esperado $($info.Sha256), obtido $hash"
+        }
+        Expand-Archive -Path $zipTmp -DestinationPath $script:ViVeToolDir -Force -ErrorAction Stop
+    } finally {
+        Remove-Item $zipTmp -Force -ErrorAction SilentlyContinue
+    }
+    $exe = Get-ViVeToolExe
+    if (-not $exe) {
+        throw "ViVeTool.exe nao encontrado ou arquitetura PE incompativel apos extracao em $($script:ViVeToolDir)."
+    }
+    Write-Log "ViVeTool v$($script:ViVeToolVersao) ($Arq) validado por SHA-256 em $exe" 'OK'
+    return $exe
+}
+
+function Invoke-ViVeTool {
+    param(
+        [string]$Exe,
+        [string]$Argumentos,
+        [int]$LimiteSeg = 20,
+        [switch]$ExigirSucesso
+    )
+    # Lei #4: jamais chamar /fullreset nem /replace (trava em Console.ReadKey e apaga Overrides\4)
+    if ($Argumentos -match '(?i)(^|\s)/(fullreset|replace)(\s|$)') {
+        throw "Operacao bloqueada por seguranca (Lei #4): '$Argumentos'"
+    }
+    $fin = New-TemporaryFile; $fout = New-TemporaryFile; $ferr = New-TemporaryFile
+    try {
+        $p = Start-Process -FilePath $Exe -ArgumentList $Argumentos -WindowStyle Hidden -PassThru `
+             -RedirectStandardInput $fin.FullName -RedirectStandardOutput $fout.FullName -RedirectStandardError $ferr.FullName
+        $travou = -not $p.WaitForExit($LimiteSeg * 1000)
+        if ($travou) {
+            & taskkill /PID $p.Id /T /F 2>&1 | Out-Null
+            try { $p.WaitForExit(3000) | Out-Null } catch {}
+        }
+        $txt = (@(Get-Content $fout.FullName, $ferr.FullName -ErrorAction SilentlyContinue) -join "`n").Trim()
+        # Lei #5: ViVeTool.exe sempre retorna exit code 0 e escreve erros em STDOUT
+        $temErro = $travou -or ($txt -match '(?i)Error|Access is denied|Failed|parameter is incorrect|Unhandled Exception|not recognized|Invalid')
+        $temOk = ($txt -match '(?i)Successfully (set|reset)|No feature configurations')
+        $sucesso = (-not $temErro) -and ((-not $ExigirSucesso) -or $temOk)
+        [pscustomobject]@{ Ok = $sucesso; TimedOut = $travou; Output = $txt }
+    } finally {
+        Remove-Item $fin.FullName, $fout.FullName, $ferr.FullName -Force -ErrorAction SilentlyContinue
+    }
+}
+
+function Write-ResgateWinREViVe {
+    $linhas = @(
+        '@echo off'
+        'echo =========================================================='
+        'echo   RESGATE OFFLINE WINRE - OTIMIZADOR WINDOWS (VIVETOOL)'
+        'echo   Remove APENAS Overrides\8 (User), preservando Overrides\4'
+        'echo =========================================================='
+        'set "WINDRV="'
+        'for %%D in (C D E F G H I J) do ('
+        '    if exist "%%D:\Windows\System32\config\SYSTEM" set "WINDRV=%%D:"'
+        ')'
+        'if "%WINDRV%"=="" ('
+        '    echo [ERRO] Nao foi possivel localizar \Windows\System32\config\SYSTEM.'
+        '    echo Use "diskpart" e "list volume" para verificar a letra do disco.'
+        '    pause'
+        '    exit /b 1'
+        ')'
+        'echo [*] Windows encontrado em %WINDRV%\Windows'
+        'reg load HKLM\OFFLINE_VIVE "%WINDRV%\Windows\System32\config\SYSTEM"'
+        'if errorlevel 1 ('
+        '    echo [ERRO] Falha ao carregar hive SYSTEM offline.'
+        '    pause'
+        '    exit /b 1'
+        ')'
+        'echo [*] Limpando APENAS a camada 8 (User) nos ControlSets...'
+        'reg delete "HKLM\OFFLINE_VIVE\ControlSet001\Control\FeatureManagement\Overrides\8" /f >nul 2>&1'
+        'reg delete "HKLM\OFFLINE_VIVE\ControlSet002\Control\FeatureManagement\Overrides\8" /f >nul 2>&1'
+        'reg unload HKLM\OFFLINE_VIVE'
+        'if errorlevel 1 ('
+        '    echo [AVISO] Falha ao descarregar hive; execute "reg unload HKLM\OFFLINE_VIVE" antes de reiniciar.'
+        '    pause'
+        '    exit /b 1'
+        ')'
+        'echo [OK] Overrides\8 limpo com seguranca! Overrides\4 e LastKnownGood preservados.'
+        'echo Digite "wpeutil reboot" ou feche e reinicie o PC.'
+        'pause'
+    )
+    $conteudo = ($linhas -join "`r`n") + "`r`n"
+    [IO.File]::WriteAllText($script:ViVeResgateBat, $conteudo, [Text.Encoding]::ASCII)
+    if (-not (Test-Path $script:ViVeResgateBat) -or (Get-Item $script:ViVeResgateBat).Length -lt 200) {
+        throw "Falha ao validar $($script:ViVeResgateBat)"
+    }
+}
+
+function Backup-ViVeSeguranca {
+    param($Amb)
+    # Camada 1: Ponto de Restauracao + checagem VSS (preserva frequencia original)
+    $srPath = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore'
+    $freqOrig = $null; $freqExistia = $false
+    try {
+        $pSr = Get-ItemProperty $srPath -Name 'SystemRestorePointCreationFrequency' -ErrorAction SilentlyContinue
+        if ($null -ne $pSr -and $null -ne $pSr.SystemRestorePointCreationFrequency) {
+            $freqExistia = $true; $freqOrig = $pSr.SystemRestorePointCreationFrequency
+        }
+        Enable-ComputerRestore -Drive "$env:SystemDrive\" -ErrorAction SilentlyContinue
+        Set-ItemProperty $srPath 'SystemRestorePointCreationFrequency' 0 -Type DWord -Force -ErrorAction SilentlyContinue
+        Checkpoint-Computer -Description "Antes_ViVe_$Stamp" -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop
+        Write-Log "Camada 1 OK: Ponto de restauracao criado (Antes_ViVe_$Stamp)." 'OK'
+    } catch {
+        Write-Log "Camada 1 AVISO: Ponto de restauracao recusado pelo VSS ($($_.Exception.Message)); camadas 2 e 3 seguem obrigatorias." 'AVISO'
+    } finally {
+        try {
+            if ($freqExistia) { Set-ItemProperty $srPath 'SystemRestorePointCreationFrequency' $freqOrig -Type DWord -Force -ErrorAction SilentlyContinue }
+            else { Remove-ItemProperty $srPath 'SystemRestorePointCreationFrequency' -Force -ErrorAction SilentlyContinue }
+        } catch {}
+    }
+
+    # Camada 2 (OBRIGATORIA): Backup exclusivo de Overrides\8 + snapshot imutavel ORIGINAL
+    $dest = Join-Path $script:ViVeBackupDir $Stamp
+    New-Item -ItemType Directory -Path $dest -Force -ErrorAction Stop | Out-Null
+    $ov8Reg = Join-Path $dest 'Overrides8.reg'
+    $ov8KeyPs = 'HKLM:\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8'
+    if (Test-Path $ov8KeyPs) {
+        & reg.exe export 'HKLM\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8' $ov8Reg /y 2>&1 | Out-Null
+        if (-not (Test-Path $ov8Reg) -or (Get-Item $ov8Reg).Length -lt 20) {
+            throw "Camada 2 falhou: nao foi possivel exportar Overrides\8 para $ov8Reg"
+        }
+    } else {
+        Set-Content -Path (Join-Path $dest 'Overrides8.empty') -Value "Overrides\8 ausente em $Stamp" -Encoding ASCII
+    }
+    $Amb | ConvertTo-Json -Depth 5 | Set-Content -Path (Join-Path $dest 'env-snapshot.json') -Encoding UTF8
+    $origDir = Join-Path $script:ViVeBackupDir 'ORIGINAL'
+    if (-not (Test-Path $origDir)) {
+        Copy-Item -Path $dest -Destination $origDir -Recurse -Force -ErrorAction Stop
+    }
+    Write-Log "Camada 2 OK: Backup exclusivo de Overrides\8 salvo em $dest" 'OK'
+
+    # Camada 3 (OBRIGATORIA): Script de resgate offline WinRE
+    Write-ResgateWinREViVe
+    Write-Log "Camada 3 OK: Resgate offline WinRE gravado em $($script:ViVeResgateBat)" 'OK'
 }
 
 # ===========================================================================
@@ -526,6 +873,242 @@ if ($Acao) {
             Write-Log "Reparo profundo de rede concluido. Reinicie o PC para finalizar." 'OK'
             exit 0
         }
+
+        'DiagnosticarViVe' {
+            $amb = Get-ViVeAmbiente
+            $receitas = @()
+            foreach ($r in (Get-ViVeCatalogoEmbutido)) {
+                $jaNativo = ($r.NativeFromBuild -gt 0 -and $amb.Build -ge $r.NativeFromBuild)
+                $motivo = ''
+                $aplicavel = $true
+                if ($amb.Canal -eq 'Win10') { $aplicavel = $false; $motivo = 'Exclusivo do Windows 11' }
+                elseif ($amb.Canal -eq 'Experimental') { $aplicavel = $false; $motivo = 'Canal Experimental: somente leitura/resgate' }
+                elseif ($jaNativo) { $aplicavel = $false; $motivo = 'Ja nativo nesta build' }
+                elseif ($amb.Build -lt $r.MinBuild -or ($r.MaxBuild -gt 0 -and $amb.Build -gt $r.MaxBuild)) { $aplicavel = $false; $motivo = "Requer build $($r.MinBuild)..$($r.MaxBuild)" }
+                elseif ($r.MinUbr -gt 0 -and $amb.Build -eq $r.MinBuild -and $amb.Ubr -lt $r.MinUbr) { $aplicavel = $false; $motivo = "Requer UBR $($r.MinUbr)+" }
+                elseif ($r.MaxUbr -gt 0 -and $amb.Build -eq $r.MaxBuild -and $amb.Ubr -gt $r.MaxUbr) { $aplicavel = $false; $motivo = "Aposentado acima de UBR $($r.MaxUbr)" }
+                elseif ($r.RequerBateria -and -not $amb.TemBateria) { $aplicavel = $false; $motivo = 'Apenas dispositivos com bateria' }
+                elseif ($r.ConflitaMenuClassico -and $amb.MenuClassicoAtivo) { $aplicavel = $false; $motivo = 'Conflita com menu classico ativo' }
+                $receitas += [pscustomobject]@{
+                    Id        = $r.Id
+                    Grupo     = $r.Grupo
+                    Ids       = [object[]]$r.Ids
+                    PrereqIds = [object[]]$r.PrereqIds
+                    Risco     = $r.Risco
+                    Aplicavel = [bool]$aplicavel
+                    JaNativo  = [bool]$jaNativo
+                    Motivo    = $motivo
+                }
+            }
+            $blIds = @($script:ViVeBlacklist.Keys | ForEach-Object { [int64]$_ } | Sort-Object)
+            $payload = [pscustomobject]@{
+                Ambiente     = $amb
+                Receitas     = [object[]]$receitas
+                BlacklistIds = [object[]]$blIds
+            }
+            Write-Output ('VIVE_ESTADO ' + ($payload | ConvertTo-Json -Depth 6 -Compress))
+            exit 0
+        }
+
+        'AplicarCfrOficial' {
+            Write-Log "Pilar 1 — Destrave Oficial da Microsoft (CFR)" 'TITULO'
+            $amb = Get-ViVeAmbiente
+            if ($amb.Build -lt 22000) {
+                Write-Log "Bloqueado: o Destrave Oficial CFR exige Windows 11 (build atual: $($amb.Build))." 'ERRO'
+                exit 2
+            }
+            $ligarCi = $true
+            $ligarTe = $true
+            if ($cfg -and ($cfg.PSObject.Properties.Name -contains 'CfrOficial') -and $null -ne $cfg.CfrOficial) {
+                if ($cfg.CfrOficial.PSObject.Properties.Name -contains 'ContinuousInnovation') { $ligarCi = [bool]$cfg.CfrOficial.ContinuousInnovation }
+                if ($cfg.CfrOficial.PSObject.Properties.Name -contains 'TempEnterpriseControl') { $ligarTe = [bool]$cfg.CfrOficial.TempEnterpriseControl }
+            }
+            $uxPath = 'HKLM:\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings'
+            $wuPath = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'
+            if ($ligarCi) { Set-Reg $uxPath 'IsContinuousInnovationOptedIn' 1 }
+            else { Set-Reg $uxPath 'IsContinuousInnovationOptedIn' 0 }
+            if ($ligarTe) { Set-Reg $wuPath 'AllowTemporaryEnterpriseFeatureControl' 1 }
+            else { Remove-Reg $wuPath 'AllowTemporaryEnterpriseFeatureControl' }
+            if (-not $prever) {
+                Save-Ledger
+                if ($amb.UpdateTravado) {
+                    Write-Log "AVISO: o Windows Update esta travado. Destrave o Update para receber novos pacotes CFR da Microsoft." 'AVISO'
+                }
+                Write-Log "Preferencias oficiais da Microsoft salvas e registradas no Desfazer." 'OK'
+            }
+            exit 0
+        }
+
+        'AplicarViVe' {
+            Write-Log "Pilar 2 — Aplicacao Blindada de Feature IDs (ViVeTool)" 'TITULO'
+            $amb = Get-ViVeAmbiente
+            if ($amb.Build -lt 22000) {
+                Write-Log "Bloqueado (Lei #8): ViVeTool e exclusivo do Windows 11 (build atual: $($amb.Build))." 'ERRO'
+                exit 2
+            }
+            if ($amb.Canal -eq 'Experimental') {
+                Write-Log "Bloqueado (Politica de Canal): canal Experimental ($($amb.Build)) permite apenas leitura e resgate." 'ERRO'
+                exit 2
+            }
+            if (-not ($cfg -and ($cfg.PSObject.Properties.Name -contains 'ViVe') -and $null -ne $cfg.ViVe)) {
+                Write-Log "Configuracao ViVe ausente em -Config." 'ERRO'
+                exit 2
+            }
+            $vCfg = $cfg.ViVe
+            $op = if ($vCfg.PSObject.Properties.Name -contains 'Action' -and $vCfg.Action) { "$($vCfg.Action)".ToLowerInvariant() } else { 'enable' }
+            if ($op -notin @('enable','reset')) {
+                Write-Log "Bloqueado (Lei #6): operacao '$op' nao permitida (use apenas 'enable' ou 'reset')." 'ERRO'
+                exit 2
+            }
+            $store = if ($vCfg.PSObject.Properties.Name -contains 'Store' -and $vCfg.Store) { "$($vCfg.Store)".ToLowerInvariant() } else { 'runtime' }
+            if ($store -notin @('runtime','both')) {
+                Write-Log "Modo de armazenamento invalido: '$store' (use 'runtime' ou 'both')." 'ERRO'
+                exit 2
+            }
+            $idsBrutos = @()
+            if ($vCfg.PSObject.Properties.Name -contains 'Ids' -and $null -ne $vCfg.Ids) { $idsBrutos = @($vCfg.Ids) }
+            if ($idsBrutos.Count -eq 0) {
+                Write-Log "Nenhum Feature ID informado." 'ERRO'
+                exit 2
+            }
+            $idsValidos = @()
+            foreach ($item in $idsBrutos) {
+                $chk = Test-ViVeIdPermitido "$item"
+                if (-not $chk.Ok) {
+                    Write-Log $chk.Motivo 'ERRO'
+                    exit 2
+                }
+                if ($idsValidos -notcontains $chk.Id) { $idsValidos += $chk.Id }
+            }
+            $limiteIds = if ($amb.Canal -eq 'Beta') { 3 } else { 10 }
+            if ($idsValidos.Count -gt $limiteIds) {
+                Write-Log "Bloqueado: maximo de $limiteIds IDs por execucao no canal $($amb.Canal) (recebido: $($idsValidos.Count))." 'ERRO'
+                exit 2
+            }
+
+            if ($prever) {
+                Write-Log "Build $($amb.Build).$($amb.Ubr) ($($amb.Canal)) | Operacao=$op | Store=$store | IDs=$($idsValidos -join ', ')" 'MOSTRAR'
+                Write-Log "Criaria Ponto de Restauracao, backup exclusivo de Overrides\8 e $($script:ViVeResgateBat)" 'MOSTRAR'
+                foreach ($fid in $idsValidos) {
+                    $cmdPrev = if ($op -eq 'enable') { "/enable /id:$fid /priority:user /store:$store" } else { "/reset /id:$fid /priority:user /store:both" }
+                    Write-Log "ViVeTool.exe $cmdPrev" 'MOSTRAR'
+                }
+                exit 0
+            }
+
+            try { $viveExe = Install-ViVeToolSeguro } catch { Write-Log $_.Exception.Message 'ERRO'; exit 1 }
+
+            # Lei #11: checagem LKG / BootStat.dat antes da primeira escrita
+            if ($amb.DiagTrackDesligado -and -not $amb.BootStatExiste) {
+                Write-Log "AVISO (Lei #11): DiagTrack desligado e BootStat.dat ausente; ViVeTool v0.3.4 criara BootStat se necessario." 'AVISO'
+            }
+            $lkg = Invoke-ViVeTool -Exe $viveExe -Argumentos '/lkgstatus'
+            if (-not $lkg.Ok -or $lkg.Output -match '(?i)RollbackPending|Corrupt|Failed') {
+                Write-Log "Abortado (Lei #11): estado LKG instavel ou RollbackPending ($($lkg.Output))." 'ERRO'
+                exit 1
+            }
+
+            # Lei #12: Defesa em 4 camadas obrigatoria antes de gravar qualquer flag
+            try { Backup-ViVeSeguranca -Amb $amb } catch { Write-Log "Abortado antes de alterar flags: $($_.Exception.Message)" 'ERRO'; exit 1 }
+
+            $falhas = 0
+            foreach ($fid in $idsValidos) {
+                $argLinha = if ($op -eq 'enable') { "/enable /id:$fid /priority:user /store:$store" } else { "/reset /id:$fid /priority:user /store:both" }
+                $res = Invoke-ViVeTool -Exe $viveExe -Argumentos $argLinha -ExigirSucesso
+                if ($res.Ok) {
+                    if ($op -eq 'enable' -and -not (Test-NoLedger 'vive' "vive:$fid")) {
+                        $script:Ledger += [pscustomobject]@{ Tipo='vive'; Chave="vive:$fid"; FeatureId=$fid; Store=$store }
+                    }
+                    Write-Log "OK ViVeTool $argLinha" 'OK'
+                } else {
+                    $falhas++
+                    Write-Log "FALHA ViVeTool ($argLinha): $($res.Output)" 'ERRO'
+                }
+            }
+            Save-Ledger
+            if ($falhas -gt 0) {
+                Write-Log "Concluido com $falhas falha(s). Backup em $($script:ViVeBackupDir) e resgate em $($script:ViVeResgateBat)." 'AVISO'
+                exit 1
+            }
+            $msgFinal = if ($store -eq 'runtime') { "IDs aplicados em memoria (runtime). Ao reiniciar o Windows volta ao padrao." } else { "IDs aplicados em Overrides\8 (User). Reinicie para efetivar. Resgate WinRE pronto em $($script:ViVeResgateBat)." }
+            Write-Log $msgFinal 'OK'
+            exit 0
+        }
+
+        'ResetarViVe' {
+            Write-Log "Reset Seguro ViVeTool (preserva Overrides\4, KIR e LastKnownGood)" 'TITULO'
+            $modoReset = 'ledger'
+            if ($cfg -and ($cfg.PSObject.Properties.Name -contains 'ViVe') -and $null -ne $cfg.ViVe -and ($cfg.ViVe.PSObject.Properties.Name -contains 'ResetMode') -and $cfg.ViVe.ResetMode) {
+                $modoReset = "$($cfg.ViVe.ResetMode)".ToLowerInvariant()
+            }
+            if ($modoReset -notin @('ledger','user_all')) { $modoReset = 'ledger' }
+            $amb = Get-ViVeAmbiente
+
+            if ($prever) {
+                if ($modoReset -eq 'ledger') { Write-Log "Reverteria $($amb.LedgerViVeIds.Count) ID(s) do ledger via /reset /priority:user" 'MOSTRAR' }
+                else { Write-Log "Exportaria backup e limparia APENAS HKLM\...\FeatureManagement\Overrides\8 (preservando Overrides\4)" 'MOSTRAR' }
+                exit 0
+            }
+
+            if ($modoReset -eq 'ledger') {
+                $idsLedger = @($amb.LedgerViVeIds)
+                if ($idsLedger.Count -eq 0) {
+                    Write-Log "Nenhum ID ViVe registrado no ledger para reverter." 'OK'
+                    exit 0
+                }
+                $viveExe = Get-ViVeToolExe
+                if (-not $viveExe) {
+                    try { $viveExe = Install-ViVeToolSeguro } catch { Write-Log $_.Exception.Message 'ERRO'; exit 1 }
+                }
+                $falhas = 0
+                foreach ($fid in $idsLedger) {
+                    $res = Invoke-ViVeTool -Exe $viveExe -Argumentos "/reset /id:$fid /priority:user /store:both" -ExigirSucesso
+                    if ($res.Ok) { Write-Log "Revertido ID $fid (/reset /priority:user)" 'OK' }
+                    else { $falhas++; Write-Log "Falha ao reverter ID ${fid}: $($res.Output)" 'AVISO' }
+                }
+                $script:Ledger = @($script:Ledger | Where-Object { $_.Tipo -ne 'vive' })
+                Save-Ledger
+                if ($falhas -gt 0) { exit 1 }
+                Write-Log "Reset cirurgico pelo ledger concluido. Reinicie o PC." 'OK'
+                exit 0
+            } else {
+                try { Backup-ViVeSeguranca -Amb $amb } catch { Write-Log "Abortado: $($_.Exception.Message)" 'ERRO'; exit 1 }
+                $ov8Ps = 'HKLM:\SYSTEM\CurrentControlSet\Control\FeatureManagement\Overrides\8'
+                if (Test-Path $ov8Ps) {
+                    Remove-Item -Path $ov8Ps -Recurse -Force -ErrorAction Stop
+                    New-Item -Path $ov8Ps -Force -ErrorAction SilentlyContinue | Out-Null
+                }
+                $script:Ledger = @($script:Ledger | Where-Object { $_.Tipo -ne 'vive' })
+                Save-Ledger
+                Write-Log "Reset seguro concluido: APENAS Overrides\8 (User) limpo. Overrides\4 e LastKnownGood intactos. Reinicie o PC." 'OK'
+                exit 0
+            }
+        }
+
+        'RepararShellViVe' {
+            Write-Log "Reparando Shell do Windows (Win+V, Notificacoes, Iniciar e Explorer)" 'TITULO'
+            if ($prever) {
+                Write-Log "Restauraria Win+V (EnableClipboardHistory=1, cbdhsvc), WpnService/TextInput e reiniciaria Explorer/Shell" 'MOSTRAR'
+                exit 0
+            }
+            RegDel 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System' 'AllowClipboardHistory'
+            RegDel 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\System' 'AllowClipboardHistory'
+            RegSet 'HKCU:\Software\Microsoft\Clipboard' 'EnableClipboardHistory' 1
+            foreach ($s in @('cbdhsvc','WpnService','TextInputManagementService')) {
+                $sv = Get-Service -Name $s -ErrorAction SilentlyContinue
+                if ($sv -and "$($sv.StartType)" -eq 'Disabled') { SvcSet $s 'Manual' }
+            }
+            foreach ($proc in @('TextInputHost','ShellExperienceHost','StartMenuExperienceHost')) {
+                Get-Process -Name $proc -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            }
+            try {
+                Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
+                Start-Sleep -Milliseconds 800
+                if (-not (Get-Process -Name explorer -ErrorAction SilentlyContinue)) { Start-Process explorer.exe }
+            } catch {}
+            Write-Log "Shell do Windows reparado e reiniciado com seguranca." 'OK'
+            exit 0
+        }
     }
     exit 0
 }
@@ -583,6 +1166,16 @@ if ($desfazendo) {
             'apps'    {
                 if ($e.Chave -like '*WebExperience*') { Write-Log "Widgets removidos: para ter de volta, instale o Windows Web Experience Pack pela Microsoft Store." 'AVISO' }
                 else { Write-Log "App removido: $($e.Chave) (reinstale pela Microsoft Store se precisar)" 'AVISO' }
+            }
+            'vive'    {
+                $viveExe = Get-ViVeToolExe
+                if ($viveExe) {
+                    $resV = Invoke-ViVeTool -Exe $viveExe -Argumentos "/reset /id:$($e.FeatureId) /priority:user /store:both" -ExigirSucesso
+                    if ($resV.Ok) { Write-Log "feature ViVe revertida: $($e.FeatureId) (/reset /priority:user)" 'OK' }
+                    else { Write-Log "falha ao reverter feature ViVe $($e.FeatureId): $($resV.Output)" 'AVISO' }
+                } else {
+                    Write-Log "ViVeTool.exe ausente para reverter ID $($e.FeatureId); use -Acao ResetarViVe ou $($script:ViVeResgateBat)." 'AVISO'
+                }
             }
         }
     }
