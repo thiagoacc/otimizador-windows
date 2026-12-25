@@ -68,6 +68,11 @@
             <GradientStop Color="#FF7A2F" Offset="0.5"/>
             <GradientStop Color="#FF5A3C" Offset="1"/>
         </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AcentoApps" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFC447" Offset="0"/>
+            <GradientStop Color="#FF8B24" Offset="0.55"/>
+            <GradientStop Color="#FF6A1A" Offset="1"/>
+        </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoPrevia" StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#FFCB5E" Offset="0"/>
             <GradientStop Color="#FF9A33" Offset="1"/>
@@ -381,6 +386,7 @@
         <!-- A raiz de cada botao fica parada (recebe o mouse); quem se move e o "Corpo". -->
         <Style x:Key="BotaoPrimario" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource Acento}"/>
             <Setter Property="FontFamily" Value="{DynamicResource FonteForte}"/>
             <Setter Property="FontWeight" Value="{DynamicResource PesoForte}"/>
             <Setter Property="FontSize" Value="15"/>
@@ -399,11 +405,11 @@
                                         <TranslateTransform/>
                                     </TransformGroup>
                                 </Grid.RenderTransform>
-                                <Border x:Name="Brilho" CornerRadius="26" Background="{StaticResource Acento}"
+                                <Border x:Name="Brilho" CornerRadius="26" Background="{TemplateBinding Background}"
                                         Opacity="0.4" Margin="10,14,10,-6">
                                     <Border.Effect><BlurEffect Radius="22"/></Border.Effect>
                                 </Border>
-                                <Border CornerRadius="26" Background="{StaticResource Acento}"/>
+                                <Border CornerRadius="26" Background="{TemplateBinding Background}"/>
                                 <Border CornerRadius="26" BorderThickness="1" BorderBrush="#4DFFFFFF" Background="{StaticResource Reflexo}"/>
                                 <ContentPresenter Margin="{TemplateBinding Padding}"
                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -2025,48 +2031,38 @@
                                 <TextBlock Text="&#xE930;" Style="{StaticResource Icone}" FontSize="26" Foreground="{StaticResource Verde}"/>
                                 <TextBlock Text="Nenhum aviso ou erro até agora." Style="{StaticResource Corpo}" Margin="0,10,0,0" HorizontalAlignment="Center"/>
                             </StackPanel>
-                            <!-- faixa pos-previa destacada: escolher aplicativos diretamente acima de Otimizar agora -->
+                            <!-- faixa pos-previa destacada: resumo claro dos apps antes dos botoes grandes -->
                             <Border x:Name="BarraPreviaApps" Grid.Row="2" Visibility="Collapsed" Opacity="0"
-                                    Background="#18FF8A3D" BorderBrush="#52FF9A4A" BorderThickness="0,1,0,0" Padding="18,12,18,13">
-                                <StackPanel>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <Border Style="{StaticResource QuadroIcone}" Width="34" Height="34" CornerRadius="10" VerticalAlignment="Center"
-                                                Background="#26FF8A3D" BorderBrush="#4DFF9A4A">
-                                            <TextBlock Text="&#xECAA;" Style="{StaticResource Icone}" FontSize="15" Foreground="#FFD28A"/>
-                                        </Border>
-                                        <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                    Background="#18FF8A3D" BorderBrush="#5CFF9A4A" BorderThickness="0,1,0,0" Padding="18,11,18,11">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource QuadroIcone}" Width="36" Height="36" CornerRadius="11" VerticalAlignment="Center"
+                                            Background="#2EFF8A3D" BorderBrush="#66FF9A4A">
+                                        <TextBlock Text="&#xECAA;" Style="{StaticResource Icone}" FontSize="16" Foreground="#FFE0A6"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Border Background="#38FF8A3D" BorderBrush="#75FF9A4A" BorderThickness="1" CornerRadius="7" Padding="7,1.5" Margin="0,0,8,0" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse x:Name="PontoPassoApps" Width="6" Height="6" Fill="#FFD28A" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="TagPassoPrevia" Text="PRÓXIMO PASSO" FontFamily="{DynamicResource FonteForte}"
+                                                               FontWeight="Bold" FontSize="9.5" Foreground="#FFE2A8" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
                                             <TextBlock x:Name="TituloPreviaApps" Text="Apps que vão sair" FontFamily="{DynamicResource FonteForte}"
-                                                       FontWeight="SemiBold" FontSize="13.5"/>
-                                            <TextBlock x:Name="ListaPreviaApps" Text="" FontSize="11.5" Foreground="{StaticResource Texto2}"
-                                                       TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,2,0,0"/>
+                                                       FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center"/>
                                         </StackPanel>
-                                    </Grid>
-                                    <Button x:Name="BotaoEscolherAppsExec" Style="{StaticResource BotaoVidro}" Height="44" Margin="0,10,0,0"
-                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="16,0"
-                                            Background="#2AFF8A3D" BorderBrush="#80FF9A4A">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="&#xE70F;" FontFamily="{StaticResource Icones}" FontSize="14"
-                                                       Foreground="#FFD28A" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="TextoBotaoAppsExec" Grid.Column="1" Text="Escolher aplicativos para manter ou remover"
-                                                       FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="13.5"
-                                                       Foreground="White" Margin="10,0,10,0" VerticalAlignment="Center"/>
-                                            <TextBlock Grid.Column="2" Text="&#xE76C;" FontFamily="{StaticResource Icones}" FontSize="12"
-                                                       Foreground="#FFD28A" VerticalAlignment="Center"/>
-                                        </Grid>
-                                    </Button>
-                                </StackPanel>
+                                        <TextBlock x:Name="ListaPreviaApps" Text="" FontSize="11.5" Foreground="{StaticResource Texto2}"
+                                                   TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </Grid>
                             </Border>
 
-                            <Border Grid.Row="3" BorderBrush="{StaticResource Linha}" BorderThickness="0,1,0,0" Padding="18,13">
+                            <!-- barra normal (durante execucao / aplicar / desfazer) -->
+                            <Border x:Name="BarraAcoesExec" Grid.Row="3" BorderBrush="{StaticResource Linha}" BorderThickness="0,1,0,0" Padding="18,13">
                                 <Grid>
                                     <StackPanel Orientation="Horizontal">
                                         <Button x:Name="BotaoPastaLogs" Style="{StaticResource BotaoVidro}" Height="40" Padding="14,0" Margin="0,0,8,0" ToolTip="Abre C:\OtimizadorWin11">
@@ -2089,14 +2085,50 @@
                                                 <TextBlock x:Name="TextoVoltarExec" Text="Voltar" Margin="7,0,0,0" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button x:Name="BotaoOtimizarAgora" Style="{StaticResource BotaoPrimario}" Height="40" Padding="18,0" Margin="10,0,0,0"
-                                                Visibility="Collapsed" Opacity="0">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="&#xE945;" FontFamily="{StaticResource Icones}" FontSize="14" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="TextoOtimizarAgora" Text="Otimizar agora" Margin="8,0,0,0" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </Button>
                                     </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- barra pos-previa com botoes ENORMES lado a lado: Voltar | Escolher apps | Otimizar agora -->
+                            <Border x:Name="BarraAcoesPrevia" Grid.Row="3" Visibility="Collapsed" Opacity="0"
+                                    BorderBrush="{StaticResource Linha}" BorderThickness="0,1,0,0" Padding="16,13,16,15">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="12"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button x:Name="BotaoVoltarPrevia" Grid.Column="0" Style="{StaticResource BotaoVidro}" Height="58" Padding="18,0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="14" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="TextoVoltarPrevia" Text="Voltar" FontSize="14" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="BotaoEscolherAppsExec" Grid.Column="2" Style="{StaticResource BotaoPrimario}"
+                                            Background="{StaticResource AcentoApps}" Height="58" Padding="14,0" RenderTransformOrigin="0.5,0.5">
+                                        <Button.RenderTransform>
+                                            <ScaleTransform x:Name="EscalaBotaoApps" ScaleX="1" ScaleY="1"/>
+                                        </Button.RenderTransform>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xECAA;" FontFamily="{StaticResource Icones}" FontSize="18" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="TextoBotaoAppsExec" Text="Escolher apps" FontSize="15.5" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                            <Border Background="#38000000" CornerRadius="10" Padding="8,2" Margin="9,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock x:Name="BadgeQtdApps" Text="0" FontFamily="{StaticResource FonteNumero}" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="BotaoOtimizarAgora" Grid.Column="4" Style="{StaticResource BotaoPrimario}"
+                                            Height="58" Padding="14,0" RenderTransformOrigin="0.5,0.5">
+                                        <Button.RenderTransform>
+                                            <ScaleTransform x:Name="EscalaBotaoOtimizar" ScaleX="1" ScaleY="1"/>
+                                        </Button.RenderTransform>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE945;" FontFamily="{StaticResource Icones}" FontSize="18" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="TextoOtimizarAgora" Text="Otimizar agora" FontSize="15.5" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
                                 </Grid>
                             </Border>
                         </Grid>

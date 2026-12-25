@@ -145,7 +145,7 @@ namespace Otimizador
         UniformGrid _gridControles;
         DockPanel _colunaCompactaPC;
         Canvas _orbes;
-        Border _tinta, _cartaoPC, _rodape, _cartaoProgresso, _cartaoRegistro, _barraPreviaApps, _seloFiltro,
+        Border _tinta, _cartaoPC, _rodape, _cartaoProgresso, _cartaoRegistro, _barraPreviaApps, _barraAcoesExec, _barraAcoesPrevia, _seloFiltro,
                _cartaoModal, _modalDeslizeHost, _aviso,
                _cartaoAppsLista, _cartaoMudancasEsq, _cartaoMudancasDir, _sisRamBarra,
                _pilulaGpus, _pilulaDiscos, _listaDiscosExtraWrap, _liveRamBarra, _painelTelemetria;
@@ -153,7 +153,9 @@ namespace Otimizador
         StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra,
                    _rodapeControles, _cabecalhoApps, _sisListaGpus, _sisListaDiscos;
         Button _modoAplicar, _modoDesfazer, _modoViVe, _modoControles, _botaoDiagSistema,
-               _botaoEscolherAppsExec, _botaoOtimizarAgora;
+               _botaoVoltarPrevia, _botaoEscolherAppsExec, _botaoOtimizarAgora;
+        ScaleTransform _escalaBotaoApps, _escalaBotaoOtimizar;
+        Ellipse _pontoPassoApps;
         ToggleButton _chaveDefender, _chaveUpdate, _chaveEdge, _chaveTeste;
         TextBlock _textoStatus, _infoCpu, _subCpu, _infoPlacaMae, _infoGpu, _subGpu, _textoMaisGpus,
                   _infoMem, _subMem, _infoDisco, _subDisco, _textoMaisDiscos, _setaDiscos, _iconeTipo, _infoWin, _subWin,
@@ -161,7 +163,7 @@ namespace Otimizador
                   _tituloModoAplicar, _descModoAplicar, _tagModoAplicar,
                   _tituloModoDesfazer, _descModoDesfazer, _tagDesfazer,
                   _tituloModoControles, _descModoControles, _tagModoControles, _textoProtegidosRodape,
-                  _tituloPreviaApps, _listaPreviaApps, _textoBotaoAppsExec,
+                  _tagPassoPrevia, _tituloPreviaApps, _listaPreviaApps, _textoVoltarPrevia, _textoBotaoAppsExec, _badgeQtdApps,
                   _textoPastaLogs, _textoCopiarLog, _textoVoltarExec, _textoOtimizarAgora,
                   _percentual, _titExec, _etapaAtual, _tempo,
                   _contagemEtapa, _contOk, _contAviso, _contErro, _aberturaMarca, _aberturaStatus,
@@ -176,7 +178,7 @@ namespace Otimizador
                   _sisCpu, _sisSubCpu, _sisPlacaMae, _sisSubPlacaMae, _sisIconeTipo, _sisWin, _sisSubWin,
                   _sisMemTitulo, _sisMemSub, _sisRamPct, _sisRamDetalhe, _sisProcs, _sisSvcs;
         InfoPC _infoPc;
-        bool _sistemaAberto, _appsVeioExec;
+        bool _sistemaAberto, _appsVeioExec, _appsRevisados;
         string _idioma = "pt";
         Ellipse _pontoStatus, _pontoOk, _aberturaBrilho, _aberturaTrilho, _modalBrilho, _modalCirculo,
                 _pontoUpdate, _pontoDefender, _pontoEdge, _pontoRede;
@@ -335,10 +337,19 @@ namespace Otimizador
             _listaEtapas = N<ItemsControl>("ListaEtapas");
             _cartaoRegistro = N<Border>("CartaoRegistro");
             _barraPreviaApps = N<Border>("BarraPreviaApps");
+            _barraAcoesExec = N<Border>("BarraAcoesExec");
+            _barraAcoesPrevia = N<Border>("BarraAcoesPrevia");
+            _pontoPassoApps = N<Ellipse>("PontoPassoApps");
+            _tagPassoPrevia = N<TextBlock>("TagPassoPrevia");
             _tituloPreviaApps = N<TextBlock>("TituloPreviaApps");
             _listaPreviaApps = N<TextBlock>("ListaPreviaApps");
+            _botaoVoltarPrevia = N<Button>("BotaoVoltarPrevia");
+            _textoVoltarPrevia = N<TextBlock>("TextoVoltarPrevia");
             _botaoEscolherAppsExec = N<Button>("BotaoEscolherAppsExec");
             _textoBotaoAppsExec = N<TextBlock>("TextoBotaoAppsExec");
+            _badgeQtdApps = N<TextBlock>("BadgeQtdApps");
+            _escalaBotaoApps = N<ScaleTransform>("EscalaBotaoApps");
+            _escalaBotaoOtimizar = N<ScaleTransform>("EscalaBotaoOtimizar");
             _seloFiltro = N<Border>("SeloFiltro");
             _pontoOk = N<Ellipse>("PontoOk");
             _contOk = N<TextBlock>("ContOk");
@@ -555,6 +566,7 @@ namespace Otimizador
             _botaoVerMudancas.Click += delegate { AbrirPainel(); };
             _itemControles.Click += delegate { AbrirControles(); };
             _itemApps.Click += delegate { AbrirApps(); };
+            _botaoVoltarPrevia.Click += delegate { VoltarInicio(null); };
             _botaoEscolherAppsExec.Click += delegate { AbrirApps(); };
             _botaoOtimizarAgora.Click += delegate { ConfirmarOtimizar(); };
 
@@ -1241,9 +1253,91 @@ namespace Otimizador
         {
             if (_rodando) return;
             _appsVeioExec = false;
+            _appsRevisados = false;
+            PararPulsosPrevia();
             _barraPreviaApps.Visibility = Visibility.Collapsed;
-            _botaoOtimizarAgora.Visibility = Visibility.Collapsed;
+            _barraAcoesPrevia.Visibility = Visibility.Collapsed;
+            _barraAcoesExec.Visibility = Visibility.Visible;
             IrPara(_paginaExec, _paginaInicio, FilhosInicio());
+        }
+
+        void IniciarPulsoBotao(ScaleTransform escala, Button botao)
+        {
+            PararPulsosPrevia();
+            if (escala != null)
+            {
+                DoubleAnimation pulse = new DoubleAnimation(1.0, 1.032, TimeSpan.FromSeconds(0.85))
+                {
+                    AutoReverse = true,
+                    RepeatBehavior = RepeatBehavior.Forever,
+                    EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut }
+                };
+                escala.BeginAnimation(ScaleTransform.ScaleXProperty, pulse);
+                escala.BeginAnimation(ScaleTransform.ScaleYProperty, pulse);
+            }
+            if (botao != null)
+            {
+                botao.ApplyTemplate();
+                Border brilho = botao.Template != null ? botao.Template.FindName("Brilho", botao) as Border : null;
+                if (brilho != null)
+                {
+                    DoubleAnimation glow = new DoubleAnimation(0.38, 0.95, TimeSpan.FromSeconds(0.85))
+                    {
+                        AutoReverse = true,
+                        RepeatBehavior = RepeatBehavior.Forever,
+                        EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut }
+                    };
+                    brilho.BeginAnimation(UIElement.OpacityProperty, glow);
+                }
+            }
+            if (_pontoPassoApps != null)
+            {
+                DoubleAnimation dot = new DoubleAnimation(1.0, 0.25, TimeSpan.FromSeconds(0.75))
+                {
+                    AutoReverse = true,
+                    RepeatBehavior = RepeatBehavior.Forever,
+                    EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut }
+                };
+                _pontoPassoApps.BeginAnimation(UIElement.OpacityProperty, dot);
+            }
+        }
+
+        void PararPulsosPrevia()
+        {
+            if (_escalaBotaoApps != null)
+            {
+                _escalaBotaoApps.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+                _escalaBotaoApps.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+                _escalaBotaoApps.ScaleX = 1;
+                _escalaBotaoApps.ScaleY = 1;
+            }
+            if (_escalaBotaoOtimizar != null)
+            {
+                _escalaBotaoOtimizar.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+                _escalaBotaoOtimizar.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+                _escalaBotaoOtimizar.ScaleX = 1;
+                _escalaBotaoOtimizar.ScaleY = 1;
+            }
+            foreach (Button b in new Button[] { _botaoEscolherAppsExec, _botaoOtimizarAgora })
+            {
+                if (b == null || b.Template == null) continue;
+                Border brilho = b.Template.FindName("Brilho", b) as Border;
+                if (brilho != null) { brilho.BeginAnimation(UIElement.OpacityProperty, null); brilho.Opacity = 0.4; }
+            }
+            if (_pontoPassoApps != null)
+            {
+                _pontoPassoApps.BeginAnimation(UIElement.OpacityProperty, null);
+                _pontoPassoApps.Opacity = 1;
+            }
+        }
+
+        void AtualizarTagPassoPrevia()
+        {
+            if (_tagPassoPrevia == null) return;
+            if (_appsRevisados)
+                _tagPassoPrevia.Text = _idioma == "en" ? "READY TO APPLY" : (_idioma == "es" ? "LISTO PARA APLICAR" : "PRONTO PARA APLICAR");
+            else
+                _tagPassoPrevia.Text = _idioma == "en" ? "NEXT STEP" : (_idioma == "es" ? "SIGUIENTE PASO" : "PRÓXIMO PASSO");
         }
 
         void AtualizarStatus(bool ok)
@@ -1286,10 +1380,13 @@ namespace Otimizador
             _rolagemSuave.Definir(0);
             _tempo.Text = "00:00";
             _botaoVoltar.IsEnabled = false;
+            _appsRevisados = false;
+            PararPulsosPrevia();
             _barraPreviaApps.Visibility = Visibility.Collapsed;
             _barraPreviaApps.Opacity = 0;
-            _botaoOtimizarAgora.Visibility = Visibility.Collapsed;
-            _botaoOtimizarAgora.Opacity = 0;
+            _barraAcoesPrevia.Visibility = Visibility.Collapsed;
+            _barraAcoesPrevia.Opacity = 0;
+            _barraAcoesExec.Visibility = Visibility.Visible;
             _barraTarefas.ProgressState = TaskbarItemProgressState.Normal;
             _barraTarefas.ProgressValue = 0;
 
@@ -1564,15 +1661,23 @@ namespace Otimizador
 
             if (_modo == "Mostrar")
             {
+                _appsRevisados = false;
                 AtualizarResumoApps();
+                AtualizarTagPassoPrevia();
+                _barraAcoesExec.Visibility = Visibility.Collapsed;
                 _barraPreviaApps.Visibility = Visibility.Visible;
                 Animar.Entrar(_barraPreviaApps, 0.04, 12);
-                _botaoOtimizarAgora.Visibility = Visibility.Visible;
-                Animar.Entrar(_botaoOtimizarAgora, 0.10, 10);
+                _barraAcoesPrevia.Visibility = Visibility.Visible;
+                Animar.Entrar(_barraAcoesPrevia, 0.10, 12);
+                Depois(0.32, delegate
+                {
+                    if (_barraAcoesPrevia.Visibility == Visibility.Visible && !_appsRevisados)
+                        IniciarPulsoBotao(_escalaBotaoApps, _botaoEscolherAppsExec);
+                });
                 MostrarAviso("\uE930", Pinceis.Verde,
-                    _idioma == "en" ? "Preview ready · review apps below and click Optimize now"
-                    : (_idioma == "es" ? "Vista previa lista · revisa los apps abajo y pulsa Optimizar ahora"
-                    : "Prévia pronta · revise os apps abaixo e clique em Otimizar agora"));
+                    _idioma == "en" ? "Preview ready · click Choose apps or Optimize now below"
+                    : (_idioma == "es" ? "Vista previa lista · pulsa Elegir apps u Optimizar ahora abajo"
+                    : "Prévia pronta · clique em Escolher apps ou Otimizar agora abaixo"));
             }
             else if (_modo == "Aplicar" && _erro == 0)
                 AbrirModal(new Modal
@@ -2358,6 +2463,8 @@ namespace Otimizador
             List<string> nomes = new List<string>();
             foreach (ItemApp a in _apps) if (a.Remover) nomes.Add(a.Nome);
             int rem = nomes.Count;
+            if (_badgeQtdApps != null)
+                _badgeQtdApps.Text = rem.ToString(CultureInfo.InvariantCulture);
             if (_tituloPreviaApps != null)
             {
                 _tituloPreviaApps.Text = rem == 0
@@ -2508,7 +2615,14 @@ namespace Otimizador
             if (_appsVeioExec)
             {
                 _appsVeioExec = false;
+                _appsRevisados = true;
+                AtualizarTagPassoPrevia();
                 IrPara(_paginaApps, _paginaExec, new FrameworkElement[] { _cartaoProgresso, _cartaoRegistro });
+                Depois(0.38, delegate
+                {
+                    if (_barraAcoesPrevia.Visibility == Visibility.Visible)
+                        IniciarPulsoBotao(_escalaBotaoOtimizar, _botaoOtimizarAgora);
+                });
             }
             else
             {
@@ -3174,10 +3288,11 @@ namespace Otimizador
                 _descModoControles.Text = "Ajustes individuales y reversibles: Update, Defender, Edge y Red.";
                 _tagModoControles.Text = "Update · Defender · Edge";
                 _textoProtegidosRodape.Text = "Nunca eliminados: impresión, Store, Instalador de Apps, Búsqueda y el núcleo de Windows.";
-                _textoBotaoAppsExec.Text = "Elegir aplicaciones para mantener o quitar";
+                _textoBotaoAppsExec.Text = "Elegir apps";
                 _textoPastaLogs.Text = "Carpeta";
                 _textoCopiarLog.Text = "Copiar";
                 _textoVoltarExec.Text = "Volver";
+                _textoVoltarPrevia.Text = "Volver";
                 _textoOtimizarAgora.Text = "Optimizar ahora";
                 _textoBotaoMudancas.Text = "Qué cambia";
                 _itemMudancas.Header = "Qué cambia en tu PC";
@@ -3227,10 +3342,11 @@ namespace Otimizador
                 _descModoControles.Text = "Individual reversible toggles: Update, Defender, Edge and Network.";
                 _tagModoControles.Text = "Update · Defender · Edge";
                 _textoProtegidosRodape.Text = "Never removed: printing, Store, App Installer, Search, and Windows core.";
-                _textoBotaoAppsExec.Text = "Choose apps to keep or remove";
+                _textoBotaoAppsExec.Text = "Choose apps";
                 _textoPastaLogs.Text = "Folder";
                 _textoCopiarLog.Text = "Copy";
                 _textoVoltarExec.Text = "Back";
+                _textoVoltarPrevia.Text = "Back";
                 _textoOtimizarAgora.Text = "Optimize now";
                 _textoBotaoMudancas.Text = "What changes";
                 _itemMudancas.Header = "What changes on your PC";
@@ -3280,10 +3396,11 @@ namespace Otimizador
                 _descModoControles.Text = "Ajustes individuais e reversíveis: Update, Defender, Edge e Rede.";
                 _tagModoControles.Text = "Update · Defender · Edge";
                 _textoProtegidosRodape.Text = "Nunca removidos: impressão, Store, Instalador de Apps, Busca e o núcleo do Windows.";
-                _textoBotaoAppsExec.Text = "Escolher aplicativos para manter ou remover";
+                _textoBotaoAppsExec.Text = "Escolher apps";
                 _textoPastaLogs.Text = "Pasta";
                 _textoCopiarLog.Text = "Copiar";
                 _textoVoltarExec.Text = "Voltar";
+                _textoVoltarPrevia.Text = "Voltar";
                 _textoOtimizarAgora.Text = "Otimizar agora";
                 _textoBotaoMudancas.Text = "O que muda";
                 _itemMudancas.Header = "O que muda no seu PC";
@@ -3318,6 +3435,7 @@ namespace Otimizador
                 _rotuloSisDiscos.Text = "ARMAZENAMENTO (SSDs, HDs e VOLUMES)";
             }
             AtualizarResumoApps();
+            AtualizarTagPassoPrevia();
             DefinirLedger(_temLedger);
             AplicarIdiomaViVe(cod);
         }
