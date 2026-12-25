@@ -32,10 +32,11 @@ using Traco = System.Windows.Shapes.Path;
 
 namespace Otimizador
 {
-    // disco fisico em 2 niveis (tipo+tamanho em cima, modelo embaixo)
+    // disco fisico em 2 niveis (tipo+tamanho em cima, modelo embaixo) + letras das particoes linkadas (C:, X:, ...)
     class DiscoInfo
     {
         public string Titulo, Modelo;
+        public List<string> Letras = new List<string>();
         public DiscoInfo(string titulo, string modelo) { Titulo = titulo; Modelo = modelo; }
     }
 
@@ -142,6 +143,7 @@ namespace Otimizador
              _paginaControles, _cabecalhoControles, _paginaApps, _rodapeApps,
              _paginaMudancas, _cabecalhoMudancas, _painelSistemaExpandido;
         UniformGrid _gridControles;
+        DockPanel _colunaCompactaPC;
         Canvas _orbes;
         Border _tinta, _cartaoPC, _rodape, _cartaoProgresso, _cartaoRegistro, _barraPreviaApps, _seloFiltro,
                _cartaoModal, _modalDeslizeHost, _aviso,
@@ -150,7 +152,7 @@ namespace Otimizador
         DeslizeConfirmar _deslize;
         StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra,
                    _rodapeControles, _cabecalhoApps, _sisListaGpus, _sisListaDiscos;
-        Button _modoAplicar, _modoDesfazer, _modoViVe, _modoApps, _botaoDiagSistema,
+        Button _modoAplicar, _modoDesfazer, _modoViVe, _modoControles, _botaoDiagSistema,
                _botaoEscolherAppsExec, _botaoOtimizarAgora;
         ToggleButton _chaveDefender, _chaveUpdate, _chaveEdge, _chaveTeste;
         TextBlock _textoStatus, _infoCpu, _subCpu, _infoPlacaMae, _infoGpu, _subGpu, _textoMaisGpus,
@@ -158,14 +160,14 @@ namespace Otimizador
                   _liveRamTexto, _liveProcs, _liveSvcs, _iconeExpandirPC,
                   _tituloModoAplicar, _descModoAplicar, _tagModoAplicar,
                   _tituloModoDesfazer, _descModoDesfazer, _tagDesfazer,
-                  _tituloModoApps, _descModoApps, _tagModoApps, _textoProtegidosRodape,
+                  _tituloModoControles, _descModoControles, _tagModoControles, _textoProtegidosRodape,
                   _tituloPreviaApps, _listaPreviaApps, _textoBotaoAppsExec,
                   _textoPastaLogs, _textoCopiarLog, _textoVoltarExec, _textoOtimizarAgora,
                   _percentual, _titExec, _etapaAtual, _tempo,
                   _contagemEtapa, _contOk, _contAviso, _contErro, _aberturaMarca, _aberturaStatus,
                   _modalIcone, _modalTitulo, _modalTexto, _avisoIcone, _avisoTexto,
                   _contagemApps, _placeholderBuscaApps, _textoRemoverApps, _estadoUpdate, _estadoDefender, _estadoEdge, _estadoRede,
-                  _heroLinha1, _heroLinha2, _heroSub, _tituloInicio, _subInicio, _textoBotaoControles, _textoBotaoMudancas,
+                  _heroLinha1, _heroLinha2, _heroSub, _tituloInicio, _subInicio, _textoBotaoMudancas,
                   _textoVoltarControles, _tituloControles, _subControles, _tituloModoTeste, _subModoTeste,
                   _textoVoltarApps, _tituloApps, _subApps,
                   _textoVoltarMudancas, _tituloMudancas, _subMudancas, _rotuloProtegidosMudancas, _descProtegidosMudancas, _tituloGarantiaMudancas, _textoGarantiaMudancas,
@@ -182,7 +184,7 @@ namespace Otimizador
         Button _botaoMais, _botaoMin, _botaoFechar, _botaoVerMudancas, _botaoPasta, _botaoCopiar,
                _botaoIdiomaPT, _botaoIdiomaES, _botaoIdiomaEN,
                _botaoVoltar, _botaoFecharPainel, _modalPrimario, _modalSecundario,
-               _botaoControles, _botaoFecharControles,
+               _botaoFecharControles,
                _botaoFecharApps, _botaoRemoverApps, _botaoMarcarApps, _botaoLimparApps, _botaoPadraoApps, _botaoLimparBuscaApps, _botaoRepararRede;
         TextBox _buscaApps;
         System.Windows.Data.ListCollectionView _viewApps;
@@ -257,7 +259,6 @@ namespace Otimizador
             _heroSub = N<TextBlock>("HeroSub");
             _tituloInicio = N<TextBlock>("TituloInicio");
             _subInicio = N<TextBlock>("SubInicio");
-            _textoBotaoControles = N<TextBlock>("TextoBotaoControles");
             _textoBotaoMudancas = N<TextBlock>("TextoBotaoMudancas");
             _menuMais = N<ContextMenu>("MenuMais");
             _itemMudancas = N<MenuItem>("ItemMudancas");
@@ -273,6 +274,7 @@ namespace Otimizador
             _paginaInicio = N<Grid>("PaginaInicio");
             _colunaDireitaInicio = N<Grid>("ColunaDireitaInicio");
             _cartaoPC = N<Border>("CartaoPC");
+            _colunaCompactaPC = N<DockPanel>("ColunaCompactaPC");
             _iconeExpandirPC = N<TextBlock>("IconeExpandirPC");
             _painelSistemaExpandido = N<Grid>("PainelSistemaExpandido");
             _pontoStatus = N<Ellipse>("PontoStatus");
@@ -307,18 +309,17 @@ namespace Otimizador
             _modoAplicar = N<Button>("ModoAplicar");
             _modoDesfazer = N<Button>("ModoDesfazer");
             _modoViVe = N<Button>("ModoViVe");
-            _modoApps = N<Button>("ModoApps");
+            _modoControles = N<Button>("ModoControles");
             _tituloModoAplicar = N<TextBlock>("TituloModoAplicar");
             _descModoAplicar = N<TextBlock>("DescModoAplicar");
             _tagModoAplicar = N<TextBlock>("TagModoAplicar");
             _tituloModoDesfazer = N<TextBlock>("TituloModoDesfazer");
             _descModoDesfazer = N<TextBlock>("DescModoDesfazer");
             _tagDesfazer = N<TextBlock>("TagDesfazer");
-            _tituloModoApps = N<TextBlock>("TituloModoApps");
-            _descModoApps = N<TextBlock>("DescModoApps");
-            _tagModoApps = N<TextBlock>("TagModoApps");
+            _tituloModoControles = N<TextBlock>("TituloModoControles");
+            _descModoControles = N<TextBlock>("DescModoControles");
+            _tagModoControles = N<TextBlock>("TagModoControles");
             _textoProtegidosRodape = N<TextBlock>("TextoProtegidosRodape");
-            _botaoControles = N<Button>("BotaoControles");
             _rodape = N<Border>("Rodape");
 
             _paginaExec = N<Grid>("PaginaExecucao");
@@ -554,7 +555,6 @@ namespace Otimizador
             _botaoVerMudancas.Click += delegate { AbrirPainel(); };
             _itemControles.Click += delegate { AbrirControles(); };
             _itemApps.Click += delegate { AbrirApps(); };
-            _botaoControles.Click += delegate { AbrirControles(); };
             _botaoEscolherAppsExec.Click += delegate { AbrirApps(); };
             _botaoOtimizarAgora.Click += delegate { ConfirmarOtimizar(); };
 
@@ -590,7 +590,7 @@ namespace Otimizador
                 ConfirmarDesfazer();
             };
             _modoViVe.Click += delegate { AbrirViVe(); };
-            _modoApps.Click += delegate { AbrirApps(); };
+            _modoControles.Click += delegate { AbrirControles(); };
 
             _botaoVoltar.Click += delegate { VoltarInicio(null); };
             _botaoPasta.Click += delegate { AbrirPasta(); };
@@ -612,7 +612,7 @@ namespace Otimizador
             _camadaAbertura.MouseLeftButtonDown += delegate { _pularAbertura = true; };
 
             Janela.SourceInitialized += delegate { Vidro.Aplicar(Janela, _tinta); };
-            Janela.Loaded += delegate { LigarLuz(_modoAplicar); LigarLuz(_modoViVe); LigarLuz(_modoDesfazer); LigarLuz(_modoApps); };
+            Janela.Loaded += delegate { LigarLuz(_modoAplicar); LigarLuz(_modoViVe); LigarLuz(_modoDesfazer); LigarLuz(_modoControles); };
             Janela.ContentRendered += delegate { IniciarAbertura(); };
             Janela.PreviewKeyDown += AoTeclar;
             Janela.Closing += AoFechar;
@@ -1032,16 +1032,44 @@ namespace Otimizador
             i.MemoriaSub = string.Join(" · ", sub.ToArray());
         }
 
-        // todos os discos fisicos (disco do Windows vem primeiro)
+        // todos os discos fisicos com suas letras de unidade linkadas (disco do Windows vem primeiro)
         static void LerDisco(InfoPC i)
         {
             ManagementScope esc = new ManagementScope(@"\\.\root\Microsoft\Windows\Storage");
             esc.Connect();
             string numero = null;
+            string sysRoot = (System.IO.Path.GetPathRoot(Environment.SystemDirectory) ?? "C:\\").TrimEnd('\\').ToUpperInvariant();
+            Dictionary<string, List<string>> letrasPorDisco = new Dictionary<string, List<string>>();
             try
             {
-                using (ManagementObjectSearcher s = new ManagementObjectSearcher(esc, new ObjectQuery("select DiskNumber from MSFT_Partition where IsBoot = TRUE")))
-                    foreach (ManagementObject o in s.Get()) { numero = Convert.ToString(o["DiskNumber"], CultureInfo.InvariantCulture); break; }
+                using (ManagementObjectSearcher s = new ManagementObjectSearcher(esc, new ObjectQuery("select DiskNumber, DriveLetter, IsBoot from MSFT_Partition")))
+                    foreach (ManagementObject o in s.Get())
+                    {
+                        string dn = Convert.ToString(o["DiskNumber"], CultureInfo.InvariantCulture);
+                        if (string.IsNullOrEmpty(dn)) continue;
+
+                        bool isBoot = false;
+                        try { isBoot = o["IsBoot"] != null && Convert.ToBoolean(o["IsBoot"]); } catch { }
+                        if (isBoot && numero == null) numero = dn;
+
+                        object dl = o["DriveLetter"];
+                        char ch = '\0';
+                        if (dl is char) ch = (char)dl;
+                        else if (dl != null) { try { ch = (char)Convert.ToUInt16(dl); } catch { } }
+                        if (char.IsLetter(ch))
+                        {
+                            string letra = char.ToUpperInvariant(ch) + ":";
+                            List<string> lista;
+                            if (!letrasPorDisco.TryGetValue(dn, out lista))
+                            {
+                                lista = new List<string>();
+                                letrasPorDisco[dn] = lista;
+                            }
+                            if (!lista.Contains(letra)) lista.Add(letra);
+                            if (letra == sysRoot && numero == null) numero = dn;
+                        }
+                    }
+                foreach (List<string> lista in letrasPorDisco.Values) lista.Sort(StringComparer.OrdinalIgnoreCase);
             }
             catch { }
 
@@ -1050,7 +1078,8 @@ namespace Otimizador
             using (ManagementObjectSearcher s = new ManagementObjectSearcher(esc, new ObjectQuery("select DeviceId, FriendlyName, MediaType, BusType, Size from MSFT_PhysicalDisk")))
                 foreach (ManagementObject o in s.Get())
                 {
-                    bool este = numero != null && Convert.ToString(o["DeviceId"], CultureInfo.InvariantCulture) == numero;
+                    string devId = Convert.ToString(o["DeviceId"], CultureInfo.InvariantCulture) ?? "";
+                    bool este = numero != null && devId == numero;
                     int mt = o["MediaType"] != null ? Convert.ToInt32(o["MediaType"]) : 0;
                     int bt = o["BusType"] != null ? Convert.ToInt32(o["BusType"]) : 0;
                     ulong tam = o["Size"] != null ? Convert.ToUInt64(o["Size"]) : 0;
@@ -1058,9 +1087,18 @@ namespace Otimizador
                     string tipo = bt == 17 ? "SSD NVMe" : mt == 4 ? "SSD" : mt == 3 ? "HD" : "Disco";
                     string titulo = tam > 0 ? tipo + " · " + Tamanho(tam) : tipo;
                     DiscoInfo d = new DiscoInfo(titulo, mod);
-                    if (este) boot = d;
+                    List<string> letras;
+                    if (letrasPorDisco.TryGetValue(devId, out letras)) d.Letras.AddRange(letras);
+                    if (este || d.Letras.Contains(sysRoot)) boot = d;
                     else outros.Add(d);
                 }
+
+            outros.Sort(delegate (DiscoInfo a, DiscoInfo b)
+            {
+                string la = a.Letras.Count > 0 ? a.Letras[0] : "ZZ:";
+                string lb = b.Letras.Count > 0 ? b.Letras[0] : "ZZ:";
+                return StringComparer.OrdinalIgnoreCase.Compare(la, lb);
+            });
 
             i.Discos.Clear();
             if (boot != null) i.Discos.Add(boot);
@@ -1895,7 +1933,7 @@ namespace Otimizador
 
         FrameworkElement[] FilhosInicio()
         {
-            return new FrameworkElement[] { _cartaoPC, _cabecalho, _modoAplicar, _modoViVe, _modoDesfazer, _modoApps, _rodape };
+            return new FrameworkElement[] { _cartaoPC, _cabecalho, _modoAplicar, _modoViVe, _modoDesfazer, _modoControles, _rodape };
         }
 
         bool VeioDeControleInterativo(DependencyObject src)
@@ -1928,6 +1966,9 @@ namespace Otimizador
             _painelSistemaExpandido.BeginAnimation(UIElement.OpacityProperty, null);
             _painelSistemaExpandido.Visibility = Visibility.Collapsed;
             _painelSistemaExpandido.Opacity = 0;
+            _colunaCompactaPC.BeginAnimation(UIElement.OpacityProperty, null);
+            _colunaCompactaPC.Visibility = Visibility.Visible;
+            _colunaCompactaPC.Opacity = 1;
             _colunaDireitaInicio.BeginAnimation(UIElement.OpacityProperty, null);
             _colunaDireitaInicio.Opacity = 1;
             _colunaDireitaInicio.IsHitTestVisible = true;
@@ -1954,33 +1995,43 @@ namespace Otimizador
             if (_sistemaAberto || _naAbertura || _modalAberto || _rodando || _acaoRodando || _viveRodando || _paginaInicio.Visibility != Visibility.Visible) return;
             _sistemaAberto = true;
             PreencherSistema();
-            _iconeExpandirPC.Text = "\uE73F";
 
+            // esconde a coluna compacta e os cartoes da direita para ZERO redundancia
             _colunaDireitaInicio.IsHitTestVisible = false;
-            _colunaDireitaInicio.BeginAnimation(UIElement.OpacityProperty, Animar.Para(0, 0.2, Animar.Partida, 0));
+            _colunaDireitaInicio.BeginAnimation(UIElement.OpacityProperty, Animar.Para(0, 0.18, Animar.Partida, 0));
+            Animar.Sair(_colunaCompactaPC, 0.14, -8, delegate
+            {
+                if (_sistemaAberto) _colunaCompactaPC.Visibility = Visibility.Collapsed;
+            });
 
+            // expande CartaoPC inline ocupando 100% da largura
             double alvo = _paginaInicio.ActualWidth > 400 ? _paginaInicio.ActualWidth : 948;
-            _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(alvo, 0.42, Animar.Chegada, 0));
+            _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(alvo, 0.40, Animar.Chegada, 0));
 
+            // revela o painel completo em 2 colunas sem nada duplicado
             _painelSistemaExpandido.Visibility = Visibility.Visible;
             Animar.Entrar(_painelSistemaExpandido, 0.10, 16);
-            Depois(0.20, AtualizarTelemetria);
+            Depois(0.22, AtualizarTelemetria);
         }
 
         void FecharSistema()
         {
             if (!_sistemaAberto) return;
             _sistemaAberto = false;
-            _iconeExpandirPC.Text = "\uE740";
 
-            Animar.Sair(_painelSistemaExpandido, delegate
+            Animar.Sair(_painelSistemaExpandido, 0.16, -8, delegate
             {
                 if (!_sistemaAberto) _painelSistemaExpandido.Visibility = Visibility.Collapsed;
             });
 
             _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(340, 0.38, Animar.Chegada, 0));
+
+            _colunaCompactaPC.Visibility = Visibility.Visible;
+            Restaurar(_colunaCompactaPC);
+            Animar.Entrar(_colunaCompactaPC, 0.12, 10);
+
             _colunaDireitaInicio.IsHitTestVisible = true;
-            _colunaDireitaInicio.BeginAnimation(UIElement.OpacityProperty, Animar.Para(1, 0.28, Animar.Chegada, 0.12));
+            _colunaDireitaInicio.BeginAnimation(UIElement.OpacityProperty, Animar.Para(1, 0.28, Animar.Chegada, 0.14));
         }
 
         void PreencherSistema()
@@ -2023,7 +2074,21 @@ namespace Otimizador
             }
 
             _sisListaDiscos.Children.Clear();
-            // Discos fisicos (SSDs / NVMe / HDs)
+            Dictionary<string, DriveInfo> volumes = new Dictionary<string, DriveInfo>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                foreach (DriveInfo dr in DriveInfo.GetDrives())
+                {
+                    if (!dr.IsReady || dr.DriveType != DriveType.Fixed || dr.TotalSize <= 0) continue;
+                    string key = dr.Name.TrimEnd('\\').ToUpperInvariant();
+                    volumes[key] = dr;
+                }
+            }
+            catch { }
+
+            HashSet<string> mostrados = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            // Discos fisicos (SSDs / NVMe / HDs) com seus volumes logicos (C:, D:, X:...) linkados logo abaixo no mesmo cartao
             if (i != null && i.Discos.Count > 0)
             {
                 for (int d = 0; d < i.Discos.Count; d++)
@@ -2034,23 +2099,25 @@ namespace Otimizador
                     card.BorderBrush = Pinceis.Ca(0x1E, 0xFF, 0xFF, 0xFF);
                     card.BorderThickness = new Thickness(1);
                     card.CornerRadius = new CornerRadius(12);
-                    card.Padding = new Thickness(12, 9, 12, 9);
-                    card.Margin = new Thickness(0, 0, 0, 8);
+                    card.Padding = new Thickness(11, 8, 11, 9);
+                    card.Margin = new Thickness(0, 0, 0, 7);
 
-                    Grid row = new Grid();
-                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-                    row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                    StackPanel cardBody = new StackPanel();
 
-                    StackPanel sp = new StackPanel();
-                    TextBlock t1 = new TextBlock { Text = di.Titulo, FontSize = 13.5, FontWeight = FontWeights.SemiBold, Foreground = Pinceis.Texto };
-                    sp.Children.Add(t1);
+                    Grid header = new Grid();
+                    header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                    header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+                    StackPanel spTitle = new StackPanel();
+                    TextBlock t1 = new TextBlock { Text = di.Titulo, FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = Pinceis.Texto };
+                    spTitle.Children.Add(t1);
                     if (!string.IsNullOrEmpty(di.Modelo))
                     {
-                        TextBlock t2 = new TextBlock { Text = di.Modelo, FontSize = 11.5, Foreground = Pinceis.Texto3, Margin = new Thickness(0, 2, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
-                        sp.Children.Add(t2);
+                        TextBlock t2 = new TextBlock { Text = di.Modelo, FontSize = 11, Foreground = Pinceis.Texto3, Margin = new Thickness(0, 1, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
+                        spTitle.Children.Add(t2);
                     }
-                    Grid.SetColumn(sp, 0);
-                    row.Children.Add(sp);
+                    Grid.SetColumn(spTitle, 0);
+                    header.Children.Add(spTitle);
 
                     if (d == 0)
                     {
@@ -2058,71 +2125,101 @@ namespace Otimizador
                         {
                             Background = Pinceis.Ca(0x24, 0x34, 0xD3, 0x99),
                             CornerRadius = new CornerRadius(7),
-                            Padding = new Thickness(8, 2, 8, 2),
-                            VerticalAlignment = VerticalAlignment.Center
+                            Padding = new Thickness(7, 2, 7, 2),
+                            VerticalAlignment = VerticalAlignment.Top
                         };
                         badge.Child = new TextBlock
                         {
                             Text = _idioma == "en" ? "System drive" : (_idioma == "es" ? "Disco del sistema" : "Disco do Windows"),
-                            FontSize = 10.5, FontWeight = FontWeights.SemiBold, Foreground = Pinceis.Verde
+                            FontSize = 10, FontWeight = FontWeights.SemiBold, Foreground = Pinceis.Verde
                         };
                         Grid.SetColumn(badge, 1);
-                        row.Children.Add(badge);
+                        header.Children.Add(badge);
                     }
-                    card.Child = row;
+                    cardBody.Children.Add(header);
+
+                    // Volumes vinculados diretamente a este disco fisico
+                    if (di.Letras != null && di.Letras.Count > 0)
+                    {
+                        StackPanel volList = new StackPanel();
+                        foreach (string letra in di.Letras)
+                        {
+                            DriveInfo dr;
+                            if (!volumes.TryGetValue(letra, out dr)) continue;
+                            mostrados.Add(letra);
+                            volList.Children.Add(CriarBlocoVolume(dr, volList.Children.Count > 0));
+                        }
+                        if (volList.Children.Count > 0)
+                        {
+                            Border linkBox = new Border
+                            {
+                                BorderBrush = d == 0 ? Pinceis.Ca(0x70, 0x34, 0xD3, 0x99) : Pinceis.Ca(0x48, 0xFF, 0x8A, 0x3D),
+                                BorderThickness = new Thickness(2, 0, 0, 0),
+                                Margin = new Thickness(3, 6, 0, 0),
+                                Padding = new Thickness(9, 1, 0, 1),
+                                Child = volList
+                            };
+                            cardBody.Children.Add(linkBox);
+                        }
+                    }
+
+                    card.Child = cardBody;
                     _sisListaDiscos.Children.Add(card);
                 }
             }
 
-            // Volumes logicos (C:\, D:\, ...) com barra de espaco usado/livre
-            try
+            // Fallback: volumes fixos que nao puderam ser associados a um disco fisico (ex.: VHD/RAID)
+            foreach (KeyValuePair<string, DriveInfo> kv in volumes)
             {
-                DriveInfo[] drives = DriveInfo.GetDrives();
-                foreach (DriveInfo dr in drives)
-                {
-                    if (!dr.IsReady || dr.DriveType != DriveType.Fixed || dr.TotalSize <= 0) continue;
-                    double totGb = dr.TotalSize / 1073741824.0;
-                    double livreGb = dr.AvailableFreeSpace / 1073741824.0;
-                    double usadoGb = Math.Max(0, totGb - livreGb);
-                    double frac = Math.Max(0, Math.Min(1, usadoGb / totGb));
-                    Brush cor = frac < 0.72 ? Pinceis.Verde : (frac < 0.88 ? Pinceis.Ambar : Pinceis.Vermelho);
-
-                    Border card = new Border();
-                    card.Background = Pinceis.Ca(0x0C, 0xFF, 0xFF, 0xFF);
-                    card.BorderBrush = Pinceis.Ca(0x18, 0xFF, 0xFF, 0xFF);
-                    card.BorderThickness = new Thickness(1);
-                    card.CornerRadius = new CornerRadius(12);
-                    card.Padding = new Thickness(12, 8, 12, 9);
-                    card.Margin = new Thickness(0, 0, 0, 7);
-
-                    StackPanel sp = new StackPanel();
-                    Grid top = new Grid();
-                    string nomeVol = string.IsNullOrWhiteSpace(dr.VolumeLabel) ? dr.Name.TrimEnd('\\') : (dr.Name.TrimEnd('\\') + " (" + dr.VolumeLabel + ")");
-                    top.Children.Add(new TextBlock { Text = nomeVol, FontSize = 12.5, FontWeight = FontWeights.SemiBold, Foreground = Pinceis.Texto });
-                    string esp = _idioma == "en"
-                        ? (livreGb.ToString("0.0", PtBr) + " GB free / " + totGb.ToString("0", PtBr) + " GB")
-                        : (_idioma == "es"
-                        ? (livreGb.ToString("0.0", PtBr) + " GB libres / " + totGb.ToString("0", PtBr) + " GB")
-                        : (livreGb.ToString("0.0", PtBr) + " GB livres / " + totGb.ToString("0", PtBr) + " GB"));
-                    top.Children.Add(new TextBlock { Text = esp, FontSize = 11.5, Foreground = Pinceis.Texto2, HorizontalAlignment = HorizontalAlignment.Right });
-                    sp.Children.Add(top);
-
-                    Grid track = new Grid { Height = 5, Margin = new Thickness(0, 6, 0, 0) };
-                    track.Children.Add(new Border { CornerRadius = new CornerRadius(2.5), Background = Pinceis.Ca(0x1F, 0xFF, 0xFF, 0xFF) });
-                    Grid barGrid = new Grid();
-                    barGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(Math.Max(0.02, frac), GridUnitType.Star) });
-                    barGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(Math.Max(0.001, 1.0 - frac), GridUnitType.Star) });
-                    Border fill = new Border { CornerRadius = new CornerRadius(2.5), Background = cor };
-                    Grid.SetColumn(fill, 0);
-                    barGrid.Children.Add(fill);
-                    track.Children.Add(barGrid);
-                    sp.Children.Add(track);
-
-                    card.Child = sp;
-                    _sisListaDiscos.Children.Add(card);
-                }
+                if (mostrados.Contains(kv.Key)) continue;
+                Border card = new Border();
+                card.Background = Pinceis.Ca(0x0C, 0xFF, 0xFF, 0xFF);
+                card.BorderBrush = Pinceis.Ca(0x18, 0xFF, 0xFF, 0xFF);
+                card.BorderThickness = new Thickness(1);
+                card.CornerRadius = new CornerRadius(12);
+                card.Padding = new Thickness(11, 8, 11, 9);
+                card.Margin = new Thickness(0, 0, 0, 7);
+                card.Child = CriarBlocoVolume(kv.Value, false);
+                _sisListaDiscos.Children.Add(card);
             }
-            catch { }
+        }
+
+        UIElement CriarBlocoVolume(DriveInfo dr, bool comMargemTopo)
+        {
+            double totGb = dr.TotalSize / 1073741824.0;
+            double livreGb = dr.AvailableFreeSpace / 1073741824.0;
+            double usadoGb = Math.Max(0, totGb - livreGb);
+            double frac = Math.Max(0, Math.Min(1, usadoGb / totGb));
+            Brush cor = frac < 0.72 ? Pinceis.Verde : (frac < 0.88 ? Pinceis.Ambar : Pinceis.Vermelho);
+
+            StackPanel sp = new StackPanel();
+            if (comMargemTopo) sp.Margin = new Thickness(0, 6, 0, 0);
+
+            Grid top = new Grid();
+            string letra = dr.Name.TrimEnd('\\');
+            string nomeVol = string.IsNullOrWhiteSpace(dr.VolumeLabel)
+                ? (_idioma == "en" ? ("Local Disk (" + letra + ")") : (_idioma == "es" ? ("Disco local (" + letra + ")") : ("Disco local " + letra)))
+                : (letra + " · " + dr.VolumeLabel);
+            top.Children.Add(new TextBlock { Text = nomeVol, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = Pinceis.Texto });
+            string esp = _idioma == "en"
+                ? (livreGb.ToString("0.0", PtBr) + " GB free / " + totGb.ToString("0", PtBr) + " GB")
+                : (_idioma == "es"
+                ? (livreGb.ToString("0.0", PtBr) + " GB libres / " + totGb.ToString("0", PtBr) + " GB")
+                : (livreGb.ToString("0.0", PtBr) + " GB livres / " + totGb.ToString("0", PtBr) + " GB"));
+            top.Children.Add(new TextBlock { Text = esp, FontSize = 11, Foreground = Pinceis.Texto2, HorizontalAlignment = HorizontalAlignment.Right });
+            sp.Children.Add(top);
+
+            Grid track = new Grid { Height = 4, Margin = new Thickness(0, 5, 0, 0) };
+            track.Children.Add(new Border { CornerRadius = new CornerRadius(2), Background = Pinceis.Ca(0x1F, 0xFF, 0xFF, 0xFF) });
+            Grid barGrid = new Grid();
+            barGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(Math.Max(0.02, frac), GridUnitType.Star) });
+            barGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(Math.Max(0.001, 1.0 - frac), GridUnitType.Star) });
+            Border fill = new Border { CornerRadius = new CornerRadius(2), Background = cor };
+            Grid.SetColumn(fill, 0);
+            barGrid.Children.Add(fill);
+            track.Children.Add(barGrid);
+            sp.Children.Add(track);
+            return sp;
         }
 
         // ================================================================ apps (lista por PC)
@@ -2261,12 +2358,6 @@ namespace Otimizador
             List<string> nomes = new List<string>();
             foreach (ItemApp a in _apps) if (a.Remover) nomes.Add(a.Nome);
             int rem = nomes.Count;
-            if (_tagModoApps != null)
-            {
-                _tagModoApps.Text = rem == 0
-                    ? (_idioma == "en" ? "None selected" : (_idioma == "es" ? "Ninguno seleccionado" : "Nenhum marcado"))
-                    : (_idioma == "en" ? (rem + " selected") : (_idioma == "es" ? (rem + " seleccionados") : (rem + " marcados")));
-            }
             if (_tituloPreviaApps != null)
             {
                 _tituloPreviaApps.Text = rem == 0
@@ -2276,9 +2367,9 @@ namespace Otimizador
             if (_listaPreviaApps != null)
             {
                 _listaPreviaApps.Text = rem == 0
-                    ? (_idioma == "en" ? "Click Choose apps to select built-in Windows apps."
-                        : (_idioma == "es" ? "Pulsa Elegir apps para seleccionar apps de Windows."
-                        : "Clique em Escolher apps para marcar apps nativos do Windows."))
+                    ? (_idioma == "en" ? "Click the button below to select built-in Windows apps to keep or remove."
+                        : (_idioma == "es" ? "Pulsa el botón de abajo para elegir qué apps de Windows mantener o quitar."
+                        : "Clique no botão abaixo para escolher quais aplicativos do Windows manter ou remover."))
                     : string.Join(", ", nomes.ToArray());
             }
         }
@@ -2412,6 +2503,7 @@ namespace Otimizador
         {
             if (!_appsAberto || _acaoRodando) return;
             _appsAberto = false;
+            SalvarApps();
             AtualizarResumoApps();
             if (_appsVeioExec)
             {
@@ -3078,15 +3170,15 @@ namespace Otimizador
                 _tagModoAplicar.Text = "Vista previa automática";
                 _tituloModoDesfazer.Text = "Deshacer";
                 _descModoDesfazer.Text = "Devuelve cada ajuste al valor que existía antes.";
-                _tituloModoApps.Text = "Elegir apps";
-                _descModoApps.Text = "Revisa qué apps de Windows se quitan o se quedan antes de optimizar.";
+                _tituloModoControles.Text = "Controles";
+                _descModoControles.Text = "Ajustes individuales y reversibles: Update, Defender, Edge y Red.";
+                _tagModoControles.Text = "Update · Defender · Edge";
                 _textoProtegidosRodape.Text = "Nunca eliminados: impresión, Store, Instalador de Apps, Búsqueda y el núcleo de Windows.";
-                _textoBotaoAppsExec.Text = "Elegir apps";
+                _textoBotaoAppsExec.Text = "Elegir aplicaciones para mantener o quitar";
                 _textoPastaLogs.Text = "Carpeta";
                 _textoCopiarLog.Text = "Copiar";
                 _textoVoltarExec.Text = "Volver";
                 _textoOtimizarAgora.Text = "Optimizar ahora";
-                _textoBotaoControles.Text = "Controles";
                 _textoBotaoMudancas.Text = "Qué cambia";
                 _itemMudancas.Header = "Qué cambia en tu PC";
                 _itemControles.Header = "Controles individuales";
@@ -3131,15 +3223,15 @@ namespace Otimizador
                 _tagModoAplicar.Text = "Auto preview";
                 _tituloModoDesfazer.Text = "Undo";
                 _descModoDesfazer.Text = "Restores every tweak back to its previous value.";
-                _tituloModoApps.Text = "Choose apps";
-                _descModoApps.Text = "Pick which built-in Windows apps to remove or keep before optimizing.";
+                _tituloModoControles.Text = "Controls";
+                _descModoControles.Text = "Individual reversible toggles: Update, Defender, Edge and Network.";
+                _tagModoControles.Text = "Update · Defender · Edge";
                 _textoProtegidosRodape.Text = "Never removed: printing, Store, App Installer, Search, and Windows core.";
-                _textoBotaoAppsExec.Text = "Choose apps";
+                _textoBotaoAppsExec.Text = "Choose apps to keep or remove";
                 _textoPastaLogs.Text = "Folder";
                 _textoCopiarLog.Text = "Copy";
                 _textoVoltarExec.Text = "Back";
                 _textoOtimizarAgora.Text = "Optimize now";
-                _textoBotaoControles.Text = "Controls";
                 _textoBotaoMudancas.Text = "What changes";
                 _itemMudancas.Header = "What changes on your PC";
                 _itemControles.Header = "Individual controls";
@@ -3184,15 +3276,15 @@ namespace Otimizador
                 _tagModoAplicar.Text = "Prévia automática";
                 _tituloModoDesfazer.Text = "Desfazer";
                 _descModoDesfazer.Text = "Volta cada ajuste para o valor que existia antes.";
-                _tituloModoApps.Text = "Escolher apps";
-                _descModoApps.Text = "Revise quais apps do Windows saem ou ficam antes de otimizar.";
+                _tituloModoControles.Text = "Controles";
+                _descModoControles.Text = "Ajustes individuais e reversíveis: Update, Defender, Edge e Rede.";
+                _tagModoControles.Text = "Update · Defender · Edge";
                 _textoProtegidosRodape.Text = "Nunca removidos: impressão, Store, Instalador de Apps, Busca e o núcleo do Windows.";
-                _textoBotaoAppsExec.Text = "Escolher apps";
+                _textoBotaoAppsExec.Text = "Escolher aplicativos para manter ou remover";
                 _textoPastaLogs.Text = "Pasta";
                 _textoCopiarLog.Text = "Copiar";
                 _textoVoltarExec.Text = "Voltar";
                 _textoOtimizarAgora.Text = "Otimizar agora";
-                _textoBotaoControles.Text = "Controles";
                 _textoBotaoMudancas.Text = "O que muda";
                 _itemMudancas.Header = "O que muda no seu PC";
                 _itemControles.Header = "Controles individuais";
