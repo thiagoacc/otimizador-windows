@@ -2320,7 +2320,7 @@
                     </Grid>
                 </Grid>
 
-                <!-- ================ PAGINA 4: CONTROLES INDIVIDUAIS (TELA CHEIA 2x2) ================ -->
+                <!-- ================ PAGINA 4: CONTROLES INDIVIDUAIS (TOPICOS COMPACTOS) ================ -->
                 <Grid x:Name="PaginaControles" Visibility="Collapsed" Opacity="0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -2329,7 +2329,7 @@
                     </Grid.RowDefinitions>
 
                     <!-- cabecalho -->
-                    <Grid x:Name="CabecalhoControles" Grid.Row="0" Margin="0,2,0,16" Opacity="0">
+                    <Grid x:Name="CabecalhoControles" Grid.Row="0" Margin="0,2,0,14" Opacity="0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
@@ -2358,113 +2358,142 @@
                         </Border>
                     </Grid>
 
-                    <!-- grade 2x2 ampla -->
-                    <UniformGrid x:Name="GridControles" Grid.Row="1" Columns="2" Rows="2" Opacity="0">
-                        <!-- WINDOWS UPDATE -->
-                        <Border Style="{StaticResource Vidro}" CornerRadius="22" Padding="22,20" Margin="0,0,9,9">
-                            <DockPanel>
-                                <Grid DockPanel.Dock="Top">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Style="{StaticResource QuadroIcone}" Width="44" Height="44" CornerRadius="14">
-                                        <TextBlock Text="&#xE895;" Style="{StaticResource Icone}" FontSize="19" Foreground="{StaticResource Quente}"/>
-                                    </Border>
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,12,0">
-                                        <TextBlock Text="Windows Update" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="17"/>
-                                        <TextBlock Text="Atualizações automáticas" FontSize="11.5" Foreground="{StaticResource Texto3}" Margin="0,1,0,0"/>
-                                    </StackPanel>
-                                    <ToggleButton x:Name="ChaveUpdate" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
-                                                  ToolTip="Ligada: Windows Update travado"/>
-                                </Grid>
-                                <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="11,5">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Ellipse x:Name="PontoUpdate" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="EstadoUpdate" Text="Verificando…" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </Border>
-                                <TextBlock Style="{StaticResource Corpo}" FontSize="13" Margin="0,16,0,12" LineHeight="19" TextWrapping="Wrap"
-                                           Text="Trava o download e a instalação automáticos de atualizações. Toque de novo na chave para destravar e voltar ao padrão do Windows."/>
-                            </DockPanel>
-                        </Border>
+                    <!-- topicos de controles -->
+                    <ScrollViewer x:Name="GridControles" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Opacity="0">
+                        <StackPanel Margin="0,0,4,0">
+                            <!-- TOPICO 1: SISTEMA E SEGURANCA (3 cartoes compactos na mesma fileira) -->
+                            <StackPanel Orientation="Horizontal" Margin="4,0,0,9">
+                                <TextBlock Text="&#xE713;" Style="{StaticResource Icone}" FontSize="12" Foreground="{StaticResource Quente}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="RotuloTopicoSistema" Text="SISTEMA E SEGURANÇA" Style="{StaticResource Etiqueta}" FontSize="10.5" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
 
-                        <!-- WINDOWS DEFENDER -->
-                        <Border Style="{StaticResource Vidro}" CornerRadius="22" Padding="22,20" Margin="9,0,0,9">
-                            <DockPanel>
-                                <Grid DockPanel.Dock="Top">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Style="{StaticResource QuadroIcone}" Width="44" Height="44" CornerRadius="14">
-                                        <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="19" Foreground="{StaticResource Quente}"/>
-                                    </Border>
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,12,0">
-                                        <TextBlock Text="Windows Defender" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="17"/>
-                                        <TextBlock Text="Proteção antivírus nativa" FontSize="11.5" Foreground="{StaticResource Texto3}" Margin="0,1,0,0"/>
-                                    </StackPanel>
-                                    <ToggleButton x:Name="ChaveDefender" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
-                                                  ToolTip="Ligada: Defender desligado"/>
-                                </Grid>
-                                <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="11,5">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Ellipse x:Name="PontoDefender" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="EstadoDefender" Text="Verificando…" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                    </StackPanel>
+                            <UniformGrid Columns="3" Rows="1">
+                                <!-- WINDOWS UPDATE -->
+                                <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="15,13" Margin="0,0,6,0">
+                                    <DockPanel>
+                                        <Grid DockPanel.Dock="Top">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Border Style="{StaticResource QuadroIcone}" Width="34" Height="34" CornerRadius="11">
+                                                <TextBlock Text="&#xE895;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
+                                                <TextBlock Text="Windows Update" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="14.5" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Atualizações automáticas" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <ToggleButton x:Name="ChaveUpdate" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                                          ToolTip="Ligada: Windows Update travado"/>
+                                        </Grid>
+                                        <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3.5" Margin="0,10,0,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse x:Name="PontoUpdate" Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="EstadoUpdate" Text="Verificando…" Margin="7,0,0,0" FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock Style="{StaticResource Corpo}" FontSize="11.5" Margin="0,10,0,0" LineHeight="16.5" TextWrapping="Wrap"
+                                                   Text="Trava o download e a instalação automáticos. Toque de novo para destravar."/>
+                                    </DockPanel>
                                 </Border>
-                                <TextBlock Style="{StaticResource Corpo}" FontSize="13" Margin="0,16,0,12" LineHeight="19" TextWrapping="Wrap"
-                                           Text="Desliga o antivírus nativo (via defendnot, do GitHub). O PC fica sem proteção até você religar. Toque de novo para restaurar."/>
-                            </DockPanel>
-                        </Border>
 
-                        <!-- MICROSOFT EDGE -->
-                        <Border Style="{StaticResource Vidro}" CornerRadius="22" Padding="22,20" Margin="0,9,9,0">
-                            <DockPanel>
-                                <Grid DockPanel.Dock="Top">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Style="{StaticResource QuadroIcone}" Width="44" Height="44" CornerRadius="14">
-                                        <TextBlock Text="&#xE774;" Style="{StaticResource Icone}" FontSize="19" Foreground="{StaticResource Quente}"/>
-                                    </Border>
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,12,0">
-                                        <TextBlock Text="Microsoft Edge" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="17"/>
-                                        <TextBlock Text="Navegador pré-instalado" FontSize="11.5" Foreground="{StaticResource Texto3}" Margin="0,1,0,0"/>
-                                    </StackPanel>
-                                    <ToggleButton x:Name="ChaveEdge" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
-                                                  ToolTip="Ligada: Edge desinstalado"/>
-                                </Grid>
-                                <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="11,5">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Ellipse x:Name="PontoEdge" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="EstadoEdge" Text="Verificando…" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                    </StackPanel>
+                                <!-- WINDOWS DEFENDER -->
+                                <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="15,13" Margin="6,0,6,0">
+                                    <DockPanel>
+                                        <Grid DockPanel.Dock="Top">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Border Style="{StaticResource QuadroIcone}" Width="34" Height="34" CornerRadius="11">
+                                                <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
+                                                <TextBlock Text="Windows Defender" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="14.5" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Proteção antivírus nativa" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <ToggleButton x:Name="ChaveDefender" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                                          ToolTip="Ligada: Defender desligado"/>
+                                        </Grid>
+                                        <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3.5" Margin="0,10,0,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse x:Name="PontoDefender" Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="EstadoDefender" Text="Verificando…" Margin="7,0,0,0" FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock Style="{StaticResource Corpo}" FontSize="11.5" Margin="0,10,0,0" LineHeight="16.5" TextWrapping="Wrap"
+                                                   Text="Desliga o antivírus nativo (via defendnot). Toque de novo para restaurar."/>
+                                    </DockPanel>
                                 </Border>
-                                <TextBlock Style="{StaticResource Corpo}" FontSize="13" Margin="0,16,0,12" LineHeight="19" TextWrapping="Wrap"
-                                           Text="Desinstala o Microsoft Edge do Windows. Toque de novo na chave para baixar e reinstalar via winget / instalador oficial."/>
-                            </DockPanel>
-                        </Border>
 
-                        <!-- REPARO PROFUNDO DE REDE -->
-                        <Border Style="{StaticResource Vidro}" CornerRadius="22" Padding="22,20" Margin="9,9,0,0">
-                            <DockPanel>
-                                <Grid DockPanel.Dock="Top">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border Style="{StaticResource QuadroIcone}" Width="44" Height="44" CornerRadius="14">
-                                        <TextBlock Text="&#xE839;" Style="{StaticResource Icone}" FontSize="19" Foreground="{StaticResource Quente}"/>
-                                    </Border>
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="14,0,12,0">
-                                        <TextBlock Text="Reparo profundo de rede" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="17"/>
-                                        <TextBlock Text="Winsock, TCP/IP e DNS" FontSize="11.5" Foreground="{StaticResource Texto3}" Margin="0,1,0,0"/>
-                                    </StackPanel>
-                                    <Button x:Name="BotaoRepararRede" Grid.Column="2" Style="{StaticResource BotaoTexto}"
-                                            Content="Reparar" VerticalAlignment="Center"
-                                            ToolTip="Resetar Winsock, TCP/IP, rotas e renovar IP/DNS (exige reinício)"/>
-                                </Grid>
-                                <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="11,5">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Ellipse x:Name="PontoRede" Width="8" Height="8" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="EstadoRede" Text="Pronto para usar" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                    </StackPanel>
+                                <!-- MICROSOFT EDGE -->
+                                <Border Style="{StaticResource Vidro}" CornerRadius="18" Padding="15,13" Margin="6,0,0,0">
+                                    <DockPanel>
+                                        <Grid DockPanel.Dock="Top">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Border Style="{StaticResource QuadroIcone}" Width="34" Height="34" CornerRadius="11">
+                                                <TextBlock Text="&#xE774;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
+                                                <TextBlock Text="Microsoft Edge" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="14.5" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Navegador pré-instalado" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <ToggleButton x:Name="ChaveEdge" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
+                                                          ToolTip="Ligada: Edge desinstalado"/>
+                                        </Grid>
+                                        <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3.5" Margin="0,10,0,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse x:Name="PontoEdge" Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="EstadoEdge" Text="Verificando…" Margin="7,0,0,0" FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock Style="{StaticResource Corpo}" FontSize="11.5" Margin="0,10,0,0" LineHeight="16.5" TextWrapping="Wrap"
+                                                   Text="Desinstala o Edge do Windows. Toque de novo para reinstalar oficialmente."/>
+                                    </DockPanel>
                                 </Border>
-                                <TextBlock Style="{StaticResource Corpo}" FontSize="13" Margin="0,16,0,12" LineHeight="19" TextWrapping="Wrap"
-                                           Text="Reseta Winsock, pilha TCP/IP, rotas e renova IP/DNS. Preserva regras do Firewall e configurações de IP fixo."/>
-                            </DockPanel>
-                        </Border>
-                    </UniformGrid>
+                            </UniformGrid>
+
+                            <!-- divisor sutil separando os controles principais das opcoes de reparo -->
+                            <Border Height="1" Background="{StaticResource Linha}" Margin="4,22,4,16"/>
+
+                            <!-- TOPICO 2: OPCOES DE REPARO (pronto para receber novos reparos ao lado) -->
+                            <StackPanel Orientation="Horizontal" Margin="4,0,0,9">
+                                <TextBlock Text="&#xE90F;" Style="{StaticResource Icone}" FontSize="12" Foreground="{StaticResource Quente}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="RotuloTopicoRede" Text="OPÇÕES DE REPARO" Style="{StaticResource Etiqueta}" FontSize="10.5" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- REPARO PROFUNDO DE REDE -->
+                                <Border Grid.Column="0" Style="{StaticResource Vidro}" CornerRadius="18" Padding="15,13">
+                                    <DockPanel>
+                                        <Grid DockPanel.Dock="Top">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Border Style="{StaticResource QuadroIcone}" Width="34" Height="34" CornerRadius="11">
+                                                <TextBlock Text="&#xE839;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
+                                                <TextBlock Text="Reparo de rede" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="14.5" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Winsock, TCP/IP e DNS" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <Button x:Name="BotaoRepararRede" Grid.Column="2" Style="{StaticResource BotaoVidro}" Height="30" Padding="11,0" FontSize="11.5"
+                                                    Content="Reparar" VerticalAlignment="Center"
+                                                    ToolTip="Resetar Winsock, TCP/IP, rotas e renovar IP/DNS (exige reinício)"/>
+                                        </Grid>
+                                        <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3.5" Margin="0,10,0,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse x:Name="PontoRede" Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="EstadoRede" Text="Pronto para usar" Margin="7,0,0,0" FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock Style="{StaticResource Corpo}" FontSize="11.5" Margin="0,10,0,0" LineHeight="16.5" TextWrapping="Wrap"
+                                                   Text="Reseta Winsock, pilha TCP/IP, rotas e renova IP/DNS. Preserva Firewall e IP fixo."/>
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
 
                     <!-- rodape -->
                     <StackPanel x:Name="RodapeControles" Grid.Row="2" Orientation="Horizontal" Margin="2,14,0,0" Opacity="0">

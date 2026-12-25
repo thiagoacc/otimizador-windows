@@ -142,7 +142,7 @@ namespace Otimizador
              _camadaAbertura, _aberturaLogo, _camadaModal, _linhaDisco,
              _paginaControles, _cabecalhoControles, _paginaApps, _rodapeApps,
              _paginaMudancas, _cabecalhoMudancas, _painelSistemaExpandido;
-        UniformGrid _gridControles;
+        ScrollViewer _gridControles;
         DockPanel _colunaCompactaPC;
         Canvas _orbes;
         Border _tinta, _cartaoPC, _rodape, _cartaoProgresso, _cartaoRegistro, _barraPreviaApps, _barraAcoesExec, _barraAcoesPrevia, _seloFiltro,
@@ -171,6 +171,7 @@ namespace Otimizador
                   _contagemApps, _placeholderBuscaApps, _textoRemoverApps, _estadoUpdate, _estadoDefender, _estadoEdge, _estadoRede,
                   _heroLinha1, _heroLinha2, _heroSub, _tituloInicio, _subInicio, _textoBotaoMudancas,
                   _textoVoltarControles, _tituloControles, _subControles, _tituloModoTeste, _subModoTeste,
+                  _rotuloTopicoSistema, _rotuloTopicoRede,
                   _textoVoltarApps, _tituloApps, _subApps,
                   _textoVoltarMudancas, _tituloMudancas, _subMudancas, _rotuloProtegidosMudancas, _descProtegidosMudancas, _tituloGarantiaMudancas, _textoGarantiaMudancas,
                   _tituloSistema, _subSistema, _textoDiagSistema,
@@ -452,7 +453,9 @@ namespace Otimizador
             // pagina cheia dos controles individuais (Update, Defender, Edge, Rede)
             _paginaControles = N<Grid>("PaginaControles");
             _cabecalhoControles = N<Grid>("CabecalhoControles");
-            _gridControles = N<UniformGrid>("GridControles");
+            _gridControles = N<ScrollViewer>("GridControles");
+            _rotuloTopicoSistema = N<TextBlock>("RotuloTopicoSistema");
+            _rotuloTopicoRede = N<TextBlock>("RotuloTopicoRede");
             _rodapeControles = N<StackPanel>("RodapeControles");
             _botaoFecharControles = N<Button>("BotaoFecharControles");
             _textoVoltarControles = N<TextBlock>("TextoVoltarControles");
@@ -3307,6 +3310,8 @@ namespace Otimizador
                 _subControles.Text = "Cada ajuste actúa al instante y es independiente de Optimizar y Deshacer. Toca de nuevo para revertir.";
                 _tituloModoTeste.Text = "Modo de prueba";
                 _subModoTeste.Text = "Simula sin cambiar nada";
+                _rotuloTopicoSistema.Text = "SISTEMA Y SEGURIDAD";
+                _rotuloTopicoRede.Text = "OPCIONES DE REPARACIÓN";
                 _textoVoltarApps.Text = "Volver";
                 _tituloApps.Text = "Elegir apps para quitar";
                 _subApps.Text = "Solo apps integradas de Windows — lo que instalaste nunca se toca.";
@@ -3361,6 +3366,8 @@ namespace Otimizador
                 _subControles.Text = "Each toggle acts immediately and is independent of Optimize and Undo. Toggle again to revert.";
                 _tituloModoTeste.Text = "Test mode";
                 _subModoTeste.Text = "Simulates without changes";
+                _rotuloTopicoSistema.Text = "SYSTEM & SECURITY";
+                _rotuloTopicoRede.Text = "REPAIR OPTIONS";
                 _textoVoltarApps.Text = "Back";
                 _tituloApps.Text = "Choose apps to remove";
                 _subApps.Text = "Built-in Windows apps only — apps you installed are never touched.";
@@ -3415,6 +3422,8 @@ namespace Otimizador
                 _subControles.Text = "Cada ajuste age na hora e é independente do Otimizar e do Desfazer. Toque de novo para reverter.";
                 _tituloModoTeste.Text = "Modo de teste";
                 _subModoTeste.Text = "Simula sem alterar o PC";
+                _rotuloTopicoSistema.Text = "SISTEMA E SEGURANÇA";
+                _rotuloTopicoRede.Text = "OPÇÕES DE REPARO";
                 _textoVoltarApps.Text = "Voltar";
                 _tituloApps.Text = "Escolher apps para remover";
                 _subApps.Text = "Só apps que já vêm no Windows — o que você instalou nunca é tocado.";
