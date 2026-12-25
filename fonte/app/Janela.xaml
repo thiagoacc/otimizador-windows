@@ -1572,14 +1572,14 @@
                     <Border x:Name="CartaoPC" Panel.ZIndex="10" Width="340" HorizontalAlignment="Left"
                             Style="{StaticResource Vidro}" Padding="22,20,22,18" Opacity="0" Cursor="Hand" ClipToBounds="True"
                             ToolTip="Clique em qualquer área para expandir ou recolher os detalhes completos do PC">
-                        <Grid>
+                        <Grid Background="Transparent">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="296"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
                             <!-- coluna compacta sempre visivel -->
-                            <DockPanel Grid.Column="0" LastChildFill="True">
+                            <DockPanel Grid.Column="0" LastChildFill="True" Background="Transparent">
                                 <StackPanel DockPanel.Dock="Top">
                                     <Grid>
                                         <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,0,34,0">
@@ -1786,39 +1786,58 @@
                                         </Button>
                                     </Grid>
 
-                                    <!-- 4 blocos de hardware 2x2 -->
-                                    <UniformGrid Grid.Row="1" Columns="2" Rows="2" Margin="0,0,0,10">
-                                        <Border Background="#11FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="14" Padding="12,10" Margin="0,0,5,5">
-                                            <StackPanel>
-                                                <TextBlock x:Name="RotuloSisCpu" Text="PROCESSADOR" Style="{StaticResource Etiqueta}" FontSize="10"/>
-                                                <TextBlock x:Name="SisCpu" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                                                <TextBlock x:Name="SisSubCpu" Text="" FontSize="11" Foreground="{StaticResource Texto3}" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Background="#11FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="14" Padding="12,10" Margin="5,0,0,5">
-                                            <StackPanel>
-                                                <TextBlock x:Name="RotuloSisPlaca" Text="PLACA-MÃE" Style="{StaticResource Etiqueta}" FontSize="10"/>
-                                                <TextBlock x:Name="SisPlacaMae" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                                                <TextBlock x:Name="SisSubPlacaMae" Text="Motherboard / BIOS" FontSize="11" Foreground="{StaticResource Texto3}" Margin="0,2,0,0"/>
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Background="#11FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="14" Padding="12,10" Margin="0,5,5,0">
-                                            <StackPanel>
-                                                <TextBlock x:Name="RotuloSisGpu" Text="PLACA DE VÍDEO" Style="{StaticResource Etiqueta}" FontSize="10"/>
-                                                <StackPanel x:Name="SisListaGpus" Margin="0,4,0,0"/>
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Background="#11FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="14" Padding="12,10" Margin="5,5,0,0">
-                                            <StackPanel>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock x:Name="SisIconeTipo" Text="&#xE7F4;" Style="{StaticResource Icone}" FontSize="11" Foreground="{StaticResource Quente}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                                    <TextBlock x:Name="RotuloSisWin" Text="WINDOWS" Style="{StaticResource Etiqueta}" FontSize="10" VerticalAlignment="Center"/>
+                                    <!-- especificacoes detalhadas com icones (sem quadrinhos) -->
+                                    <Border Grid.Row="1" Background="#0DFFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="14" Padding="14,11" Margin="0,0,0,10">
+                                        <UniformGrid Columns="2" Rows="2">
+                                            <!-- CPU -->
+                                            <Grid Margin="0,0,10,8">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0">
+                                                    <TextBlock Text="&#xEEA1;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="RotuloSisCpu" Text="PROCESSADOR" Style="{StaticResource Etiqueta}" FontSize="9.5"/>
+                                                    <TextBlock x:Name="SisCpu" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                    <TextBlock x:Name="SisSubCpu" Text="" FontSize="11" Foreground="{StaticResource Texto3}" TextWrapping="Wrap" Margin="0,1,0,0"/>
                                                 </StackPanel>
-                                                <TextBlock x:Name="SisWin" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                                                <TextBlock x:Name="SisSubWin" Text="" FontSize="11" Foreground="{StaticResource Texto3}" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                                            </StackPanel>
-                                        </Border>
-                                    </UniformGrid>
+                                            </Grid>
+                                            <!-- Placa-mae -->
+                                            <Grid Margin="10,0,0,8">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0">
+                                                    <TextBlock Text="&#xE950;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="RotuloSisPlaca" Text="PLACA-MÃE" Style="{StaticResource Etiqueta}" FontSize="9.5"/>
+                                                    <TextBlock x:Name="SisPlacaMae" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                    <TextBlock x:Name="SisSubPlacaMae" Text="Motherboard / BIOS" FontSize="11" Foreground="{StaticResource Texto3}" Margin="0,1,0,0"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <!-- GPU -->
+                                            <Grid Margin="0,6,10,0">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0">
+                                                    <TextBlock Text="&#xE7F8;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="RotuloSisGpu" Text="PLACA DE VÍDEO" Style="{StaticResource Etiqueta}" FontSize="9.5"/>
+                                                    <StackPanel x:Name="SisListaGpus" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <!-- Windows -->
+                                            <Grid Margin="10,6,0,0">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                                <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0">
+                                                    <TextBlock x:Name="SisIconeTipo" Text="&#xE7F4;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="RotuloSisWin" Text="WINDOWS" Style="{StaticResource Etiqueta}" FontSize="9.5"/>
+                                                    <TextBlock x:Name="SisWin" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                    <TextBlock x:Name="SisSubWin" Text="" FontSize="11" Foreground="{StaticResource Texto3}" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </UniformGrid>
+                                    </Border>
 
                                     <!-- uso de memoria ao vivo -->
                                     <Border Grid.Row="2" Background="#11FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="14" Padding="14,10" Margin="0,0,0,10">

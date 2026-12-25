@@ -543,7 +543,7 @@ namespace Otimizador
             _itemPasta.Click += delegate { AbrirPasta(); };
             _itemLimparLogs.Click += delegate { ConfirmarLimparLogs(); };
             _itemDiagnostico.Click += delegate { MostrarDiagnostico(); };
-            _cartaoPC.MouseLeftButtonDown += delegate (object s, MouseButtonEventArgs e)
+            _cartaoPC.PreviewMouseLeftButtonDown += delegate (object s, MouseButtonEventArgs e)
             {
                 if (VeioDeControleInterativo(e.OriginalSource as DependencyObject)) return;
                 AlternarSistema();
@@ -877,6 +877,7 @@ namespace Otimizador
         {
             if (_saiuAbertura) return;
             _saiuAbertura = true;
+            _camadaAbertura.IsHitTestVisible = false;
 
             if (_pularAbertura || Animar.Reduzir || _vooLogo == null)
             {
@@ -886,6 +887,7 @@ namespace Otimizador
                 Animar.Opacidade(_logoBarra, 1, 0.3, 0);
                 Animar.Opacidade(_marcaBarra, 1, 0.3, 0.05);
                 MostrarInicio(0.05);
+                Depois(0.5, delegate { if (_naAbertura) FecharAbertura(); });
                 return;
             }
 
@@ -903,6 +905,7 @@ namespace Otimizador
                 _logoBarra.Opacity = 1;          // o logo da barra assume exatamente onde o outro pousou
                 FecharAbertura();
             };
+            Depois(voo + 0.15, delegate { if (_naAbertura) { _logoBarra.Opacity = 1; FecharAbertura(); } });
             _vooLogo.BeginAnimation(TranslateTransform.XProperty, ax);
             _vooLogo.BeginAnimation(TranslateTransform.YProperty, ay);
             _escalaLogo.BeginAnimation(ScaleTransform.ScaleXProperty, ae);
@@ -1901,7 +1904,10 @@ namespace Otimizador
             while (cur != null && cur != _cartaoPC)
             {
                 if (cur is ButtonBase || cur is System.Windows.Controls.Primitives.ScrollBar) return true;
-                cur = VisualTreeHelper.GetParent(cur);
+                if (cur is System.Windows.Media.Visual || cur is System.Windows.Media.Media3D.Visual3D)
+                    cur = VisualTreeHelper.GetParent(cur);
+                else
+                    cur = LogicalTreeHelper.GetParent(cur);
             }
             return false;
         }
