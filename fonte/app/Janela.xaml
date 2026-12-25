@@ -171,13 +171,15 @@
         </Style>
         <Style x:Key="Titulo1" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{DynamicResource FonteForte}"/>
-            <Setter Property="FontWeight" Value="{DynamicResource PesoForte}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="FontSize" Value="26"/>
+            <Setter Property="Foreground" Value="{StaticResource Texto}"/>
         </Style>
         <Style x:Key="Titulo2" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{DynamicResource FonteForte}"/>
-            <Setter Property="FontWeight" Value="{DynamicResource PesoForte}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Foreground" Value="{StaticResource Texto}"/>
         </Style>
         <Style x:Key="Corpo" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="{StaticResource FonteCorpo}"/>
@@ -1222,8 +1224,8 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{Binding Numero}" FontFamily="{StaticResource FonteNumero}" FontWeight="SemiBold" FontSize="12.5"
                                    Foreground="{StaticResource LaranjaClaro}" VerticalAlignment="Center" Margin="0,0,9,0"/>
-                        <TextBlock Text="{Binding Titulo}" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}"
-                                   FontSize="14.5" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Titulo}" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold"
+                                   FontSize="15" Foreground="{StaticResource Texto}" VerticalAlignment="Center"/>
                     </StackPanel>
                     <TextBlock Text="{Binding Texto}" Style="{StaticResource Corpo}" FontSize="12.5" LineHeight="18.5" Margin="0,4,0,0"/>
                 </StackPanel>
@@ -1239,8 +1241,9 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Nome}" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="13.5" TextTrimming="CharacterEllipsis"/>
-                        <TextBlock Text="{Binding Descricao}" Style="{StaticResource Corpo}" FontSize="11.5" LineHeight="16" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Nome}" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold" FontSize="14.5"
+                                   Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Descricao}" Style="{StaticResource Corpo}" FontSize="11.5" LineHeight="16" Margin="0,3,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
                     <ToggleButton Grid.Column="1" Style="{StaticResource ChaveLeve}" VerticalAlignment="Center"
                                   IsChecked="{Binding Remover, Mode=TwoWay}"
@@ -1259,8 +1262,8 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Margin="0,0,12,0">
                         <WrapPanel VerticalAlignment="Center">
-                            <TextBlock Text="{Binding Nome}" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}"
-                                       FontSize="13.5" VerticalAlignment="Center" Margin="0,0,8,2"/>
+                            <TextBlock Text="{Binding Nome}" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold"
+                                       FontSize="14.5" Foreground="{StaticResource Texto}" VerticalAlignment="Center" Margin="0,0,8,2"/>
                             <Border Background="{Binding FundoBadge}" CornerRadius="6" Padding="6,1" VerticalAlignment="Center" Margin="0,0,0,2">
                                 <TextBlock Text="{Binding BadgeTexto}" Foreground="{Binding CorBadge}" FontSize="10.5" FontWeight="SemiBold"/>
                             </Border>
@@ -2269,7 +2272,7 @@
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock x:Name="TituloPacoteVisual" Text="Interface &amp; Layout Seguros" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="16" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TituloPacoteVisual" Text="Interface &amp; Layout Seguros" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold" FontSize="16" Foreground="{StaticResource Texto}" VerticalAlignment="Center"/>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
                                             <Button x:Name="BotaoMarcarTodosViVe" Style="{StaticResource BotaoTexto}" Height="28" Padding="10,0" FontSize="11.5" Content="Marcar todos"/>
                                             <Button x:Name="BotaoLimparViVe" Style="{StaticResource BotaoTexto}" Height="28" Padding="10,0" FontSize="11.5" Margin="6,0,0,0" Content="Limpar"/>
@@ -2377,7 +2380,7 @@
                                                 <TextBlock Text="&#xE895;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
-                                                <TextBlock Text="Windows Update" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="14.5" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Windows Update" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold" FontSize="15" Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock Text="Atualizações automáticas" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <ToggleButton x:Name="ChaveUpdate" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
@@ -2403,7 +2406,7 @@
                                                 <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
-                                                <TextBlock Text="Windows Defender" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="14.5" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Windows Defender" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold" FontSize="15" Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock Text="Proteção antivírus nativa" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <ToggleButton x:Name="ChaveDefender" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
@@ -2429,7 +2432,7 @@
                                                 <TextBlock Text="&#xE774;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
-                                                <TextBlock Text="Microsoft Edge" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="14.5" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Microsoft Edge" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold" FontSize="15" Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock Text="Navegador pré-instalado" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <ToggleButton x:Name="ChaveEdge" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
@@ -2474,7 +2477,7 @@
                                                 <TextBlock Text="&#xE839;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
-                                                <TextBlock Text="Reparo de rede" FontFamily="{DynamicResource FonteForte}" FontWeight="{DynamicResource PesoForte}" FontSize="14.5" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Reparo de rede" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold" FontSize="15" Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock Text="Winsock, TCP/IP e DNS" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <Button x:Name="BotaoRepararRede" Grid.Column="2" Style="{StaticResource BotaoVidro}" Height="30" Padding="11,0" FontSize="11.5"
@@ -2583,15 +2586,16 @@
                                     <GroupStyle>
                                         <GroupStyle.ContainerStyle>
                                             <Style TargetType="{x:Type GroupItem}">
+                                                <Setter Property="Foreground" Value="{StaticResource Texto}"/>
                                                 <Setter Property="Template">
                                                     <Setter.Value>
                                                         <ControlTemplate TargetType="{x:Type GroupItem}">
-                                                            <Expander IsExpanded="True" Margin="0,8,0,6">
+                                                            <Expander IsExpanded="True" Foreground="{StaticResource Texto}" Margin="0,8,0,6">
                                                                 <Expander.Template>
                                                                     <ControlTemplate TargetType="{x:Type Expander}">
                                                                         <StackPanel>
                                                                             <ToggleButton IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
-                                                                                          Cursor="Hand" Background="Transparent" BorderThickness="0">
+                                                                                          Cursor="Hand" Background="Transparent" BorderThickness="0" Foreground="{StaticResource Texto}">
                                                                                 <ToggleButton.Template>
                                                                                     <ControlTemplate TargetType="{x:Type ToggleButton}">
                                                                                         <Border Background="#12FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1"
@@ -2602,7 +2606,7 @@
                                                                                                     <ColumnDefinition Width="Auto"/>
                                                                                                     <ColumnDefinition Width="Auto"/>
                                                                                                 </Grid.ColumnDefinitions>
-                                                                                                <TextBlock Text="{Binding Name}" Style="{StaticResource Etiqueta}" VerticalAlignment="Center"/>
+                                                                                                <TextBlock Text="{Binding Name}" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold" FontSize="11.5" Foreground="#E4E9FA" VerticalAlignment="Center"/>
                                                                                                 <Border Grid.Column="1" Background="#1EFFFFFF" CornerRadius="7" Padding="7,1" Margin="8,0,8,0" VerticalAlignment="Center">
                                                                                                     <TextBlock Text="{Binding ItemCount}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource Texto2}"/>
                                                                                                 </Border>
