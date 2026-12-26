@@ -3072,5 +3072,8 @@
                            FontSize="13" Margin="10,0,0,0" VerticalAlignment="Center"/>
             </StackPanel>
         </Border>
+
+        <!-- camada instantanea de onda prismatica ao clicar (pin_145452262961470521) -->
+        <Grid x:Name="CamadaOndaClique" IsHitTestVisible="False" Panel.ZIndex="999" ClipToBounds="True"/>
     </Grid>
 </Window>

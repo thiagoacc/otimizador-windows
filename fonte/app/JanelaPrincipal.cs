@@ -139,7 +139,7 @@ namespace Otimizador
 
         // ---------------------------------------------------------------- elementos
         Grid _raiz, _logoBarra, _paginaInicio, _colunaDireitaInicio, _cabecalho, _paginaExec,
-             _camadaAbertura, _aberturaLogo, _camadaModal, _linhaDisco,
+             _camadaAbertura, _aberturaLogo, _camadaModal, _linhaDisco, _camadaOnda,
              _paginaControles, _cabecalhoControles, _paginaApps, _rodapeApps,
              _paginaMudancas, _cabecalhoMudancas, _painelSistemaExpandido;
         ScrollViewer _gridControles;
@@ -309,6 +309,7 @@ namespace Otimizador
             _liveSvcs = N<TextBlock>("LiveSvcs");
             _cabecalho = N<Grid>("Cabecalho");
             _botaoVerMudancas = N<Button>("BotaoVerMudancas");
+            _camadaOnda = N<Grid>("CamadaOndaClique");
             _modoAplicar = N<Button>("ModoAplicar");
             _modoDesfazer = N<Button>("ModoDesfazer");
             _modoViVe = N<Button>("ModoViVe");
@@ -566,12 +567,12 @@ namespace Otimizador
             };
             _botaoDiagSistema.Click += delegate { MostrarDiagnostico(); };
             _itemSobre.Click += delegate { MostrarSobre(); };
-            _botaoVerMudancas.Click += delegate { AbrirPainel(); };
+            _botaoVerMudancas.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoVerMudancas, Color.FromRgb(0x7F, 0xD4, 0xFF)); AbrirPainel(); };
             _itemControles.Click += delegate { AbrirControles(); };
             _itemApps.Click += delegate { AbrirApps(); };
-            _botaoVoltarPrevia.Click += delegate { VoltarInicio(null); };
-            _botaoEscolherAppsExec.Click += delegate { AbrirApps(); };
-            _botaoOtimizarAgora.Click += delegate { ConfirmarOtimizar(); };
+            _botaoVoltarPrevia.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoVoltarPrevia, Color.FromRgb(0x9E, 0xC5, 0xFF)); VoltarInicio(null); };
+            _botaoEscolherAppsExec.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoEscolherAppsExec, Color.FromRgb(0xFF, 0x9D, 0x4D)); AbrirApps(); };
+            _botaoOtimizarAgora.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoOtimizarAgora, Color.FromRgb(0x34, 0xD3, 0x99)); ConfirmarOtimizar(); };
 
             // controles individuais: cada chave dispara sua acao (ou a reversao)
             _chaveUpdate.Click += delegate { AoVirarControle("Update", _chaveUpdate); };
@@ -579,10 +580,10 @@ namespace Otimizador
             _chaveEdge.Click += delegate { AoVirarControle("Edge", _chaveEdge); };
             _botaoRepararRede.Click += delegate { AoClicarRepararRede(); };
             _chaveTeste.Click += delegate { AoVirarTeste(); };
-            _botaoFecharControles.Click += delegate { FecharControles(); };
+            _botaoFecharControles.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoFecharControles, Color.FromRgb(0x9E, 0xC5, 0xFF)); FecharControles(); };
 
             // escolher apps
-            _botaoFecharApps.Click += delegate { FecharApps(); };
+            _botaoFecharApps.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoFecharApps, Color.FromRgb(0x9E, 0xC5, 0xFF)); FecharApps(); };
             _buscaApps.TextChanged += delegate { AtualizarFiltroApps(); };
             _botaoLimparBuscaApps.Click += delegate { _buscaApps.Text = ""; _buscaApps.Focus(); };
             _botaoRemoverApps.Click += delegate { RemoverAppsAgora(); };
@@ -595,19 +596,21 @@ namespace Otimizador
             _modoAplicar.Click += delegate
             {
                 if (_rodando || _naAbertura || _modalAberto || _acaoRodando || _viveRodando) return;
+                OndaCliqueTela.Disparar(_camadaOnda, _modoAplicar, Color.FromRgb(0xFF, 0x8A, 0x3D));
                 _modo = "Mostrar";
                 Executar();
             };
             _modoDesfazer.Click += delegate
             {
                 if (_rodando || _naAbertura || _modalAberto || _acaoRodando || _viveRodando || !_temLedger) return;
+                OndaCliqueTela.Disparar(_camadaOnda, _modoDesfazer, Color.FromRgb(0xFF, 0x6B, 0x4A));
                 _modo = "Desfazer";
                 ConfirmarDesfazer();
             };
-            _modoViVe.Click += delegate { AbrirViVe(); };
-            _modoControles.Click += delegate { AbrirControles(); };
+            _modoViVe.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _modoViVe, Color.FromRgb(0x60, 0xA5, 0xFA)); AbrirViVe(); };
+            _modoControles.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _modoControles, Color.FromRgb(0xFF, 0xB2, 0x4A)); AbrirControles(); };
 
-            _botaoVoltar.Click += delegate { VoltarInicio(null); };
+            _botaoVoltar.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoVoltar, Color.FromRgb(0x9E, 0xC5, 0xFF)); VoltarInicio(null); };
             _botaoPasta.Click += delegate { AbrirPasta(); };
             _botaoCopiar.Click += delegate { CopiarTudo(); };
             _rolagemLog.ContextMenuOpening += AoAbrirMenuRegistro;
@@ -619,7 +622,7 @@ namespace Otimizador
             _itemFiltro.Click += delegate { AplicarFiltro(_itemFiltro.IsChecked); };
             _itemPastaRegistro.Click += delegate { AbrirPasta(); };
 
-            _botaoFecharPainel.Click += delegate { FecharPainel(); };
+            _botaoFecharPainel.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoFecharPainel, Color.FromRgb(0x9E, 0xC5, 0xFF)); FecharPainel(); };
 
             _modalPrimario.Click += delegate { Modal m = _modalAtual; FecharModal(m != null ? m.AoPrimario : null); };
             _modalSecundario.Click += delegate { Modal m = _modalAtual; FecharModal(m != null ? m.AoSecundario : null); };
