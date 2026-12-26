@@ -120,15 +120,34 @@
         <Geometry x:Key="IcoEscudo">M 12,2.5 L 19.5,5.6 L 19.5,11.6 C 19.5,16.3 16.3,19.9 12,21.5 C 7.7,19.9 4.5,16.3 4.5,11.6 L 4.5,5.6 Z</Geometry>
         <Geometry x:Key="IcoReverter">M 7,8 L 3,12 L 7,16 M 3.5,12 L 14,12 C 17.6,12 20,14.4 20,17.5 C 20,18.2 19.9,18.8 19.7,19.4</Geometry>
 
-        <!-- anel de luz giratorio fiel ao SpinRing.tsx (ultimo stop repete o primeiro p/ zero emenda) -->
+        <!-- aro de refracao cromatica fiel ao pin_145452262961470517 (preto + arcos brancos com ombros laranja/azul/violeta) -->
         <LinearGradientBrush x:Key="AnelPrisma" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#7FD4FF" Offset="0"/>
-            <GradientStop Color="#4A63FF" Offset="0.17"/>
-            <GradientStop Color="#FF3D54" Offset="0.34"/>
-            <GradientStop Color="#FF9A1F" Offset="0.50"/>
-            <GradientStop Color="#FFE66B" Offset="0.67"/>
-            <GradientStop Color="#FFFFFF" Offset="0.83"/>
-            <GradientStop Color="#7FD4FF" Offset="1"/>
+            <GradientStop Color="#FF050507" Offset="0.00"/>
+            <GradientStop Color="#FF050507" Offset="0.14"/>
+            <GradientStop Color="#FFFF7A2F" Offset="0.19"/>
+            <GradientStop Color="#FFFFFFFF" Offset="0.23"/>
+            <GradientStop Color="#FF60A5FA" Offset="0.27"/>
+            <GradientStop Color="#FF050507" Offset="0.33"/>
+            <GradientStop Color="#FF050507" Offset="0.58"/>
+            <GradientStop Color="#FF8B5CF6" Offset="0.64"/>
+            <GradientStop Color="#FFFFFFFF" Offset="0.69"/>
+            <GradientStop Color="#FFFFC266" Offset="0.74"/>
+            <GradientStop Color="#FF050507" Offset="0.81"/>
+            <GradientStop Color="#FF050507" Offset="1.00"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="AnelPrismaEco" StartPoint="1,0" EndPoint="0,1">
+            <GradientStop Color="#00000000" Offset="0.00"/>
+            <GradientStop Color="#00000000" Offset="0.38"/>
+            <GradientStop Color="#887FD4FF" Offset="0.45"/>
+            <GradientStop Color="#EEFFFFFF" Offset="0.50"/>
+            <GradientStop Color="#88FFB24A" Offset="0.55"/>
+            <GradientStop Color="#00000000" Offset="0.62"/>
+            <GradientStop Color="#00000000" Offset="1.00"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="LentePreta" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FF2D2D32" Offset="0.00"/>
+            <GradientStop Color="#FF111114" Offset="0.52"/>
+            <GradientStop Color="#FF020203" Offset="1.00"/>
         </LinearGradientBrush>
 
         <!-- ============================ FOCO (teclado) ============================ -->
@@ -1315,8 +1334,8 @@
     <!-- ======================================================================= -->
     <Grid x:Name="Raiz">
 
-        <!-- fundo cinza bem escuro limpo (uma cor so, sem manchas laranjas/azuis) -->
-        <Border x:Name="Tinta" Background="#F0101115"/>
+        <!-- fundo grafite escuro fosco limpo (estilo pin_145452262961470517: #1A1A1C) -->
+        <Border x:Name="Tinta" Background="#F217171A"/>
 
         <!-- orbes mantidos no XAML por compatibilidade, ocultos p/ fundo limpo -->
         <Canvas x:Name="Orbes" ClipToBounds="True" IsHitTestVisible="False" Visibility="Collapsed">
@@ -1487,14 +1506,14 @@
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,0,0,0">
                                 <Button x:Name="BotaoVerMudancas" Style="{StaticResource BotaoTexto}"
-                                        ToolTip="As 14 etapas, uma por uma (F1)" Padding="8,0,14,0">
+                                        ToolTip="As 14 etapas, uma por uma (F1)" Padding="6,0,14,0" Height="40">
                                     <StackPanel Orientation="Horizontal">
-                                        <!-- SpinRing fiel ao SpinRing.tsx: quadrado 1.5x girando sob recorte circular + miolo #150F11 -->
-                                        <Grid Width="28" Height="28" VerticalAlignment="Center">
+                                        <!-- aro refratado fiel ao pin_145452262961470517 -->
+                                        <Grid Width="30" Height="30" VerticalAlignment="Center">
                                             <Grid.Clip>
-                                                <EllipseGeometry Center="14,14" RadiusX="14" RadiusY="14"/>
+                                                <EllipseGeometry Center="15,15" RadiusX="15" RadiusY="15"/>
                                             </Grid.Clip>
-                                            <Rectangle Width="42" Height="42" Margin="-7" Fill="{StaticResource AnelPrisma}" RenderTransformOrigin="0.5,0.5">
+                                            <Rectangle Width="46" Height="46" Margin="-8" Fill="{StaticResource AnelPrisma}" RenderTransformOrigin="0.5,0.5">
                                                 <Rectangle.RenderTransform>
                                                     <RotateTransform x:Name="RotacaoAnelMudancas" Angle="0"/>
                                                 </Rectangle.RenderTransform>
@@ -1502,19 +1521,34 @@
                                                     <EventTrigger RoutedEvent="Loaded">
                                                         <BeginStoryboard>
                                                             <Storyboard RepeatBehavior="Forever">
-                                                                <DoubleAnimation Storyboard.TargetName="RotacaoAnelMudancas" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:7"/>
+                                                                <DoubleAnimation Storyboard.TargetName="RotacaoAnelMudancas" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:6.5"/>
                                                             </Storyboard>
                                                         </BeginStoryboard>
                                                     </EventTrigger>
                                                 </Rectangle.Triggers>
                                             </Rectangle>
-                                            <Border Width="23" Height="23" CornerRadius="11.5" Background="#150F11"
+                                            <Rectangle Width="46" Height="46" Margin="-8" Fill="{StaticResource AnelPrismaEco}" RenderTransformOrigin="0.5,0.5">
+                                                <Rectangle.RenderTransform>
+                                                    <RotateTransform x:Name="RotacaoAnelMudancasEco" Angle="120"/>
+                                                </Rectangle.RenderTransform>
+                                                <Rectangle.Triggers>
+                                                    <EventTrigger RoutedEvent="Loaded">
+                                                        <BeginStoryboard>
+                                                            <Storyboard RepeatBehavior="Forever">
+                                                                <DoubleAnimation Storyboard.TargetName="RotacaoAnelMudancasEco" Storyboard.TargetProperty="Angle" From="120" To="-240" Duration="0:0:11"/>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Rectangle.Triggers>
+                                            </Rectangle>
+                                            <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource LentePreta}"
+                                                    BorderBrush="#24FFFFFF" BorderThickness="0,0.8,0,0"
                                                     HorizontalAlignment="Center" VerticalAlignment="Center">
-                                                <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="#FBF4F0"
+                                                <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource Icones}" FontSize="11.5" Foreground="#C8C8D0"
                                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                         </Grid>
-                                        <TextBlock x:Name="TextoBotaoMudancas" Text="O que muda" Margin="9,0,0,0" VerticalAlignment="Center" Foreground="#F5F7FF"/>
+                                        <TextBlock x:Name="TextoBotaoMudancas" Text="O que muda" Margin="9,0,0,0" VerticalAlignment="Center" Foreground="#F5F7FF" FontWeight="SemiBold"/>
                                     </StackPanel>
                                 </Button>
                             </StackPanel>
@@ -1536,65 +1570,78 @@
                                     <TextBlock TextWrapping="Wrap" Text="Gera a prévia automática sem alterar nada, lista os apps que vão sair e libera o botão Otimizar agora."/>
                                 </Button.ToolTip>
                                 <Grid>
-                                    <!-- arco de horizonte quente recortado na base (referencia Pinterest pin_562 / pin_538) -->
-                                    <Ellipse Width="520" Height="220" HorizontalAlignment="Center" VerticalAlignment="Bottom"
-                                             Margin="0,0,0,-145" IsHitTestVisible="False" Opacity="0.72">
-                                        <Ellipse.Fill>
-                                            <RadialGradientBrush Center="0.5,0.28" GradientOrigin="0.5,0.28" RadiusX="0.5" RadiusY="0.5">
-                                                <GradientStop Color="#FFFFB24A" Offset="0"/>
-                                                <GradientStop Color="#CCFF6B1A" Offset="0.38"/>
-                                                <GradientStop Color="#00FF5A3C" Offset="1"/>
-                                            </RadialGradientBrush>
-                                        </Ellipse.Fill>
-                                    </Ellipse>
-                                    <Border Height="1.2" VerticalAlignment="Bottom" HorizontalAlignment="Center" Width="280"
-                                            Margin="0,0,0,-16" IsHitTestVisible="False" Opacity="0.55">
-                                        <Border.Background>
-                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                                <GradientStop Color="#00FFFFFF" Offset="0"/>
-                                                <GradientStop Color="#FFFFC98A" Offset="0.5"/>
-                                                <GradientStop Color="#00FFFFFF" Offset="1"/>
-                                            </LinearGradientBrush>
-                                        </Border.Background>
-                                    </Border>
-
-                                    <Grid>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="*"/>
-                                            <RowDefinition Height="Auto"/>
-                                        </Grid.RowDefinitions>
-                                        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,34,0">
-                                            <!-- icone limpo em squircle com vidro e brilho superior -->
-                                            <Grid Width="52" Height="52">
-                                                <Border CornerRadius="16" Background="{StaticResource AcentoOtimizar}"/>
-                                                <Border CornerRadius="16" BorderThickness="1" BorderBrush="#66FFFFFF" Background="{StaticResource Reflexo}"/>
-                                                <TextBlock Text="&#xE945;" Style="{StaticResource Icone}" FontSize="22" Foreground="White"/>
-                                            </Grid>
-                                            <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
-                                                <TextBlock x:Name="TituloModoAplicar" Text="Otimizar" Style="{StaticResource Titulo1}" FontSize="26" Foreground="#FFFFFF"/>
-                                                <Border Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,2.5" Margin="0,5,0,0" Background="#24FF7A2F" BorderBrush="#55FFB24A">
-                                                    <TextBlock x:Name="TagModoAplicar" Text="Prévia automática" FontFamily="{DynamicResource FonteTexto}"
-                                                               FontWeight="SemiBold" FontSize="11" Foreground="#FFD09B"/>
-                                                </Border>
-                                            </StackPanel>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,34,0">
+                                        <!-- icone limpo em squircle com vidro e brilho superior -->
+                                        <Grid Width="52" Height="52">
+                                            <Border CornerRadius="16" Background="{StaticResource AcentoOtimizar}"/>
+                                            <Border CornerRadius="16" BorderThickness="1" BorderBrush="#66FFFFFF" Background="{StaticResource Reflexo}"/>
+                                            <TextBlock Text="&#xE945;" Style="{StaticResource Icone}" FontSize="22" Foreground="White"/>
+                                        </Grid>
+                                        <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock x:Name="TituloModoAplicar" Text="Otimizar" Style="{StaticResource Titulo1}" FontSize="26" Foreground="#FFFFFF"/>
+                                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,2.5" Margin="0,5,0,0" Background="#1CFFFFFF" BorderBrush="#30FFFFFF">
+                                                <TextBlock x:Name="TagModoAplicar" Text="Prévia automática" FontFamily="{DynamicResource FonteTexto}"
+                                                           FontWeight="SemiBold" FontSize="11" Foreground="#D4D4DC"/>
+                                            </Border>
                                         </StackPanel>
+                                    </StackPanel>
 
-                                        <TextBlock x:Name="DescModoAplicar" Grid.Row="1" Style="{StaticResource Corpo}" Margin="0,14,140,8"
-                                                   FontSize="13.5" LineHeight="19.5" Foreground="#E4E7F2" VerticalAlignment="Top"
-                                                   Text="Analisa o seu PC primeiro e mostra tudo antes de aplicar."/>
+                                    <TextBlock x:Name="DescModoAplicar" Grid.Row="1" Style="{StaticResource Corpo}" Margin="0,14,150,8"
+                                               FontSize="13.5" LineHeight="19.5" Foreground="#C8C8D2" VerticalAlignment="Top"
+                                               Text="Analisa o seu PC primeiro e mostra tudo antes de aplicar."/>
 
-                                        <!-- CTA branco de alto contraste estilo Pinterest pin_538 / pin_516 -->
-                                        <Border Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                                                Background="#F5F7FF" CornerRadius="18" Padding="18,9">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="Começar" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold"
-                                                           FontSize="12.5" Foreground="#0D0F14" VerticalAlignment="Center"/>
-                                                <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icones}" FontSize="10.5"
-                                                           Foreground="#0D0F14" Margin="7,0,0,0" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </Border>
-                                    </Grid>
+                                    <!-- pilula preta com botao circular refratado fiel ao pin_145452262961470517 -->
+                                    <Border Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                            Background="#000000" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="25" Padding="18,4,4,4">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="Começar" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold"
+                                                       FontSize="13" Foreground="#D8D8E0" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                            <Grid Width="42" Height="42">
+                                                <Grid.Clip>
+                                                    <EllipseGeometry Center="21,21" RadiusX="21" RadiusY="21"/>
+                                                </Grid.Clip>
+                                                <Rectangle Width="64" Height="64" Margin="-11" Fill="{StaticResource AnelPrisma}" RenderTransformOrigin="0.5,0.5">
+                                                    <Rectangle.RenderTransform>
+                                                        <RotateTransform x:Name="RotacaoAnelHero" Angle="35"/>
+                                                    </Rectangle.RenderTransform>
+                                                    <Rectangle.Triggers>
+                                                        <EventTrigger RoutedEvent="Loaded">
+                                                            <BeginStoryboard>
+                                                                <Storyboard RepeatBehavior="Forever">
+                                                                    <DoubleAnimation Storyboard.TargetName="RotacaoAnelHero" Storyboard.TargetProperty="Angle" From="35" To="395" Duration="0:0:7.5"/>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </EventTrigger>
+                                                    </Rectangle.Triggers>
+                                                </Rectangle>
+                                                <Rectangle Width="64" Height="64" Margin="-11" Fill="{StaticResource AnelPrismaEco}" RenderTransformOrigin="0.5,0.5">
+                                                    <Rectangle.RenderTransform>
+                                                        <RotateTransform x:Name="RotacaoAnelHeroEco" Angle="200"/>
+                                                    </Rectangle.RenderTransform>
+                                                    <Rectangle.Triggers>
+                                                        <EventTrigger RoutedEvent="Loaded">
+                                                            <BeginStoryboard>
+                                                                <Storyboard RepeatBehavior="Forever">
+                                                                    <DoubleAnimation Storyboard.TargetName="RotacaoAnelHeroEco" Storyboard.TargetProperty="Angle" From="200" To="-160" Duration="0:0:12"/>
+                                                                </Storyboard>
+                                                            </BeginStoryboard>
+                                                        </EventTrigger>
+                                                    </Rectangle.Triggers>
+                                                </Rectangle>
+                                                <Border Width="37" Height="37" CornerRadius="18.5" Background="{StaticResource LentePreta}"
+                                                        BorderBrush="#24FFFFFF" BorderThickness="0,0.8,0,0"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icones}" FontSize="14" Foreground="#A0A0AA"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
                                 </Grid>
                             </Button>
 
