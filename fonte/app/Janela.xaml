@@ -50,65 +50,64 @@
         <FontFamily x:Key="FonteNumero">Segoe UI Variable Display, Segoe UI</FontFamily>
         <FontFamily x:Key="Icones">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
-        <!-- ============================ CORES ============================ -->
-        <SolidColorBrush x:Key="Texto"  Color="#F5F7FF"/>
-        <SolidColorBrush x:Key="Texto2" Color="#B6BCD3"/>
-        <SolidColorBrush x:Key="Texto3" Color="#9BA3BD"/>
-        <SolidColorBrush x:Key="Linha"  Color="#17FFFFFF"/>
-        <SolidColorBrush x:Key="Laranja" Color="#FF8A3D"/>
-        <SolidColorBrush x:Key="LaranjaClaro" Color="#FFB37A"/>
-        <SolidColorBrush x:Key="Quente" Color="#FFC08A"/>
-        <SolidColorBrush x:Key="Foco" Color="#FF9A4A"/>
+        <!-- ============================ CORES (Apple Liquid Glass Dark — ZERO laranja) ============================ -->
+        <SolidColorBrush x:Key="Texto"  Color="#F5F5F7"/>
+        <SolidColorBrush x:Key="Texto2" Color="#B4B4BE"/>
+        <SolidColorBrush x:Key="Texto3" Color="#8E8E98"/>
+        <SolidColorBrush x:Key="Linha"  Color="#18FFFFFF"/>
+        <SolidColorBrush x:Key="Laranja" Color="#F5F5F7"/>
+        <SolidColorBrush x:Key="LaranjaClaro" Color="#D4D4DC"/>
+        <SolidColorBrush x:Key="Quente" Color="#E5E7EB"/>
+        <SolidColorBrush x:Key="Foco" Color="#0A84FF"/>
         <SolidColorBrush x:Key="Verde" Color="#34D399"/>
         <SolidColorBrush x:Key="Ambar" Color="#FBBF24"/>
         <SolidColorBrush x:Key="Vermelho" Color="#F87171"/>
 
         <LinearGradientBrush x:Key="Acento" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#FFB24A" Offset="0"/>
-            <GradientStop Color="#FF7A2F" Offset="0.5"/>
-            <GradientStop Color="#FF5A3C" Offset="1"/>
+            <GradientStop Color="#2B95FF" Offset="0"/>
+            <GradientStop Color="#0A84FF" Offset="0.5"/>
+            <GradientStop Color="#0066DC" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoApps" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#FFC447" Offset="0"/>
-            <GradientStop Color="#FF8B24" Offset="0.55"/>
-            <GradientStop Color="#FF6A1A" Offset="1"/>
+            <GradientStop Color="#2B2C33" Offset="0"/>
+            <GradientStop Color="#1B1C22" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoPrevia" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#FFCB5E" Offset="0"/>
-            <GradientStop Color="#FF9A33" Offset="1"/>
+            <GradientStop Color="#28FFFFFF" Offset="0"/>
+            <GradientStop Color="#12FFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoOtimizar" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#FF9D4D" Offset="0"/>
-            <GradientStop Color="#FF6A1F" Offset="1"/>
+            <GradientStop Color="#2CFFFFFF" Offset="0"/>
+            <GradientStop Color="#14FFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoDesfazer" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#FF8A5B" Offset="0"/>
-            <GradientStop Color="#FF5140" Offset="1"/>
+            <GradientStop Color="#24FFFFFF" Offset="0"/>
+            <GradientStop Color="#10FFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoViVe" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#4F9CFF" Offset="0"/>
-            <GradientStop Color="#7C5CFF" Offset="1"/>
+            <GradientStop Color="#2AFFFFFF" Offset="0"/>
+            <GradientStop Color="#12FFFFFF" Offset="1"/>
         </LinearGradientBrush>
 
-        <!-- vidro escuro limpo (deixa o Acrylic do Win11 e a luz quente aparecerem) -->
+        <!-- Apple Liquid Glass Dark: vidro translucido limpo + borda especular fina -->
         <LinearGradientBrush x:Key="VidroFundo" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#22FFFFFF" Offset="0"/>
-            <GradientStop Color="#12141A28" Offset="0.5"/>
-            <GradientStop Color="#1A0E1018" Offset="1"/>
+            <GradientStop Color="#18FFFFFF" Offset="0"/>
+            <GradientStop Color="#0DFFFFFF" Offset="0.5"/>
+            <GradientStop Color="#0BFFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="VidroBorda" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#66FFFFFF" Offset="0"/>
-            <GradientStop Color="#22FFFFFF" Offset="0.38"/>
-            <GradientStop Color="#14FFFFFF" Offset="0.72"/>
-            <GradientStop Color="#38FFFFFF" Offset="1"/>
+            <GradientStop Color="#4DFFFFFF" Offset="0"/>
+            <GradientStop Color="#1AFFFFFF" Offset="0.38"/>
+            <GradientStop Color="#12FFFFFF" Offset="0.72"/>
+            <GradientStop Color="#2CFFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="FundoFolha" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#D4121521" Offset="0"/>
-            <GradientStop Color="#E20D0F18" Offset="1"/>
+            <GradientStop Color="#DF141418" Offset="0"/>
+            <GradientStop Color="#EB0F0F12" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="Reflexo" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#44FFFFFF" Offset="0"/>
-            <GradientStop Color="#00FFFFFF" Offset="0.55"/>
+            <GradientStop Color="#36FFFFFF" Offset="0"/>
+            <GradientStop Color="#00FFFFFF" Offset="0.52"/>
         </LinearGradientBrush>
 
         <!-- raio do logo (o mesmo desenho do icone do .exe), numa caixa de 100x100 -->
@@ -120,18 +119,18 @@
         <Geometry x:Key="IcoEscudo">M 12,2.5 L 19.5,5.6 L 19.5,11.6 C 19.5,16.3 16.3,19.9 12,21.5 C 7.7,19.9 4.5,16.3 4.5,11.6 L 4.5,5.6 Z</Geometry>
         <Geometry x:Key="IcoReverter">M 7,8 L 3,12 L 7,16 M 3.5,12 L 14,12 C 17.6,12 20,14.4 20,17.5 C 20,18.2 19.9,18.8 19.7,19.4</Geometry>
 
-        <!-- aro de refracao cromatica fiel ao pin_145452262961470517 (preto + arcos brancos com ombros laranja/azul/violeta) -->
+        <!-- aro de refracao cromatica Apple Glass (prata/azul-gelo/violeta, sem laranja berrante) -->
         <LinearGradientBrush x:Key="AnelPrisma" StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#FF050507" Offset="0.00"/>
             <GradientStop Color="#FF050507" Offset="0.14"/>
-            <GradientStop Color="#FFFF7A2F" Offset="0.19"/>
+            <GradientStop Color="#FF7FD4FF" Offset="0.19"/>
             <GradientStop Color="#FFFFFFFF" Offset="0.23"/>
-            <GradientStop Color="#FF60A5FA" Offset="0.27"/>
+            <GradientStop Color="#FF0A84FF" Offset="0.27"/>
             <GradientStop Color="#FF050507" Offset="0.33"/>
             <GradientStop Color="#FF050507" Offset="0.58"/>
             <GradientStop Color="#FF8B5CF6" Offset="0.64"/>
             <GradientStop Color="#FFFFFFFF" Offset="0.69"/>
-            <GradientStop Color="#FFFFC266" Offset="0.74"/>
+            <GradientStop Color="#FF7FD4FF" Offset="0.74"/>
             <GradientStop Color="#FF050507" Offset="0.81"/>
             <GradientStop Color="#FF050507" Offset="1.00"/>
         </LinearGradientBrush>
@@ -140,7 +139,7 @@
             <GradientStop Color="#00000000" Offset="0.38"/>
             <GradientStop Color="#887FD4FF" Offset="0.45"/>
             <GradientStop Color="#EEFFFFFF" Offset="0.50"/>
-            <GradientStop Color="#88FFB24A" Offset="0.55"/>
+            <GradientStop Color="#8860A5FA" Offset="0.55"/>
             <GradientStop Color="#00000000" Offset="0.62"/>
             <GradientStop Color="#00000000" Offset="1.00"/>
         </LinearGradientBrush>
@@ -413,11 +412,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsHighlighted" Value="True">
-                                <Setter TargetName="Fundo" Property="Background" Value="#24FF8A3D"/>
-                                <Setter TargetName="Fundo" Property="BorderBrush" Value="#3EFF9A4A"/>
+                                <Setter TargetName="Fundo" Property="Background" Value="#24FFFFFF"/>
+                                <Setter TargetName="Fundo" Property="BorderBrush" Value="#44FFFFFF"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Fundo" Property="Background" Value="#36FF8A3D"/>
+                                <Setter TargetName="Fundo" Property="Background" Value="#36FFFFFF"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="Visto" Property="Visibility" Value="Visible"/>
@@ -463,7 +462,7 @@
                                                     <Setter TargetName="Barra" Property="Background" Value="#52FFFFFF"/>
                                                 </Trigger>
                                                 <Trigger Property="IsDragging" Value="True">
-                                                    <Setter TargetName="Barra" Property="Background" Value="#7AFFB37A"/>
+                                                    <Setter TargetName="Barra" Property="Background" Value="#66FFFFFF"/>
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -652,14 +651,14 @@
                         <Grid Background="Transparent">
                             <Grid x:Name="Corpo" RenderTransformOrigin="0.5,0.5">
                                 <Grid.RenderTransform><ScaleTransform/></Grid.RenderTransform>
-                                <Border x:Name="Fundo" CornerRadius="18" Background="#14FF8A3D" BorderBrush="#2EFF9A4A" BorderThickness="1"/>
-                                <Border x:Name="Realce" CornerRadius="18" Background="#1FFF8A3D" Opacity="0"/>
+                                <Border x:Name="Fundo" CornerRadius="18" Background="#14FFFFFF" BorderBrush="#32FFFFFF" BorderThickness="1"/>
+                                <Border x:Name="Realce" CornerRadius="18" Background="#22FFFFFF" Opacity="0"/>
                                 <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Grid>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Foreground" Value="#FFD2B0"/>
+                                <Setter Property="Foreground" Value="#F5F5F7"/>
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
@@ -803,9 +802,9 @@
                                 <Border x:Name="Luz" CornerRadius="24" Opacity="0">
                                     <Border.Background>
                                         <RadialGradientBrush Center="0.5,0.3" GradientOrigin="0.5,0.3" RadiusX="0.82" RadiusY="0.58">
-                                            <GradientStop Color="#44FFC490" Offset="0"/>
+                                            <GradientStop Color="#30FFFFFF" Offset="0"/>
                                             <GradientStop Color="#14FFFFFF" Offset="0.45"/>
-                                            <GradientStop Color="#00FFB27A" Offset="1"/>
+                                            <GradientStop Color="#00FFFFFF" Offset="1"/>
                                         </RadialGradientBrush>
                                     </Border.Background>
                                 </Border>
@@ -913,9 +912,9 @@
                                 <Border x:Name="Luz" CornerRadius="24" Opacity="0">
                                     <Border.Background>
                                         <RadialGradientBrush Center="0.5,1.0" GradientOrigin="0.5,1.0" RadiusX="0.88" RadiusY="0.72">
-                                            <GradientStop Color="#44FF7A2F" Offset="0"/>
-                                            <GradientStop Color="#18FFB24A" Offset="0.45"/>
-                                            <GradientStop Color="#00FF5A3C" Offset="1"/>
+                                            <GradientStop Color="#26FFFFFF" Offset="0"/>
+                                            <GradientStop Color="#127FD4FF" Offset="0.45"/>
+                                            <GradientStop Color="#00FFFFFF" Offset="1"/>
                                         </RadialGradientBrush>
                                     </Border.Background>
                                 </Border>
@@ -930,8 +929,8 @@
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="SetaAbrir" Property="Background" Value="#38FF7A2F"/>
-                                <Setter TargetName="SetaAbrir" Property="BorderBrush" Value="#88FFB24A"/>
+                                <Setter TargetName="SetaAbrir" Property="Background" Value="#2CFFFFFF"/>
+                                <Setter TargetName="SetaAbrir" Property="BorderBrush" Value="#66FFFFFF"/>
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
@@ -1090,8 +1089,8 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Fundo" Property="Background" Value="#2EFF8A3D"/>
-                                <Setter TargetName="Fundo" Property="BorderBrush" Value="#88FF9E55"/>
+                                <Setter TargetName="Fundo" Property="Background" Value="#260A84FF"/>
+                                <Setter TargetName="Fundo" Property="BorderBrush" Value="#880A84FF"/>
                                 <Setter Property="Foreground" Value="White"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -1136,7 +1135,7 @@
             </Grid>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding Estado}" Value="atual">
-                    <Setter TargetName="Fundo" Property="Background" Value="#14FF8A3D"/>
+                    <Setter TargetName="Fundo" Property="Background" Value="#14FFFFFF"/>
                     <Setter TargetName="Nome" Property="Foreground" Value="{StaticResource Texto}"/>
                     <Setter TargetName="Nome" Property="FontFamily" Value="{DynamicResource FonteMedia}"/>
                     <Setter TargetName="Nome" Property="FontWeight" Value="{DynamicResource PesoMedia}"/>
@@ -1212,7 +1211,7 @@
                 <DataTrigger Binding="{Binding Tipo}" Value="secao">
                     <Setter TargetName="Hora" Property="Visibility" Value="Collapsed"/>
                     <Setter TargetName="SubDetalhe" Property="Visibility" Value="Collapsed"/>
-                    <Setter TargetName="Rotulo" Property="Background" Value="#26FF8A3D"/>
+                    <Setter TargetName="Rotulo" Property="Background" Value="#220A84FF"/>
                     <Setter TargetName="Rotulo" Property="MinWidth" Value="28"/>
                     <Setter TargetName="Rotulo" Property="Padding" Value="7,3,7,2"/>
                     <Setter TargetName="Rotulo" Property="Margin" Value="0,16,10,6"/>
@@ -1316,7 +1315,7 @@
                     <ColumnDefinition Width="52"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Border Width="36" Height="36" CornerRadius="12" Background="#14FF8A3D" BorderBrush="#26FF9A4A" BorderThickness="1"
+                <Border Width="36" Height="36" CornerRadius="12" Background="#14FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1"
                         HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,1,0,0">
                     <TextBlock Text="{Binding Icone}" FontFamily="{StaticResource Icones}" FontSize="16" Foreground="{StaticResource Quente}"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -1393,7 +1392,7 @@
                     <RadialGradientBrush>
                         <GradientStop Color="#A8FF6B1A" Offset="0"/>
                         <GradientStop Color="#32FF8A3D" Offset="0.48"/>
-                        <GradientStop Color="#00FF5A3C" Offset="1"/>
+                        <GradientStop Color="#00FFFFFF" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
             </Ellipse>
@@ -1457,7 +1456,7 @@
                         <StackPanel Orientation="Horizontal">
                             <Button x:Name="BotaoIdiomaPT" Content="PT" Cursor="Hand" ToolTip="Português"
                                     BorderThickness="0" Padding="8,4" FontSize="11" FontWeight="SemiBold"
-                                    Background="#2EFF8A3D" Foreground="#FFFFFF" FocusVisualStyle="{x:Null}">
+                                    Background="#2EFFFFFF" Foreground="#FFFFFF" FocusVisualStyle="{x:Null}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}">
@@ -1625,12 +1624,10 @@
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
                                     <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,34,0">
-                                        <!-- icone limpo em squircle com vidro e brilho superior -->
-                                        <Grid Width="52" Height="52">
-                                            <Border CornerRadius="16" Background="{StaticResource AcentoOtimizar}"/>
-                                            <Border CornerRadius="16" BorderThickness="1" BorderBrush="#66FFFFFF" Background="{StaticResource Reflexo}"/>
-                                            <TextBlock Text="&#xE945;" Style="{StaticResource Icone}" FontSize="22" Foreground="White"/>
-                                        </Grid>
+                                        <!-- icone Apple Glass padronizado -->
+                                        <Border Width="48" Height="48" CornerRadius="14" Background="#16FFFFFF" BorderBrush="#2EFFFFFF" BorderThickness="1">
+                                            <TextBlock Text="&#xE945;" Style="{StaticResource Icone}" FontSize="21" Foreground="#F5F5F7"/>
+                                        </Border>
                                         <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
                                             <TextBlock x:Name="TituloModoAplicar" Text="Otimizar" Style="{StaticResource Titulo1}" FontSize="26" Foreground="#FFFFFF"/>
                                             <Border Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,2.5" Margin="0,5,0,0" Background="#1CFFFFFF" BorderBrush="#30FFFFFF">
@@ -1709,17 +1706,15 @@
                                     </Button.ToolTip>
                                     <DockPanel>
                                         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                            <!-- icone limpo em squircle com vidro e brilho superior -->
-                                            <Grid Width="46" Height="46">
-                                                <Border CornerRadius="14" Background="{StaticResource AcentoViVe}"/>
-                                                <Border CornerRadius="14" BorderThickness="1" BorderBrush="#55FFFFFF" Background="{StaticResource Reflexo}"/>
-                                                <TextBlock Text="&#xE771;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
-                                            </Grid>
+                                            <!-- icone Apple Glass padronizado -->
+                                            <Border Width="42" Height="42" CornerRadius="13" Background="#16FFFFFF" BorderBrush="#2EFFFFFF" BorderThickness="1">
+                                                <TextBlock Text="&#xE771;" Style="{StaticResource Icone}" FontSize="19" Foreground="#F5F5F7"/>
+                                            </Border>
                                             <TextBlock x:Name="TituloModoViVe" Text="Funções Novas" Style="{StaticResource Titulo2}" FontSize="18" Margin="13,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
                                         <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3">
                                             <TextBlock x:Name="TagModoViVe" Text="Windows 11 · Flags" FontFamily="{DynamicResource FonteTexto}"
-                                                       FontWeight="SemiBold" FontSize="11" Foreground="#9EC5FF"/>
+                                                       FontWeight="SemiBold" FontSize="11" Foreground="#D4D4DC"/>
                                         </Border>
                                         <TextBlock x:Name="DescModoViVe" Style="{StaticResource Corpo}" Margin="0,12,0,8" FontSize="12.5" LineHeight="17.5"
                                                    Text="Ativa recursos extras, ajustes visuais e flags do Windows 11."/>
@@ -1733,17 +1728,15 @@
                                     </Button.ToolTip>
                                     <DockPanel>
                                         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                            <!-- icone limpo em squircle com vidro e brilho superior -->
-                                            <Grid Width="46" Height="46">
-                                                <Border CornerRadius="14" Background="{StaticResource AcentoPrevia}"/>
-                                                <Border CornerRadius="14" BorderThickness="1" BorderBrush="#55FFFFFF" Background="{StaticResource Reflexo}"/>
-                                                <TextBlock Text="&#xE713;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
-                                            </Grid>
+                                            <!-- icone Apple Glass padronizado -->
+                                            <Border Width="42" Height="42" CornerRadius="13" Background="#16FFFFFF" BorderBrush="#2EFFFFFF" BorderThickness="1">
+                                                <TextBlock Text="&#xE713;" Style="{StaticResource Icone}" FontSize="19" Foreground="#F5F5F7"/>
+                                            </Border>
                                             <TextBlock x:Name="TituloModoControles" Text="Controles" Style="{StaticResource Titulo2}" FontSize="18" Margin="13,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
                                         <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3">
                                             <TextBlock x:Name="TagModoControles" Text="Update · Defender · Edge" FontFamily="{DynamicResource FonteTexto}"
-                                                       FontWeight="SemiBold" FontSize="11" Foreground="#FFD28A"/>
+                                                       FontWeight="SemiBold" FontSize="11" Foreground="#D4D4DC"/>
                                         </Border>
                                         <TextBlock x:Name="DescModoControles" Style="{StaticResource Corpo}" Margin="0,12,0,8" FontSize="12.5" LineHeight="17.5"
                                                    Text="Ajustes individuais e reversíveis: Update, Defender, Edge e Rede."/>
@@ -1762,11 +1755,9 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <Grid Grid.Column="0" Width="40" Height="40">
-                                        <Border CornerRadius="12" Background="{StaticResource AcentoDesfazer}"/>
-                                        <Border CornerRadius="12" BorderThickness="1" BorderBrush="#48FFFFFF" Background="{StaticResource Reflexo}"/>
-                                        <TextBlock Text="&#xE7A7;" Style="{StaticResource Icone}" FontSize="17" Foreground="White"/>
-                                    </Grid>
+                                    <Border Grid.Column="0" Width="38" Height="38" CornerRadius="11" Background="#16FFFFFF" BorderBrush="#2EFFFFFF" BorderThickness="1">
+                                        <TextBlock Text="&#xE7A7;" Style="{StaticResource Icone}" FontSize="16" Foreground="#F5F5F7"/>
+                                    </Border>
                                     <StackPanel Grid.Column="1" Margin="13,0,12,0" VerticalAlignment="Center">
                                         <TextBlock x:Name="TituloModoDesfazer" Text="Desfazer" Style="{StaticResource Titulo2}" FontSize="16"/>
                                         <TextBlock x:Name="DescModoDesfazer" Style="{StaticResource Corpo}" FontSize="12" TextTrimming="CharacterEllipsis"
@@ -1774,7 +1765,7 @@
                                     </StackPanel>
                                     <Border Grid.Column="2" Style="{StaticResource Chip}" Padding="9,3" VerticalAlignment="Center">
                                         <TextBlock x:Name="TagDesfazer" Text="Reverte ajustes" FontFamily="{DynamicResource FonteTexto}"
-                                                   FontWeight="SemiBold" FontSize="10.5" Foreground="#FFB093"/>
+                                                   FontWeight="SemiBold" FontSize="10.5" Foreground="#D4D4DC"/>
                                     </Border>
                                 </Grid>
                             </Button>
@@ -2195,7 +2186,7 @@
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="Registro" Style="{StaticResource Titulo2}" VerticalAlignment="Center"/>
                                     <Border x:Name="SeloFiltro" Style="{StaticResource Chip}" Margin="10,0,0,0" Padding="8,2" VerticalAlignment="Center"
-                                            Background="#1FFF8A3D" BorderBrush="#33FF9A4A" Visibility="Collapsed">
+                                            Background="#1EFFFFFF" BorderBrush="#38FFFFFF" Visibility="Collapsed">
                                         <TextBlock Text="só avisos e erros" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
                                                    FontSize="11" Foreground="{StaticResource LaranjaClaro}"/>
                                     </Border>
@@ -2261,23 +2252,23 @@
                             </StackPanel>
                             <!-- faixa pos-previa destacada: resumo claro dos apps antes dos botoes grandes -->
                             <Border x:Name="BarraPreviaApps" Grid.Row="2" Visibility="Collapsed" Opacity="0"
-                                    Background="#18FF8A3D" BorderBrush="#5CFF9A4A" BorderThickness="0,1,0,0" Padding="18,11,18,11">
+                                    Background="#14FFFFFF" BorderBrush="#2EFFFFFF" BorderThickness="0,1,0,0" Padding="18,11,18,11">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <Border Style="{StaticResource QuadroIcone}" Width="36" Height="36" CornerRadius="11" VerticalAlignment="Center"
-                                            Background="#2EFF8A3D" BorderBrush="#66FF9A4A">
-                                        <TextBlock Text="&#xECAA;" Style="{StaticResource Icone}" FontSize="16" Foreground="#FFE0A6"/>
+                                            Background="#1AFFFFFF" BorderBrush="#38FFFFFF">
+                                        <TextBlock Text="&#xECAA;" Style="{StaticResource Icone}" FontSize="16" Foreground="#F5F5F7"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Border Background="#38FF8A3D" BorderBrush="#75FF9A4A" BorderThickness="1" CornerRadius="7" Padding="7,1.5" Margin="0,0,8,0" VerticalAlignment="Center">
+                                            <Border Background="#1E0A84FF" BorderBrush="#550A84FF" BorderThickness="1" CornerRadius="7" Padding="7,1.5" Margin="0,0,8,0" VerticalAlignment="Center">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Ellipse x:Name="PontoPassoApps" Width="6" Height="6" Fill="#FFD28A" VerticalAlignment="Center"/>
+                                                    <Ellipse x:Name="PontoPassoApps" Width="6" Height="6" Fill="#64B5FF" VerticalAlignment="Center"/>
                                                     <TextBlock x:Name="TagPassoPrevia" Text="PRÓXIMO PASSO" FontFamily="{DynamicResource FonteForte}"
-                                                               FontWeight="Bold" FontSize="9.5" Foreground="#FFE2A8" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                                                               FontWeight="Bold" FontSize="9.5" Foreground="#E5F2FF" Margin="5,0,0,0" VerticalAlignment="Center"/>
                                                 </StackPanel>
                                             </Border>
                                             <TextBlock x:Name="TituloPreviaApps" Text="Apps que vão sair" FontFamily="{DynamicResource FonteForte}"
