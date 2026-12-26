@@ -114,6 +114,22 @@
         <!-- raio do logo (o mesmo desenho do icone do .exe), numa caixa de 100x100 -->
         <Geometry x:Key="Raio">M 56,12 L 30,56 L 47,56 L 42,88 L 70,42 L 52,42 Z</Geometry>
 
+        <!-- geometrias autorais dos squircles 3D (viewbox 24x24) -->
+        <Geometry x:Key="IcoRaioHero">M 13.5,2 L 4.5,13.5 L 11,13.5 L 10,22 L 19.5,10 L 12.8,10 Z</Geometry>
+        <Geometry x:Key="IcoCamadas">M 12,3 L 21,7.8 L 12,12.6 L 3,7.8 Z M 4.5,12.2 L 12,16.2 L 19.5,12.2 M 4.5,16.4 L 12,20.4 L 19.5,16.4</Geometry>
+        <Geometry x:Key="IcoEscudo">M 12,2.5 L 19.5,5.6 L 19.5,11.6 C 19.5,16.3 16.3,19.9 12,21.5 C 7.7,19.9 4.5,16.3 4.5,11.6 L 4.5,5.6 Z</Geometry>
+        <Geometry x:Key="IcoReverter">M 7,8 L 3,12 L 7,16 M 3.5,12 L 14,12 C 17.6,12 20,14.4 20,17.5 C 20,18.2 19.9,18.8 19.7,19.4</Geometry>
+
+        <!-- anel prismatico giratorio (SpinRing da mestre-layout-interacao) -->
+        <LinearGradientBrush x:Key="AnelPrisma" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#7FD4FF" Offset="0"/>
+            <GradientStop Color="#4A63FF" Offset="0.22"/>
+            <GradientStop Color="#FF3D54" Offset="0.45"/>
+            <GradientStop Color="#FF9A1F" Offset="0.68"/>
+            <GradientStop Color="#FFE66B" Offset="0.86"/>
+            <GradientStop Color="#FFFFFF" Offset="1"/>
+        </LinearGradientBrush>
+
         <!-- ============================ FOCO (teclado) ============================ -->
         <Style x:Key="FocoPilula">
             <Setter Property="Control.Template">
@@ -1356,10 +1372,25 @@
             <!-- ======================= BARRA DE TITULO ======================= -->
             <Grid x:Name="BarraTitulo" Margin="22,0,14,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Grid x:Name="LogoBarra" Width="30" Height="30" Opacity="0">
-                        <Border CornerRadius="10" Background="{StaticResource Acento}"/>
-                        <Border CornerRadius="10" BorderThickness="1" BorderBrush="#40FFFFFF" Background="{StaticResource Reflexo}"/>
-                        <Viewbox Margin="4">
+                    <Grid x:Name="LogoBarra" Width="32" Height="32" Opacity="0">
+                        <Ellipse Stroke="{StaticResource AnelPrisma}" StrokeThickness="1.8" RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform>
+                                <RotateTransform x:Name="RotacaoAnelLogo" Angle="0"/>
+                            </Ellipse.RenderTransform>
+                            <Ellipse.Triggers>
+                                <EventTrigger RoutedEvent="Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever">
+                                            <DoubleAnimation Storyboard.TargetName="RotacaoAnelLogo" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:7"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Ellipse.Triggers>
+                        </Ellipse>
+                        <Border Margin="3" CornerRadius="10" Background="#14161D" BorderBrush="#26FFFFFF" BorderThickness="1"/>
+                        <Border Margin="4" CornerRadius="9" Background="{StaticResource Acento}" Opacity="0.92"/>
+                        <Border Margin="4" CornerRadius="9" BorderThickness="0,1,0,0" BorderBrush="#66FFFFFF" Background="{StaticResource Reflexo}"/>
+                        <Viewbox Margin="6">
                             <Path Width="100" Height="100" Data="{StaticResource Raio}" Fill="White"/>
                         </Viewbox>
                     </Grid>
@@ -1487,143 +1518,221 @@
                             </StackPanel>
                         </Grid>
 
-                        <!-- 4 cartoes 1-clique (sem radio button, sem etapa extra de selecionar) -->
-                        <UniformGrid Grid.Row="1" Columns="2" Rows="2" Margin="0,20,0,0">
-                            <!-- OTIMIZAR (abre previa automatica + apps + Otimizar agora) -->
-                            <Button x:Name="ModoAplicar" Style="{StaticResource CartaoAcao}" Margin="0,0,8,8" Opacity="0">
+                        <!-- bento assimetrico: Hero Horizon (Otimizar) + dupla (ViVe / Controles) + faixa compacta (Desfazer) -->
+                        <Grid Grid.Row="1" Margin="0,16,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="1.35*"/>
+                                <RowDefinition Height="12"/>
+                                <RowDefinition Height="1.05*"/>
+                                <RowDefinition Height="12"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- HERO FOCUS CARD: OTIMIZAR (arco de horizonte laranja + CTA branco alto contraste) -->
+                            <Button x:Name="ModoAplicar" Grid.Row="0" Style="{StaticResource CartaoAcao}" Opacity="0" ClipToBounds="True">
                                 <Button.ToolTip>
                                     <TextBlock TextWrapping="Wrap" Text="Gera a prévia automática sem alterar nada, lista os apps que vão sair e libera o botão Otimizar agora."/>
                                 </Button.ToolTip>
-                                <DockPanel>
-                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                        <Grid Width="48" Height="48">
-                                            <Border CornerRadius="15" BorderThickness="1" BorderBrush="#66FF9D4D">
-                                                <Border.Background>
-                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#2B1C14" Offset="0"/>
-                                                        <GradientStop Color="#141010" Offset="1"/>
-                                                    </LinearGradientBrush>
-                                                </Border.Background>
-                                            </Border>
-                                            <Border CornerRadius="14" Margin="2" Background="{StaticResource AcentoOtimizar}" Opacity="0.92"/>
-                                            <Border CornerRadius="14" Margin="2" BorderThickness="0,1,0,0" BorderBrush="#88FFFFFF" Background="{StaticResource Reflexo}"/>
-                                            <TextBlock Text="&#xE945;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
-                                        </Grid>
-                                        <TextBlock x:Name="TituloModoAplicar" Text="Otimizar" Style="{StaticResource Titulo2}" FontSize="20" Margin="13,0,0,0" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                    <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="10,4">
-                                        <TextBlock x:Name="TagModoAplicar" Text="Prévia automática" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
-                                                   FontSize="11.5" Foreground="#FFC48A"/>
+                                <Grid>
+                                    <!-- arco de horizonte quente recortado na base (referencia Pinterest pin_562 / pin_538) -->
+                                    <Ellipse Width="520" Height="220" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                                             Margin="0,0,0,-145" IsHitTestVisible="False" Opacity="0.72">
+                                        <Ellipse.Fill>
+                                            <RadialGradientBrush Center="0.5,0.28" GradientOrigin="0.5,0.28" RadiusX="0.5" RadiusY="0.5">
+                                                <GradientStop Color="#FFFFB24A" Offset="0"/>
+                                                <GradientStop Color="#CCFF6B1A" Offset="0.38"/>
+                                                <GradientStop Color="#00FF5A3C" Offset="1"/>
+                                            </RadialGradientBrush>
+                                        </Ellipse.Fill>
+                                    </Ellipse>
+                                    <Border Height="1.2" VerticalAlignment="Bottom" HorizontalAlignment="Center" Width="280"
+                                            Margin="0,0,0,-16" IsHitTestVisible="False" Opacity="0.55">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                <GradientStop Color="#00FFFFFF" Offset="0"/>
+                                                <GradientStop Color="#FFFFC98A" Offset="0.5"/>
+                                                <GradientStop Color="#00FFFFFF" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
                                     </Border>
-                                    <TextBlock x:Name="DescModoAplicar" Style="{StaticResource Corpo}" Margin="0,14,0,10" FontSize="13" LineHeight="18.5"
-                                               Text="Analisa o seu PC primeiro e mostra tudo antes de aplicar."/>
-                                </DockPanel>
+
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,34,0">
+                                            <!-- squircle 3D obsidian matte + raio autoral -->
+                                            <Grid Width="54" Height="54">
+                                                <Border CornerRadius="16" BorderThickness="1" BorderBrush="#66FFB24A">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Color="#2B2118" Offset="0"/>
+                                                            <GradientStop Color="#110E0D" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                </Border>
+                                                <Border CornerRadius="13" Margin="3" Background="{StaticResource AcentoOtimizar}" Opacity="0.96"/>
+                                                <Border CornerRadius="13" Margin="3" BorderThickness="0,1,0,0" BorderBrush="#99FFFFFF" Background="{StaticResource Reflexo}"/>
+                                                <Viewbox Margin="13">
+                                                    <Path Width="24" Height="24" Data="{StaticResource IcoRaioHero}" Fill="White"/>
+                                                </Viewbox>
+                                            </Grid>
+                                            <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock x:Name="TituloModoAplicar" Text="Otimizar" Style="{StaticResource Titulo1}" FontSize="26" Foreground="#FFFFFF"/>
+                                                <Border Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,2.5" Margin="0,5,0,0" Background="#24FF7A2F" BorderBrush="#55FFB24A">
+                                                    <TextBlock x:Name="TagModoAplicar" Text="Prévia automática" FontFamily="{DynamicResource FonteTexto}"
+                                                               FontWeight="SemiBold" FontSize="11" Foreground="#FFD09B"/>
+                                                </Border>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <TextBlock x:Name="DescModoAplicar" Grid.Row="1" Style="{StaticResource Corpo}" Margin="0,14,140,8"
+                                                   FontSize="13.5" LineHeight="19.5" Foreground="#E4E7F2" VerticalAlignment="Top"
+                                                   Text="Analisa o seu PC primeiro e mostra tudo antes de aplicar."/>
+
+                                        <!-- CTA branco de alto contraste estilo Pinterest pin_538 / pin_516 -->
+                                        <Border Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                                Background="#F5F7FF" CornerRadius="18" Padding="18,9">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Começar" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold"
+                                                           FontSize="12.5" Foreground="#0D0F14" VerticalAlignment="Center"/>
+                                                <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icones}" FontSize="10.5"
+                                                           Foreground="#0D0F14" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </Grid>
                             </Button>
 
-                            <!-- FUNCOES NOVAS (WIN 11 & FLAGS) -->
-                            <Button x:Name="ModoViVe" Style="{StaticResource CartaoAcao}" Margin="8,0,0,8" Opacity="0">
-                                <Button.ToolTip>
-                                    <TextBlock TextWrapping="Wrap" Text="Clique para abrir: recursos extras, ajustes visuais seguros e flags do Windows 11 com backup."/>
-                                </Button.ToolTip>
-                                <DockPanel>
-                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                        <Grid Width="48" Height="48">
-                                            <Border CornerRadius="15" BorderThickness="1" BorderBrush="#6660A5FA">
-                                                <Border.Background>
-                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#161F36" Offset="0"/>
-                                                        <GradientStop Color="#0E121E" Offset="1"/>
-                                                    </LinearGradientBrush>
-                                                </Border.Background>
-                                            </Border>
-                                            <Border CornerRadius="14" Margin="2" Background="{StaticResource AcentoViVe}" Opacity="0.92"/>
-                                            <Border CornerRadius="14" Margin="2" BorderThickness="0,1,0,0" BorderBrush="#88FFFFFF" Background="{StaticResource Reflexo}"/>
-                                            <TextBlock Text="&#xE771;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
-                                        </Grid>
-                                        <TextBlock x:Name="TituloModoViVe" Text="Funções Novas" Style="{StaticResource Titulo2}" FontSize="20" Margin="13,0,0,0" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                    <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="10,4">
-                                        <TextBlock x:Name="TagModoViVe" Text="Windows 11 · Flags" FontFamily="{DynamicResource FonteTexto}"
-                                                   FontWeight="{DynamicResource PesoTexto}" FontSize="11.5" Foreground="#9EC5FF"/>
-                                    </Border>
-                                    <TextBlock x:Name="DescModoViVe" Style="{StaticResource Corpo}" Margin="0,14,0,10" FontSize="13" LineHeight="18.5"
-                                               Text="Ativa recursos extras, ajustes visuais e flags do Windows 11."/>
-                                </DockPanel>
-                            </Button>
+                            <!-- DUPLA SECUNDARIA: FUNCOES NOVAS (WIN 11) | CONTROLES -->
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
 
-                            <!-- DESFAZER -->
-                            <Button x:Name="ModoDesfazer" Style="{StaticResource CartaoAcao}" Margin="0,8,8,0" Opacity="0">
+                                <!-- FUNCOES NOVAS (WIN 11 & FLAGS) -->
+                                <Button x:Name="ModoViVe" Grid.Column="0" Style="{StaticResource CartaoAcao}" Opacity="0">
+                                    <Button.ToolTip>
+                                        <TextBlock TextWrapping="Wrap" Text="Clique para abrir: recursos extras, ajustes visuais seguros e flags do Windows 11 com backup."/>
+                                    </Button.ToolTip>
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
+                                            <!-- squircle 3D laminas cromadas/azuis (referencia pin_522) -->
+                                            <Grid Width="48" Height="48">
+                                                <Border CornerRadius="15" BorderThickness="1" BorderBrush="#6660A5FA">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Color="#1C2438" Offset="0"/>
+                                                            <GradientStop Color="#0D1018" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                </Border>
+                                                <Border CornerRadius="12" Margin="3" Background="#1D2A4A"/>
+                                                <Border CornerRadius="12" Margin="3" BorderThickness="0,1,0,0" BorderBrush="#669EC5FF" Background="{StaticResource Reflexo}"/>
+                                                <Viewbox Margin="12">
+                                                    <Path Width="24" Height="24" Data="{StaticResource IcoCamadas}"
+                                                          Stroke="#B8D4FF" StrokeThickness="1.9" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                                </Viewbox>
+                                            </Grid>
+                                            <TextBlock x:Name="TituloModoViVe" Text="Funções Novas" Style="{StaticResource Titulo2}" FontSize="18" Margin="13,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3">
+                                            <TextBlock x:Name="TagModoViVe" Text="Windows 11 · Flags" FontFamily="{DynamicResource FonteTexto}"
+                                                       FontWeight="SemiBold" FontSize="11" Foreground="#9EC5FF"/>
+                                        </Border>
+                                        <TextBlock x:Name="DescModoViVe" Style="{StaticResource Corpo}" Margin="0,12,0,8" FontSize="12.5" LineHeight="17.5"
+                                                   Text="Ativa recursos extras, ajustes visuais e flags do Windows 11."/>
+                                    </DockPanel>
+                                </Button>
+
+                                <!-- CONTROLES INDIVIDUAIS (Update, Defender, Edge, Rede) -->
+                                <Button x:Name="ModoControles" Grid.Column="2" Style="{StaticResource CartaoAcao}" Opacity="0">
+                                    <Button.ToolTip>
+                                        <TextBlock TextWrapping="Wrap" Text="Trave o Windows Update, desligue o Defender, remova o Edge ou repare a rede — cada um independente e reversível."/>
+                                    </Button.ToolTip>
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
+                                            <!-- squircle 3D escudo obsidian matte (referencia pin_524 / pin_563) -->
+                                            <Grid Width="48" Height="48">
+                                                <Border CornerRadius="15" BorderThickness="1" BorderBrush="#55FFB84D">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Color="#27211A" Offset="0"/>
+                                                            <GradientStop Color="#100E0C" Offset="1"/>
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                </Border>
+                                                <Border CornerRadius="12" Margin="3" Background="#2B2115"/>
+                                                <Border CornerRadius="12" Margin="3" BorderThickness="0,1,0,0" BorderBrush="#66FFD28A" Background="{StaticResource Reflexo}"/>
+                                                <Viewbox Margin="12">
+                                                    <Path Width="24" Height="24" Data="{StaticResource IcoEscudo}"
+                                                          Stroke="#FFD28A" StrokeThickness="1.9" StrokeLineJoin="Round"/>
+                                                </Viewbox>
+                                            </Grid>
+                                            <TextBlock x:Name="TituloModoControles" Text="Controles" Style="{StaticResource Titulo2}" FontSize="18" Margin="13,0,0,0" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3">
+                                            <TextBlock x:Name="TagModoControles" Text="Update · Defender · Edge" FontFamily="{DynamicResource FonteTexto}"
+                                                       FontWeight="SemiBold" FontSize="11" Foreground="#FFD28A"/>
+                                        </Border>
+                                        <TextBlock x:Name="DescModoControles" Style="{StaticResource Corpo}" Margin="0,12,0,8" FontSize="12.5" LineHeight="17.5"
+                                                   Text="Ajustes individuais e reversíveis: Update, Defender, Edge e Rede."/>
+                                    </DockPanel>
+                                </Button>
+                            </Grid>
+
+                            <!-- FAIXA COMPACTA DE REVERSAO (separada da acao primaria - Apple HIG) -->
+                            <Button x:Name="ModoDesfazer" Grid.Row="4" Style="{StaticResource CartaoAcao}" Height="74" Opacity="0">
                                 <Button.ToolTip>
                                     <TextBlock TextWrapping="Wrap" Text="Usa o registro salvo na otimização para voltar cada ajuste ao valor anterior."/>
                                 </Button.ToolTip>
-                                <DockPanel>
-                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                        <Grid Width="48" Height="48">
-                                            <Border CornerRadius="15" BorderThickness="1" BorderBrush="#66FF7A59">
-                                                <Border.Background>
-                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#2D1816" Offset="0"/>
-                                                        <GradientStop Color="#150F10" Offset="1"/>
-                                                    </LinearGradientBrush>
-                                                </Border.Background>
-                                            </Border>
-                                            <Border CornerRadius="14" Margin="2" Background="{StaticResource AcentoDesfazer}" Opacity="0.92"/>
-                                            <Border CornerRadius="14" Margin="2" BorderThickness="0,1,0,0" BorderBrush="#88FFFFFF" Background="{StaticResource Reflexo}"/>
-                                            <TextBlock Text="&#xE7A7;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
-                                        </Grid>
-                                        <TextBlock x:Name="TituloModoDesfazer" Text="Desfazer" Style="{StaticResource Titulo2}" FontSize="20" Margin="13,0,0,0" VerticalAlignment="Center"/>
+                                <Grid VerticalAlignment="Center" Margin="0,0,34,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid Grid.Column="0" Width="40" Height="40">
+                                        <Border CornerRadius="12" BorderThickness="1" BorderBrush="#55FF7A59">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                    <GradientStop Color="#2B1917" Offset="0"/>
+                                                    <GradientStop Color="#120C0C" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                        </Border>
+                                        <Viewbox Margin="10">
+                                            <Path Width="24" Height="24" Data="{StaticResource IcoReverter}"
+                                                  Stroke="#FFB093" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                        </Viewbox>
+                                    </Grid>
+                                    <StackPanel Grid.Column="1" Margin="13,0,12,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TituloModoDesfazer" Text="Desfazer" Style="{StaticResource Titulo2}" FontSize="16"/>
+                                        <TextBlock x:Name="DescModoDesfazer" Style="{StaticResource Corpo}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                                   Text="Volta cada ajuste para o valor que existia antes."/>
                                     </StackPanel>
-                                    <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="10,4">
+                                    <Border Grid.Column="2" Style="{StaticResource Chip}" Padding="9,3" VerticalAlignment="Center">
                                         <TextBlock x:Name="TagDesfazer" Text="Reverte ajustes" FontFamily="{DynamicResource FonteTexto}"
-                                                   FontWeight="{DynamicResource PesoTexto}" FontSize="11.5" Foreground="#FFB093"/>
+                                                   FontWeight="SemiBold" FontSize="10.5" Foreground="#FFB093"/>
                                     </Border>
-                                    <TextBlock x:Name="DescModoDesfazer" Style="{StaticResource Corpo}" Margin="0,14,0,10" FontSize="13" LineHeight="18.5"
-                                               Text="Volta cada ajuste para o valor que existia antes."/>
-                                </DockPanel>
+                                </Grid>
                             </Button>
+                        </Grid>
 
-                            <!-- CONTROLES INDIVIDUAIS (Update, Defender, Edge, Rede) -->
-                            <Button x:Name="ModoControles" Style="{StaticResource CartaoAcao}" Margin="8,8,0,0" Opacity="0">
-                                <Button.ToolTip>
-                                    <TextBlock TextWrapping="Wrap" Text="Trave o Windows Update, desligue o Defender, remova o Edge ou repare a rede — cada um independente e reversível."/>
-                                </Button.ToolTip>
-                                <DockPanel>
-                                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                        <Grid Width="48" Height="48">
-                                            <Border CornerRadius="15" BorderThickness="1" BorderBrush="#66FFB84D">
-                                                <Border.Background>
-                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                        <GradientStop Color="#2A2013" Offset="0"/>
-                                                        <GradientStop Color="#14110D" Offset="1"/>
-                                                    </LinearGradientBrush>
-                                                </Border.Background>
-                                            </Border>
-                                            <Border CornerRadius="14" Margin="2" Background="{StaticResource AcentoPrevia}" Opacity="0.92"/>
-                                            <Border CornerRadius="14" Margin="2" BorderThickness="0,1,0,0" BorderBrush="#88FFFFFF" Background="{StaticResource Reflexo}"/>
-                                            <TextBlock Text="&#xE713;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
-                                        </Grid>
-                                        <TextBlock x:Name="TituloModoControles" Text="Controles" Style="{StaticResource Titulo2}" FontSize="20" Margin="13,0,0,0" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                    <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="10,4">
-                                        <TextBlock x:Name="TagModoControles" Text="Update · Defender · Edge" FontFamily="{DynamicResource FonteTexto}"
-                                                   FontWeight="{DynamicResource PesoTexto}" FontSize="11.5" Foreground="#FFD28A"/>
-                                    </Border>
-                                    <TextBlock x:Name="DescModoControles" Style="{StaticResource Corpo}" Margin="0,14,0,10" FontSize="13" LineHeight="18.5"
-                                               Text="Ajustes individuais e reversíveis: Update, Defender, Edge e Rede."/>
-                                </DockPanel>
-                            </Button>
-                        </UniformGrid>
-
-                        <!-- rodape limpo: garantia de componentes protegidos -->
-                        <Border x:Name="Rodape" Grid.Row="2" Style="{StaticResource Vidro}" CornerRadius="16"
-                                Margin="0,18,0,0" Padding="16,12" Opacity="0">
+                        <!-- rodape flat discreto (anti glass-on-glass) -->
+                        <Border x:Name="Rodape" Grid.Row="2" Background="Transparent" BorderBrush="#14FFFFFF" BorderThickness="0,1,0,0"
+                                Margin="2,14,2,0" Padding="4,10,4,0" Opacity="0">
                             <Grid VerticalAlignment="Center">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="TextoProtegidosRodape" Grid.Column="1" Margin="10,0,0,0" FontSize="12.5" Foreground="{StaticResource Texto2}" VerticalAlignment="Center" TextWrapping="Wrap"
+                                <TextBlock Grid.Column="0" Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="13" Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TextoProtegidosRodape" Grid.Column="1" Margin="9,0,0,0" FontSize="12" Foreground="{StaticResource Texto3}" VerticalAlignment="Center" TextWrapping="Wrap"
                                            Text="Nunca removidos: impressão, Store, Instalador de Apps, Busca e o núcleo do Windows."/>
                             </Grid>
                         </Border>
