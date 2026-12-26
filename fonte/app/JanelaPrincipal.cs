@@ -985,17 +985,21 @@ namespace Otimizador
             {
                 List<string> gpus = new List<string>();
                 string primNome = "", primVram = "";
+                Dictionary<string, ulong> vramReg = LerVramRegistro();
                 using (ManagementObjectSearcher s = new ManagementObjectSearcher("select Name, AdapterRAM from Win32_VideoController"))
                     foreach (ManagementObject o in s.Get())
                     {
                         string n = (Convert.ToString(o["Name"]) ?? "").Trim();
                         if (n.Length == 0) continue;
                         ulong vram = 0;
-                        try { vram = Convert.ToUInt64(o["AdapterRAM"] ?? 0UL); } catch { }
+                        ulong regVal;
+                        if (vramReg.TryGetValue(n, out regVal) && regVal > 0) vram = regVal;
+                        else { try { vram = Convert.ToUInt64(o["AdapterRAM"] ?? 0UL); } catch { } }
                         string vt = "";
                         if (vram >= 536870912UL)
                         {
-                            double gb = Math.Round(vram / 1073741824.0, 1);
+                            double gbRaw = vram / 1073741824.0;
+                            double gb = gbRaw >= 2.0 ? Math.Round(gbRaw) : Math.Round(gbRaw, 1);
                             vt = gb.ToString("0.#", PtBr) + " GB VRAM";
                         }
                         if (primNome.Length == 0) { primNome = n; primVram = vt; }
@@ -1010,6 +1014,49 @@ namespace Otimizador
                 }
             }
             catch { }
+        }
+
+        // Win32_VideoController.AdapterRAM e uint32 (trunca em 4 GB). O registro guarda 64 bits em HardwareInformation.qwMemorySize.
+        static Dictionary<string, ulong> LerVramRegistro()
+        {
+            Dictionary<string, ulong> mapa = new Dictionary<string, ulong>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                using (Microsoft.Win32.RegistryKey baseKey = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(
+                    @"SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}"))
+                {
+                    if (baseKey == null) return mapa;
+                    foreach (string sub in baseKey.GetSubKeyNames())
+                    {
+                        if (sub.Length != 4) continue;
+                        try
+                        {
+                            using (Microsoft.Win32.RegistryKey k = baseKey.OpenSubKey(sub))
+                            {
+                                if (k == null) continue;
+                                string desc = (Convert.ToString(k.GetValue("DriverDesc")) ?? "").Trim();
+                                if (desc.Length == 0) continue;
+                                object qw = k.GetValue("HardwareInformation.qwMemorySize");
+                                ulong bytes = 0;
+                                if (qw is long) bytes = (ulong)(long)qw;
+                                else if (qw is ulong) bytes = (ulong)qw;
+                                else if (qw is int) bytes = (ulong)(uint)(int)qw;
+                                else if (qw is byte[])
+                                {
+                                    byte[] b = (byte[])qw;
+                                    if (b.Length >= 8) bytes = BitConverter.ToUInt64(b, 0);
+                                    else if (b.Length >= 4) bytes = BitConverter.ToUInt32(b, 0);
+                                }
+                                if (bytes > 0 && (!mapa.ContainsKey(desc) || bytes > mapa[desc]))
+                                    mapa[desc] = bytes;
+                            }
+                        }
+                        catch { }
+                    }
+                }
+            }
+            catch { }
+            return mapa;
         }
 
         static void LerMemoria(InfoPC i)
