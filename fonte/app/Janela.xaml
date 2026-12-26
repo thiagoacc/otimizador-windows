@@ -90,25 +90,25 @@
             <GradientStop Color="#7C5CFF" Offset="1"/>
         </LinearGradientBrush>
 
-        <!-- vidro: fundo leve + borda especular com "luz" no canto de cima -->
+        <!-- obsidian glass: superficie escura limpa (Apple HIG), borda hairline e reflexo superior -->
         <LinearGradientBrush x:Key="VidroFundo" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#26FFFFFF" Offset="0"/>
-            <GradientStop Color="#12FFFFFF" Offset="0.45"/>
-            <GradientStop Color="#0DFFFFFF" Offset="1"/>
+            <GradientStop Color="#E613161E" Offset="0"/>
+            <GradientStop Color="#EC0F1117" Offset="0.55"/>
+            <GradientStop Color="#F20C0E13" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="VidroBorda" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#88FFFFFF" Offset="0"/>
-            <GradientStop Color="#26FFFFFF" Offset="0.38"/>
-            <GradientStop Color="#14FFFFFF" Offset="0.72"/>
-            <GradientStop Color="#48FFFFFF" Offset="1"/>
+            <GradientStop Color="#52FFFFFF" Offset="0"/>
+            <GradientStop Color="#1EFFFFFF" Offset="0.35"/>
+            <GradientStop Color="#12FFFFFF" Offset="0.72"/>
+            <GradientStop Color="#30FFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="FundoFolha" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#CC161A2B" Offset="0"/>
-            <GradientStop Color="#D90F1220" Offset="1"/>
+            <GradientStop Color="#F0101218" Offset="0"/>
+            <GradientStop Color="#F50A0B0F" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="Reflexo" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#52FFFFFF" Offset="0"/>
-            <GradientStop Color="#00FFFFFF" Offset="0.58"/>
+            <GradientStop Color="#3DFFFFFF" Offset="0"/>
+            <GradientStop Color="#00FFFFFF" Offset="0.52"/>
         </LinearGradientBrush>
 
         <!-- raio do logo (o mesmo desenho do icone do .exe), numa caixa de 100x100 -->
@@ -214,8 +214,8 @@
             <Setter Property="CornerRadius" Value="24"/>
         </Style>
         <Style x:Key="Chip" TargetType="Border">
-            <Setter Property="Background" Value="#12FFFFFF"/>
-            <Setter Property="BorderBrush" Value="#1FFFFFFF"/>
+            <Setter Property="Background" Value="#141722"/>
+            <Setter Property="BorderBrush" Value="#24FFFFFF"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="11"/>
             <Setter Property="Padding" Value="10,4"/>
@@ -224,8 +224,15 @@
             <Setter Property="Width" Value="36"/>
             <Setter Property="Height" Value="36"/>
             <Setter Property="CornerRadius" Value="12"/>
-            <Setter Property="Background" Value="#12FFFFFF"/>
-            <Setter Property="BorderBrush" Value="#1AFFFFFF"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#232734" Offset="0"/>
+                        <GradientStop Color="#141720" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#26FFFFFF"/>
             <Setter Property="BorderThickness" Value="1"/>
         </Style>
 
@@ -408,11 +415,12 @@
                                     </TransformGroup>
                                 </Grid.RenderTransform>
                                 <Border x:Name="Brilho" CornerRadius="26" Background="{TemplateBinding Background}"
-                                        Opacity="0.4" Margin="10,14,10,-6">
-                                    <Border.Effect><BlurEffect Radius="22"/></Border.Effect>
+                                        Opacity="0.48" Margin="8,12,8,-6">
+                                    <Border.Effect><BlurEffect Radius="24"/></Border.Effect>
                                 </Border>
                                 <Border CornerRadius="26" Background="{TemplateBinding Background}"/>
-                                <Border CornerRadius="26" BorderThickness="1" BorderBrush="#4DFFFFFF" Background="{StaticResource Reflexo}"/>
+                                <Border CornerRadius="25" Margin="1" BorderThickness="0,1,0,0" BorderBrush="#66FFFFFF" IsHitTestVisible="False"/>
+                                <Border CornerRadius="26" BorderThickness="1" BorderBrush="#48FFFFFF" Background="{StaticResource Reflexo}"/>
                                 <ContentPresenter Margin="{TemplateBinding Padding}"
                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Grid>
@@ -422,8 +430,8 @@
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Brilho" Storyboard.TargetProperty="Opacity" To="0.8" Duration="0:0:0.25"/>
-                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="-2" Duration="0:0:0.35">
+                                            <DoubleAnimation Storyboard.TargetName="Brilho" Storyboard.TargetProperty="Opacity" To="0.9" Duration="0:0:0.24"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="-2.5" Duration="0:0:0.32">
                                                 <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
                                             </DoubleAnimation>
                                         </Storyboard>
@@ -432,7 +440,7 @@
                                 <Trigger.ExitActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Brilho" Storyboard.TargetProperty="Opacity" To="0.4" Duration="0:0:0.3"/>
+                                            <DoubleAnimation Storyboard.TargetName="Brilho" Storyboard.TargetProperty="Opacity" To="0.48" Duration="0:0:0.3"/>
                                             <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="0" Duration="0:0:0.35">
                                                 <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
                                             </DoubleAnimation>
@@ -444,19 +452,19 @@
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="0.97" Duration="0:0:0.08"/>
-                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="0.97" Duration="0:0:0.08"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="0.96" Duration="0:0:0.08"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="0.96" Duration="0:0:0.08"/>
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.EnterActions>
                                 <Trigger.ExitActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.3">
-                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.42">
+                                                <DoubleAnimation.EasingFunction><ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="6"/></DoubleAnimation.EasingFunction>
                                             </DoubleAnimation>
-                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.3">
-                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.42">
+                                                <DoubleAnimation.EasingFunction><ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="6"/></DoubleAnimation.EasingFunction>
                                             </DoubleAnimation>
                                         </Storyboard>
                                     </BeginStoryboard>
@@ -806,37 +814,45 @@
                                         <TranslateTransform/>
                                     </TransformGroup>
                                 </Grid.RenderTransform>
-                                <Border CornerRadius="24" Background="#8C121524"/>
-                                <Border CornerRadius="24" Background="{StaticResource VidroFundo}" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1"/>
-                                <Border CornerRadius="23" Margin="1" BorderThickness="0,1,0,0" BorderBrush="#46FFFFFF" IsHitTestVisible="False"/>
+                                <Border CornerRadius="24" Background="#EE0D0F14"/>
+                                <Border CornerRadius="24" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#1A1E29" Offset="0"/>
+                                            <GradientStop Color="#0D0F14" Offset="0.65"/>
+                                            <GradientStop Color="#0B0C10" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                                <Border CornerRadius="23" Margin="1" BorderThickness="0,1,0,0" BorderBrush="#36FFFFFF" IsHitTestVisible="False"/>
                                 <Border x:Name="Luz" CornerRadius="24" Opacity="0">
                                     <Border.Background>
-                                        <RadialGradientBrush Center="0.5,0.3" GradientOrigin="0.5,0.3" RadiusX="0.82" RadiusY="0.58">
-                                            <GradientStop Color="#448AB4FF" Offset="0"/>
-                                            <GradientStop Color="#16FFFFFF" Offset="0.45"/>
-                                            <GradientStop Color="#007C5CFF" Offset="1"/>
+                                        <RadialGradientBrush Center="0.5,1.0" GradientOrigin="0.5,1.0" RadiusX="0.88" RadiusY="0.72">
+                                            <GradientStop Color="#44FF7A2F" Offset="0"/>
+                                            <GradientStop Color="#18FFB24A" Offset="0.45"/>
+                                            <GradientStop Color="#00FF5A3C" Offset="1"/>
                                         </RadialGradientBrush>
                                     </Border.Background>
                                 </Border>
-                                <Border x:Name="AnelHover" CornerRadius="24" BorderBrush="{StaticResource AcentoViVe}" BorderThickness="1.4" Opacity="0"/>
+                                <Border x:Name="AnelHover" CornerRadius="24" BorderBrush="{StaticResource Acento}" BorderThickness="1.35" Opacity="0"/>
                                 <ContentPresenter Margin="20,18,20,16"/>
-                                <Border x:Name="SetaAbrir" Width="26" Height="26" CornerRadius="13" Background="#16FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"
+                                <Border x:Name="SetaAbrir" Width="26" Height="26" CornerRadius="13" Background="#161922" BorderBrush="#28FFFFFF" BorderThickness="1"
                                         HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,14,0">
-                                    <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icones}" FontSize="10.5" Foreground="#C8D6FF"
+                                    <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icones}" FontSize="10.5" Foreground="#C8CDE0"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                             </Grid>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="SetaAbrir" Property="Background" Value="#304F9CFF"/>
-                                <Setter TargetName="SetaAbrir" Property="BorderBrush" Value="#708AB4FF"/>
+                                <Setter TargetName="SetaAbrir" Property="Background" Value="#38FF7A2F"/>
+                                <Setter TargetName="SetaAbrir" Property="BorderBrush" Value="#88FFB24A"/>
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
                                             <DoubleAnimation Storyboard.TargetName="Luz" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.25"/>
-                                            <DoubleAnimation Storyboard.TargetName="AnelHover" Storyboard.TargetProperty="Opacity" To="0.75" Duration="0:0:0.22"/>
-                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="-3" Duration="0:0:0.4">
+                                            <DoubleAnimation Storyboard.TargetName="AnelHover" Storyboard.TargetProperty="Opacity" To="0.72" Duration="0:0:0.22"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="-3" Duration="0:0:0.38">
                                                 <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
                                             </DoubleAnimation>
                                         </Storyboard>
@@ -847,7 +863,7 @@
                                         <Storyboard>
                                             <DoubleAnimation Storyboard.TargetName="Luz" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.35"/>
                                             <DoubleAnimation Storyboard.TargetName="AnelHover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.28"/>
-                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="0" Duration="0:0:0.45">
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" To="0" Duration="0:0:0.42">
                                                 <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
                                             </DoubleAnimation>
                                         </Storyboard>
@@ -858,19 +874,19 @@
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="0.97" Duration="0:0:0.08"/>
-                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="0.97" Duration="0:0:0.08"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="0.965" Duration="0:0:0.08"/>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="0.965" Duration="0:0:0.08"/>
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.EnterActions>
                                 <Trigger.ExitActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.28">
-                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.4">
+                                                <DoubleAnimation.EasingFunction><ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="6"/></DoubleAnimation.EasingFunction>
                                             </DoubleAnimation>
-                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.28">
-                                                <DoubleAnimation.EasingFunction><ExponentialEase EasingMode="EaseOut" Exponent="6"/></DoubleAnimation.EasingFunction>
+                                            <DoubleAnimation Storyboard.TargetName="Corpo" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.4">
+                                                <DoubleAnimation.EasingFunction><ElasticEase EasingMode="EaseOut" Oscillations="1" Springiness="6"/></DoubleAnimation.EasingFunction>
                                             </DoubleAnimation>
                                         </Storyboard>
                                     </BeginStoryboard>
@@ -1282,46 +1298,49 @@
     <!-- ======================================================================= -->
     <Grid x:Name="Raiz">
 
-        <!-- tinta escura translucida por cima do acrilico (deixa o papel de parede e os orbes vazarem) -->
+        <!-- tinta escura obsidian por cima do acrilico Win11 (contraste alto estilo Pinterest) -->
         <Border x:Name="Tinta">
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#9E090B15" Offset="0"/>
-                    <GradientStop Color="#B20B0F1E" Offset="1"/>
+                    <GradientStop Color="#EB07080C" Offset="0"/>
+                    <GradientStop Color="#E80A0C12" Offset="0.55"/>
+                    <GradientStop Color="#EE06070A" Offset="1"/>
                 </LinearGradientBrush>
             </Border.Background>
         </Border>
 
-        <!-- luzes de fundo (contraste quente + frio para o vidro ganhar profundidade real) -->
+        <!-- iluminacao de horizonte quente (obsidian + arco laranja sutil) -->
         <Canvas x:Name="Orbes" ClipToBounds="True" IsHitTestVisible="False">
-            <Ellipse x:Name="Orbe1" Width="620" Height="620" Canvas.Left="-200" Canvas.Top="-260" Opacity="0.72">
+            <Ellipse x:Name="Orbe1" Width="760" Height="520" Canvas.Left="-220" Canvas.Top="-300" Opacity="0.46">
                 <Ellipse.Fill>
                     <RadialGradientBrush>
-                        <GradientStop Color="#C4FF8A3D" Offset="0"/>
-                        <GradientStop Color="#00FF8A3D" Offset="1"/>
+                        <GradientStop Color="#A8FF6B1A" Offset="0"/>
+                        <GradientStop Color="#32FF8A3D" Offset="0.48"/>
+                        <GradientStop Color="#00FF5A3C" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
             </Ellipse>
-            <Ellipse x:Name="Orbe2" Width="680" Height="680" Canvas.Left="620" Canvas.Top="280" Opacity="0.58">
+            <Ellipse x:Name="Orbe2" Width="820" Height="540" Canvas.Left="500" Canvas.Top="410" Opacity="0.38">
                 <Ellipse.Fill>
                     <RadialGradientBrush>
-                        <GradientStop Color="#B8FFB347" Offset="0"/>
-                        <GradientStop Color="#00FFB347" Offset="1"/>
+                        <GradientStop Color="#99FF7A2F" Offset="0"/>
+                        <GradientStop Color="#28FFB24A" Offset="0.5"/>
+                        <GradientStop Color="#00FF6B1A" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
             </Ellipse>
-            <Ellipse x:Name="Orbe4" Width="560" Height="560" Canvas.Left="460" Canvas.Top="-220" Opacity="0.34">
+            <Ellipse x:Name="Orbe4" Width="560" Height="420" Canvas.Left="520" Canvas.Top="-260" Opacity="0.22">
                 <Ellipse.Fill>
                     <RadialGradientBrush>
-                        <GradientStop Color="#994F7CFF" Offset="0"/>
+                        <GradientStop Color="#884F7CFF" Offset="0"/>
                         <GradientStop Color="#004F7CFF" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
             </Ellipse>
-            <Ellipse x:Name="Orbe3" Width="460" Height="460" Canvas.Left="560" Canvas.Top="-220" Opacity="0.3">
+            <Ellipse x:Name="Orbe3" Width="460" Height="360" Canvas.Left="620" Canvas.Top="-210" Opacity="0.18">
                 <Ellipse.Fill>
                     <RadialGradientBrush>
-                        <GradientStop Color="#A0FF5E3A" Offset="0"/>
+                        <GradientStop Color="#90FF5E3A" Offset="0"/>
                         <GradientStop Color="#00FF5E3A" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
@@ -1477,9 +1496,19 @@
                                 </Button.ToolTip>
                                 <DockPanel>
                                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                        <Border Width="44" Height="44" CornerRadius="14" Background="{StaticResource AcentoOtimizar}">
+                                        <Grid Width="48" Height="48">
+                                            <Border CornerRadius="15" BorderThickness="1" BorderBrush="#66FF9D4D">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <GradientStop Color="#2B1C14" Offset="0"/>
+                                                        <GradientStop Color="#141010" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                            <Border CornerRadius="14" Margin="2" Background="{StaticResource AcentoOtimizar}" Opacity="0.92"/>
+                                            <Border CornerRadius="14" Margin="2" BorderThickness="0,1,0,0" BorderBrush="#88FFFFFF" Background="{StaticResource Reflexo}"/>
                                             <TextBlock Text="&#xE945;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
-                                        </Border>
+                                        </Grid>
                                         <TextBlock x:Name="TituloModoAplicar" Text="Otimizar" Style="{StaticResource Titulo2}" FontSize="20" Margin="13,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                     <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="10,4">
@@ -1498,9 +1527,19 @@
                                 </Button.ToolTip>
                                 <DockPanel>
                                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                        <Border Width="44" Height="44" CornerRadius="14" Background="{StaticResource AcentoViVe}">
+                                        <Grid Width="48" Height="48">
+                                            <Border CornerRadius="15" BorderThickness="1" BorderBrush="#6660A5FA">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <GradientStop Color="#161F36" Offset="0"/>
+                                                        <GradientStop Color="#0E121E" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                            <Border CornerRadius="14" Margin="2" Background="{StaticResource AcentoViVe}" Opacity="0.92"/>
+                                            <Border CornerRadius="14" Margin="2" BorderThickness="0,1,0,0" BorderBrush="#88FFFFFF" Background="{StaticResource Reflexo}"/>
                                             <TextBlock Text="&#xE771;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
-                                        </Border>
+                                        </Grid>
                                         <TextBlock x:Name="TituloModoViVe" Text="Funções Novas" Style="{StaticResource Titulo2}" FontSize="20" Margin="13,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                     <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="10,4">
@@ -1519,9 +1558,19 @@
                                 </Button.ToolTip>
                                 <DockPanel>
                                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                        <Border Width="44" Height="44" CornerRadius="14" Background="{StaticResource AcentoDesfazer}">
+                                        <Grid Width="48" Height="48">
+                                            <Border CornerRadius="15" BorderThickness="1" BorderBrush="#66FF7A59">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <GradientStop Color="#2D1816" Offset="0"/>
+                                                        <GradientStop Color="#150F10" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                            <Border CornerRadius="14" Margin="2" Background="{StaticResource AcentoDesfazer}" Opacity="0.92"/>
+                                            <Border CornerRadius="14" Margin="2" BorderThickness="0,1,0,0" BorderBrush="#88FFFFFF" Background="{StaticResource Reflexo}"/>
                                             <TextBlock Text="&#xE7A7;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
-                                        </Border>
+                                        </Grid>
                                         <TextBlock x:Name="TituloModoDesfazer" Text="Desfazer" Style="{StaticResource Titulo2}" FontSize="20" Margin="13,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                     <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="10,4">
@@ -1540,9 +1589,19 @@
                                 </Button.ToolTip>
                                 <DockPanel>
                                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                        <Border Width="44" Height="44" CornerRadius="14" Background="{StaticResource AcentoPrevia}">
+                                        <Grid Width="48" Height="48">
+                                            <Border CornerRadius="15" BorderThickness="1" BorderBrush="#66FFB84D">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <GradientStop Color="#2A2013" Offset="0"/>
+                                                        <GradientStop Color="#14110D" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                            <Border CornerRadius="14" Margin="2" Background="{StaticResource AcentoPrevia}" Opacity="0.92"/>
+                                            <Border CornerRadius="14" Margin="2" BorderThickness="0,1,0,0" BorderBrush="#88FFFFFF" Background="{StaticResource Reflexo}"/>
                                             <TextBlock Text="&#xE713;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
-                                        </Border>
+                                        </Grid>
                                         <TextBlock x:Name="TituloModoControles" Text="Controles" Style="{StaticResource Titulo2}" FontSize="20" Margin="13,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                     <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="10,4">
