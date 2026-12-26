@@ -90,25 +90,25 @@
             <GradientStop Color="#7C5CFF" Offset="1"/>
         </LinearGradientBrush>
 
-        <!-- obsidian glass: superficie escura limpa (Apple HIG), borda hairline e reflexo superior -->
+        <!-- vidro escuro limpo (deixa o Acrylic do Win11 e a luz quente aparecerem) -->
         <LinearGradientBrush x:Key="VidroFundo" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#E613161E" Offset="0"/>
-            <GradientStop Color="#EC0F1117" Offset="0.55"/>
-            <GradientStop Color="#F20C0E13" Offset="1"/>
+            <GradientStop Color="#22FFFFFF" Offset="0"/>
+            <GradientStop Color="#12141A28" Offset="0.5"/>
+            <GradientStop Color="#1A0E1018" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="VidroBorda" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#52FFFFFF" Offset="0"/>
-            <GradientStop Color="#1EFFFFFF" Offset="0.35"/>
-            <GradientStop Color="#12FFFFFF" Offset="0.72"/>
-            <GradientStop Color="#30FFFFFF" Offset="1"/>
+            <GradientStop Color="#66FFFFFF" Offset="0"/>
+            <GradientStop Color="#22FFFFFF" Offset="0.38"/>
+            <GradientStop Color="#14FFFFFF" Offset="0.72"/>
+            <GradientStop Color="#38FFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="FundoFolha" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#F0101218" Offset="0"/>
-            <GradientStop Color="#F50A0B0F" Offset="1"/>
+            <GradientStop Color="#D4121521" Offset="0"/>
+            <GradientStop Color="#E20D0F18" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="Reflexo" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#3DFFFFFF" Offset="0"/>
-            <GradientStop Color="#00FFFFFF" Offset="0.52"/>
+            <GradientStop Color="#44FFFFFF" Offset="0"/>
+            <GradientStop Color="#00FFFFFF" Offset="0.55"/>
         </LinearGradientBrush>
 
         <!-- raio do logo (o mesmo desenho do icone do .exe), numa caixa de 100x100 -->
@@ -120,14 +120,15 @@
         <Geometry x:Key="IcoEscudo">M 12,2.5 L 19.5,5.6 L 19.5,11.6 C 19.5,16.3 16.3,19.9 12,21.5 C 7.7,19.9 4.5,16.3 4.5,11.6 L 4.5,5.6 Z</Geometry>
         <Geometry x:Key="IcoReverter">M 7,8 L 3,12 L 7,16 M 3.5,12 L 14,12 C 17.6,12 20,14.4 20,17.5 C 20,18.2 19.9,18.8 19.7,19.4</Geometry>
 
-        <!-- anel prismatico giratorio (SpinRing da mestre-layout-interacao) -->
+        <!-- anel de luz giratorio fiel ao SpinRing.tsx (ultimo stop repete o primeiro p/ zero emenda) -->
         <LinearGradientBrush x:Key="AnelPrisma" StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#7FD4FF" Offset="0"/>
-            <GradientStop Color="#4A63FF" Offset="0.22"/>
-            <GradientStop Color="#FF3D54" Offset="0.45"/>
-            <GradientStop Color="#FF9A1F" Offset="0.68"/>
-            <GradientStop Color="#FFE66B" Offset="0.86"/>
-            <GradientStop Color="#FFFFFF" Offset="1"/>
+            <GradientStop Color="#4A63FF" Offset="0.17"/>
+            <GradientStop Color="#FF3D54" Offset="0.34"/>
+            <GradientStop Color="#FF9A1F" Offset="0.50"/>
+            <GradientStop Color="#FFE66B" Offset="0.67"/>
+            <GradientStop Color="#FFFFFF" Offset="0.83"/>
+            <GradientStop Color="#7FD4FF" Offset="1"/>
         </LinearGradientBrush>
 
         <!-- ============================ FOCO (teclado) ============================ -->
@@ -1314,19 +1315,11 @@
     <!-- ======================================================================= -->
     <Grid x:Name="Raiz">
 
-        <!-- tinta escura obsidian por cima do acrilico Win11 (contraste alto estilo Pinterest) -->
-        <Border x:Name="Tinta">
-            <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                    <GradientStop Color="#EB07080C" Offset="0"/>
-                    <GradientStop Color="#E80A0C12" Offset="0.55"/>
-                    <GradientStop Color="#EE06070A" Offset="1"/>
-                </LinearGradientBrush>
-            </Border.Background>
-        </Border>
+        <!-- fundo cinza bem escuro limpo (uma cor so, sem manchas laranjas/azuis) -->
+        <Border x:Name="Tinta" Background="#F0101115"/>
 
-        <!-- iluminacao de horizonte quente (obsidian + arco laranja sutil) -->
-        <Canvas x:Name="Orbes" ClipToBounds="True" IsHitTestVisible="False">
+        <!-- orbes mantidos no XAML por compatibilidade, ocultos p/ fundo limpo -->
+        <Canvas x:Name="Orbes" ClipToBounds="True" IsHitTestVisible="False" Visibility="Collapsed">
             <Ellipse x:Name="Orbe1" Width="760" Height="520" Canvas.Left="-220" Canvas.Top="-300" Opacity="0.46">
                 <Ellipse.Fill>
                     <RadialGradientBrush>
@@ -1372,25 +1365,10 @@
             <!-- ======================= BARRA DE TITULO ======================= -->
             <Grid x:Name="BarraTitulo" Margin="22,0,14,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Grid x:Name="LogoBarra" Width="32" Height="32" Opacity="0">
-                        <Ellipse Stroke="{StaticResource AnelPrisma}" StrokeThickness="1.8" RenderTransformOrigin="0.5,0.5">
-                            <Ellipse.RenderTransform>
-                                <RotateTransform x:Name="RotacaoAnelLogo" Angle="0"/>
-                            </Ellipse.RenderTransform>
-                            <Ellipse.Triggers>
-                                <EventTrigger RoutedEvent="Loaded">
-                                    <BeginStoryboard>
-                                        <Storyboard RepeatBehavior="Forever">
-                                            <DoubleAnimation Storyboard.TargetName="RotacaoAnelLogo" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:7"/>
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </EventTrigger>
-                            </Ellipse.Triggers>
-                        </Ellipse>
-                        <Border Margin="3" CornerRadius="10" Background="#14161D" BorderBrush="#26FFFFFF" BorderThickness="1"/>
-                        <Border Margin="4" CornerRadius="9" Background="{StaticResource Acento}" Opacity="0.92"/>
-                        <Border Margin="4" CornerRadius="9" BorderThickness="0,1,0,0" BorderBrush="#66FFFFFF" Background="{StaticResource Reflexo}"/>
-                        <Viewbox Margin="6">
+                    <Grid x:Name="LogoBarra" Width="30" Height="30" Opacity="0">
+                        <Border CornerRadius="10" Background="{StaticResource Acento}"/>
+                        <Border CornerRadius="10" BorderThickness="1" BorderBrush="#48FFFFFF" Background="{StaticResource Reflexo}"/>
+                        <Viewbox Margin="4">
                             <Path Width="100" Height="100" Data="{StaticResource Raio}" Fill="White"/>
                         </Viewbox>
                     </Grid>
@@ -1509,10 +1487,34 @@
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,0,0,0">
                                 <Button x:Name="BotaoVerMudancas" Style="{StaticResource BotaoTexto}"
-                                        ToolTip="As 14 etapas, uma por uma (F1)">
+                                        ToolTip="As 14 etapas, uma por uma (F1)" Padding="8,0,14,0">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource Icones}" FontSize="14" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="TextoBotaoMudancas" Text="O que muda" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        <!-- SpinRing fiel ao SpinRing.tsx: quadrado 1.5x girando sob recorte circular + miolo #150F11 -->
+                                        <Grid Width="28" Height="28" VerticalAlignment="Center">
+                                            <Grid.Clip>
+                                                <EllipseGeometry Center="14,14" RadiusX="14" RadiusY="14"/>
+                                            </Grid.Clip>
+                                            <Rectangle Width="42" Height="42" Margin="-7" Fill="{StaticResource AnelPrisma}" RenderTransformOrigin="0.5,0.5">
+                                                <Rectangle.RenderTransform>
+                                                    <RotateTransform x:Name="RotacaoAnelMudancas" Angle="0"/>
+                                                </Rectangle.RenderTransform>
+                                                <Rectangle.Triggers>
+                                                    <EventTrigger RoutedEvent="Loaded">
+                                                        <BeginStoryboard>
+                                                            <Storyboard RepeatBehavior="Forever">
+                                                                <DoubleAnimation Storyboard.TargetName="RotacaoAnelMudancas" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:7"/>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </EventTrigger>
+                                                </Rectangle.Triggers>
+                                            </Rectangle>
+                                            <Border Width="23" Height="23" CornerRadius="11.5" Background="#150F11"
+                                                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="#FBF4F0"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock x:Name="TextoBotaoMudancas" Text="O que muda" Margin="9,0,0,0" VerticalAlignment="Center" Foreground="#F5F7FF"/>
                                     </StackPanel>
                                 </Button>
                             </StackPanel>
@@ -1563,21 +1565,11 @@
                                             <RowDefinition Height="Auto"/>
                                         </Grid.RowDefinitions>
                                         <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,34,0">
-                                            <!-- squircle 3D obsidian matte + raio autoral -->
-                                            <Grid Width="54" Height="54">
-                                                <Border CornerRadius="16" BorderThickness="1" BorderBrush="#66FFB24A">
-                                                    <Border.Background>
-                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                            <GradientStop Color="#2B2118" Offset="0"/>
-                                                            <GradientStop Color="#110E0D" Offset="1"/>
-                                                        </LinearGradientBrush>
-                                                    </Border.Background>
-                                                </Border>
-                                                <Border CornerRadius="13" Margin="3" Background="{StaticResource AcentoOtimizar}" Opacity="0.96"/>
-                                                <Border CornerRadius="13" Margin="3" BorderThickness="0,1,0,0" BorderBrush="#99FFFFFF" Background="{StaticResource Reflexo}"/>
-                                                <Viewbox Margin="13">
-                                                    <Path Width="24" Height="24" Data="{StaticResource IcoRaioHero}" Fill="White"/>
-                                                </Viewbox>
+                                            <!-- icone limpo em squircle com vidro e brilho superior -->
+                                            <Grid Width="52" Height="52">
+                                                <Border CornerRadius="16" Background="{StaticResource AcentoOtimizar}"/>
+                                                <Border CornerRadius="16" BorderThickness="1" BorderBrush="#66FFFFFF" Background="{StaticResource Reflexo}"/>
+                                                <TextBlock Text="&#xE945;" Style="{StaticResource Icone}" FontSize="22" Foreground="White"/>
                                             </Grid>
                                             <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock x:Name="TituloModoAplicar" Text="Otimizar" Style="{StaticResource Titulo1}" FontSize="26" Foreground="#FFFFFF"/>
@@ -1621,22 +1613,11 @@
                                     </Button.ToolTip>
                                     <DockPanel>
                                         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                            <!-- squircle 3D laminas cromadas/azuis (referencia pin_522) -->
-                                            <Grid Width="48" Height="48">
-                                                <Border CornerRadius="15" BorderThickness="1" BorderBrush="#6660A5FA">
-                                                    <Border.Background>
-                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                            <GradientStop Color="#1C2438" Offset="0"/>
-                                                            <GradientStop Color="#0D1018" Offset="1"/>
-                                                        </LinearGradientBrush>
-                                                    </Border.Background>
-                                                </Border>
-                                                <Border CornerRadius="12" Margin="3" Background="#1D2A4A"/>
-                                                <Border CornerRadius="12" Margin="3" BorderThickness="0,1,0,0" BorderBrush="#669EC5FF" Background="{StaticResource Reflexo}"/>
-                                                <Viewbox Margin="12">
-                                                    <Path Width="24" Height="24" Data="{StaticResource IcoCamadas}"
-                                                          Stroke="#B8D4FF" StrokeThickness="1.9" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-                                                </Viewbox>
+                                            <!-- icone limpo em squircle com vidro e brilho superior -->
+                                            <Grid Width="46" Height="46">
+                                                <Border CornerRadius="14" Background="{StaticResource AcentoViVe}"/>
+                                                <Border CornerRadius="14" BorderThickness="1" BorderBrush="#55FFFFFF" Background="{StaticResource Reflexo}"/>
+                                                <TextBlock Text="&#xE771;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
                                             </Grid>
                                             <TextBlock x:Name="TituloModoViVe" Text="Funções Novas" Style="{StaticResource Titulo2}" FontSize="18" Margin="13,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
@@ -1656,22 +1637,11 @@
                                     </Button.ToolTip>
                                     <DockPanel>
                                         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,28,0">
-                                            <!-- squircle 3D escudo obsidian matte (referencia pin_524 / pin_563) -->
-                                            <Grid Width="48" Height="48">
-                                                <Border CornerRadius="15" BorderThickness="1" BorderBrush="#55FFB84D">
-                                                    <Border.Background>
-                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                            <GradientStop Color="#27211A" Offset="0"/>
-                                                            <GradientStop Color="#100E0C" Offset="1"/>
-                                                        </LinearGradientBrush>
-                                                    </Border.Background>
-                                                </Border>
-                                                <Border CornerRadius="12" Margin="3" Background="#2B2115"/>
-                                                <Border CornerRadius="12" Margin="3" BorderThickness="0,1,0,0" BorderBrush="#66FFD28A" Background="{StaticResource Reflexo}"/>
-                                                <Viewbox Margin="12">
-                                                    <Path Width="24" Height="24" Data="{StaticResource IcoEscudo}"
-                                                          Stroke="#FFD28A" StrokeThickness="1.9" StrokeLineJoin="Round"/>
-                                                </Viewbox>
+                                            <!-- icone limpo em squircle com vidro e brilho superior -->
+                                            <Grid Width="46" Height="46">
+                                                <Border CornerRadius="14" Background="{StaticResource AcentoPrevia}"/>
+                                                <Border CornerRadius="14" BorderThickness="1" BorderBrush="#55FFFFFF" Background="{StaticResource Reflexo}"/>
+                                                <TextBlock Text="&#xE713;" Style="{StaticResource Icone}" FontSize="20" Foreground="White"/>
                                             </Grid>
                                             <TextBlock x:Name="TituloModoControles" Text="Controles" Style="{StaticResource Titulo2}" FontSize="18" Margin="13,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
@@ -1697,18 +1667,9 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <Grid Grid.Column="0" Width="40" Height="40">
-                                        <Border CornerRadius="12" BorderThickness="1" BorderBrush="#55FF7A59">
-                                            <Border.Background>
-                                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                                    <GradientStop Color="#2B1917" Offset="0"/>
-                                                    <GradientStop Color="#120C0C" Offset="1"/>
-                                                </LinearGradientBrush>
-                                            </Border.Background>
-                                        </Border>
-                                        <Viewbox Margin="10">
-                                            <Path Width="24" Height="24" Data="{StaticResource IcoReverter}"
-                                                  Stroke="#FFB093" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
-                                        </Viewbox>
+                                        <Border CornerRadius="12" Background="{StaticResource AcentoDesfazer}"/>
+                                        <Border CornerRadius="12" BorderThickness="1" BorderBrush="#48FFFFFF" Background="{StaticResource Reflexo}"/>
+                                        <TextBlock Text="&#xE7A7;" Style="{StaticResource Icone}" FontSize="17" Foreground="White"/>
                                     </Grid>
                                     <StackPanel Grid.Column="1" Margin="13,0,12,0" VerticalAlignment="Center">
                                         <TextBlock x:Name="TituloModoDesfazer" Text="Desfazer" Style="{StaticResource Titulo2}" FontSize="16"/>
