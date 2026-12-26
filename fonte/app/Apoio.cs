@@ -21,9 +21,9 @@ namespace Otimizador
         public static readonly SolidColorBrush Verde = C(0x34, 0xD3, 0x99);
         public static readonly SolidColorBrush Ambar = C(0xFB, 0xBF, 0x24);
         public static readonly SolidColorBrush Vermelho = C(0xF8, 0x71, 0x71);
-        public static readonly SolidColorBrush Ciano = C(0x64, 0xB5, 0xFF);  // "previa" -> Apple Blue
-        public static readonly SolidColorBrush Rosa = C(0xCB, 0xD5, 0xE1);   // "desfazer" -> prata fria
-        public static readonly SolidColorBrush Quente = C(0xE5, 0xE7, 0xEB); // icones -> Apple Silver
+        public static readonly SolidColorBrush Ciano = C(0xFF, 0xB2, 0x4A);  // "previa" -> laranja claro
+        public static readonly SolidColorBrush Rosa = C(0xFF, 0x7A, 0x2F);   // "desfazer" -> laranja intenso
+        public static readonly SolidColorBrush Quente = C(0xE5, 0xE7, 0xEB); // icones -> prata clean
 
         public static SolidColorBrush C(byte r, byte g, byte b)
         {
@@ -308,7 +308,7 @@ namespace Otimizador
             luzBorda.MappingMode = BrushMappingMode.Absolute;
             luzBorda.RadiusX = 220;
             luzBorda.RadiusY = 220;
-            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0xDC, 0xE5, 0xE7, 0xEB), 0.0));
+            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0xDC, 0xFF, 0xB2, 0x4A), 0.0));
             luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x78, 0xFF, 0xFF, 0xFF), 0.45));
             luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x1E, 0xFF, 0xFF, 0xFF), 1.0));
 
@@ -363,7 +363,7 @@ namespace Otimizador
             _preenchimento.HorizontalAlignment = HorizontalAlignment.Left;
             _preenchimento.Width = 0;
             _preenchimento.CornerRadius = new CornerRadius(24);
-            LinearGradientBrush grad = new LinearGradientBrush(Color.FromRgb(0x2B, 0x95, 0xFF), Color.FromRgb(0x0A, 0x84, 0xFF), new Point(0, 0), new Point(1, 0));
+            LinearGradientBrush grad = new LinearGradientBrush(Color.FromRgb(0xFF, 0xB2, 0x4A), Color.FromRgb(0xFF, 0x6A, 0x1F), new Point(0, 0), new Point(1, 0));
             grad.Freeze();
             _preenchimento.Background = grad;
             _preenchimento.Opacity = 0.85;
@@ -618,7 +618,7 @@ namespace Otimizador
                 case "OK": cor = Pinceis.Verde; fundo = Pinceis.Ca(0x24, 0x34, 0xD3, 0x99); rot = "OK"; break;
                 case "AVISO": cor = Pinceis.Ambar; fundo = Pinceis.Ca(0x24, 0xFB, 0xBF, 0x24); rot = "AVISO"; break;
                 case "ERRO": cor = Pinceis.Vermelho; fundo = Pinceis.Ca(0x2A, 0xF8, 0x71, 0x71); rot = "ERRO"; break;
-                case "MOSTRAR": cor = Pinceis.Ciano; fundo = Pinceis.Ca(0x24, 0x0A, 0x84, 0xFF); rot = "PRÉVIA"; break;
+                case "MOSTRAR": cor = Pinceis.Ciano; fundo = Pinceis.Ca(0x26, 0xFF, 0x8A, 0x3D); rot = "PRÉVIA"; break;
                 default: cor = Pinceis.Texto3; rot = "INFO"; break;
             }
             return new ItemLog

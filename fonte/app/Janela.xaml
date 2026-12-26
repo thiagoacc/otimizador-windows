@@ -50,63 +50,63 @@
         <FontFamily x:Key="FonteNumero">Segoe UI Variable Display, Segoe UI</FontFamily>
         <FontFamily x:Key="Icones">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
-        <!-- ============================ CORES (Apple Liquid Glass Dark — ZERO laranja) ============================ -->
+        <!-- ============================ CORES (Apple Liquid Glass + Laranja Unico + #0F1014 — ZERO azul/violeta) ============================ -->
         <SolidColorBrush x:Key="Texto"  Color="#F5F5F7"/>
-        <SolidColorBrush x:Key="Texto2" Color="#B4B4BE"/>
-        <SolidColorBrush x:Key="Texto3" Color="#8E8E98"/>
-        <SolidColorBrush x:Key="Linha"  Color="#18FFFFFF"/>
-        <SolidColorBrush x:Key="Laranja" Color="#F5F5F7"/>
-        <SolidColorBrush x:Key="LaranjaClaro" Color="#D4D4DC"/>
+        <SolidColorBrush x:Key="Texto2" Color="#B0B3BC"/>
+        <SolidColorBrush x:Key="Texto3" Color="#7A7E89"/>
+        <SolidColorBrush x:Key="Linha"  Color="#1AFFFFFF"/>
+        <SolidColorBrush x:Key="Laranja" Color="#FF8A3D"/>
+        <SolidColorBrush x:Key="LaranjaClaro" Color="#FFB24A"/>
         <SolidColorBrush x:Key="Quente" Color="#E5E7EB"/>
-        <SolidColorBrush x:Key="Foco" Color="#0A84FF"/>
+        <SolidColorBrush x:Key="Foco" Color="#FF8A3D"/>
         <SolidColorBrush x:Key="Verde" Color="#34D399"/>
         <SolidColorBrush x:Key="Ambar" Color="#FBBF24"/>
         <SolidColorBrush x:Key="Vermelho" Color="#F87171"/>
 
         <LinearGradientBrush x:Key="Acento" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#2B95FF" Offset="0"/>
-            <GradientStop Color="#0A84FF" Offset="0.5"/>
-            <GradientStop Color="#0066DC" Offset="1"/>
+            <GradientStop Color="#FFB24A" Offset="0"/>
+            <GradientStop Color="#FF8A3D" Offset="0.5"/>
+            <GradientStop Color="#FF6A1F" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoApps" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#2B2C33" Offset="0"/>
-            <GradientStop Color="#1B1C22" Offset="1"/>
+            <GradientStop Color="#2B2C32" Offset="0"/>
+            <GradientStop Color="#1B1C21" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoPrevia" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#28FFFFFF" Offset="0"/>
-            <GradientStop Color="#12FFFFFF" Offset="1"/>
+            <GradientStop Color="#26FFFFFF" Offset="0"/>
+            <GradientStop Color="#10FFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoOtimizar" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#2CFFFFFF" Offset="0"/>
-            <GradientStop Color="#14FFFFFF" Offset="1"/>
+            <GradientStop Color="#FFB24A" Offset="0"/>
+            <GradientStop Color="#FF7A2F" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoDesfazer" StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#24FFFFFF" Offset="0"/>
-            <GradientStop Color="#10FFFFFF" Offset="1"/>
+            <GradientStop Color="#0EFFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoViVe" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#2AFFFFFF" Offset="0"/>
-            <GradientStop Color="#12FFFFFF" Offset="1"/>
+            <GradientStop Color="#24FFFFFF" Offset="0"/>
+            <GradientStop Color="#0EFFFFFF" Offset="1"/>
         </LinearGradientBrush>
 
-        <!-- Apple Liquid Glass Dark: vidro translucido limpo + borda especular fina -->
-        <LinearGradientBrush x:Key="VidroFundo" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#18FFFFFF" Offset="0"/>
-            <GradientStop Color="#0DFFFFFF" Offset="0.5"/>
-            <GradientStop Color="#0BFFFFFF" Offset="1"/>
+        <!-- Apple Liquid Glass verdadeiro: vidro translucido sobre luz ambiente + borda especular + reflexo 135 -->
+        <LinearGradientBrush x:Key="VidroFundo" StartPoint="0,0" EndPoint="0.25,1">
+            <GradientStop Color="#22FFFFFF" Offset="0"/>
+            <GradientStop Color="#10FFFFFF" Offset="0.45"/>
+            <GradientStop Color="#0AFFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="VidroBorda" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#4DFFFFFF" Offset="0"/>
-            <GradientStop Color="#1AFFFFFF" Offset="0.38"/>
-            <GradientStop Color="#12FFFFFF" Offset="0.72"/>
-            <GradientStop Color="#2CFFFFFF" Offset="1"/>
+            <GradientStop Color="#6EFFFFFF" Offset="0"/>
+            <GradientStop Color="#22FFFFFF" Offset="0.35"/>
+            <GradientStop Color="#14FFFFFF" Offset="0.72"/>
+            <GradientStop Color="#3CFFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="FundoFolha" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#DF141418" Offset="0"/>
-            <GradientStop Color="#EB0F0F12" Offset="1"/>
+            <GradientStop Color="#CC14161D" Offset="0"/>
+            <GradientStop Color="#DC0F1014" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="Reflexo" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#36FFFFFF" Offset="0"/>
+            <GradientStop Color="#44FFFFFF" Offset="0"/>
             <GradientStop Color="#00FFFFFF" Offset="0.52"/>
         </LinearGradientBrush>
 
@@ -119,27 +119,27 @@
         <Geometry x:Key="IcoEscudo">M 12,2.5 L 19.5,5.6 L 19.5,11.6 C 19.5,16.3 16.3,19.9 12,21.5 C 7.7,19.9 4.5,16.3 4.5,11.6 L 4.5,5.6 Z</Geometry>
         <Geometry x:Key="IcoReverter">M 7,8 L 3,12 L 7,16 M 3.5,12 L 14,12 C 17.6,12 20,14.4 20,17.5 C 20,18.2 19.9,18.8 19.7,19.4</Geometry>
 
-        <!-- aro de refracao cromatica Apple Glass (prata/azul-gelo/violeta, sem laranja berrante) -->
+        <!-- aro de luz Liquid Glass Laranja + Branco (zero azul/violeta/roxo) -->
         <LinearGradientBrush x:Key="AnelPrisma" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#FF050507" Offset="0.00"/>
-            <GradientStop Color="#FF050507" Offset="0.14"/>
-            <GradientStop Color="#FF7FD4FF" Offset="0.19"/>
+            <GradientStop Color="#FF0D0E12" Offset="0.00"/>
+            <GradientStop Color="#FF0D0E12" Offset="0.14"/>
+            <GradientStop Color="#FFFF7A2F" Offset="0.19"/>
             <GradientStop Color="#FFFFFFFF" Offset="0.23"/>
-            <GradientStop Color="#FF0A84FF" Offset="0.27"/>
-            <GradientStop Color="#FF050507" Offset="0.33"/>
-            <GradientStop Color="#FF050507" Offset="0.58"/>
-            <GradientStop Color="#FF8B5CF6" Offset="0.64"/>
+            <GradientStop Color="#FFFFB24A" Offset="0.27"/>
+            <GradientStop Color="#FF0D0E12" Offset="0.33"/>
+            <GradientStop Color="#FF0D0E12" Offset="0.58"/>
+            <GradientStop Color="#FFFF8A3D" Offset="0.64"/>
             <GradientStop Color="#FFFFFFFF" Offset="0.69"/>
-            <GradientStop Color="#FF7FD4FF" Offset="0.74"/>
-            <GradientStop Color="#FF050507" Offset="0.81"/>
-            <GradientStop Color="#FF050507" Offset="1.00"/>
+            <GradientStop Color="#FFFFB24A" Offset="0.74"/>
+            <GradientStop Color="#FF0D0E12" Offset="0.81"/>
+            <GradientStop Color="#FF0D0E12" Offset="1.00"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AnelPrismaEco" StartPoint="1,0" EndPoint="0,1">
             <GradientStop Color="#00000000" Offset="0.00"/>
             <GradientStop Color="#00000000" Offset="0.38"/>
-            <GradientStop Color="#887FD4FF" Offset="0.45"/>
+            <GradientStop Color="#88FF8A3D" Offset="0.45"/>
             <GradientStop Color="#EEFFFFFF" Offset="0.50"/>
-            <GradientStop Color="#8860A5FA" Offset="0.55"/>
+            <GradientStop Color="#88FFB24A" Offset="0.55"/>
             <GradientStop Color="#00000000" Offset="0.62"/>
             <GradientStop Color="#00000000" Offset="1.00"/>
         </LinearGradientBrush>
@@ -898,13 +898,13 @@
                                         <TranslateTransform/>
                                     </TransformGroup>
                                 </Grid.RenderTransform>
-                                <Border CornerRadius="24" Background="#EE0D0F14"/>
+                                <Border CornerRadius="24" Background="#7A131419"/>
                                 <Border CornerRadius="24" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1">
                                     <Border.Background>
                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                            <GradientStop Color="#1A1E29" Offset="0"/>
-                                            <GradientStop Color="#0D0F14" Offset="0.65"/>
-                                            <GradientStop Color="#0B0C10" Offset="1"/>
+                                            <GradientStop Color="#22FFFFFF" Offset="0"/>
+                                            <GradientStop Color="#0CFFFFFF" Offset="0.55"/>
+                                            <GradientStop Color="#08FFFFFF" Offset="1"/>
                                         </LinearGradientBrush>
                                     </Border.Background>
                                 </Border>
@@ -913,7 +913,7 @@
                                     <Border.Background>
                                         <RadialGradientBrush Center="0.5,1.0" GradientOrigin="0.5,1.0" RadiusX="0.88" RadiusY="0.72">
                                             <GradientStop Color="#26FFFFFF" Offset="0"/>
-                                            <GradientStop Color="#127FD4FF" Offset="0.45"/>
+                                            <GradientStop Color="#1EFF8A3D" Offset="0.45"/>
                                             <GradientStop Color="#00FFFFFF" Offset="1"/>
                                         </RadialGradientBrush>
                                     </Border.Background>
@@ -1089,8 +1089,8 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Fundo" Property="Background" Value="#260A84FF"/>
-                                <Setter TargetName="Fundo" Property="BorderBrush" Value="#880A84FF"/>
+                                <Setter TargetName="Fundo" Property="Background" Value="#29FF8A3D"/>
+                                <Setter TargetName="Fundo" Property="BorderBrush" Value="#88FF8A3D"/>
                                 <Setter Property="Foreground" Value="White"/>
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -1211,7 +1211,7 @@
                 <DataTrigger Binding="{Binding Tipo}" Value="secao">
                     <Setter TargetName="Hora" Property="Visibility" Value="Collapsed"/>
                     <Setter TargetName="SubDetalhe" Property="Visibility" Value="Collapsed"/>
-                    <Setter TargetName="Rotulo" Property="Background" Value="#220A84FF"/>
+                    <Setter TargetName="Rotulo" Property="Background" Value="#24FF8A3D"/>
                     <Setter TargetName="Rotulo" Property="MinWidth" Value="28"/>
                     <Setter TargetName="Rotulo" Property="Padding" Value="7,3,7,2"/>
                     <Setter TargetName="Rotulo" Property="Margin" Value="0,16,10,6"/>
@@ -1382,45 +1382,86 @@
     <!-- ======================================================================= -->
     <Grid x:Name="Raiz">
 
-        <!-- fundo grafite escuro fosco limpo (estilo pin_145452262961470517: #1A1A1C) -->
-        <Border x:Name="Tinta" Background="#F217171A"/>
+        <!-- fundo cinza escuro quase preto (#0F1014) + luz ambiente laranja fluida ATRAS dos cards de vidro -->
+        <Border x:Name="Tinta" Background="#E60F1014"/>
 
-        <!-- orbes mantidos no XAML por compatibilidade, ocultos p/ fundo limpo -->
-        <Canvas x:Name="Orbes" ClipToBounds="True" IsHitTestVisible="False" Visibility="Collapsed">
-            <Ellipse x:Name="Orbe1" Width="760" Height="520" Canvas.Left="-220" Canvas.Top="-300" Opacity="0.46">
+        <!-- luzes fluidas atras dos cards (dao a refracao/profundidade real ao Liquid Glass) -->
+        <Canvas x:Name="Orbes" ClipToBounds="True" IsHitTestVisible="False" Visibility="Visible">
+            <Ellipse x:Name="Orbe1" Width="640" Height="460" Canvas.Left="-140" Canvas.Top="-180" Opacity="0.38">
+                <Ellipse.RenderTransform>
+                    <TranslateTransform x:Name="Orbe1Tx" X="0" Y="0"/>
+                </Ellipse.RenderTransform>
                 <Ellipse.Fill>
                     <RadialGradientBrush>
-                        <GradientStop Color="#A8FF6B1A" Offset="0"/>
-                        <GradientStop Color="#32FF8A3D" Offset="0.48"/>
+                        <GradientStop Color="#66FF7A2F" Offset="0"/>
+                        <GradientStop Color="#22FFB24A" Offset="0.48"/>
+                        <GradientStop Color="#00FF6A1F" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                <DoubleAnimation Storyboard.TargetName="Orbe1Tx" Storyboard.TargetProperty="X" From="0" To="280" Duration="0:0:20">
+                                    <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="Orbe1Tx" Storyboard.TargetProperty="Y" From="0" To="160" Duration="0:0:17">
+                                    <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Ellipse.Triggers>
+            </Ellipse>
+            <Ellipse x:Name="Orbe2" Width="680" Height="480" Canvas.Left="500" Canvas.Top="280" Opacity="0.34">
+                <Ellipse.RenderTransform>
+                    <TranslateTransform x:Name="Orbe2Tx" X="0" Y="0"/>
+                </Ellipse.RenderTransform>
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#5EFFB24A" Offset="0"/>
+                        <GradientStop Color="#22FF7A2F" Offset="0.5"/>
+                        <GradientStop Color="#00FF6A1F" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+                <Ellipse.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                <DoubleAnimation Storyboard.TargetName="Orbe2Tx" Storyboard.TargetProperty="X" From="0" To="-260" Duration="0:0:24">
+                                    <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                                <DoubleAnimation Storyboard.TargetName="Orbe2Tx" Storyboard.TargetProperty="Y" From="0" To="-180" Duration="0:0:19">
+                                    <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Ellipse.Triggers>
+            </Ellipse>
+            <Ellipse x:Name="Orbe3" Width="460" Height="460" Canvas.Left="280" Canvas.Top="110" Opacity="0.22">
+                <Ellipse.RenderTransform>
+                    <TranslateTransform x:Name="Orbe3Tx" X="0" Y="0"/>
+                </Ellipse.RenderTransform>
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#44FFFFFF" Offset="0"/>
                         <GradientStop Color="#00FFFFFF" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
+                <Ellipse.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard>
+                            <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                <DoubleAnimation Storyboard.TargetName="Orbe3Tx" Storyboard.TargetProperty="X" From="-140" To="240" Duration="0:0:22">
+                                    <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Ellipse.Triggers>
             </Ellipse>
-            <Ellipse x:Name="Orbe2" Width="820" Height="540" Canvas.Left="500" Canvas.Top="410" Opacity="0.38">
-                <Ellipse.Fill>
-                    <RadialGradientBrush>
-                        <GradientStop Color="#99FF7A2F" Offset="0"/>
-                        <GradientStop Color="#28FFB24A" Offset="0.5"/>
-                        <GradientStop Color="#00FF6B1A" Offset="1"/>
-                    </RadialGradientBrush>
-                </Ellipse.Fill>
-            </Ellipse>
-            <Ellipse x:Name="Orbe4" Width="560" Height="420" Canvas.Left="520" Canvas.Top="-260" Opacity="0.22">
-                <Ellipse.Fill>
-                    <RadialGradientBrush>
-                        <GradientStop Color="#884F7CFF" Offset="0"/>
-                        <GradientStop Color="#004F7CFF" Offset="1"/>
-                    </RadialGradientBrush>
-                </Ellipse.Fill>
-            </Ellipse>
-            <Ellipse x:Name="Orbe3" Width="460" Height="360" Canvas.Left="620" Canvas.Top="-210" Opacity="0.18">
-                <Ellipse.Fill>
-                    <RadialGradientBrush>
-                        <GradientStop Color="#90FF5E3A" Offset="0"/>
-                        <GradientStop Color="#00FF5E3A" Offset="1"/>
-                    </RadialGradientBrush>
-                </Ellipse.Fill>
-            </Ellipse>
+            <Ellipse x:Name="Orbe4" Width="1" Height="1" Opacity="0"/>
         </Canvas>
 
         <Grid>
@@ -2264,11 +2305,11 @@
                                     </Border>
                                     <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Border Background="#1E0A84FF" BorderBrush="#550A84FF" BorderThickness="1" CornerRadius="7" Padding="7,1.5" Margin="0,0,8,0" VerticalAlignment="Center">
+                                            <Border Background="#29FF8A3D" BorderBrush="#73FF9B57" BorderThickness="1" CornerRadius="7" Padding="7,1.5" Margin="0,0,8,0" VerticalAlignment="Center">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Ellipse x:Name="PontoPassoApps" Width="6" Height="6" Fill="#64B5FF" VerticalAlignment="Center"/>
+                                                    <Ellipse x:Name="PontoPassoApps" Width="6" Height="6" Fill="#FFB24A" VerticalAlignment="Center"/>
                                                     <TextBlock x:Name="TagPassoPrevia" Text="PRÓXIMO PASSO" FontFamily="{DynamicResource FonteForte}"
-                                                               FontWeight="Bold" FontSize="9.5" Foreground="#E5F2FF" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                                                               FontWeight="Bold" FontSize="9.5" Foreground="#FFE5CC" Margin="5,0,0,0" VerticalAlignment="Center"/>
                                                 </StackPanel>
                                             </Border>
                                             <TextBlock x:Name="TituloPreviaApps" Text="Apps que vão sair" FontFamily="{DynamicResource FonteForte}"

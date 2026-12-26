@@ -567,12 +567,12 @@ namespace Otimizador
             };
             _botaoDiagSistema.Click += delegate { MostrarDiagnostico(); };
             _itemSobre.Click += delegate { MostrarSobre(); };
-            _botaoVerMudancas.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoVerMudancas, Color.FromRgb(0x7F, 0xD4, 0xFF)); AbrirPainel(); };
+            _botaoVerMudancas.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoVerMudancas, Color.FromRgb(0xFF, 0xB2, 0x4A)); AbrirPainel(); };
             _itemControles.Click += delegate { AbrirControles(); };
             _itemApps.Click += delegate { AbrirApps(); };
             _botaoVoltarPrevia.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoVoltarPrevia, Color.FromRgb(0xE5, 0xE7, 0xEB)); VoltarInicio(null); };
-            _botaoEscolherAppsExec.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoEscolherAppsExec, Color.FromRgb(0x7F, 0xD4, 0xFF)); AbrirApps(); };
-            _botaoOtimizarAgora.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoOtimizarAgora, Color.FromRgb(0x34, 0xD3, 0x99)); ConfirmarOtimizar(); };
+            _botaoEscolherAppsExec.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoEscolherAppsExec, Color.FromRgb(0xFF, 0x8A, 0x3D)); AbrirApps(); };
+            _botaoOtimizarAgora.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoOtimizarAgora, Color.FromRgb(0xFF, 0x7A, 0x2F)); ConfirmarOtimizar(); };
 
             // controles individuais: cada chave dispara sua acao (ou a reversao)
             _chaveUpdate.Click += delegate { AoVirarControle("Update", _chaveUpdate); };
@@ -596,18 +596,18 @@ namespace Otimizador
             _modoAplicar.Click += delegate
             {
                 if (_rodando || _naAbertura || _modalAberto || _acaoRodando || _viveRodando) return;
-                OndaCliqueTela.Disparar(_camadaOnda, _modoAplicar, Color.FromRgb(0x7F, 0xD4, 0xFF));
+                OndaCliqueTela.Disparar(_camadaOnda, _modoAplicar, Color.FromRgb(0xFF, 0x8A, 0x3D));
                 _modo = "Mostrar";
                 Executar();
             };
             _modoDesfazer.Click += delegate
             {
                 if (_rodando || _naAbertura || _modalAberto || _acaoRodando || _viveRodando || !_temLedger) return;
-                OndaCliqueTela.Disparar(_camadaOnda, _modoDesfazer, Color.FromRgb(0xCB, 0xD5, 0xE1));
+                OndaCliqueTela.Disparar(_camadaOnda, _modoDesfazer, Color.FromRgb(0xFF, 0x7A, 0x2F));
                 _modo = "Desfazer";
                 ConfirmarDesfazer();
             };
-            _modoViVe.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _modoViVe, Color.FromRgb(0x60, 0xA5, 0xFA)); AbrirViVe(); };
+            _modoViVe.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _modoViVe, Color.FromRgb(0xFF, 0xB2, 0x4A)); AbrirViVe(); };
             _modoControles.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _modoControles, Color.FromRgb(0xE5, 0xE7, 0xEB)); AbrirControles(); };
 
             _botaoVoltar.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoVoltar, Color.FromRgb(0xE5, 0xE7, 0xEB)); VoltarInicio(null); };
@@ -622,7 +622,7 @@ namespace Otimizador
             _itemFiltro.Click += delegate { AplicarFiltro(_itemFiltro.IsChecked); };
             _itemPastaRegistro.Click += delegate { AbrirPasta(); };
 
-            _botaoFecharPainel.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoFecharPainel, Color.FromRgb(0x9E, 0xC5, 0xFF)); FecharPainel(); };
+            _botaoFecharPainel.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoFecharPainel, Color.FromRgb(0xE5, 0xE7, 0xEB)); FecharPainel(); };
 
             _modalPrimario.Click += delegate { Modal m = _modalAtual; FecharModal(m != null ? m.AoPrimario : null); };
             _modalSecundario.Click += delegate { Modal m = _modalAtual; FecharModal(m != null ? m.AoSecundario : null); };
@@ -3316,7 +3316,7 @@ namespace Otimizador
             _idioma = cod;
             if (salvar) { try { File.WriteAllText(CaminhoIdioma(), cod); } catch { } }
 
-            Brush ativoBg = Pinceis.Ca(0x2E, 0xFF, 0xFF, 0xFF);
+            Brush ativoBg = Pinceis.Ca(0x29, 0xFF, 0x8A, 0x3D);
             Brush neutroBg = Brushes.Transparent;
             _botaoIdiomaPT.Background = cod == "pt" ? ativoBg : neutroBg;
             _botaoIdiomaPT.Foreground = cod == "pt" ? Brushes.White : Pinceis.Texto2;
