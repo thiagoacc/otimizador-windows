@@ -150,6 +150,55 @@
             <GradientStop Color="#FF020203" Offset="1.00"/>
         </LinearGradientBrush>
 
+        <!-- componente reutilizavel do aro refratado cromatico + lente preta (pin_145452262961470517) -->
+        <Style x:Key="DiscoPrisma" TargetType="ContentControl">
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <Grid>
+                            <Ellipse Fill="{StaticResource AnelPrisma}" RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform>
+                                    <RotateTransform x:Name="Giro1" Angle="0"/>
+                                </Ellipse.RenderTransform>
+                                <Ellipse.Triggers>
+                                    <EventTrigger RoutedEvent="Loaded">
+                                        <BeginStoryboard>
+                                            <Storyboard RepeatBehavior="Forever">
+                                                <DoubleAnimation Storyboard.TargetName="Giro1" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:6.5"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </Ellipse.Triggers>
+                            </Ellipse>
+                            <Ellipse Fill="{StaticResource AnelPrismaEco}" RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform>
+                                    <RotateTransform x:Name="Giro2" Angle="135"/>
+                                </Ellipse.RenderTransform>
+                                <Ellipse.Triggers>
+                                    <EventTrigger RoutedEvent="Loaded">
+                                        <BeginStoryboard>
+                                            <Storyboard RepeatBehavior="Forever">
+                                                <DoubleAnimation Storyboard.TargetName="Giro2" Storyboard.TargetProperty="Angle" From="135" To="-225" Duration="0:0:11"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </Ellipse.Triggers>
+                            </Ellipse>
+                            <Border Margin="2" CornerRadius="99" Background="{StaticResource LentePreta}"
+                                    BorderBrush="#26FFFFFF" BorderThickness="0,0.8,0,0">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <!-- ============================ FOCO (teclado) ============================ -->
         <Style x:Key="FocoPilula">
             <Setter Property="Control.Template">
@@ -1761,10 +1810,10 @@
                                                 <TextBlock x:Name="HeroLinha2" Text="mais leve." Style="{StaticResource Display}" Foreground="{StaticResource Acento}"/>
                                             </StackPanel>
                                         </Viewbox>
-                                        <Border Width="28" Height="28" CornerRadius="14" Background="#16FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"
-                                                HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="Clique para expandir">
-                                            <TextBlock x:Name="IconeExpandirPC" Text="&#xE740;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="{StaticResource Texto2}"
-                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Border Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="Clique para expandir">
+                                            <ContentControl Style="{StaticResource DiscoPrisma}" Width="32" Height="32">
+                                                <TextBlock x:Name="IconeExpandirPC" Text="&#xE740;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="#D4D4DC"/>
+                                            </ContentControl>
                                         </Border>
                                     </Grid>
                                     <TextBlock x:Name="HeroSub" Style="{StaticResource Corpo}" Margin="0,8,0,0" FontSize="12.5" LineHeight="17"
@@ -1950,10 +1999,10 @@
                                                 <TextBlock x:Name="TextoDiagSistema" Text="Diagnóstico antes/depois" FontSize="12.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Border Width="34" Height="34" CornerRadius="17" Background="#16FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"
-                                                ToolTip="Clique para recolher">
-                                            <TextBlock Text="&#xE73F;" FontFamily="{StaticResource Icones}" FontSize="12" Foreground="{StaticResource Texto2}"
-                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <Border Width="36" Height="36" ToolTip="Clique para recolher">
+                                            <ContentControl Style="{StaticResource DiscoPrisma}" Width="36" Height="36">
+                                                <TextBlock Text="&#xE73F;" FontFamily="{StaticResource Icones}" FontSize="12" Foreground="#D4D4DC"/>
+                                            </ContentControl>
                                         </Border>
                                     </StackPanel>
                                 </Grid>
@@ -2258,10 +2307,12 @@
                                         </Button>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                        <Button x:Name="BotaoVoltar" Style="{StaticResource BotaoVidro}" Height="40" Padding="14,0" IsEnabled="False">
+                                        <Button x:Name="BotaoVoltar" Style="{StaticResource BotaoVidro}" Height="40" Padding="6,0,15,0" IsEnabled="False">
                                             <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="TextoVoltarExec" Text="Voltar" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                                <ContentControl Style="{StaticResource DiscoPrisma}" Width="28" Height="28">
+                                                    <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="11.5" Foreground="#D8D8E0"/>
+                                                </ContentControl>
+                                                <TextBlock x:Name="TextoVoltarExec" Text="Voltar" Margin="9,0,0,0" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
                                     </StackPanel>
@@ -2279,33 +2330,39 @@
                                         <ColumnDefinition Width="12"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Button x:Name="BotaoVoltarPrevia" Grid.Column="0" Style="{StaticResource BotaoVidro}" Height="58" Padding="18,0">
+                                    <Button x:Name="BotaoVoltarPrevia" Grid.Column="0" Style="{StaticResource BotaoVidro}" Height="58" Padding="10,0,20,0">
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="14" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="TextoVoltarPrevia" Text="Voltar" FontSize="14" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                            <ContentControl Style="{StaticResource DiscoPrisma}" Width="38" Height="38">
+                                                <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="13.5" Foreground="#D8D8E0"/>
+                                            </ContentControl>
+                                            <TextBlock x:Name="TextoVoltarPrevia" Text="Voltar" FontSize="14" Margin="10,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Button>
                                     <Button x:Name="BotaoEscolherAppsExec" Grid.Column="2" Style="{StaticResource BotaoPrimario}"
-                                            Background="{StaticResource AcentoApps}" Height="58" Padding="14,0" RenderTransformOrigin="0.5,0.5">
+                                            Background="{StaticResource AcentoApps}" Height="58" Padding="10,0,14,0" RenderTransformOrigin="0.5,0.5">
                                         <Button.RenderTransform>
                                             <ScaleTransform x:Name="EscalaBotaoApps" ScaleX="1" ScaleY="1"/>
                                         </Button.RenderTransform>
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="&#xECAA;" FontFamily="{StaticResource Icones}" FontSize="18" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="TextoBotaoAppsExec" Text="Escolher apps" FontSize="15.5" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                            <ContentControl Style="{StaticResource DiscoPrisma}" Width="38" Height="38">
+                                                <TextBlock Text="&#xECAA;" FontFamily="{StaticResource Icones}" FontSize="15" Foreground="#FFFFFF"/>
+                                            </ContentControl>
+                                            <TextBlock x:Name="TextoBotaoAppsExec" Text="Escolher apps" FontSize="15.5" Margin="10,0,0,0" VerticalAlignment="Center"/>
                                             <Border Background="#38000000" CornerRadius="10" Padding="8,2" Margin="9,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock x:Name="BadgeQtdApps" Text="0" FontFamily="{StaticResource FonteNumero}" FontWeight="Bold" FontSize="12" Foreground="White"/>
                                             </Border>
                                         </StackPanel>
                                     </Button>
                                     <Button x:Name="BotaoOtimizarAgora" Grid.Column="4" Style="{StaticResource BotaoPrimario}"
-                                            Height="58" Padding="14,0" RenderTransformOrigin="0.5,0.5">
+                                            Height="58" Padding="10,0,14,0" RenderTransformOrigin="0.5,0.5">
                                         <Button.RenderTransform>
                                             <ScaleTransform x:Name="EscalaBotaoOtimizar" ScaleX="1" ScaleY="1"/>
                                         </Button.RenderTransform>
                                         <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="&#xE945;" FontFamily="{StaticResource Icones}" FontSize="18" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="TextoOtimizarAgora" Text="Otimizar agora" FontSize="15.5" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                                            <ContentControl Style="{StaticResource DiscoPrisma}" Width="38" Height="38">
+                                                <TextBlock Text="&#xE945;" FontFamily="{StaticResource Icones}" FontSize="15" Foreground="#FFFFFF"/>
+                                            </ContentControl>
+                                            <TextBlock x:Name="TextoOtimizarAgora" Text="Otimizar agora" FontSize="15.5" Margin="10,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Button>
                                 </Grid>
@@ -2330,10 +2387,12 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="BotaoVoltarViVe" Style="{StaticResource BotaoVidro}" Height="38" Padding="14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                            <Button x:Name="BotaoVoltarViVe" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="TextoVoltarViVe" Text="Voltar" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    <ContentControl Style="{StaticResource DiscoPrisma}" Width="28" Height="28">
+                                        <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="11.5" Foreground="#D8D8E0"/>
+                                    </ContentControl>
+                                    <TextBlock x:Name="TextoVoltarViVe" Text="Voltar" Margin="9,0,0,0" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -2490,9 +2549,11 @@
                             <TextBlock x:Name="NotaSegurancaViVe" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Texto3}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                        Text="Overrides\8 apenas · Backup + Resgate WinRE automáticos."/>
                         </StackPanel>
-                        <Button Grid.Column="2" x:Name="BotaoAplicarViVe" Style="{StaticResource BotaoPrimario}" HorizontalAlignment="Right" VerticalAlignment="Center" IsEnabled="False">
+                        <Button Grid.Column="2" x:Name="BotaoAplicarViVe" Style="{StaticResource BotaoPrimario}" Padding="8,0,22,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsEnabled="False">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE768;" FontFamily="{StaticResource Icones}" FontSize="13" Margin="0,1,9,0" VerticalAlignment="Center"/>
+                                <ContentControl Style="{StaticResource DiscoPrisma}" Width="34" Height="34" Margin="0,0,10,0">
+                                    <TextBlock Text="&#xE768;" FontFamily="{StaticResource Icones}" FontSize="12" Foreground="#FFFFFF"/>
+                                </ContentControl>
                                 <TextBlock x:Name="TextoAplicarViVe" Text="Aplicar (0)" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
@@ -2514,10 +2575,12 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button x:Name="BotaoFecharControles" Style="{StaticResource BotaoVidro}" Height="38" Padding="14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                        <Button x:Name="BotaoFecharControles" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="TextoVoltarControles" Text="Voltar" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                <ContentControl Style="{StaticResource DiscoPrisma}" Width="28" Height="28">
+                                    <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="11.5" Foreground="#D8D8E0"/>
+                                </ContentControl>
+                                <TextBlock x:Name="TextoVoltarControles" Text="Voltar" Margin="9,0,0,0" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -2698,10 +2761,12 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="310"/>
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="BotaoFecharApps" Style="{StaticResource BotaoVidro}" Height="38" Padding="14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                            <Button x:Name="BotaoFecharApps" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="TextoVoltarApps" Text="Voltar" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    <ContentControl Style="{StaticResource DiscoPrisma}" Width="28" Height="28">
+                                        <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="11.5" Foreground="#D8D8E0"/>
+                                    </ContentControl>
+                                    <TextBlock x:Name="TextoVoltarApps" Text="Voltar" Margin="9,0,0,0" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -2860,10 +2925,12 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <Button x:Name="BotaoFecharPainel" Style="{StaticResource BotaoVidro}" Height="38" Padding="14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                        <Button x:Name="BotaoFecharPainel" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="TextoVoltarMudancas" Text="Voltar" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                <ContentControl Style="{StaticResource DiscoPrisma}" Width="28" Height="28">
+                                    <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="11.5" Foreground="#D8D8E0"/>
+                                </ContentControl>
+                                <TextBlock x:Name="TextoVoltarMudancas" Text="Voltar" Margin="9,0,0,0" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
