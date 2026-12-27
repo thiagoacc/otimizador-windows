@@ -145,7 +145,7 @@ namespace Otimizador
         ScrollViewer _gridControles;
         DockPanel _colunaCompactaPC;
         Canvas _orbes;
-        Border _tinta, _cartaoPC, _rodape, _cartaoProgresso, _cartaoRegistro, _barraPreviaApps, _barraAcoesExec, _barraAcoesPrevia, _seloFiltro,
+        Border _tinta, _cartaoPC, _sidebarDireita, _spinnerExecHost, _rodape, _cartaoProgresso, _cartaoRegistro, _barraPreviaApps, _barraAcoesExec, _barraAcoesPrevia, _seloFiltro,
                _cartaoModal, _modalDeslizeHost, _aviso,
                _cartaoAppsLista, _cartaoMudancasEsq, _cartaoMudancasDir, _sisRamBarra,
                _pilulaGpus, _pilulaDiscos, _listaDiscosExtraWrap, _liveRamBarra, _painelTelemetria;
@@ -153,7 +153,8 @@ namespace Otimizador
         StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra,
                    _rodapeControles, _cabecalhoApps, _sisListaGpus, _sisListaDiscos;
         Button _modoAplicar, _modoDesfazer, _modoViVe, _modoControles, _botaoDiagSistema,
-               _botaoVoltarPrevia, _botaoEscolherAppsExec, _botaoOtimizarAgora;
+               _botaoVoltarPrevia, _botaoEscolherAppsExec, _botaoOtimizarAgora,
+               _navInicio, _navOtimizar, _navViVe, _navControles, _navApps, _navMudancas, _navDesfazer;
         ScaleTransform _escalaBotaoApps, _escalaBotaoOtimizar;
         Ellipse _pontoPassoApps;
         ToggleButton _chaveDefender, _chaveUpdate, _chaveEdge, _chaveTeste;
@@ -310,6 +311,17 @@ namespace Otimizador
             _cabecalho = N<Grid>("Cabecalho");
             _botaoVerMudancas = N<Button>("BotaoVerMudancas");
             _camadaOnda = N<Grid>("CamadaOndaClique");
+            _sidebarDireita = N<Border>("SidebarDireita");
+            _spinnerExecHost = N<Border>("SpinnerExecHost");
+            if (_spinnerExecHost != null) _spinnerExecHost.Child = new SpinnerPrisma { Width = 92, Height = 92 };
+            _navInicio = N<Button>("NavInicio");
+            _navOtimizar = N<Button>("NavOtimizar");
+            _navViVe = N<Button>("NavViVe");
+            _navControles = N<Button>("NavControles");
+            _navApps = N<Button>("NavApps");
+            _navMudancas = N<Button>("NavMudancas");
+            _navDesfazer = N<Button>("NavDesfazer");
+            if (_sidebarDireita != null) VidroVivo.ConectarSpotlight(_sidebarDireita);
             _modoAplicar = N<Button>("ModoAplicar");
             _modoDesfazer = N<Button>("ModoDesfazer");
             _modoViVe = N<Button>("ModoViVe");
@@ -592,6 +604,14 @@ namespace Otimizador
             _botaoPadraoApps.Click += delegate { MarcarPadraoApps(); };
 
             EventosViVe();
+
+            if (_navInicio != null) _navInicio.Click += delegate { NavegarSidebar("inicio", _navInicio); };
+            if (_navOtimizar != null) _navOtimizar.Click += delegate { NavegarSidebar("otimizar", _navOtimizar); };
+            if (_navViVe != null) _navViVe.Click += delegate { NavegarSidebar("vive", _navViVe); };
+            if (_navControles != null) _navControles.Click += delegate { NavegarSidebar("controles", _navControles); };
+            if (_navApps != null) _navApps.Click += delegate { NavegarSidebar("apps", _navApps); };
+            if (_navMudancas != null) _navMudancas.Click += delegate { NavegarSidebar("mudancas", _navMudancas); };
+            if (_navDesfazer != null) _navDesfazer.Click += delegate { NavegarSidebar("desfazer", _navDesfazer); };
 
             _modoAplicar.Click += delegate
             {
@@ -1311,6 +1331,7 @@ namespace Otimizador
             _barraPreviaApps.Visibility = Visibility.Collapsed;
             _barraAcoesPrevia.Visibility = Visibility.Collapsed;
             _barraAcoesExec.Visibility = Visibility.Visible;
+            AtualizarSidebarAtiva("inicio");
             IrPara(_paginaExec, _paginaInicio, FilhosInicio());
         }
 
@@ -1404,6 +1425,7 @@ namespace Otimizador
         // ================================================================ execucao
         void Executar()
         {
+            AtualizarSidebarAtiva(_modo == "Desfazer" ? "desfazer" : "otimizar");
             if (_rodando) return;
             _rodando = true;
             _fecharNoFim = false; _concluiu = false; _depoisConcluido = false;
@@ -2120,7 +2142,7 @@ namespace Otimizador
             _sistemaAberto = false;
             _iconeExpandirPC.Text = "\uE740";
             _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, null);
-            _cartaoPC.Width = 340;
+            _cartaoPC.Width = 310;
             _painelSistemaExpandido.BeginAnimation(UIElement.OpacityProperty, null);
             _painelSistemaExpandido.Visibility = Visibility.Collapsed;
             _painelSistemaExpandido.Opacity = 0;
@@ -2138,6 +2160,7 @@ namespace Otimizador
             Grid origem = PaginaAtual();
             ZerarPaginasSecundarias();
             _painelAberto = true;
+            AtualizarSidebarAtiva("mudancas");
             IrPara(origem, _paginaMudancas, new FrameworkElement[] { _cabecalhoMudancas, _cartaoMudancasEsq, _cartaoMudancasDir });
         }
 
@@ -2145,6 +2168,7 @@ namespace Otimizador
         {
             if (!_painelAberto) return;
             _painelAberto = false;
+            AtualizarSidebarAtiva("inicio");
             IrPara(_paginaMudancas, _paginaInicio, FilhosInicio());
         }
 
@@ -2172,6 +2196,82 @@ namespace Otimizador
             Depois(0.22, AtualizarTelemetria);
         }
 
+        void NavegarSidebar(string alvo, Button origem)
+        {
+            if (_rodando || _naAbertura || _modalAberto || _acaoRodando || _viveRodando) return;
+            OndaCliqueTela.Disparar(_camadaOnda, origem, Color.FromRgb(0xFF, 0x8A, 0x3D));
+            if (_sistemaAberto) FecharSistema();
+            if (alvo == "inicio")
+            {
+                if (_paginaExec.Visibility == Visibility.Visible) VoltarInicio(null);
+                else if (_controlesAberto) FecharControles();
+                else if (_appsAberto) FecharApps();
+                else if (_painelAberto) FecharPainel();
+                else if (_viveAberto) FecharViVe();
+                AtualizarSidebarAtiva("inicio");
+                return;
+            }
+            if (alvo == "otimizar")
+            {
+                if (_paginaExec.Visibility == Visibility.Visible) return;
+                ZerarPaginasSecundarias();
+                _modo = "Mostrar";
+                AtualizarSidebarAtiva("otimizar");
+                Executar();
+                return;
+            }
+            if (alvo == "vive") { PrepararSaidaDeExecParaSidebar(); AbrirViVe(); return; }
+            if (alvo == "controles") { PrepararSaidaDeExecParaSidebar(); AbrirControles(); return; }
+            if (alvo == "apps") { PrepararSaidaDeExecParaSidebar(); AbrirApps(); return; }
+            if (alvo == "mudancas") { PrepararSaidaDeExecParaSidebar(); AbrirPainel(); return; }
+            if (alvo == "desfazer")
+            {
+                if (!_temLedger) return;
+                _modo = "Desfazer";
+                ConfirmarDesfazer();
+                return;
+            }
+        }
+
+        void PrepararSaidaDeExecParaSidebar()
+        {
+            if (_paginaExec.Visibility == Visibility.Visible && !_rodando)
+            {
+                PararPulsosPrevia();
+                _barraPreviaApps.Visibility = Visibility.Collapsed;
+                _barraAcoesPrevia.Visibility = Visibility.Collapsed;
+                _barraAcoesExec.Visibility = Visibility.Visible;
+                _paginaExec.Visibility = Visibility.Collapsed;
+                _paginaExec.Opacity = 0;
+            }
+        }
+
+        void AtualizarSidebarAtiva(string chave)
+        {
+            Button[] btns = new Button[] { _navInicio, _navOtimizar, _navViVe, _navControles, _navApps, _navMudancas, _navDesfazer };
+            string[] chaves = new string[] { "inicio", "otimizar", "vive", "controles", "apps", "mudancas", "desfazer" };
+            Brush ativoBg = Pinceis.Ca(0x29, 0xFF, 0x8A, 0x3D);
+            Brush ativoBd = Pinceis.Ca(0x88, 0xFF, 0x8A, 0x3D);
+            Brush ativoIc = Pinceis.C(0xFF, 0xB2, 0x4A);
+            Brush ativoTx = Pinceis.C(0xFF, 0xFF, 0xFF);
+            Brush inativo = Pinceis.C(0xD4, 0xD4, 0xDC);
+            for (int k = 0; k < btns.Length; k++)
+            {
+                if (btns[k] == null) continue;
+                bool ativo = chaves[k] == chave;
+                btns[k].Background = ativo ? ativoBg : Brushes.Transparent;
+                btns[k].BorderBrush = ativo ? ativoBd : Brushes.Transparent;
+                StackPanel sp = btns[k].Content as StackPanel;
+                if (sp != null && sp.Children.Count >= 2)
+                {
+                    TextBlock ic = sp.Children[0] as TextBlock;
+                    TextBlock tx = sp.Children[1] as TextBlock;
+                    if (ic != null) ic.Foreground = ativo ? ativoIc : inativo;
+                    if (tx != null) tx.Foreground = ativo ? ativoTx : inativo;
+                }
+            }
+        }
+
         void FecharSistema()
         {
             if (!_sistemaAberto) return;
@@ -2182,7 +2282,7 @@ namespace Otimizador
                 if (!_sistemaAberto) _painelSistemaExpandido.Visibility = Visibility.Collapsed;
             });
 
-            _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(340, 0.38, Animar.Chegada, 0));
+            _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(310, 0.38, Animar.Chegada, 0));
 
             _colunaCompactaPC.Visibility = Visibility.Visible;
             Restaurar(_colunaCompactaPC);
@@ -2657,6 +2757,7 @@ namespace Otimizador
             ZerarPaginasSecundarias();
             _appsVeioExec = veioExec;
             _appsAberto = true;
+            AtualizarSidebarAtiva("apps");
             IrPara(origem, _paginaApps, new FrameworkElement[] { _cabecalhoApps, _cartaoAppsLista, _rodapeApps });
         }
         void FecharApps()
@@ -2670,6 +2771,7 @@ namespace Otimizador
                 _appsVeioExec = false;
                 _appsRevisados = true;
                 AtualizarTagPassoPrevia();
+                AtualizarSidebarAtiva("otimizar");
                 IrPara(_paginaApps, _paginaExec, new FrameworkElement[] { _cartaoProgresso, _cartaoRegistro });
                 Depois(0.38, delegate
                 {
@@ -2679,6 +2781,7 @@ namespace Otimizador
             }
             else
             {
+                AtualizarSidebarAtiva("inicio");
                 IrPara(_paginaApps, _paginaInicio, FilhosInicio());
             }
         }
@@ -2689,6 +2792,7 @@ namespace Otimizador
             Grid origem = PaginaAtual();
             ZerarPaginasSecundarias();
             _controlesAberto = true;
+            AtualizarSidebarAtiva("controles");
             _modoTeste = false;                      // cada abertura começa agindo de verdade
             _ajustandoControles = true;
             _chaveTeste.IsChecked = false;
@@ -2701,6 +2805,7 @@ namespace Otimizador
         {
             if (!_controlesAberto || _acaoRodando) return;
             _controlesAberto = false;
+            AtualizarSidebarAtiva("inicio");
             IrPara(_paginaControles, _paginaInicio, FilhosInicio());
         }
 

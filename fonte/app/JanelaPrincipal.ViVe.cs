@@ -181,6 +181,7 @@ namespace Otimizador
             Grid origem = PaginaAtual();
             ZerarPaginasSecundarias();
             _viveAberto = true;
+            AtualizarSidebarAtiva("vive");
             IrPara(origem, _paginaViVe,
                 new FrameworkElement[] { _cabecalhoViVe, _cartaoViVeEsq, _cartaoViVeDir, _rodapeViVe });
             CarregarDiagnosticoViVe();
@@ -190,6 +191,7 @@ namespace Otimizador
         {
             if (!_viveAberto || _viveRodando) return;
             _viveAberto = false;
+            AtualizarSidebarAtiva("inicio");
             IrPara(_paginaViVe, _paginaInicio, FilhosInicio());
         }
 
