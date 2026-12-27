@@ -308,9 +308,10 @@ namespace Otimizador
             luzBorda.MappingMode = BrushMappingMode.Absolute;
             luzBorda.RadiusX = 220;
             luzBorda.RadiusY = 220;
-            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0xDC, 0xFF, 0xB2, 0x4A), 0.0));
-            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x78, 0xFF, 0xFF, 0xFF), 0.45));
-            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x1E, 0xFF, 0xFF, 0xFF), 1.0));
+            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0xE0, 0x7C, 0xC4, 0xFF), 0.0));
+            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0xB8, 0xB8, 0x8F, 0xFF), 0.32));
+            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x6E, 0x6E, 0xE7, 0xB7), 0.58));
+            luzBorda.GradientStops.Add(new GradientStop(Color.FromArgb(0x20, 0xFF, 0xFF, 0xFF), 1.0));
 
             double ultX = -999, ultY = -999;
             alvo.MouseMove += delegate (object s, System.Windows.Input.MouseEventArgs e)

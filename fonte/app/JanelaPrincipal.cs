@@ -262,6 +262,18 @@ namespace Otimizador
             _raiz = N<Grid>("Raiz");
             _tinta = N<Border>("Tinta");
             _orbes = N<Canvas>("Orbes");
+            if (_orbes != null)
+            {
+                FundoPrismaVivo fundoVivo = new FundoPrismaVivo();
+                fundoVivo.Width = 1080;
+                fundoVivo.Height = 720;
+                _orbes.Children.Add(fundoVivo);
+                _raiz.SizeChanged += delegate
+                {
+                    if (_raiz.ActualWidth > 0) fundoVivo.Width = _raiz.ActualWidth;
+                    if (_raiz.ActualHeight > 0) fundoVivo.Height = _raiz.ActualHeight;
+                };
+            }
             _logoBarra = N<Grid>("LogoBarra");
             _marcaBarra = N<StackPanel>("MarcaBarra");
             _botaoMais = N<Button>("BotaoMais");
@@ -323,7 +335,7 @@ namespace Otimizador
             _camadaOnda = N<Grid>("CamadaOndaClique");
             _sidebarDireita = N<Border>("SidebarDireita");
             _spinnerExecHost = N<Border>("SpinnerExecHost");
-            if (_spinnerExecHost != null) _spinnerExecHost.Child = new SpinnerPrisma { Width = 92, Height = 92 };
+            if (_spinnerExecHost != null) _spinnerExecHost.Child = new OrbeCromaticoVivo { Width = 92, Height = 92 };
             CarregarLogosEmbutidos();
             _chipEdicaoWindows = N<TextBlock>("ChipEdicaoWindows");
             _txtChipDefender = N<TextBlock>("TxtChipDefender");

@@ -665,4 +665,324 @@ namespace Otimizador
             };
         }
     }
+
+    // Fundo vivo com dispersao prismatica e ondas liquidas (ref efeitos-prismaticos Img 1 + Img 2 + 145452262961470538).
+    // GPU-composited (DesiredFrameRate=30, BitmapCache, sem BlurEffect em tempo real).
+    public class FundoPrismaVivo : Grid
+    {
+        readonly List<RotateTransform> _giros = new List<RotateTransform>();
+        readonly List<TranslateTransform> _desloc = new List<TranslateTransform>();
+        readonly List<DoubleAnimation> _anims = new List<DoubleAnimation>();
+        bool _iniciado;
+
+        public FundoPrismaVivo()
+        {
+            IsHitTestVisible = false;
+            ClipToBounds = true;
+            Background = Pinceis.C(0x06, 0x07, 0x0B);
+
+            // Camada 1: onda prismatica superior-esquerda (ciano / branco / violeta suave)
+            CriarLobo(760, 520, HorizontalAlignment.Left, VerticalAlignment.Top, new Thickness(-220, -180, 0, 0),
+                Color.FromArgb(0x46, 0x6E, 0xC8, 0xFF),
+                Color.FromArgb(0x2E, 0xB8, 0x8F, 0xFF),
+                Color.FromArgb(0x16, 0xFF, 0xFF, 0xFF),
+                0.78, 38.0, 26, -18);
+
+            // Camada 2: singularidade/anel central-direito girando lentamente (branco -> ciano -> ambar/ouro sutil)
+            CriarLobo(700, 700, HorizontalAlignment.Right, VerticalAlignment.Center, new Thickness(0, -40, -160, 0),
+                Color.FromArgb(0x3C, 0xDC, 0xEC, 0xFF),
+                Color.FromArgb(0x2C, 0x7C, 0xC4, 0xFF),
+                Color.FromArgb(0x1A, 0xFF, 0xB8, 0x6E),
+                0.72, -46.0, -24, 22);
+
+            // Camada 3: arco prismatico inferior (violeta / verde menta suave)
+            CriarLobo(640, 420, HorizontalAlignment.Center, VerticalAlignment.Bottom, new Thickness(-120, 0, 0, -200),
+                Color.FromArgb(0x30, 0x9B, 0x7A, 0xFF),
+                Color.FromArgb(0x22, 0x6E, 0xE7, 0xB7),
+                Color.FromArgb(0x10, 0x7C, 0xC4, 0xFF),
+                0.68, 52.0, 32, -14);
+
+            // Anel orbital fino estilo singularidade / horizonte prismatico (rotacao continua)
+            Grid anelHost = new Grid
+            {
+                Width = 560,
+                Height = 560,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                RenderTransformOrigin = new Point(0.5, 0.5),
+                Opacity = 0.28,
+                IsHitTestVisible = false,
+                CacheMode = new BitmapCache()
+            };
+            System.Windows.Shapes.Ellipse anel = new System.Windows.Shapes.Ellipse
+            {
+                StrokeThickness = 1.6,
+                Opacity = 0.9
+            };
+            LinearGradientBrush gAnel = new LinearGradientBrush();
+            gAnel.StartPoint = new Point(0, 0);
+            gAnel.EndPoint = new Point(1, 1);
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x00, 0x00, 0x00), 0.00));
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0xCC, 0x7C, 0xC4, 0xFF), 0.20));
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0xEE, 0xFF, 0xFF, 0xFF), 0.26));
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0x99, 0xB8, 0x8F, 0xFF), 0.34));
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x00, 0x00, 0x00), 0.48));
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0x88, 0xFF, 0xC4, 0x78), 0.68));
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0xEE, 0xFF, 0xFF, 0xFF), 0.74));
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0xAA, 0x6E, 0xE7, 0xB7), 0.82));
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x00, 0x00, 0x00), 1.00));
+            gAnel.Freeze();
+            anel.Stroke = gAnel;
+            anelHost.Children.Add(anel);
+
+            RotateTransform rtAnel = new RotateTransform(0);
+            anelHost.RenderTransform = rtAnel;
+            _giros.Add(rtAnel);
+            Children.Add(anelHost);
+
+            // Vinheta escura sutil para manter contraste absoluto nos cards
+            Border vinheta = new Border { IsHitTestVisible = false };
+            RadialGradientBrush rVin = new RadialGradientBrush
+            {
+                Center = new Point(0.5, 0.48),
+                GradientOrigin = new Point(0.5, 0.48),
+                RadiusX = 0.78,
+                RadiusY = 0.78
+            };
+            rVin.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x05, 0x06, 0x0A), 0.0));
+            rVin.GradientStops.Add(new GradientStop(Color.FromArgb(0x38, 0x05, 0x06, 0x0A), 0.65));
+            rVin.GradientStops.Add(new GradientStop(Color.FromArgb(0xB8, 0x05, 0x06, 0x0A), 1.0));
+            rVin.Freeze();
+            vinheta.Background = rVin;
+            Children.Add(vinheta);
+
+            Loaded += delegate { Iniciar(); };
+        }
+
+        void CriarLobo(double w, double h, HorizontalAlignment ha, VerticalAlignment va, Thickness margin,
+            Color c0, Color c1, Color c2, double op, double durGiro, double dx, double dy)
+        {
+            System.Windows.Shapes.Ellipse el = new System.Windows.Shapes.Ellipse
+            {
+                Width = w,
+                Height = h,
+                HorizontalAlignment = ha,
+                VerticalAlignment = va,
+                Margin = margin,
+                Opacity = op,
+                IsHitTestVisible = false,
+                RenderTransformOrigin = new Point(0.5, 0.5),
+                CacheMode = new BitmapCache()
+            };
+            RadialGradientBrush rg = new RadialGradientBrush
+            {
+                Center = new Point(0.45, 0.42),
+                GradientOrigin = new Point(0.42, 0.38),
+                RadiusX = 0.55,
+                RadiusY = 0.55
+            };
+            rg.GradientStops.Add(new GradientStop(c0, 0.00));
+            rg.GradientStops.Add(new GradientStop(c1, 0.42));
+            rg.GradientStops.Add(new GradientStop(c2, 0.70));
+            rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x00, 0x00, 0x00), 1.00));
+            rg.Freeze();
+            el.Fill = rg;
+
+            RotateTransform rt = new RotateTransform(0);
+            TranslateTransform tt = new TranslateTransform(0, 0);
+            TransformGroup tg = new TransformGroup();
+            tg.Children.Add(rt);
+            tg.Children.Add(tt);
+            el.RenderTransform = tg;
+
+            _giros.Add(rt);
+            _desloc.Add(tt);
+
+            DoubleAnimation aG = new DoubleAnimation(0, durGiro > 0 ? 360 : -360, TimeSpan.FromSeconds(Math.Abs(durGiro)));
+            aG.RepeatBehavior = RepeatBehavior.Forever;
+            Timeline.SetDesiredFrameRate(aG, 30);
+            _anims.Add(aG);
+
+            Children.Add(el);
+            el.Tag = new double[] { dx, dy, Math.Abs(durGiro) * 0.6 };
+        }
+
+        void Iniciar()
+        {
+            if (_iniciado || Animar.Reduzir) return;
+            _iniciado = true;
+
+            for (int i = 0; i < _anims.Count && i < _giros.Count; i++)
+            {
+                _giros[i].BeginAnimation(RotateTransform.AngleProperty, _anims[i]);
+            }
+            if (_giros.Count > _anims.Count)
+            {
+                DoubleAnimation aAnel = new DoubleAnimation(0, 360, TimeSpan.FromSeconds(28));
+                aAnel.RepeatBehavior = RepeatBehavior.Forever;
+                Timeline.SetDesiredFrameRate(aAnel, 30);
+                _giros[_giros.Count - 1].BeginAnimation(RotateTransform.AngleProperty, aAnel);
+            }
+            for (int i = 0; i < _desloc.Count; i++)
+            {
+                FrameworkElement fe = Children[i] as FrameworkElement;
+                double[] d = fe != null ? fe.Tag as double[] : null;
+                if (d == null) continue;
+                DoubleAnimation ax = new DoubleAnimation(-d[0], d[0], TimeSpan.FromSeconds(d[2]))
+                {
+                    AutoReverse = true,
+                    RepeatBehavior = RepeatBehavior.Forever,
+                    EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut }
+                };
+                DoubleAnimation ay = new DoubleAnimation(d[1], -d[1], TimeSpan.FromSeconds(d[2] * 1.18))
+                {
+                    AutoReverse = true,
+                    RepeatBehavior = RepeatBehavior.Forever,
+                    EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut }
+                };
+                Timeline.SetDesiredFrameRate(ax, 30);
+                Timeline.SetDesiredFrameRate(ay, 30);
+                _desloc[i].BeginAnimation(TranslateTransform.XProperty, ax);
+                _desloc[i].BeginAnimation(TranslateTransform.YProperty, ay);
+            }
+        }
+    }
+
+    // Orbe organico cromatico vivo (ref 145452262961470658.mp4): gota de vidro com borda branca-ouro-ciano-magenta.
+    // Usado no boot (CamadaAbertura) e no carregamento da otimizacao (SpinnerExecHost).
+    public class OrbeCromaticoVivo : Grid
+    {
+        readonly RotateTransform _rtExt, _rtMid, _rtInt;
+        readonly ScaleTransform _scExt, _scMid;
+        bool _iniciado;
+
+        public OrbeCromaticoVivo()
+        {
+            Width = 92;
+            Height = 92;
+            Background = Brushes.Transparent;
+            IsHitTestVisible = false;
+            ClipToBounds = false;
+
+            // Halo externo organico (ciano -> magenta -> ouro/branco)
+            System.Windows.Shapes.Ellipse halo = new System.Windows.Shapes.Ellipse
+            {
+                Margin = new Thickness(-8),
+                Opacity = 0.62,
+                RenderTransformOrigin = new Point(0.5, 0.5),
+                CacheMode = new BitmapCache()
+            };
+            LinearGradientBrush gHalo = new LinearGradientBrush();
+            gHalo.StartPoint = new Point(0, 0); gHalo.EndPoint = new Point(1, 1);
+            gHalo.GradientStops.Add(new GradientStop(Color.FromArgb(0xCC, 0xFF, 0xE6, 0x9E), 0.00));
+            gHalo.GradientStops.Add(new GradientStop(Color.FromArgb(0xBB, 0xFF, 0x7A, 0xD9), 0.34));
+            gHalo.GradientStops.Add(new GradientStop(Color.FromArgb(0xCC, 0x6E, 0xC8, 0xFF), 0.68));
+            gHalo.GradientStops.Add(new GradientStop(Color.FromArgb(0xBB, 0xFF, 0xFF, 0xFF), 1.00));
+            gHalo.Freeze();
+            halo.Stroke = gHalo;
+            halo.StrokeThickness = 5.5;
+            _rtExt = new RotateTransform(0);
+            _scExt = new ScaleTransform(1.0, 0.94);
+            TransformGroup tgExt = new TransformGroup();
+            tgExt.Children.Add(_scExt);
+            tgExt.Children.Add(_rtExt);
+            halo.RenderTransform = tgExt;
+            Children.Add(halo);
+
+            // Camada intermediaria de dispersao viva (forma levemente oval contra-rotativa)
+            System.Windows.Shapes.Ellipse anelMid = new System.Windows.Shapes.Ellipse
+            {
+                Margin = new Thickness(2),
+                Opacity = 0.92,
+                RenderTransformOrigin = new Point(0.5, 0.5)
+            };
+            LinearGradientBrush gMid = new LinearGradientBrush();
+            gMid.StartPoint = new Point(1, 0); gMid.EndPoint = new Point(0, 1);
+            gMid.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0xFF, 0xFF), 0.00));
+            gMid.GradientStops.Add(new GradientStop(Color.FromRgb(0x7C, 0xC4, 0xFF), 0.28));
+            gMid.GradientStops.Add(new GradientStop(Color.FromRgb(0xB8, 0x8F, 0xFF), 0.56));
+            gMid.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0xC6, 0x70), 0.82));
+            gMid.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0xFF, 0xFF), 1.00));
+            gMid.Freeze();
+            anelMid.Stroke = gMid;
+            anelMid.StrokeThickness = 3.2;
+            _rtMid = new RotateTransform(45);
+            _scMid = new ScaleTransform(0.95, 1.03);
+            TransformGroup tgMid = new TransformGroup();
+            tgMid.Children.Add(_scMid);
+            tgMid.Children.Add(_rtMid);
+            anelMid.RenderTransform = tgMid;
+            Children.Add(anelMid);
+
+            // Lente escura central com reflexo superior de vidro macico
+            Border lente = new Border
+            {
+                Margin = new Thickness(7),
+                CornerRadius = new CornerRadius(99),
+                BorderThickness = new Thickness(0, 1.2, 0, 0),
+                BorderBrush = Pinceis.Ca(0x66, 0xFF, 0xFF, 0xFF)
+            };
+            RadialGradientBrush rLente = new RadialGradientBrush
+            {
+                Center = new Point(0.38, 0.30),
+                GradientOrigin = new Point(0.34, 0.24),
+                RadiusX = 0.72,
+                RadiusY = 0.72
+            };
+            rLente.GradientStops.Add(new GradientStop(Color.FromArgb(0xF0, 0x2A, 0x30, 0x40), 0.00));
+            rLente.GradientStops.Add(new GradientStop(Color.FromArgb(0xF2, 0x0E, 0x10, 0x16), 0.58));
+            rLente.GradientStops.Add(new GradientStop(Color.FromArgb(0xF6, 0x05, 0x06, 0x0A), 1.00));
+            rLente.Freeze();
+            lente.Background = rLente;
+            Children.Add(lente);
+
+            // Reflexo interno cromado girando lentamente
+            System.Windows.Shapes.Ellipse arcoInt = new System.Windows.Shapes.Ellipse
+            {
+                Margin = new Thickness(12),
+                StrokeThickness = 1.6,
+                StrokeDashArray = new DoubleCollection { 10, 14 },
+                Opacity = 0.80,
+                RenderTransformOrigin = new Point(0.5, 0.5)
+            };
+            LinearGradientBrush gInt = new LinearGradientBrush();
+            gInt.StartPoint = new Point(0, 0); gInt.EndPoint = new Point(1, 1);
+            gInt.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0xFF, 0xFF), 0.0));
+            gInt.GradientStops.Add(new GradientStop(Color.FromRgb(0x6E, 0xE7, 0xB7), 0.5));
+            gInt.GradientStops.Add(new GradientStop(Color.FromRgb(0x7C, 0xC4, 0xFF), 1.0));
+            gInt.Freeze();
+            arcoInt.Stroke = gInt;
+            _rtInt = new RotateTransform(180);
+            arcoInt.RenderTransform = _rtInt;
+            Children.Add(arcoInt);
+
+            Loaded += delegate { Iniciar(); };
+        }
+
+        void Iniciar()
+        {
+            if (_iniciado || Animar.Reduzir) return;
+            _iniciado = true;
+
+            DoubleAnimation g1 = new DoubleAnimation(0, 360, TimeSpan.FromSeconds(4.2)) { RepeatBehavior = RepeatBehavior.Forever };
+            DoubleAnimation g2 = new DoubleAnimation(45, -315, TimeSpan.FromSeconds(3.1)) { RepeatBehavior = RepeatBehavior.Forever };
+            DoubleAnimation g3 = new DoubleAnimation(180, 540, TimeSpan.FromSeconds(2.4)) { RepeatBehavior = RepeatBehavior.Forever };
+            DoubleAnimation s1 = new DoubleAnimation(0.94, 1.06, TimeSpan.FromSeconds(2.1))
+            { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut } };
+            DoubleAnimation s2 = new DoubleAnimation(1.04, 0.94, TimeSpan.FromSeconds(2.6))
+            { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut } };
+
+            Timeline.SetDesiredFrameRate(g1, 30);
+            Timeline.SetDesiredFrameRate(g2, 30);
+            Timeline.SetDesiredFrameRate(g3, 30);
+            Timeline.SetDesiredFrameRate(s1, 30);
+            Timeline.SetDesiredFrameRate(s2, 30);
+
+            _rtExt.BeginAnimation(RotateTransform.AngleProperty, g1);
+            _rtMid.BeginAnimation(RotateTransform.AngleProperty, g2);
+            _rtInt.BeginAnimation(RotateTransform.AngleProperty, g3);
+            _scExt.BeginAnimation(ScaleTransform.ScaleXProperty, s1);
+            _scMid.BeginAnimation(ScaleTransform.ScaleYProperty, s2);
+        }
+    }
 }
