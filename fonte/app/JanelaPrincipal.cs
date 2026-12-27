@@ -355,7 +355,7 @@ namespace Otimizador
             _orbeDockHost = N<Grid>("OrbeDockHost");
             if (_orbeDockHost != null)
             {
-                _orbeDock = new OrbeBotaoMais { Width = 56, Height = 56, Icone = "\uE700" };
+                _orbeDock = new OrbeBotaoMais { Width = 48, Height = 48, Icone = "\uE710" };
                 _orbeDockHost.Children.Add(_orbeDock);
             }
             _botaoBuscaGlobal = N<Button>("BotaoBuscaGlobal");
@@ -847,7 +847,7 @@ namespace Otimizador
             _dockNivel = nivel;
             if (_sidebarDireita != null) _sidebarDireita.Visibility = nivel == 1 ? Visibility.Visible : Visibility.Collapsed;
             if (_dockStatusPilula != null) _dockStatusPilula.Visibility = nivel >= 2 ? Visibility.Visible : Visibility.Collapsed;
-            if (_orbeDock != null) _orbeDock.Icone = nivel == 1 ? "\uE700" : "\uE72B";
+            if (_orbeDock != null) _orbeDock.Icone = nivel == 1 ? "\uE710" : "\uE72B";
             if (_dockPopover != null)
             {
                 if (nivel == 3)

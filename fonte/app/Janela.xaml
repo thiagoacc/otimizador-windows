@@ -1631,7 +1631,7 @@
                                     <Border x:Name="Bd" CornerRadius="26" Padding="36,14" BorderThickness="1"
                                             BorderBrush="#5CFFFFFF" Background="#28FFFFFF">
                                         <Border.Effect>
-                                            <DropShadowEffect BlurRadius="28" ShadowDepth="8" Direction="270" Color="#000000" Opacity="0.48"/>
+                                            <DropShadowEffect BlurRadius="26" ShadowDepth="0" Color="#9CC8FF" Opacity="0.38"/>
                                         </Border.Effect>
                                         <Grid>
                                             <Border x:Name="Luz" Opacity="0" IsHitTestVisible="False" CornerRadius="26">
@@ -1680,8 +1680,8 @@
                                         <TextBlock Text="Mem�ria RAM" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
                                         <TextBlock x:Name="LiveRamTexto" Text="�" FontSize="12.5" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
-                                    <Border Height="11" CornerRadius="5.5" Background="#EB05070C" BorderBrush="#24FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
-                                        <Border x:Name="LiveRamBarra" HorizontalAlignment="Left" Width="0" CornerRadius="4.5" Background="{StaticResource LuzPrismaBarra}"/>
+                                    <Border Height="12" CornerRadius="6" Background="#EB05070C" BorderBrush="#28FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
+                                        <Border x:Name="LiveRamBarra" HorizontalAlignment="Left" Width="0" CornerRadius="5" Background="{StaticResource LuzPrismaBarra}"><Border.Effect><DropShadowEffect Color="#DDEEFF" BlurRadius="14" ShadowDepth="0" Opacity="0.65"/></Border.Effect></Border>
                                     </Border>
                                     <Grid>
                                         <TextBlock x:Name="LiveProcs" Text="� processos" FontSize="11" Foreground="#7E8799"/>
@@ -1697,8 +1697,8 @@
                                         <TextBlock Text="Placa de v�deo" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
                                         <TextBlock x:Name="InfoGpu" Text="�" FontSize="12" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="165" TextTrimming="CharacterEllipsis"/>
                                     </Grid>
-                                    <Border Height="11" CornerRadius="5.5" Background="#EB05070C" BorderBrush="#24FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
-                                        <Border x:Name="LiveGpuBarra" HorizontalAlignment="Left" Width="0" CornerRadius="4.5" Background="{StaticResource LuzPrismaBarra}"/>
+                                    <Border Height="12" CornerRadius="6" Background="#EB05070C" BorderBrush="#28FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
+                                        <Border x:Name="LiveGpuBarra" HorizontalAlignment="Left" Width="0" CornerRadius="5" Background="{StaticResource LuzPrismaBarra}"><Border.Effect><DropShadowEffect Color="#DDEEFF" BlurRadius="14" ShadowDepth="0" Opacity="0.65"/></Border.Effect></Border>
                                     </Border>
                                     <TextBlock x:Name="SubGpu" Text="Monitorando v�deo�" FontSize="11" Foreground="#7E8799" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
@@ -1711,8 +1711,8 @@
                                         <TextBlock Text="Disco principal" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
                                         <TextBlock x:Name="InfoDisco" Text="�" FontSize="12" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="165" TextTrimming="CharacterEllipsis"/>
                                     </Grid>
-                                    <Border Height="11" CornerRadius="5.5" Background="#EB05070C" BorderBrush="#24FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
-                                        <Border x:Name="LiveDiscoBarra" HorizontalAlignment="Left" Width="0" CornerRadius="4.5" Background="{StaticResource LuzPrismaBarra}"/>
+                                    <Border Height="12" CornerRadius="6" Background="#EB05070C" BorderBrush="#28FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
+                                        <Border x:Name="LiveDiscoBarra" HorizontalAlignment="Left" Width="0" CornerRadius="5" Background="{StaticResource LuzPrismaBarra}"><Border.Effect><DropShadowEffect Color="#DDEEFF" BlurRadius="14" ShadowDepth="0" Opacity="0.65"/></Border.Effect></Border>
                                     </Border>
                                     <TextBlock x:Name="SubDisco" Text="Lendo armazenamento�" FontSize="11" Foreground="#7E8799" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
@@ -2700,7 +2700,7 @@
                         </Border>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
                         <!-- Botao circular esquerdo: OrbeBotaoMais (pin_638948265928629793) -->
-                        <Grid x:Name="OrbeDockHost" Width="56" Height="56" Margin="0,0,12,0" VerticalAlignment="Bottom"/>
+                        
                             <!-- Nivel 2: Pilula compacta de status rapido -->
                             <Button x:Name="DockStatusPilula" Visibility="Collapsed" Height="56" Cursor="Hand" FocusVisualStyle="{x:Null}">
                                 <Button.Template>
@@ -2827,21 +2827,14 @@
                         </Border>
 
                         <!-- Tecla Ctrl K escura com filete prismatico vertical na borda direita -->
-                        <Button x:Name="BotaoBuscaGlobal" Height="56" Width="178" Margin="12,0,0,0" Cursor="Hand" FocusVisualStyle="{x:Null}">
+                        <Button x:Name="BotaoBuscaGlobal" Height="48" Width="82" Margin="10,0,0,0" VerticalAlignment="Center" Cursor="Hand" FocusVisualStyle="{x:Null}" ToolTip="Buscar (Ctrl K)">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
-                                    <Border x:Name="Bd" CornerRadius="20" Background="#E20D1018" BorderBrush="#2EFFFFFF" BorderThickness="1" Padding="16,0,12,0">
-                                        <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="10" Direction="270" Opacity="0.50"/></Border.Effect>
+                                    <Border x:Name="Bd" CornerRadius="14" Background="#EB0E121C" BorderBrush="#2EFFFFFF" BorderThickness="1" ClipToBounds="True">
+                                        <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="6" Direction="270" Opacity="0.48"/></Border.Effect>
                                         <Grid>
-                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock Text="&#xE721;" FontFamily="{StaticResource Icones}" FontSize="14.5" Foreground="#E5E9F5"/>
-                                                <TextBlock x:Name="TxtBuscaGlobal" Text="Buscar..." FontSize="13" Foreground="#B5BAC6" Margin="10,0,0,0"/>
-                                            </StackPanel>
-                                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" CornerRadius="8" Background="#F0101420" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="8,3,10,3">
-                                                <TextBlock Text="Ctrl K" FontSize="10.5" FontWeight="SemiBold" Foreground="#E8EDF7"/>
-                                            </Border>
-                                            <!-- filete prismatico vertical na direita -->
-                                            <Border Width="2.2" HorizontalAlignment="Right" VerticalAlignment="Stretch" Margin="0,12,-12,12" CornerRadius="1.1">
+                                            <TextBlock Text="Ctrl K" FontSize="12" FontWeight="SemiBold" Foreground="#F1F5FD" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,3,0"/>
+                                            <Border Width="2.5" HorizontalAlignment="Right" VerticalAlignment="Stretch" Margin="0,8,0,8" CornerRadius="1.2">
                                                 <Border.Background>
                                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                         <GradientStop Color="#FF93C5FD" Offset="0"/>
@@ -2853,11 +2846,12 @@
                                         </Grid>
                                     </Border>
                                     <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#EC151A26"/></Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#F2171E2E"/></Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
                             </Button.Template>
                         </Button>
+                        <Grid x:Name="OrbeDockHost" Width="48" Height="48" Margin="10,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
                     </StackPanel>
                 </Grid>
