@@ -763,6 +763,7 @@ namespace Otimizador
         {
             _evEstadoBoot = new ManualResetEvent(false);
             ThreadPool.QueueUserWorkItem(delegate { LerEstadoControlesSilencioso(); });
+            PrecarregarDiagnosticoViVe();
             InfoPC i = new InfoPC();
             try
             {

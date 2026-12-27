@@ -40,6 +40,8 @@ namespace Otimizador
         readonly ObservableCollection<ItemViVe> _itensViVe = new ObservableCollection<ItemViVe>();
         readonly HashSet<long> _viveBlacklist = new HashSet<long>();
         bool _viveAberto, _viveRodando, _viveToolInstalado, _viveUpdateTravado;
+        string _viveJsonCache;
+        int _viveLendo;
         string _viveCanal = "Retail";
         int _viveBuild = 26300, _viveUbr = 0, _viveOverrides8 = 0;
 
@@ -184,7 +186,60 @@ namespace Otimizador
             AtualizarSidebarAtiva("vive");
             IrPara(origem, _paginaViVe,
                 new FrameworkElement[] { _cabecalhoViVe, _cartaoViVeEsq, _cartaoViVeDir, _rodapeViVe });
-            CarregarDiagnosticoViVe();
+            if (!string.IsNullOrEmpty(_viveJsonCache))
+            {
+                AplicarDiagnosticoViVe(_viveJsonCache);
+                PrecarregarDiagnosticoViVe();
+            }
+            else
+            {
+                CarregarDiagnosticoViVe();
+            }
+        }
+
+        void PrecarregarDiagnosticoViVe()
+        {
+            if (Interlocked.Exchange(ref _viveLendo, 1) == 1) return;
+            ThreadPool.QueueUserWorkItem(delegate
+            {
+                try
+                {
+                    if (_simular)
+                    {
+                        _viveJsonCache = "{\"Ambiente\":{\"Build\":26300,\"Ubr\":10253,\"DisplayVersion\":\"26H2\",\"Canal\":\"Retail\",\"CfrContinuousInnovation\":true,\"CfrTempEnterpriseControl\":true,\"UpdateTravado\":false,\"Overrides8Count\":0,\"ViVeToolInstalado\":false},\"Receitas\":[" +
+                            "{\"Id\":\"start_26h2_custom\",\"Grupo\":\"iniciar\",\"Ids\":[61754985,61225604,61596616,61596617,61596618,61596619],\"PrereqIds\":[],\"Risco\":\"baixo-medio\",\"Aplicavel\":true,\"JaNativo\":false,\"Motivo\":\"\"}," +
+                            "{\"Id\":\"explorer_dark_extra\",\"Grupo\":\"explorer\",\"Ids\":[62261462,61372722],\"PrereqIds\":[],\"Risco\":\"baixo\",\"Aplicavel\":true,\"JaNativo\":false,\"Motivo\":\"\"}," +
+                            "{\"Id\":\"taskbar_compacta\",\"Grupo\":\"barra\",\"Ids\":[61090762],\"PrereqIds\":[],\"Risco\":\"baixo-medio\",\"Aplicavel\":true,\"JaNativo\":false,\"Motivo\":\"\"}," +
+                            "{\"Id\":\"taskbar_animacoes\",\"Grupo\":\"barra\",\"Ids\":[60511437],\"PrereqIds\":[],\"Risco\":\"baixo\",\"Aplicavel\":true,\"JaNativo\":false,\"Motivo\":\"\"}," +
+                            "{\"Id\":\"contexto_limpo_gerenciar\",\"Grupo\":\"contexto\",\"Ids\":[58423575,59764273],\"PrereqIds\":[],\"Risco\":\"baixo\",\"Aplicavel\":true,\"JaNativo\":false,\"Motivo\":\"\"}," +
+                            "{\"Id\":\"explorer_propriedades_winui\",\"Grupo\":\"explorer\",\"Ids\":[61483244,60490208],\"PrereqIds\":[],\"Risco\":\"baixo-medio\",\"Aplicavel\":true,\"JaNativo\":false,\"Motivo\":\"\"}," +
+                            "{\"Id\":\"taskbar_bateria_pct\",\"Grupo\":\"barra\",\"Ids\":[56328729],\"PrereqIds\":[],\"Risco\":\"baixo\",\"Aplicavel\":false,\"JaNativo\":false,\"Motivo\":\"Apenas dispositivos com bateria\"}," +
+                            "{\"Id\":\"start_unificado_24h2\",\"Grupo\":\"iniciar\",\"Ids\":[47205210,49221331],\"PrereqIds\":[48433719],\"Risco\":\"baixo\",\"Aplicavel\":false,\"JaNativo\":true,\"Motivo\":\"Ja nativo nesta build\"}" +
+                            "],\"BlacklistIds\":[]}";
+                        return;
+                    }
+                    string saida = SaidaDe("-Acao DiagnosticarViVe -SemPausa", 45000);
+                    string json = null;
+                    if (!string.IsNullOrEmpty(saida))
+                    {
+                        foreach (string l in saida.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+                        {
+                            if (l.StartsWith("VIVE_ESTADO ")) { json = l.Substring(12).Trim(); break; }
+                        }
+                    }
+                    if (!string.IsNullOrEmpty(json))
+                    {
+                        _viveJsonCache = json;
+                        string j = json;
+                        UI(delegate { if (_viveAberto && !_viveRodando) AplicarDiagnosticoViVe(j); });
+                    }
+                }
+                catch { }
+                finally
+                {
+                    Interlocked.Exchange(ref _viveLendo, 0);
+                }
+            });
         }
 
         void FecharViVe()
@@ -247,7 +302,11 @@ namespace Otimizador
                         if (l.StartsWith("VIVE_ESTADO ")) { json = l.Substring(12).Trim(); break; }
                     }
                 }
-                UI(delegate { AplicarDiagnosticoViVe(json); });
+                UI(delegate
+                {
+                    if (!string.IsNullOrEmpty(json)) _viveJsonCache = json;
+                    AplicarDiagnosticoViVe(json);
+                });
             });
         }
 
