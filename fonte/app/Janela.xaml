@@ -50,23 +50,23 @@
         <FontFamily x:Key="FonteNumero">Segoe UI Variable Display, Segoe UI</FontFamily>
         <FontFamily x:Key="Icones">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
-        <!-- ============================ CORES (Apple Liquid Glass + Laranja Unico + #0F1014 — ZERO azul/violeta) ============================ -->
+        <!-- ============================ CORES (Liquid Glass Neutro + #0F1014 — cor apenas para status/risco) ============================ -->
         <SolidColorBrush x:Key="Texto"  Color="#F5F5F7"/>
         <SolidColorBrush x:Key="Texto2" Color="#B0B3BC"/>
         <SolidColorBrush x:Key="Texto3" Color="#7A7E89"/>
         <SolidColorBrush x:Key="Linha"  Color="#1AFFFFFF"/>
-        <SolidColorBrush x:Key="Laranja" Color="#FF8A3D"/>
-        <SolidColorBrush x:Key="LaranjaClaro" Color="#FFB24A"/>
+        <SolidColorBrush x:Key="Laranja" Color="#C6CCD8"/>
+        <SolidColorBrush x:Key="LaranjaClaro" Color="#E5E9F2"/>
         <SolidColorBrush x:Key="Quente" Color="#E5E7EB"/>
-        <SolidColorBrush x:Key="Foco" Color="#FF8A3D"/>
+        <SolidColorBrush x:Key="Foco" Color="#9CC8FF"/>
         <SolidColorBrush x:Key="Verde" Color="#34D399"/>
         <SolidColorBrush x:Key="Ambar" Color="#FBBF24"/>
         <SolidColorBrush x:Key="Vermelho" Color="#F87171"/>
 
         <LinearGradientBrush x:Key="Acento" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#FFB24A" Offset="0"/>
-            <GradientStop Color="#FF8A3D" Offset="0.5"/>
-            <GradientStop Color="#FF6A1F" Offset="1"/>
+            <GradientStop Color="#F5F7FF" Offset="0"/>
+            <GradientStop Color="#DDE3F0" Offset="0.55"/>
+            <GradientStop Color="#C9D3E6" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoApps" StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#2B2C32" Offset="0"/>
@@ -77,8 +77,14 @@
             <GradientStop Color="#10FFFFFF" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoOtimizar" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#FFB24A" Offset="0"/>
-            <GradientStop Color="#FF7A2F" Offset="1"/>
+            <GradientStop Color="#F5F7FF" Offset="0"/>
+            <GradientStop Color="#D2DAEA" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="BordaPrismaHero" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#907CC4FF" Offset="0"/>
+            <GradientStop Color="#44FFFFFF" Offset="0.32"/>
+            <GradientStop Color="#66B88FFF" Offset="0.65"/>
+            <GradientStop Color="#806EE7B7" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoDesfazer" StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#24FFFFFF" Offset="0"/>
@@ -119,27 +125,27 @@
         <Geometry x:Key="IcoEscudo">M 12,2.5 L 19.5,5.6 L 19.5,11.6 C 19.5,16.3 16.3,19.9 12,21.5 C 7.7,19.9 4.5,16.3 4.5,11.6 L 4.5,5.6 Z</Geometry>
         <Geometry x:Key="IcoReverter">M 7,8 L 3,12 L 7,16 M 3.5,12 L 14,12 C 17.6,12 20,14.4 20,17.5 C 20,18.2 19.9,18.8 19.7,19.4</Geometry>
 
-        <!-- aro de luz Liquid Glass Laranja + Branco (zero azul/violeta/roxo) -->
+        <!-- aro de luz Liquid Glass Prismatico (ciano / violeta / perola / verde suave) -->
         <LinearGradientBrush x:Key="AnelPrisma" StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#FF0D0E12" Offset="0.00"/>
             <GradientStop Color="#FF0D0E12" Offset="0.14"/>
-            <GradientStop Color="#FFFF7A2F" Offset="0.19"/>
+            <GradientStop Color="#FF6EC8FF" Offset="0.19"/>
             <GradientStop Color="#FFFFFFFF" Offset="0.23"/>
-            <GradientStop Color="#FFFFB24A" Offset="0.27"/>
+            <GradientStop Color="#FFB88FFF" Offset="0.27"/>
             <GradientStop Color="#FF0D0E12" Offset="0.33"/>
             <GradientStop Color="#FF0D0E12" Offset="0.58"/>
-            <GradientStop Color="#FFFF8A3D" Offset="0.64"/>
+            <GradientStop Color="#FF6EE7B7" Offset="0.64"/>
             <GradientStop Color="#FFFFFFFF" Offset="0.69"/>
-            <GradientStop Color="#FFFFB24A" Offset="0.74"/>
+            <GradientStop Color="#FF7CC4FF" Offset="0.74"/>
             <GradientStop Color="#FF0D0E12" Offset="0.81"/>
             <GradientStop Color="#FF0D0E12" Offset="1.00"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AnelPrismaEco" StartPoint="1,0" EndPoint="0,1">
             <GradientStop Color="#00000000" Offset="0.00"/>
             <GradientStop Color="#00000000" Offset="0.38"/>
-            <GradientStop Color="#88FF8A3D" Offset="0.45"/>
+            <GradientStop Color="#887CC4FF" Offset="0.45"/>
             <GradientStop Color="#EEFFFFFF" Offset="0.50"/>
-            <GradientStop Color="#88FFB24A" Offset="0.55"/>
+            <GradientStop Color="#88B88FFF" Offset="0.55"/>
             <GradientStop Color="#00000000" Offset="0.62"/>
             <GradientStop Color="#00000000" Offset="1.00"/>
         </LinearGradientBrush>
@@ -478,7 +484,7 @@
         <!-- ============================ BOTOES ============================ -->
         <!-- A raiz de cada botao fica parada (recebe o mouse); quem se move e o "Corpo". -->
         <Style x:Key="BotaoPrimario" TargetType="Button">
-            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Foreground" Value="#0B0C10"/>
             <Setter Property="Background" Value="{StaticResource Acento}"/>
             <Setter Property="FontFamily" Value="{DynamicResource FonteForte}"/>
             <Setter Property="FontWeight" Value="{DynamicResource PesoForte}"/>
@@ -499,7 +505,7 @@
                                     </TransformGroup>
                                 </Grid.RenderTransform>
                                 <Border x:Name="Brilho" CornerRadius="26" Background="{TemplateBinding Background}"
-                                        Opacity="0.48" Margin="8,12,8,-6">
+                                        Opacity="0.24" Margin="8,12,8,-6">
                                     <Border.Effect><BlurEffect Radius="24"/></Border.Effect>
                                 </Border>
                                 <Border CornerRadius="26" Background="{TemplateBinding Background}"/>
@@ -814,7 +820,7 @@
                                       Margin="0,14,14,0" Opacity="0" RenderTransformOrigin="0.5,0.5">
                                     <Grid.RenderTransform><ScaleTransform ScaleX="0.6" ScaleY="0.6"/></Grid.RenderTransform>
                                     <Ellipse Fill="{StaticResource Acento}"/>
-                                    <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="White"
+                                    <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="#0B0C10"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
                             </Grid>
@@ -991,7 +997,7 @@
                     <ControlTemplate TargetType="ToggleButton">
                         <Grid Width="54" Height="32" Background="Transparent">
                             <Border CornerRadius="16" Background="#24FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1"/>
-                            <Border x:Name="Ligado" CornerRadius="16" Background="{StaticResource Acento}" Opacity="0"/>
+                            <Border x:Name="Ligado" CornerRadius="16" Background="{StaticResource Verde}" Opacity="0"/>
                             <Ellipse x:Name="Bolinha" Width="26" Height="26" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0">
                                 <Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform>
                                 <Ellipse.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.35"/></Ellipse.Effect>
@@ -1035,7 +1041,7 @@
                     <ControlTemplate TargetType="ToggleButton">
                         <Grid Width="48" Height="28" Background="Transparent">
                             <Border CornerRadius="14" Background="#24FFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1"/>
-                            <Border x:Name="Ligado" CornerRadius="14" Background="{StaticResource Acento}" Opacity="0"/>
+                            <Border x:Name="Ligado" CornerRadius="14" Background="{StaticResource Verde}" Opacity="0"/>
                             <Ellipse x:Name="Bolinha" Width="22" Height="22" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0">
                                 <Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform>
                             </Ellipse>
@@ -1382,20 +1388,20 @@
     <!-- ======================================================================= -->
     <Grid x:Name="Raiz">
 
-        <!-- fundo cinza escuro quase preto (#0F1014) + luz ambiente laranja fluida ATRAS dos cards de vidro -->
-        <Border x:Name="Tinta" Background="#E60F1014"/>
+        <!-- fundo cinza escuro quase preto (#0F1014) com opacidade alta (zero vazamento de texto de janelas atras) -->
+        <Border x:Name="Tinta" Background="#F50F1014"/>
 
-        <!-- luzes fluidas atras dos cards (dao a refracao/profundidade real ao Liquid Glass) -->
+        <!-- luzes fluidas neutras atras dos cards (dao a refracao/profundidade real ao Liquid Glass) -->
         <Canvas x:Name="Orbes" ClipToBounds="True" IsHitTestVisible="False" Visibility="Visible">
-            <Ellipse x:Name="Orbe1" Width="640" Height="460" Canvas.Left="-140" Canvas.Top="-180" Opacity="0.38">
+            <Ellipse x:Name="Orbe1" Width="640" Height="460" Canvas.Left="-140" Canvas.Top="-180" Opacity="0.34">
                 <Ellipse.RenderTransform>
                     <TranslateTransform x:Name="Orbe1Tx" X="0" Y="0"/>
                 </Ellipse.RenderTransform>
                 <Ellipse.Fill>
                     <RadialGradientBrush>
-                        <GradientStop Color="#66FF7A2F" Offset="0"/>
-                        <GradientStop Color="#22FFB24A" Offset="0.48"/>
-                        <GradientStop Color="#00FF6A1F" Offset="1"/>
+                        <GradientStop Color="#3DCBD2DE" Offset="0"/>
+                        <GradientStop Color="#1AAEB6C8" Offset="0.48"/>
+                        <GradientStop Color="#00AEB6C8" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
                 <Ellipse.Triggers>
@@ -1413,15 +1419,15 @@
                     </EventTrigger>
                 </Ellipse.Triggers>
             </Ellipse>
-            <Ellipse x:Name="Orbe2" Width="680" Height="480" Canvas.Left="500" Canvas.Top="280" Opacity="0.34">
+            <Ellipse x:Name="Orbe2" Width="680" Height="480" Canvas.Left="500" Canvas.Top="280" Opacity="0.30">
                 <Ellipse.RenderTransform>
                     <TranslateTransform x:Name="Orbe2Tx" X="0" Y="0"/>
                 </Ellipse.RenderTransform>
                 <Ellipse.Fill>
                     <RadialGradientBrush>
-                        <GradientStop Color="#5EFFB24A" Offset="0"/>
-                        <GradientStop Color="#22FF7A2F" Offset="0.5"/>
-                        <GradientStop Color="#00FF6A1F" Offset="1"/>
+                        <GradientStop Color="#389CC8FF" Offset="0"/>
+                        <GradientStop Color="#18B88FFF" Offset="0.5"/>
+                        <GradientStop Color="#00B88FFF" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
                 <Ellipse.Triggers>
@@ -1473,18 +1479,14 @@
             <!-- ======================= BARRA DE TITULO ======================= -->
             <Grid x:Name="BarraTitulo" Margin="22,0,14,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Grid x:Name="LogoBarra" Width="30" Height="30" Opacity="0">
-                        <Border CornerRadius="10" Background="{StaticResource Acento}"/>
-                        <Border CornerRadius="10" BorderThickness="1" BorderBrush="#48FFFFFF" Background="{StaticResource Reflexo}"/>
-                        <Viewbox Margin="4">
-                            <Path Width="100" Height="100" Data="{StaticResource Raio}" Fill="White"/>
-                        </Viewbox>
+                    <Grid x:Name="LogoBarra" Width="32" Height="32" Opacity="0">
+                        <Image x:Name="LogoBarraImg" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Grid>
                     <StackPanel x:Name="MarcaBarra" Orientation="Horizontal" Opacity="0">
                         <TextBlock Text="Otimizador" FontFamily="{DynamicResource FonteTitulo}" FontWeight="{DynamicResource PesoTitulo}"
                                    FontSize="16" Margin="12,0,0,1" VerticalAlignment="Center"/>
                         <Border Style="{StaticResource Chip}" Margin="12,0,0,0" VerticalAlignment="Center" Padding="9,3">
-                            <TextBlock Text="Windows" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
+                            <TextBlock x:Name="ChipEdicaoWindows" Text="Windows" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
                                        FontSize="11.5" Foreground="{StaticResource Texto2}"/>
                         </Border>
                     </StackPanel>
@@ -1570,27 +1572,22 @@
                 </StackPanel>
             </Grid>
 
-            <!-- ======================= SHELL 3-ZONAS (PC Esq | Paginas Centro | Sidebar Vidro Dir) ======================= -->
-            <Grid Grid.Row="1" Margin="24,4,24,24">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="18"/>
-                    <ColumnDefinition Width="166"/>
-                </Grid.ColumnDefinitions>
+            <!-- ======================= SHELL v3 (Full width + Dock Flutuante Liquid Glass Inferior) ======================= -->
+            <Grid Grid.Row="1" Margin="24,4,24,18">
+                <Grid x:Name="HostPaginas" Margin="0,0,0,76">
 
-                <Grid x:Name="HostPaginas" Grid.Column="0">
-
-                <!-- ================ PAGINA 1: INICIO (IMPECCABLE OPERATE: PALCO UNICO + LISTA PLANA) ================ -->
+                <!-- ================ PAGINA 1: INICIO (ZERO SCROLL: Seu PC Esq | Otimizar Hero + 2x2 Dir) ================ -->
                 <Grid x:Name="PaginaInicio">
-                    <!-- coluna do centro: palco principal + lista plana de comandos (fica atras do CartaoPC ao expandir) -->
-                    <Grid x:Name="ColunaDireitaInicio" Margin="328,0,0,0">
+                    <!-- coluna direita: Hero Otimizar + 4 atalhos NAO-redundantes com o dock -->
+                    <Grid x:Name="ColunaDireitaInicio" Margin="420,0,0,0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
-                        <Grid x:Name="Cabecalho" Margin="4,4,0,0" Opacity="0">
+                        <!-- cabecalho oculto na Home v3 (zero redundancia: o Hero ja diz Otimizar) -->
+                        <Grid x:Name="Cabecalho" Visibility="Collapsed" Margin="0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
@@ -1653,25 +1650,25 @@
                         <!-- palco principal unico (Otimizar) + lista plana de comandos (anti glass-on-glass / Impeccable) -->
                         <Grid Grid.Row="1" Margin="0,18,0,0">
                             <Grid.RowDefinitions>
+                                <RowDefinition Height="198"/>
+                                <RowDefinition Height="14"/>
                                 <RowDefinition Height="*"/>
-                                <RowDefinition Height="16"/>
-                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
-                            <!-- PALCO PRINCIPAL: OTIMIZAR -->
-                            <Button x:Name="ModoAplicar" Grid.Row="0" Style="{StaticResource CartaoAcao}" Opacity="0" ClipToBounds="True">
+                            <!-- PALCO PRINCIPAL (DIREITA): OTIMIZAR WINDOWS (Hero com BordaPrismaHero + varredura) -->
+                            <Button x:Name="ModoAplicar" Grid.Row="0" Style="{StaticResource CartaoAcao}" BorderBrush="{StaticResource BordaPrismaHero}" Opacity="0" ClipToBounds="True">
                                 <Button.ToolTip>
                                     <TextBlock TextWrapping="Wrap" Text="Gera a prévia automática sem alterar nada, lista os apps que vão sair e libera o botão Otimizar agora."/>
                                 </Button.ToolTip>
-                                <Grid>
-                                    <!-- horizonte laranja sutil na base do palco principal -->
-                                    <Ellipse Width="480" Height="180" HorizontalAlignment="Center" VerticalAlignment="Bottom"
-                                             Margin="0,0,0,-132" IsHitTestVisible="False" Opacity="0.34">
+                                <Grid x:Name="GridCardOtimizar">
+                                    <!-- reflexo sutil neutro/prismatico no canto superior -->
+                                    <Ellipse Width="480" Height="200" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                             Margin="0,-120,-80,0" IsHitTestVisible="False" Opacity="0.22">
                                         <Ellipse.Fill>
-                                            <RadialGradientBrush Center="0.5,0.35" GradientOrigin="0.5,0.35" RadiusX="0.5" RadiusY="0.5">
-                                                <GradientStop Color="#CCFF8A3D" Offset="0"/>
-                                                <GradientStop Color="#33FF6A1F" Offset="0.5"/>
-                                                <GradientStop Color="#00FF6A1F" Offset="1"/>
+                                            <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                                                <GradientStop Color="#997CC4FF" Offset="0"/>
+                                                <GradientStop Color="#44B88FFF" Offset="0.5"/>
+                                                <GradientStop Color="#00000000" Offset="1"/>
                                             </RadialGradientBrush>
                                         </Ellipse.Fill>
                                     </Ellipse>
@@ -1682,166 +1679,164 @@
                                             <RowDefinition Height="*"/>
                                             <RowDefinition Height="Auto"/>
                                         </Grid.RowDefinitions>
-                                        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,34,0">
-                                            <Border Width="48" Height="48" CornerRadius="14" Background="#1CFFFFFF" BorderBrush="#36FFFFFF" BorderThickness="1">
-                                                <TextBlock Text="&#xE945;" Style="{StaticResource Icone}" FontSize="21" Foreground="#F5F5F7"/>
+                                        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Border Style="{StaticResource Chip}" Padding="10,3.5" Background="#16FFFFFF" BorderBrush="#2EFFFFFF">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="TagModoAplicar" Text="Prévia segura · 14 etapas" FontFamily="{DynamicResource FonteTexto}"
+                                                               FontWeight="SemiBold" FontSize="11" Foreground="#D4D4DC" Margin="7,0,0,0"/>
+                                                </StackPanel>
                                             </Border>
-                                            <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
-                                                <TextBlock x:Name="TituloModoAplicar" Text="Otimizar" Style="{StaticResource Titulo1}" FontSize="26" Foreground="#FFFFFF"/>
-                                                <Border Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,2.5" Margin="0,5,0,0" Background="#24FF8A3D" BorderBrush="#66FF8A3D">
-                                                    <TextBlock x:Name="TagModoAplicar" Text="Prévia automática" FontFamily="{DynamicResource FonteTexto}"
-                                                               FontWeight="SemiBold" FontSize="11" Foreground="#FFD9B8"/>
-                                                </Border>
-                                            </StackPanel>
                                         </StackPanel>
 
-                                        <TextBlock x:Name="DescModoAplicar" Grid.Row="1" Style="{StaticResource Corpo}" Margin="0,16,40,8"
-                                                   FontSize="13.5" LineHeight="20" Foreground="#C8C8D2" VerticalAlignment="Top"
-                                                   Text="Analisa o seu PC primeiro e mostra tudo antes de aplicar."/>
+                                        <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,4,0,6">
+                                            <TextBlock x:Name="TituloModoAplicar" Text="Otimizar Windows" Style="{StaticResource Titulo1}" FontSize="30" Foreground="#FFFFFF"/>
+                                            <TextBlock x:Name="DescModoAplicar" Style="{StaticResource Corpo}" Margin="0,6,20,0"
+                                                       FontSize="13" LineHeight="19" Foreground="#B4B8C4" MaxWidth="460" HorizontalAlignment="Left"
+                                                       Text="Analisa o seu PC inteiro, mostra cada mudança antes de aplicar e cria ponto de reversão."/>
+                                        </StackPanel>
 
-                                        <Border Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Bottom"
-                                                Background="#0C0D10" BorderBrush="#2EFFFFFF" BorderThickness="1" CornerRadius="25" Padding="18,4,4,4">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="Começar" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold"
-                                                           FontSize="13" Foreground="#F5F5F7" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                                                <ContentControl Style="{StaticResource DiscoPrisma}" Width="40" Height="40">
-                                                    <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icones}" FontSize="13.5" Foreground="#FFFFFF"/>
-                                                </ContentControl>
-                                            </StackPanel>
-                                        </Border>
+                                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                                            <Border Background="#F5F7FF" CornerRadius="22" Padding="22,10" Margin="0,0,12,0">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="Começar otimização" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold"
+                                                               FontSize="13" Foreground="#0B0C10" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="#0B0C10" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Style="{StaticResource Chip}" CornerRadius="22" Padding="14,9" Background="#14FFFFFF" BorderBrush="#26FFFFFF">
+                                                <TextBlock Text="Ponto de reversão" FontSize="11.5" Foreground="#CBD0DC" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </StackPanel>
                                     </Grid>
                                 </Grid>
                             </Button>
 
-                            <!-- LISTA PLANA DE COMANDOS (container opaco #E014161D, zero glass-on-glass) -->
-                            <Border Grid.Row="2" Background="#E014161D" BorderBrush="#1CFFFFFF" BorderThickness="1" CornerRadius="20" Padding="8,6">
-                                <StackPanel>
-                                    <!-- Linha 1: Funcoes Novas -->
-                                    <Button x:Name="ModoViVe" Background="Transparent" BorderThickness="0" Cursor="Hand" Height="64" HorizontalContentAlignment="Stretch" Opacity="0">
-                                        <Button.Template>
-                                            <ControlTemplate TargetType="Button">
-                                                <Border x:Name="RowBg" Background="Transparent" CornerRadius="14" Padding="12,0">
-                                                    <ContentPresenter VerticalAlignment="Center"/>
-                                                </Border>
-                                                <ControlTemplate.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter TargetName="RowBg" Property="Background" Value="#14FFFFFF"/>
-                                                    </Trigger>
-                                                    <Trigger Property="IsPressed" Value="True">
-                                                        <Setter TargetName="RowBg" Property="Background" Value="#20FF8A3D"/>
-                                                    </Trigger>
-                                                </ControlTemplate.Triggers>
-                                            </ControlTemplate>
-                                        </Button.Template>
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="11" Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1">
-                                                <TextBlock Text="&#xE771;" Style="{StaticResource Icone}" FontSize="16" Foreground="#F5F5F7"/>
+                            <!-- Contratos ocultos preservados para JanelaPrincipal.cs / ViVe.cs (Funcoes e Controles agora ficam no dock flutuante) -->
+                            <Grid Visibility="Collapsed" IsHitTestVisible="False">
+                                <Button x:Name="ModoViVe"><StackPanel><TextBlock x:Name="TituloModoViVe"/><TextBlock x:Name="DescModoViVe"/><TextBlock x:Name="TagModoViVe"/></StackPanel></Button>
+                                <Button x:Name="ModoControles"><StackPanel><TextBlock x:Name="TituloModoControles"/><TextBlock x:Name="DescModoControles"/><TextBlock x:Name="TagModoControles"/></StackPanel></Button>
+                            </Grid>
+
+                            <!-- GRADE 2x2: SOMENTE ferramentas complementares (ZERO redundancia com as abas do dock!) -->
+                            <UniformGrid Grid.Row="2" Columns="2" Rows="2">
+                                <Button x:Name="CardInicioMudancas" Background="Transparent" BorderThickness="0" Cursor="Hand" Margin="0,0,7,7" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" FocusVisualStyle="{x:Null}">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,14">
+                                                <ContentPresenter/>
                                             </Border>
-                                            <StackPanel Grid.Column="1" Margin="13,0,10,0" VerticalAlignment="Center">
-                                                <TextBlock x:Name="TituloModoViVe" Text="Funções Novas" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="14.5" Foreground="#F5F5F7"/>
-                                                <TextBlock x:Name="DescModoViVe" FontSize="12" Foreground="#9EA2AE" TextTrimming="CharacterEllipsis"
-                                                           Text="Ativa recursos extras, ajustes visuais e flags do Windows 11."/>
-                                            </StackPanel>
-                                            <Border Grid.Column="2" Style="{StaticResource Chip}" Padding="9,3" Margin="0,0,10,0" VerticalAlignment="Center">
-                                                <TextBlock x:Name="TagModoViVe" Text="Windows 11" FontSize="10.5" FontWeight="SemiBold" Foreground="#D4D4DC"/>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#24FFFFFF"/></Trigger>
+                                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.88"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                    <Grid>
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                        <Grid Grid.Row="0">
+                                            <Border HorizontalAlignment="Left" Width="34" Height="34" CornerRadius="10" Background="#16FFFFFF" BorderBrush="#2CFFFFFF" BorderThickness="1">
+                                                <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource Icones}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#F5F5F7"/>
                                             </Border>
-                                            <TextBlock Grid.Column="3" Text="&#xE76C;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="#7A7E89" VerticalAlignment="Center"/>
+                                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <TextBlock Text="14 etapas" FontSize="10.5" Foreground="#D4D4DC"/>
+                                            </Border>
                                         </Grid>
-                                    </Button>
+                                        <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
+                                            <TextBlock Text="O que muda" FontSize="15" FontWeight="SemiBold" Foreground="#F5F5F7"/>
+                                            <TextBlock Text="Lista transparente antes de aplicar" FontSize="11.5" Foreground="#9EA2AE" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Button>
 
-                                    <Border Height="1" Background="#12FFFFFF" Margin="12,2"/>
-
-                                    <!-- Linha 2: Controles Individuais -->
-                                    <Button x:Name="ModoControles" Background="Transparent" BorderThickness="0" Cursor="Hand" Height="64" HorizontalContentAlignment="Stretch" Opacity="0">
-                                        <Button.Template>
-                                            <ControlTemplate TargetType="Button">
-                                                <Border x:Name="RowBg" Background="Transparent" CornerRadius="14" Padding="12,0">
-                                                    <ContentPresenter VerticalAlignment="Center"/>
-                                                </Border>
-                                                <ControlTemplate.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter TargetName="RowBg" Property="Background" Value="#14FFFFFF"/>
-                                                    </Trigger>
-                                                    <Trigger Property="IsPressed" Value="True">
-                                                        <Setter TargetName="RowBg" Property="Background" Value="#20FF8A3D"/>
-                                                    </Trigger>
-                                                </ControlTemplate.Triggers>
-                                            </ControlTemplate>
-                                        </Button.Template>
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="11" Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1">
-                                                <TextBlock Text="&#xE713;" Style="{StaticResource Icone}" FontSize="16" Foreground="#F5F5F7"/>
+                                <Button x:Name="CardInicioDiagnostico" Background="Transparent" BorderThickness="0" Cursor="Hand" Margin="7,0,0,7" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" FocusVisualStyle="{x:Null}">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,14">
+                                                <ContentPresenter/>
                                             </Border>
-                                            <StackPanel Grid.Column="1" Margin="13,0,10,0" VerticalAlignment="Center">
-                                                <TextBlock x:Name="TituloModoControles" Text="Controles" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="14.5" Foreground="#F5F5F7"/>
-                                                <TextBlock x:Name="DescModoControles" FontSize="12" Foreground="#9EA2AE" TextTrimming="CharacterEllipsis"
-                                                           Text="Update, Defender, Edge e Rede reversíveis."/>
-                                            </StackPanel>
-                                            <Border Grid.Column="2" Style="{StaticResource Chip}" Padding="9,3" Margin="0,0,10,0" VerticalAlignment="Center">
-                                                <TextBlock x:Name="TagModoControles" Text="Update · Defender" FontSize="10.5" FontWeight="SemiBold" Foreground="#D4D4DC"/>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#24FFFFFF"/></Trigger>
+                                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.88"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                    <Grid>
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                        <Grid Grid.Row="0">
+                                            <Border HorizontalAlignment="Left" Width="34" Height="34" CornerRadius="10" Background="#16FFFFFF" BorderBrush="#2CFFFFFF" BorderThickness="1">
+                                                <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icones}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#F5F5F7"/>
                                             </Border>
-                                            <TextBlock Grid.Column="3" Text="&#xE76C;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="#7A7E89" VerticalAlignment="Center"/>
+                                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <TextBlock Text="Antes / Depois" FontSize="10.5" Foreground="#D4D4DC"/>
+                                            </Border>
                                         </Grid>
-                                    </Button>
+                                        <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
+                                            <TextBlock Text="Diagnóstico" FontSize="15" FontWeight="SemiBold" Foreground="#F5F5F7"/>
+                                            <TextBlock Text="Compara memória, disco e processos" FontSize="11.5" Foreground="#9EA2AE" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Button>
 
-                                    <Border Height="1" Background="#12FFFFFF" Margin="12,2"/>
-
-                                    <!-- Linha 3: Desfazer -->
-                                    <Button x:Name="ModoDesfazer" Background="Transparent" BorderThickness="0" Cursor="Hand" Height="64" HorizontalContentAlignment="Stretch" Opacity="0">
-                                        <Button.Template>
-                                            <ControlTemplate TargetType="Button">
-                                                <Border x:Name="RowBg" Background="Transparent" CornerRadius="14" Padding="12,0">
-                                                    <ContentPresenter VerticalAlignment="Center"/>
-                                                </Border>
-                                                <ControlTemplate.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter TargetName="RowBg" Property="Background" Value="#14FFFFFF"/>
-                                                    </Trigger>
-                                                    <Trigger Property="IsPressed" Value="True">
-                                                        <Setter TargetName="RowBg" Property="Background" Value="#20FF8A3D"/>
-                                                    </Trigger>
-                                                    <Trigger Property="IsEnabled" Value="False">
-                                                        <Setter Property="Opacity" Value="0.4"/>
-                                                        <Setter Property="Cursor" Value="Arrow"/>
-                                                    </Trigger>
-                                                </ControlTemplate.Triggers>
-                                            </ControlTemplate>
-                                        </Button.Template>
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <Border Grid.Column="0" Width="38" Height="38" CornerRadius="11" Background="#14FFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1">
-                                                <TextBlock Text="&#xE7A7;" Style="{StaticResource Icone}" FontSize="16" Foreground="#F5F5F7"/>
+                                <Button x:Name="CardInicioRegistro" Background="Transparent" BorderThickness="0" Cursor="Hand" Margin="0,7,7,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" FocusVisualStyle="{x:Null}">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,14">
+                                                <ContentPresenter/>
                                             </Border>
-                                            <StackPanel Grid.Column="1" Margin="13,0,10,0" VerticalAlignment="Center">
-                                                <TextBlock x:Name="TituloModoDesfazer" Text="Desfazer" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="14.5" Foreground="#F5F5F7"/>
-                                                <TextBlock x:Name="DescModoDesfazer" FontSize="12" Foreground="#9EA2AE" TextTrimming="CharacterEllipsis"
-                                                           Text="Volta cada ajuste para o valor que existia antes."/>
-                                            </StackPanel>
-                                            <Border Grid.Column="2" Style="{StaticResource Chip}" Padding="9,3" Margin="0,0,10,0" VerticalAlignment="Center">
-                                                <TextBlock x:Name="TagDesfazer" Text="Reverte ajustes" FontSize="10.5" FontWeight="SemiBold" Foreground="#D4D4DC"/>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#24FFFFFF"/></Trigger>
+                                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.88"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                    <Grid>
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                        <Grid Grid.Row="0">
+                                            <Border HorizontalAlignment="Left" Width="34" Height="34" CornerRadius="10" Background="#16FFFFFF" BorderBrush="#2CFFFFFF" BorderThickness="1">
+                                                <TextBlock Text="&#xE81C;" FontFamily="{StaticResource Icones}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#F5F5F7"/>
                                             </Border>
-                                            <TextBlock Grid.Column="3" Text="&#xE76C;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="#7A7E89" VerticalAlignment="Center"/>
+                                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <TextBlock Text="Histórico" FontSize="10.5" Foreground="#D4D4DC"/>
+                                            </Border>
                                         </Grid>
-                                    </Button>
-                                </StackPanel>
-                            </Border>
+                                        <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
+                                            <TextBlock Text="Registro" FontSize="15" FontWeight="SemiBold" Foreground="#F5F5F7"/>
+                                            <TextBlock Text="Logs e alterações da sessão" FontSize="11.5" Foreground="#9EA2AE" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Button>
+
+                                <Button x:Name="ModoDesfazer" Background="Transparent" BorderThickness="0" Cursor="Hand" Margin="7,7,0,0" Opacity="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" FocusVisualStyle="{x:Null}">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,14">
+                                                <ContentPresenter/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#24FFFFFF"/></Trigger>
+                                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.88"/></Trigger>
+                                                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.52"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                    <Grid>
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                        <Grid Grid.Row="0">
+                                            <Border HorizontalAlignment="Left" Width="34" Height="34" CornerRadius="10" Background="#16FFFFFF" BorderBrush="#2CFFFFFF" BorderThickness="1">
+                                                <TextBlock Text="&#xE7A7;" FontFamily="{StaticResource Icones}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#F5F5F7"/>
+                                            </Border>
+                                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <TextBlock x:Name="TagDesfazer" Text="Nada aplicado" FontSize="10.5" Foreground="#D4D4DC"/>
+                                            </Border>
+                                        </Grid>
+                                        <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
+                                            <TextBlock x:Name="TituloModoDesfazer" Text="Desfazer tudo" FontSize="15" FontWeight="SemiBold" Foreground="#F5F5F7"/>
+                                            <TextBlock x:Name="DescModoDesfazer" Text="Restaura cada valor anterior" FontSize="11.5" Foreground="#9EA2AE" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Button>
+                            </UniformGrid>
                         </Grid>
 
                         <!-- rodape flat discreto (anti glass-on-glass) -->
@@ -1859,28 +1854,28 @@
                         </Border>
                     </Grid>
 
-                    <!-- cartao do PC (esquerda 310px, expande INLINE sem cobrir a sidebar direita) -->
-                    <Border x:Name="CartaoPC" Panel.ZIndex="10" Width="310" HorizontalAlignment="Left"
-                            Style="{StaticResource Vidro}" Padding="22,20,22,18" Opacity="0" Cursor="Hand" ClipToBounds="True"
+                    <!-- cartao do PC (esquerda 400px, expande INLINE) -->
+                    <Border x:Name="CartaoPC" Panel.ZIndex="10" Width="400" HorizontalAlignment="Left"
+                            Style="{StaticResource Vidro}" Padding="20,16,20,14" Opacity="0" Cursor="Hand" ClipToBounds="True"
                             ToolTip="Clique em qualquer área para expandir ou recolher o painel completo do PC">
                         <Grid Background="Transparent">
                             <!-- modo compacto (some quando expande para evitar qualquer redundancia) -->
                             <DockPanel x:Name="ColunaCompactaPC" LastChildFill="True" Background="Transparent">
                                 <StackPanel DockPanel.Dock="Top">
                                     <Grid>
-                                        <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,0,46,0">
-                                            <StackPanel>
-                                                <TextBlock x:Name="HeroLinha1" Text="Seu Windows," Style="{StaticResource Display}"/>
-                                                <TextBlock x:Name="HeroLinha2" Text="mais leve." Style="{StaticResource Display}" Foreground="{StaticResource Acento}"/>
+                                        <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,0,42,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock x:Name="HeroLinha1" Text="Seu Windows," FontSize="22" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                                <TextBlock x:Name="HeroLinha2" Text="mais leve." FontSize="22" FontWeight="Bold" Foreground="{StaticResource Acento}" Margin="6,0,0,0"/>
                                             </StackPanel>
                                         </Viewbox>
-                                        <Border Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="Clique para expandir">
+                                        <Border Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Center" ToolTip="Clique para expandir">
                                             <ContentControl Style="{StaticResource DiscoPrisma}" Width="32" Height="32">
                                                 <TextBlock x:Name="IconeExpandirPC" Text="&#xE740;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="#D4D4DC"/>
                                             </ContentControl>
                                         </Border>
                                     </Grid>
-                                    <TextBlock x:Name="HeroSub" Style="{StaticResource Corpo}" Margin="0,8,0,0" FontSize="12.5" LineHeight="17"
+                                    <TextBlock x:Name="HeroSub" Style="{StaticResource Corpo}" Margin="0,4,0,0" FontSize="12" LineHeight="16"
                                                Text="Otimização segura para o Windows, com prévia antes e desfazer depois."/>
                                 </StackPanel>
 
@@ -1904,7 +1899,7 @@
                                                 <Border x:Name="LiveRamBarra" HorizontalAlignment="Left" Width="0"
                                                         CornerRadius="2" Background="{StaticResource Acento}"/>
                                             </Border>
-                                            <Grid>
+                                            <Grid Margin="0,0,0,6">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*"/>
                                                     <ColumnDefinition Width="Auto"/>
@@ -1914,6 +1909,14 @@
                                                 <TextBlock x:Name="LiveSvcs" Grid.Column="1" Text="— serviços"
                                                            FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
                                             </Grid>
+                                            <WrapPanel>
+                                                <Border x:Name="ChipStatusDefender" Background="#12FFFFFF" CornerRadius="8" Padding="8,3" Margin="0,0,6,0">
+                                                    <TextBlock x:Name="TxtChipDefender" Text="Defender: —" FontSize="10.5" Foreground="{StaticResource Texto2}"/>
+                                                </Border>
+                                                <Border x:Name="ChipStatusUpdate" Background="#12FFFFFF" CornerRadius="8" Padding="8,3">
+                                                    <TextBlock x:Name="TxtChipUpdate" Text="Update: —" FontSize="10.5" Foreground="{StaticResource Texto2}"/>
+                                                </Border>
+                                            </WrapPanel>
                                         </StackPanel>
                                     </Border>
                                     <Border Style="{StaticResource Chip}" Padding="11,7" CornerRadius="12" HorizontalAlignment="Stretch">
@@ -2210,7 +2213,7 @@
                                     </Path>
                                     <Path x:Name="ArcoProgresso" Stroke="{StaticResource Acento}" StrokeThickness="10"
                                           StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-                                    <Border x:Name="SpinnerExecHost" Width="82" Height="82" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Opacity="0.32"/>
+                                    <Border x:Name="SpinnerExecHost" Width="76" Height="76" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Opacity="0.18"/>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock x:Name="TextoPercentual" Text="0" FontFamily="{StaticResource FonteNumero}"
                                                    FontWeight="Bold" FontSize="32" VerticalAlignment="Bottom"/>
@@ -3057,168 +3060,166 @@
 
                 </Grid>
 
-                <!-- ======================= SIDEBAR FLUTUANTE DE VIDRO (DIREITA) ======================= -->
-                <Border x:Name="SidebarDireita" Grid.Column="2" CornerRadius="22" Background="#16FFFFFF"
-                        BorderBrush="{StaticResource VidroBorda}" BorderThickness="1" Padding="10,12">
-                    <DockPanel>
-                        <TextBlock DockPanel.Dock="Top" Text="NAVEGAÇÃO" Style="{StaticResource Etiqueta}" FontSize="10"
-                                   Foreground="{StaticResource Texto3}" Margin="10,2,0,10"/>
+                <!-- ======================= DOCK FLUTUANTE INFERIOR LIQUID GLASS (pin_1030620696035992710) ======================= -->
+                <Grid x:Name="DockFlutuante" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,2" Panel.ZIndex="45">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                        <!-- Botao circular esquerdo: OrbeBotaoMais (pin_638948265928629793) -->
+                        <Grid x:Name="OrbeDockHost" Width="56" Height="56" Margin="0,0,12,0" VerticalAlignment="Bottom"/>
 
-                        <!-- acao de reversao ancorada embaixo (Apple HIG) -->
-                        <StackPanel DockPanel.Dock="Bottom">
-                            <Border Height="1" Background="#18FFFFFF" Margin="6,8,6,10"/>
-                            <Button x:Name="NavDesfazer" Height="40" Cursor="Hand" FocusVisualStyle="{x:Null}"
-                                    Background="Transparent" BorderBrush="Transparent" BorderThickness="1" HorizontalContentAlignment="Left">
-                                <Button.Template>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" Padding="12,0">
-                                            <ContentPresenter VerticalAlignment="Center"/>
-                                        </Border>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/>
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </Button.Template>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE7A7;" FontFamily="{StaticResource Icones}" FontSize="14" Foreground="#D4D4DC" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="TxtNavDesfazer" Text="Desfazer" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="10,0,0,0" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
-                        </StackPanel>
+                        <!-- Pilula central de navegacao (5 abas unicas, zero redundancia com os cards!) -->
+                        <Border x:Name="SidebarDireita" Height="56" CornerRadius="28" Background="#22FFFFFF"
+                                BorderBrush="{StaticResource VidroBorda}" BorderThickness="1" Padding="6">
+                            <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="10" Direction="270" Opacity="0.45"/></Border.Effect>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="NavInicio" Height="44" Margin="0,0,4,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                        Background="#2EFFFFFF" BorderBrush="#52FFFFFF" BorderThickness="1">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22" Padding="16,0">
+                                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.92"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE80F;" FontFamily="{StaticResource Icones}" FontSize="14.5" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtNavInicio" Text="Início" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
 
-                        <!-- navegacao principal -->
-                        <StackPanel>
-                            <Button x:Name="NavInicio" Height="40" Margin="0,0,0,5" Cursor="Hand" FocusVisualStyle="{x:Null}"
-                                    Background="#29FF8A3D" BorderBrush="#88FF8A3D" BorderThickness="1" HorizontalContentAlignment="Left">
-                                <Button.Template>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" Padding="12,0">
-                                            <ContentPresenter VerticalAlignment="Center"/>
-                                        </Border>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Bd" Property="Opacity" Value="0.92"/>
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </Button.Template>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE80F;" FontFamily="{StaticResource Icones}" FontSize="14" Foreground="#FFB24A" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="TxtNavInicio" Text="Início" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" Margin="10,0,0,0" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
+                                <Button x:Name="NavOtimizar" Height="44" Margin="0,0,4,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                        Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22" Padding="16,0">
+                                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE945;" FontFamily="{StaticResource Icones}" FontSize="14.5" Foreground="#D4D4DC" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtNavOtimizar" Text="Otimizar" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
 
-                            <Button x:Name="NavOtimizar" Height="40" Margin="0,0,0,5" Cursor="Hand" FocusVisualStyle="{x:Null}"
-                                    Background="Transparent" BorderBrush="Transparent" BorderThickness="1" HorizontalContentAlignment="Left">
-                                <Button.Template>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" Padding="12,0">
-                                            <ContentPresenter VerticalAlignment="Center"/>
-                                        </Border>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/>
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </Button.Template>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE945;" FontFamily="{StaticResource Icones}" FontSize="14" Foreground="#D4D4DC" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="TxtNavOtimizar" Text="Otimizar" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="10,0,0,0" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
+                                <Button x:Name="NavViVe" Height="44" Margin="0,0,4,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                        Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22" Padding="16,0">
+                                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE771;" FontFamily="{StaticResource Icones}" FontSize="14.5" Foreground="#D4D4DC" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtNavViVe" Text="Funções" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
 
-                            <Button x:Name="NavViVe" Height="40" Margin="0,0,0,5" Cursor="Hand" FocusVisualStyle="{x:Null}"
-                                    Background="Transparent" BorderBrush="Transparent" BorderThickness="1" HorizontalContentAlignment="Left">
-                                <Button.Template>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" Padding="12,0">
-                                            <ContentPresenter VerticalAlignment="Center"/>
-                                        </Border>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/>
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </Button.Template>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE771;" FontFamily="{StaticResource Icones}" FontSize="14" Foreground="#D4D4DC" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="TxtNavViVe" Text="Funções" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="10,0,0,0" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
+                                <Button x:Name="NavControles" Height="44" Margin="0,0,4,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                        Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22" Padding="16,0">
+                                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE713;" FontFamily="{StaticResource Icones}" FontSize="14.5" Foreground="#D4D4DC" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtNavControles" Text="Controles" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
 
-                            <Button x:Name="NavControles" Height="40" Margin="0,0,0,5" Cursor="Hand" FocusVisualStyle="{x:Null}"
-                                    Background="Transparent" BorderBrush="Transparent" BorderThickness="1" HorizontalContentAlignment="Left">
-                                <Button.Template>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" Padding="12,0">
-                                            <ContentPresenter VerticalAlignment="Center"/>
-                                        </Border>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/>
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </Button.Template>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE713;" FontFamily="{StaticResource Icones}" FontSize="14" Foreground="#D4D4DC" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="TxtNavControles" Text="Controles" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="10,0,0,0" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
+                                <Button x:Name="NavApps" Height="44" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                        Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22" Padding="16,0">
+                                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/></Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xECAA;" FontFamily="{StaticResource Icones}" FontSize="14.5" Foreground="#D4D4DC" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtNavApps" Text="Apps" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Button>
 
-                            <Button x:Name="NavApps" Height="40" Margin="0,0,0,5" Cursor="Hand" FocusVisualStyle="{x:Null}"
-                                    Background="Transparent" BorderBrush="Transparent" BorderThickness="1" HorizontalContentAlignment="Left">
-                                <Button.Template>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" Padding="12,0">
-                                            <ContentPresenter VerticalAlignment="Center"/>
-                                        </Border>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/>
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </Button.Template>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xECAA;" FontFamily="{StaticResource Icones}" FontSize="14" Foreground="#D4D4DC" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="TxtNavApps" Text="Apps" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="10,0,0,0" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
+                                <!-- stubs de contrato preservados -->
+                                <Button x:Name="NavDesfazer" Visibility="Collapsed"><StackPanel><TextBlock x:Name="TxtNavDesfazer"/></StackPanel></Button>
+                                <Button x:Name="NavMudancas" Visibility="Collapsed"><StackPanel><TextBlock x:Name="TxtNavMudancas"/></StackPanel></Button>
+                            </StackPanel>
+                        </Border>
 
-                            <Button x:Name="NavMudancas" Height="40" Cursor="Hand" FocusVisualStyle="{x:Null}"
-                                    Background="Transparent" BorderBrush="Transparent" BorderThickness="1" HorizontalContentAlignment="Left">
-                                <Button.Template>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" Padding="12,0">
-                                            <ContentPresenter VerticalAlignment="Center"/>
-                                        </Border>
-                                        <ControlTemplate.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Bd" Property="Background" Value="#14FFFFFF"/>
-                                            </Trigger>
-                                        </ControlTemplate.Triggers>
-                                    </ControlTemplate>
-                                </Button.Template>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource Icones}" FontSize="14" Foreground="#D4D4DC" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="TxtNavMudancas" Text="O que muda" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="10,0,0,0" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Button>
-                        </StackPanel>
-                    </DockPanel>
-                </Border>
+                        <!-- Pilula de pesquisa EMBAIXO junto ao dock (Ctrl K) -->
+                        <Button x:Name="BotaoBuscaGlobal" Height="56" Width="196" Margin="12,0,0,0" Cursor="Hand" FocusVisualStyle="{x:Null}">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="Bd" CornerRadius="28" Background="#22FFFFFF" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1" Padding="18,0">
+                                        <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="10" Direction="270" Opacity="0.45"/></Border.Effect>
+                                        <Grid>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="&#xE721;" FontFamily="{StaticResource Icones}" FontSize="14.5" Foreground="#E5E7EB"/>
+                                                <TextBlock x:Name="TxtBuscaGlobal" Text="Buscar..." FontSize="13" Foreground="#B0B3BC" Margin="10,0,0,0"/>
+                                            </StackPanel>
+                                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Center" CornerRadius="8" Padding="7,2">
+                                                <TextBlock Text="Ctrl K" FontSize="10" Foreground="#9EA4B2"/>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#2CFFFFFF"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- ======================= SUBJANELA DE BUSCA INDEXADA (Ctrl K, pin_145452262961470540) ======================= -->
+                <Grid x:Name="CamadaBuscaGlobal" Visibility="Collapsed" Panel.ZIndex="75">
+                    <Border x:Name="FundoBuscaGlobal" Background="#9907080C" Opacity="0"/>
+                    <Border x:Name="SheetBuscaGlobal" Width="560" MaxHeight="440" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                            Margin="0,0,0,76" CornerRadius="26" Background="#EE15171F" BorderBrush="{StaticResource VidroBorda}"
+                            BorderThickness="1" Padding="18" Opacity="0">
+                        <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+                                <TextBlock Text="&#xE721;" FontFamily="{StaticResource Icones}" FontSize="15" Foreground="#B0B3BC" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                <TextBox x:Name="InputBuscaGlobal" Background="Transparent" BorderThickness="0" Foreground="#F5F7FF"
+                                         CaretBrush="#E5E7EB" FontSize="14.5" Padding="38,8,44,8" VerticalContentAlignment="Center"/>
+                                <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0" Padding="8,2">
+                                    <TextBlock Text="Esc" FontSize="10" Foreground="#9EA4B2"/>
+                                </Border>
+                            </Grid>
+                            <Border DockPanel.Dock="Top" Height="1" Background="#16FFFFFF" Margin="0,0,0,8"/>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="320">
+                                <StackPanel x:Name="ListaResultadosBusca"/>
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+                </Grid>
             </Grid>
 
             <!-- ======================= ABERTURA (cobre 100% da janela sem texto em cima de linha) ======================= -->
@@ -3237,12 +3238,8 @@
                               Data="M 73,1 A 72,72 0 0 1 145,73">
                             <Path.RenderTransform><RotateTransform/></Path.RenderTransform>
                         </Path>
-                        <Grid x:Name="AberturaLogo" Width="92" Height="92" Opacity="0" RenderTransformOrigin="0.5,0.5">
-                            <Border CornerRadius="30" Background="{StaticResource Acento}"/>
-                            <Border CornerRadius="30" BorderThickness="1" BorderBrush="#4DFFFFFF" Background="{StaticResource Reflexo}"/>
-                            <Viewbox Margin="12">
-                                <Path Width="100" Height="100" Data="{StaticResource Raio}" Fill="White"/>
-                            </Viewbox>
+                        <Grid x:Name="AberturaLogo" Width="104" Height="104" Opacity="0" RenderTransformOrigin="0.5,0.5">
+                            <Image x:Name="AberturaLogoImg" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                         </Grid>
                     </Grid>
                     <StackPanel x:Name="AberturaTextos" HorizontalAlignment="Center" Margin="0,20,0,0" Opacity="0">
@@ -3274,10 +3271,10 @@
                         </Ellipse>
                         <Ellipse x:Name="ModalCirculo" Fill="{StaticResource Acento}"/>
                         <Ellipse Fill="{StaticResource Reflexo}" Stroke="#33FFFFFF" StrokeThickness="1"/>
-                        <Path x:Name="ModalVisto" Data="M 24,39 L 34,49 L 53,29" Stroke="White" StrokeThickness="5"
+                        <Path x:Name="ModalVisto" Data="M 24,39 L 34,49 L 53,29" Stroke="#0B0C10" StrokeThickness="5"
                               StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                               StrokeDashArray="9 9" StrokeDashOffset="9" Visibility="Collapsed"/>
-                        <TextBlock x:Name="ModalIcone" Style="{StaticResource Icone}" FontSize="30" Foreground="White"/>
+                        <TextBlock x:Name="ModalIcone" Style="{StaticResource Icone}" FontSize="30" Foreground="#0B0C10"/>
                     </Grid>
                     <TextBlock x:Name="ModalTitulo" Style="{StaticResource Titulo1}" FontSize="24" TextAlignment="Center"
                                TextWrapping="Wrap" Margin="0,22,0,10"/>
@@ -3293,8 +3290,8 @@
             </Border>
         </Grid>
 
-        <!-- ======================= AVISO RAPIDO (toast) ======================= -->
-        <Border x:Name="Aviso" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,26"
+        <!-- ======================= AVISO RAPIDO (toast acima do dock flutuante) ======================= -->
+        <Border x:Name="Aviso" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,96"
                 CornerRadius="14" Padding="14,10,18,10" Background="#EB141519" BorderBrush="{StaticResource VidroBorda}"
                 BorderThickness="1" Visibility="Collapsed" IsHitTestVisible="False">
             <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>

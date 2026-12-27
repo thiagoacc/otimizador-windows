@@ -157,6 +157,16 @@ namespace Otimizador
                _navInicio, _navOtimizar, _navViVe, _navControles, _navApps, _navMudancas, _navDesfazer;
         ScaleTransform _escalaBotaoApps, _escalaBotaoOtimizar;
         Ellipse _pontoPassoApps;
+        bool _estadoCacheOk, _cacheUpdTravado, _cacheDefOff, _cacheEdgeInst, _buscaGlobalAberta;
+        int _estadoLendo;
+        ManualResetEvent _evEstadoBoot;
+        TextBlock _chipEdicaoWindows, _txtChipDefender, _txtChipUpdate;
+        Button _cardInicioMudancas, _cardInicioDiagnostico, _cardInicioRegistro, _botaoBuscaGlobal;
+        Grid _gridCardOtimizar, _orbeDockHost, _camadaBuscaGlobal;
+        Border _fundoBuscaGlobal, _sheetBuscaGlobal;
+        TextBox _inputBuscaGlobal;
+        StackPanel _listaResultadosBusca;
+        OrbeBotaoMais _orbeDock;
         ToggleButton _chaveDefender, _chaveUpdate, _chaveEdge, _chaveTeste;
         TextBlock _textoStatus, _infoCpu, _subCpu, _infoPlacaMae, _infoGpu, _subGpu, _textoMaisGpus,
                   _infoMem, _subMem, _infoDisco, _subDisco, _textoMaisDiscos, _setaDiscos, _iconeTipo, _infoWin, _subWin,
@@ -314,6 +324,26 @@ namespace Otimizador
             _sidebarDireita = N<Border>("SidebarDireita");
             _spinnerExecHost = N<Border>("SpinnerExecHost");
             if (_spinnerExecHost != null) _spinnerExecHost.Child = new SpinnerPrisma { Width = 92, Height = 92 };
+            CarregarLogosEmbutidos();
+            _chipEdicaoWindows = N<TextBlock>("ChipEdicaoWindows");
+            _txtChipDefender = N<TextBlock>("TxtChipDefender");
+            _txtChipUpdate = N<TextBlock>("TxtChipUpdate");
+            _gridCardOtimizar = N<Grid>("GridCardOtimizar");
+            _cardInicioMudancas = N<Button>("CardInicioMudancas");
+            _cardInicioDiagnostico = N<Button>("CardInicioDiagnostico");
+            _cardInicioRegistro = N<Button>("CardInicioRegistro");
+            _orbeDockHost = N<Grid>("OrbeDockHost");
+            if (_orbeDockHost != null)
+            {
+                _orbeDock = new OrbeBotaoMais { Width = 56, Height = 56, Icone = "\uE700" };
+                _orbeDockHost.Children.Add(_orbeDock);
+            }
+            _botaoBuscaGlobal = N<Button>("BotaoBuscaGlobal");
+            _camadaBuscaGlobal = N<Grid>("CamadaBuscaGlobal");
+            _fundoBuscaGlobal = N<Border>("FundoBuscaGlobal");
+            _sheetBuscaGlobal = N<Border>("SheetBuscaGlobal");
+            _inputBuscaGlobal = N<TextBox>("InputBuscaGlobal");
+            _listaResultadosBusca = N<StackPanel>("ListaResultadosBusca");
             _navInicio = N<Button>("NavInicio");
             _navOtimizar = N<Button>("NavOtimizar");
             _navViVe = N<Button>("NavViVe");
@@ -579,17 +609,26 @@ namespace Otimizador
             };
             _botaoDiagSistema.Click += delegate { MostrarDiagnostico(); };
             _itemSobre.Click += delegate { MostrarSobre(); };
-            _botaoVerMudancas.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoVerMudancas, Color.FromRgb(0xFF, 0xB2, 0x4A)); AbrirPainel(); };
+            _botaoVerMudancas.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoVerMudancas, Color.FromRgb(0xE5, 0xE7, 0xEB)); AbrirPainel(); };
             _itemControles.Click += delegate { AbrirControles(); };
             _itemApps.Click += delegate { AbrirApps(); };
             _botaoVoltarPrevia.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoVoltarPrevia, Color.FromRgb(0xE5, 0xE7, 0xEB)); VoltarInicio(null); };
-            _botaoEscolherAppsExec.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoEscolherAppsExec, Color.FromRgb(0xFF, 0x8A, 0x3D)); AbrirApps(); };
-            _botaoOtimizarAgora.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoOtimizarAgora, Color.FromRgb(0xFF, 0x7A, 0x2F)); ConfirmarOtimizar(); };
+            _botaoEscolherAppsExec.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoEscolherAppsExec, Color.FromRgb(0xE5, 0xE7, 0xEB)); AbrirApps(); };
+            _botaoOtimizarAgora.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoOtimizarAgora, Color.FromRgb(0x7C, 0xC4, 0xFF)); ConfirmarOtimizar(); };
+
+            // v3 cards nao-redundantes + busca global (SubjanelaVidro) + OrbeBotaoMais
+            if (_cardInicioMudancas != null) _cardInicioMudancas.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _cardInicioMudancas, Color.FromRgb(0xE5, 0xE7, 0xEB)); AbrirPainel(); };
+            if (_cardInicioDiagnostico != null) _cardInicioDiagnostico.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _cardInicioDiagnostico, Color.FromRgb(0xE5, 0xE7, 0xEB)); MostrarDiagnostico(); };
+            if (_cardInicioRegistro != null) _cardInicioRegistro.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _cardInicioRegistro, Color.FromRgb(0xE5, 0xE7, 0xEB)); AbrirPasta(); };
+            if (_orbeDock != null) _orbeDock.AoClicar += delegate { if (_menuMais != null) { _menuMais.PlacementTarget = _orbeDock; _menuMais.Placement = System.Windows.Controls.Primitives.PlacementMode.Top; _menuMais.IsOpen = true; } };
+            if (_botaoBuscaGlobal != null) _botaoBuscaGlobal.Click += delegate { AbrirBuscaGlobal(); };
+            if (_fundoBuscaGlobal != null) _fundoBuscaGlobal.MouseLeftButtonDown += delegate { FecharBuscaGlobal(); };
+            if (_inputBuscaGlobal != null) _inputBuscaGlobal.TextChanged += delegate { AtualizarResultadosBusca(); };
 
             // controles individuais: cada chave dispara sua acao (ou a reversao)
-            _chaveUpdate.Click += delegate { AoVirarControle("Update", _chaveUpdate); };
-            _chaveDefender.Click += delegate { AoVirarControle("Defender", _chaveDefender); };
-            _chaveEdge.Click += delegate { AoVirarControle("Edge", _chaveEdge); };
+            _chaveUpdate.Click += delegate { VarreduraPrismaCartao.Disparar(_gridCardOtimizar, 22); AoVirarControle("Update", _chaveUpdate); };
+            _chaveDefender.Click += delegate { VarreduraPrismaCartao.Disparar(_gridCardOtimizar, 22); AoVirarControle("Defender", _chaveDefender); };
+            _chaveEdge.Click += delegate { VarreduraPrismaCartao.Disparar(_gridCardOtimizar, 22); AoVirarControle("Edge", _chaveEdge); };
             _botaoRepararRede.Click += delegate { AoClicarRepararRede(); };
             _chaveTeste.Click += delegate { AoVirarTeste(); };
             _botaoFecharControles.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoFecharControles, Color.FromRgb(0xE5, 0xE7, 0xEB)); FecharControles(); };
@@ -616,18 +655,19 @@ namespace Otimizador
             _modoAplicar.Click += delegate
             {
                 if (_rodando || _naAbertura || _modalAberto || _acaoRodando || _viveRodando) return;
-                OndaCliqueTela.Disparar(_camadaOnda, _modoAplicar, Color.FromRgb(0xFF, 0x8A, 0x3D));
+                VarreduraPrismaCartao.Disparar(_gridCardOtimizar, 22);
+                OndaCliqueTela.Disparar(_camadaOnda, _modoAplicar, Color.FromRgb(0x7C, 0xC4, 0xFF));
                 _modo = "Mostrar";
                 Executar();
             };
             _modoDesfazer.Click += delegate
             {
                 if (_rodando || _naAbertura || _modalAberto || _acaoRodando || _viveRodando || !_temLedger) return;
-                OndaCliqueTela.Disparar(_camadaOnda, _modoDesfazer, Color.FromRgb(0xFF, 0x7A, 0x2F));
+                OndaCliqueTela.Disparar(_camadaOnda, _modoDesfazer, Color.FromRgb(0xE5, 0xE7, 0xEB));
                 _modo = "Desfazer";
                 ConfirmarDesfazer();
             };
-            _modoViVe.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _modoViVe, Color.FromRgb(0xFF, 0xB2, 0x4A)); AbrirViVe(); };
+            _modoViVe.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _modoViVe, Color.FromRgb(0x7C, 0xC4, 0xFF)); AbrirViVe(); };
             _modoControles.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _modoControles, Color.FromRgb(0xE5, 0xE7, 0xEB)); AbrirControles(); };
 
             _botaoVoltar.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _botaoVoltar, Color.FromRgb(0xE5, 0xE7, 0xEB)); VoltarInicio(null); };
@@ -718,9 +758,11 @@ namespace Otimizador
             _giro = rt;
         }
 
-        // le o PC em segundo plano, um passo de cada vez
+        // le o PC em segundo plano, um passo de cada vez (+ pre-varredura paralela dos Controles p/ zero delay!)
         void LerPC()
         {
+            _evEstadoBoot = new ManualResetEvent(false);
+            ThreadPool.QueueUserWorkItem(delegate { LerEstadoControlesSilencioso(); });
             InfoPC i = new InfoPC();
             try
             {
@@ -731,6 +773,7 @@ namespace Otimizador
                 if (!Passo(4, delegate { i.Ledger = File.Exists(ArquivoLedger); return i.Ledger ? "Disponível" : "Nada aplicado ainda"; })) return;
             }
             catch { }
+            try { if (_evEstadoBoot != null) _evEstadoBoot.WaitOne(2200); } catch { }
             UI(delegate { FimDaLeitura(i); });
         }
 
@@ -775,6 +818,7 @@ namespace Otimizador
             _iconeTipo.Text = i.Notebook ? "\uE770" : "\uE7F4";
             _infoWin.Text = i.Windows; _infoWin.ToolTip = i.Windows;
             _subWin.Text = i.WindowsSub; _subWin.Visibility = i.WindowsSub.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            if (_chipEdicaoWindows != null && !string.IsNullOrEmpty(i.Windows)) _chipEdicaoWindows.Text = i.Windows;
 
             _listaDiscosExtra.Children.Clear();
             _discosAberto = false;
@@ -966,6 +1010,7 @@ namespace Otimizador
             if (_giro != null) _giro.BeginAnimation(RotateTransform.AngleProperty, null);
             _camadaAbertura.Visibility = Visibility.Collapsed;
             _naAbertura = false;
+            if (_orbeDock != null) _orbeDock.AnimarEntradaDeBaixo(42);
             if (_cena.Length > 0) Depois(0.9, AplicarCena);
         }
 
@@ -2118,7 +2163,7 @@ namespace Otimizador
 
         FrameworkElement[] FilhosInicio()
         {
-            return new FrameworkElement[] { _cartaoPC, _cabecalho, _modoAplicar, _modoViVe, _modoDesfazer, _modoControles, _rodape };
+            return new FrameworkElement[] { _cartaoPC, _cabecalho, _modoAplicar, _cardInicioMudancas, _cardInicioDiagnostico, _cardInicioRegistro, _modoDesfazer, _rodape };
         }
 
         bool VeioDeControleInterativo(DependencyObject src)
@@ -2254,11 +2299,11 @@ namespace Otimizador
         {
             Button[] btns = new Button[] { _navInicio, _navOtimizar, _navViVe, _navControles, _navApps, _navMudancas, _navDesfazer };
             string[] chaves = new string[] { "inicio", "otimizar", "vive", "controles", "apps", "mudancas", "desfazer" };
-            Brush ativoBg = Pinceis.Ca(0x29, 0xFF, 0x8A, 0x3D);
-            Brush ativoBd = Pinceis.Ca(0x88, 0xFF, 0x8A, 0x3D);
-            Brush ativoIc = Pinceis.C(0xFF, 0xB2, 0x4A);
+            Brush ativoBg = Pinceis.Ca(0x32, 0xFF, 0xFF, 0xFF);
+            Brush ativoBd = Pinceis.Ca(0x5A, 0xFF, 0xFF, 0xFF);
+            Brush ativoIc = Pinceis.C(0xFF, 0xFF, 0xFF);
             Brush ativoTx = Pinceis.C(0xFF, 0xFF, 0xFF);
-            Brush inativo = Pinceis.C(0xD4, 0xD4, 0xDC);
+            Brush inativo = Pinceis.C(0xB8, 0xBC, 0xC8);
             for (int k = 0; k < btns.Length; k++)
             {
                 if (btns[k] == null) continue;
@@ -2286,7 +2331,7 @@ namespace Otimizador
                 if (!_sistemaAberto) _painelSistemaExpandido.Visibility = Visibility.Collapsed;
             });
 
-            _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(310, 0.38, Animar.Chegada, 0));
+            _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(400, 0.38, Animar.Chegada, 0));
 
             _colunaCompactaPC.Visibility = Visibility.Visible;
             Restaurar(_colunaCompactaPC);
@@ -2802,8 +2847,16 @@ namespace Otimizador
             _chaveTeste.IsChecked = false;
             _ajustandoControles = false;
             IrPara(origem, _paginaControles, new FrameworkElement[] { _cabecalhoControles, _gridControles, _rodapeControles });
-            SetControlesEnabled(false);
-            LerEstadoControles();
+            if (_estadoCacheOk)
+            {
+                AplicarEstadoControles(_cacheUpdTravado, _cacheDefOff, _cacheEdgeInst);
+                ThreadPool.QueueUserWorkItem(delegate { LerEstadoControlesSilencioso(); });
+            }
+            else
+            {
+                SetControlesEnabled(false);
+                LerEstadoControles();
+            }
         }
         void FecharControles()
         {
@@ -2868,8 +2921,60 @@ namespace Otimizador
             });
         }
 
+        void LerEstadoControlesSilencioso()
+        {
+            if (Interlocked.Exchange(ref _estadoLendo, 1) == 1) return;
+            try
+            {
+                if (_simular)
+                {
+                    _cacheUpdTravado = false; _cacheDefOff = false; _cacheEdgeInst = true; _estadoCacheOk = true;
+                    UI(delegate { AplicarChipsEstadoInicio(_cacheUpdTravado, _cacheDefOff); });
+                    return;
+                }
+                string saida = SaidaDe("-Acao Estado");
+                Match m = Regex.Match(saida ?? "", @"ESTADO\s+(\{.*\})");
+                if (m.Success)
+                {
+                    string j = m.Groups[1].Value;
+                    _cacheUpdTravado = Regex.IsMatch(j, "\"UpdateTravado\"\\s*:\\s*true", RegexOptions.IgnoreCase);
+                    _cacheDefOff = Regex.IsMatch(j, "\"DefenderOff\"\\s*:\\s*true", RegexOptions.IgnoreCase);
+                    _cacheEdgeInst = !Regex.IsMatch(j, "\"EdgeInstalado\"\\s*:\\s*false", RegexOptions.IgnoreCase);
+                    _estadoCacheOk = true;
+                    bool fu = _cacheUpdTravado, fd = _cacheDefOff, fe = _cacheEdgeInst;
+                    UI(delegate
+                    {
+                        AplicarChipsEstadoInicio(fu, fd);
+                        if (_controlesAberto) AplicarEstadoControles(fu, fd, fe);
+                    });
+                }
+            }
+            catch { }
+            finally
+            {
+                Interlocked.Exchange(ref _estadoLendo, 0);
+                try { if (_evEstadoBoot != null) _evEstadoBoot.Set(); } catch { }
+            }
+        }
+
+        void AplicarChipsEstadoInicio(bool updTravado, bool defOff)
+        {
+            if (_txtChipDefender != null)
+            {
+                _txtChipDefender.Text = "Defender: " + (defOff ? "Desligado" : "Ativo");
+                _txtChipDefender.Foreground = defOff ? Pinceis.Ambar : Pinceis.Verde;
+            }
+            if (_txtChipUpdate != null)
+            {
+                _txtChipUpdate.Text = "Update: " + (updTravado ? "Travado" : "Ativo");
+                _txtChipUpdate.Foreground = updTravado ? Pinceis.Ambar : Pinceis.Verde;
+            }
+        }
+
         void AplicarEstadoControles(bool updTravado, bool defOff, bool edgeInst)
         {
+            _cacheUpdTravado = updTravado; _cacheDefOff = defOff; _cacheEdgeInst = edgeInst; _estadoCacheOk = true;
+            AplicarChipsEstadoInicio(updTravado, defOff);
             SetControlesEnabled(true);
             _ajustandoControles = true;
             _chaveUpdate.IsChecked = updTravado;
@@ -3297,9 +3402,104 @@ namespace Otimizador
             if (_fecharNoFim) Janela.Hide(); else PedirParaFechar();
         }
 
+        void CarregarLogosEmbutidos()
+        {
+            try
+            {
+                Stream st = typeof(JanelaPrincipal).Assembly.GetManifestResourceStream("Logo.png");
+                if (st == null) return;
+                System.Windows.Media.Imaging.BitmapImage bmp = new System.Windows.Media.Imaging.BitmapImage();
+                bmp.BeginInit();
+                bmp.StreamSource = st;
+                bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+                bmp.EndInit();
+                bmp.Freeze();
+                Image img1 = Janela.FindName("LogoBarraImg") as Image;
+                Image img2 = Janela.FindName("AberturaLogoImg") as Image;
+                if (img1 != null) img1.Source = bmp;
+                if (img2 != null) img2.Source = bmp;
+            }
+            catch { }
+        }
+
+        void AbrirBuscaGlobal()
+        {
+            if (_camadaBuscaGlobal == null || _buscaGlobalAberta || _naAbertura) return;
+            _buscaGlobalAberta = true;
+            if (_inputBuscaGlobal != null) _inputBuscaGlobal.Text = "";
+            AtualizarResultadosBusca();
+            SubjanelaVidro.Abrir(_fundoBuscaGlobal, _sheetBuscaGlobal);
+            _camadaBuscaGlobal.Visibility = Visibility.Visible;
+            Depois(0.08, delegate { if (_inputBuscaGlobal != null) _inputBuscaGlobal.Focus(); });
+        }
+
+        void FecharBuscaGlobal()
+        {
+            if (_camadaBuscaGlobal == null || !_buscaGlobalAberta) return;
+            _buscaGlobalAberta = false;
+            SubjanelaVidro.Fechar(_fundoBuscaGlobal, _sheetBuscaGlobal, delegate { _camadaBuscaGlobal.Visibility = Visibility.Collapsed; });
+        }
+
+        void AtualizarResultadosBusca()
+        {
+            if (_listaResultadosBusca == null) return;
+            _listaResultadosBusca.Children.Clear();
+            string q = (_inputBuscaGlobal != null ? _inputBuscaGlobal.Text : "").Trim().ToLowerInvariant();
+            string[][] itens = new string[][] {
+                new string[] { "Otimizar Windows", "Analisa o PC e mostra prévia antes de aplicar", "otimizar", "\uE945" },
+                new string[] { "Funções Novas (Win 11)", "Flags e recursos extras com ViVeTool", "vive", "\uE771" },
+                new string[] { "Controles Individuais", "Windows Update, Defender, Edge e Rede", "controles", "\uE713" },
+                new string[] { "Apps", "Escolha quais apps remover do Windows", "apps", "\uECAA" },
+                new string[] { "O que muda", "Lista das 14 etapas de otimização", "mudancas", "\uE8FD" },
+                new string[] { "Diagnóstico", "Compara memória, disco e processos antes/depois", "diag", "\uE9D9" },
+                new string[] { "Registro", "Abre a pasta de logs e alterações", "registro", "\uE81C" },
+                new string[] { "Desfazer tudo", "Reverte cada ajuste ao valor anterior", "desfazer", "\uE7A7" }
+            };
+            for (int idx = 0; idx < itens.Length; idx++)
+            {
+                string[] it = itens[idx];
+                if (q.Length > 0 && it[0].ToLowerInvariant().IndexOf(q) < 0 && it[1].ToLowerInvariant().IndexOf(q) < 0) continue;
+                Border row = new Border { CornerRadius = new CornerRadius(14), Padding = new Thickness(12, 10, 12, 10), Background = Brushes.Transparent, Cursor = Cursors.Hand, Margin = new Thickness(0, 0, 0, 2) };
+                StackPanel sp = new StackPanel { Orientation = Orientation.Horizontal };
+                sp.Children.Add(new TextBlock { Text = it[3], FontFamily = new FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 15, Foreground = Pinceis.Texto, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) });
+                StackPanel txt = new StackPanel();
+                txt.Children.Add(new TextBlock { Text = it[0], FontSize = 13.5, FontWeight = FontWeights.SemiBold, Foreground = Pinceis.Texto });
+                txt.Children.Add(new TextBlock { Text = it[1], FontSize = 11.5, Foreground = Pinceis.Texto3 });
+                sp.Children.Add(txt);
+                row.Child = sp;
+                string acao = it[2];
+                row.MouseEnter += delegate { row.Background = Pinceis.Ca(0x16, 0xFF, 0xFF, 0xFF); };
+                row.MouseLeave += delegate { row.Background = Brushes.Transparent; };
+                row.MouseLeftButtonUp += delegate
+                {
+                    FecharBuscaGlobal();
+                    if (acao == "otimizar") { if (!_rodando && !_modalAberto) { _modo = "Mostrar"; Executar(); } }
+                    else if (acao == "vive") AbrirViVe();
+                    else if (acao == "controles") AbrirControles();
+                    else if (acao == "apps") AbrirApps();
+                    else if (acao == "mudancas") AbrirPainel();
+                    else if (acao == "diag") MostrarDiagnostico();
+                    else if (acao == "registro") AbrirPasta();
+                    else if (acao == "desfazer" && _temLedger) { _modo = "Desfazer"; ConfirmarDesfazer(); }
+                };
+                _listaResultadosBusca.Children.Add(row);
+            }
+        }
+
         void AoTeclar(object s, KeyEventArgs e)
         {
             if (_naAbertura) { _pularAbertura = true; return; }
+            if (_buscaGlobalAberta)
+            {
+                if (e.Key == Key.Escape) { FecharBuscaGlobal(); e.Handled = true; }
+                return;
+            }
+            if (e.Key == Key.K && (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control && !_modalAberto)
+            {
+                AbrirBuscaGlobal();
+                e.Handled = true;
+                return;
+            }
             if (_modalAberto)
             {
                 if (e.Key == Key.Escape) { FecharModal(null); e.Handled = true; }
@@ -3425,7 +3625,7 @@ namespace Otimizador
             _idioma = cod;
             if (salvar) { try { File.WriteAllText(CaminhoIdioma(), cod); } catch { } }
 
-            Brush ativoBg = Pinceis.Ca(0x29, 0xFF, 0x8A, 0x3D);
+            Brush ativoBg = Pinceis.Ca(0x2E, 0xFF, 0xFF, 0xFF);
             Brush neutroBg = Brushes.Transparent;
             _botaoIdiomaPT.Background = cod == "pt" ? ativoBg : neutroBg;
             _botaoIdiomaPT.Foreground = cod == "pt" ? Brushes.White : Pinceis.Texto2;
@@ -3887,13 +4087,14 @@ namespace Otimizador
             }
         }
 
-        // troca de pagina: a atual recua suavemente, os cartoes da nova entram em cascata com zoom Liquid Glass
+        // troca de pagina: a atual recua suavemente e colapsa, os cartoes da nova entram em cascata com zoom Liquid Glass
         static void IrPara(FrameworkElement sai, FrameworkElement entra, FrameworkElement[] filhos)
         {
-            Animar.Sair(sai, 0.18, -12, delegate
+            Animar.Sair(sai, 0.16, -12, delegate
             {
+                if (sai != null && sai != entra) { sai.Opacity = 0; sai.Visibility = Visibility.Collapsed; }
                 Restaurar(entra);
-                for (int n = 0; n < filhos.Length; n++) Animar.Entrar(filhos[n], n * 0.05, 24);
+                for (int n = 0; n < filhos.Length; n++) Animar.Entrar(filhos[n], n * 0.045, 22);
             });
         }
 

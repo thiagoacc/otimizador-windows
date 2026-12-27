@@ -322,12 +322,12 @@ namespace Otimizador
             RenderTransformOrigin = new Point(0.5, 0.5);
             RenderTransform = tg;
 
-            // Halo ciano-azul refratado na base da esfera (estilo Wabi)
+            // Halo neutro/prismatico sutil na base da esfera Liquid Glass
             _haloAzul = new Border
             {
                 CornerRadius = new CornerRadius(36),
                 Margin = new Thickness(-4),
-                Opacity = 0.72,
+                Opacity = 0.62,
                 IsHitTestVisible = false
             };
             RadialGradientBrush rHalo = new RadialGradientBrush
@@ -337,8 +337,8 @@ namespace Otimizador
                 RadiusX = 0.65,
                 RadiusY = 0.65
             };
-            rHalo.GradientStops.Add(new GradientStop(Color.FromArgb(0xCC, 0x00, 0xB4, 0xFF), 0.0));
-            rHalo.GradientStops.Add(new GradientStop(Color.FromArgb(0x70, 0x00, 0x55, 0xFF), 0.45));
+            rHalo.GradientStops.Add(new GradientStop(Color.FromArgb(0x88, 0xD8, 0xE6, 0xFF), 0.0));
+            rHalo.GradientStops.Add(new GradientStop(Color.FromArgb(0x44, 0x8F, 0xB8, 0xFF), 0.45));
             rHalo.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x00, 0x00, 0x00), 1.0));
             _haloAzul.Background = rHalo;
             Children.Add(_haloAzul);
@@ -347,8 +347,8 @@ namespace Otimizador
             _esfera = new Border
             {
                 CornerRadius = new CornerRadius(32),
-                BorderThickness = new Thickness(1.2),
-                BorderBrush = Pinceis.Ca(0x66, 0x9E, 0xD8, 0xFF)
+                BorderThickness = new Thickness(1.1),
+                BorderBrush = Pinceis.Ca(0x52, 0xFF, 0xFF, 0xFF)
             };
             LinearGradientBrush corpo = new LinearGradientBrush(
                 Color.FromArgb(0xF5, 0x26, 0x2A, 0x36),
@@ -447,18 +447,18 @@ namespace Otimizador
             ScaleTransform st = new ScaleTransform(0.03, 0.03);
             onda.RenderTransform = st;
 
-            // Aro refratado cromatico + preenchimento translucido suave (nao esconde a tela nova)
+            // Aro refratado neutro/prismatico + preenchimento translucido suave (nao esconde a tela nova)
             RadialGradientBrush rg = new RadialGradientBrush();
             rg.Center = new Point(0.5, 0.5);
             rg.GradientOrigin = new Point(0.5, 0.5);
             rg.RadiusX = 0.5;
             rg.RadiusY = 0.5;
             rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, corDestaque.R, corDestaque.G, corDestaque.B), 0.00));
-            rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x08, 0xFF, 0xFF, 0xFF), 0.68));
-            rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x32, 0xFF, 0x8A, 0x3D), 0.84));
-            rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x52, corDestaque.R, corDestaque.G, corDestaque.B), 0.92));
-            rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x66, 0xFF, 0xFF, 0xFF), 0.96));
-            rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0xFF, 0xB2, 0x4A), 1.00));
+            rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x06, 0xFF, 0xFF, 0xFF), 0.68));
+            rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x28, 0x7C, 0xC4, 0xFF), 0.84));
+            rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x3E, corDestaque.R, corDestaque.G, corDestaque.B), 0.92));
+            rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x5A, 0xFF, 0xFF, 0xFF), 0.96));
+            rg.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0xC4, 0xB5, 0xFD), 1.00));
             rg.Freeze();
             onda.Fill = rg;
             onda.Stroke = new SolidColorBrush(Color.FromArgb(0x44, 0xFF, 0xFF, 0xFF));
@@ -475,6 +475,136 @@ namespace Otimizador
             aOp.EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseIn };
             aOp.Completed += delegate { camada.Children.Remove(onda); };
             onda.BeginAnimation(UIElement.OpacityProperty, aOp);
+        }
+    }
+
+    // Varredura prismatica iridescente em card/botao/toast (pin_145452262961470521).
+    // Disparar ao clicar em Otimizar, Aplicar, Desfazer ou ativar uma opcao.
+    public static class VarreduraPrismaCartao
+    {
+        public static void Disparar(Grid alvo, double raioCanto)
+        {
+            if (alvo == null || Animar.Reduzir) return;
+            double w = alvo.ActualWidth > 0 ? alvo.ActualWidth : 320;
+            double h = alvo.ActualHeight > 0 ? alvo.ActualHeight : 140;
+
+            Border moldura = new Border();
+            moldura.CornerRadius = new CornerRadius(raioCanto);
+            moldura.IsHitTestVisible = false;
+            moldura.BorderThickness = new Thickness(1.6);
+            moldura.ClipToBounds = true;
+            Panel.SetZIndex(moldura, 90);
+
+            // Borda iridescente prismatica (ciano -> violeta -> perola -> verde suave)
+            LinearGradientBrush borda = new LinearGradientBrush();
+            borda.StartPoint = new Point(0, 0);
+            borda.EndPoint = new Point(1, 1);
+            borda.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0xFF, 0xFF, 0xFF), 0.0));
+            borda.GradientStops.Add(new GradientStop(Color.FromArgb(0xCC, 0x6E, 0xC8, 0xFF), 0.25));
+            borda.GradientStops.Add(new GradientStop(Color.FromArgb(0xCC, 0xB8, 0x8F, 0xFF), 0.50));
+            borda.GradientStops.Add(new GradientStop(Color.FromArgb(0xC0, 0x6E, 0xE7, 0xB7), 0.78));
+            borda.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0xFF, 0xFF, 0xFF), 1.0));
+            moldura.BorderBrush = borda;
+
+            // Faixa de luz prismatica que atravessa o card da esquerda para a direita
+            Border faixa = new Border();
+            faixa.Width = Math.Max(140, w * 0.65);
+            faixa.HorizontalAlignment = HorizontalAlignment.Left;
+            faixa.IsHitTestVisible = false;
+            LinearGradientBrush brilho = new LinearGradientBrush();
+            brilho.StartPoint = new Point(0, 0.2);
+            brilho.EndPoint = new Point(1, 0.8);
+            brilho.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x6E, 0xC8, 0xFF), 0.0));
+            brilho.GradientStops.Add(new GradientStop(Color.FromArgb(0x46, 0x6E, 0xC8, 0xFF), 0.28));
+            brilho.GradientStops.Add(new GradientStop(Color.FromArgb(0x52, 0xD8, 0xC8, 0xFF), 0.50));
+            brilho.GradientStops.Add(new GradientStop(Color.FromArgb(0x38, 0x6E, 0xE7, 0xB7), 0.74));
+            brilho.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0xFF, 0xFF, 0xFF), 1.0));
+            brilho.Freeze();
+            faixa.Background = brilho;
+
+            TranslateTransform tt = new TranslateTransform(-faixa.Width, 0);
+            faixa.RenderTransform = tt;
+            moldura.Child = faixa;
+            alvo.Children.Add(moldura);
+
+            DoubleAnimation aX = new DoubleAnimation(-faixa.Width, w + faixa.Width * 0.35, TimeSpan.FromSeconds(0.68));
+            aX.EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut };
+            tt.BeginAnimation(TranslateTransform.XProperty, aX);
+
+            DoubleAnimation aOp = new DoubleAnimation(1.0, 0.0, TimeSpan.FromSeconds(0.76));
+            aOp.BeginTime = TimeSpan.FromSeconds(0.18);
+            aOp.EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut };
+            aOp.Completed += delegate { alvo.Children.Remove(moldura); };
+            moldura.BeginAnimation(UIElement.OpacityProperty, aOp);
+        }
+    }
+
+    // Transicao de subjanela / bottom-sheet em vidro escuro (pin_145452262961470540).
+    // Escurece suavemente o fundo e sobe o card com mola fluida.
+    public static class SubjanelaVidro
+    {
+        public static void Abrir(UIElement fundoEscuro, FrameworkElement sheet)
+        {
+            if (sheet == null) return;
+            if (fundoEscuro != null) fundoEscuro.Visibility = Visibility.Visible;
+            sheet.Visibility = Visibility.Visible;
+
+            TranslateTransform tt = sheet.RenderTransform as TranslateTransform;
+            if (tt == null)
+            {
+                tt = new TranslateTransform(0, 0);
+                sheet.RenderTransform = tt;
+            }
+
+            if (Animar.Reduzir)
+            {
+                if (fundoEscuro != null) fundoEscuro.Opacity = 1;
+                sheet.Opacity = 1;
+                tt.Y = 0;
+                return;
+            }
+
+            if (fundoEscuro != null)
+                fundoEscuro.BeginAnimation(UIElement.OpacityProperty, Animar.De(0, 1, 0.22, Animar.Chegada, 0));
+
+            sheet.BeginAnimation(UIElement.OpacityProperty, Animar.De(0, 1, 0.20, Animar.Chegada, 0));
+            DoubleAnimation slide = new DoubleAnimation(56, 0, TimeSpan.FromSeconds(0.38));
+            slide.EasingFunction = new BackEase { EasingMode = EasingMode.EaseOut, Amplitude = 0.16 };
+            tt.BeginAnimation(TranslateTransform.YProperty, slide);
+        }
+
+        public static void Fechar(UIElement fundoEscuro, FrameworkElement sheet, Action aoTerminar)
+        {
+            if (sheet == null) return;
+            if (Animar.Reduzir)
+            {
+                sheet.Visibility = Visibility.Collapsed;
+                if (fundoEscuro != null) fundoEscuro.Visibility = Visibility.Collapsed;
+                if (aoTerminar != null) aoTerminar();
+                return;
+            }
+
+            TranslateTransform tt = sheet.RenderTransform as TranslateTransform;
+            if (tt == null)
+            {
+                tt = new TranslateTransform(0, 0);
+                sheet.RenderTransform = tt;
+            }
+
+            if (fundoEscuro != null)
+                fundoEscuro.BeginAnimation(UIElement.OpacityProperty, Animar.Para(0, 0.18, Animar.Partida, 0));
+
+            DoubleAnimation slide = Animar.Para(44, 0.20, Animar.Partida, 0);
+            tt.BeginAnimation(TranslateTransform.YProperty, slide);
+
+            DoubleAnimation fade = Animar.Para(0, 0.20, Animar.Partida, 0);
+            fade.Completed += delegate
+            {
+                sheet.Visibility = Visibility.Collapsed;
+                if (fundoEscuro != null) fundoEscuro.Visibility = Visibility.Collapsed;
+                if (aoTerminar != null) aoTerminar();
+            };
+            sheet.BeginAnimation(UIElement.OpacityProperty, fade);
         }
     }
 
@@ -497,8 +627,8 @@ namespace Otimizador
             LinearGradientBrush g1 = new LinearGradientBrush();
             g1.StartPoint = new Point(0, 0); g1.EndPoint = new Point(1, 1);
             g1.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0xFF, 0xFF), 0.0));
-            g1.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0xB2, 0x4A), 0.35));
-            g1.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0x7A, 0x2F), 0.7));
+            g1.GradientStops.Add(new GradientStop(Color.FromRgb(0x7C, 0xC4, 0xFF), 0.35));
+            g1.GradientStops.Add(new GradientStop(Color.FromRgb(0xB8, 0x8F, 0xFF), 0.7));
             g1.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0xFF, 0xFF), 1.0));
             g1.Freeze();
             anelExt.Stroke = g1;
@@ -517,7 +647,7 @@ namespace Otimizador
             LinearGradientBrush g2 = new LinearGradientBrush();
             g2.StartPoint = new Point(1, 0); g2.EndPoint = new Point(0, 1);
             g2.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0xFF, 0xFF), 0.0));
-            g2.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0x8A, 0x3D), 0.5));
+            g2.GradientStops.Add(new GradientStop(Color.FromRgb(0x6E, 0xE7, 0xB7), 0.5));
             g2.GradientStops.Add(new GradientStop(Color.FromRgb(0xFF, 0xFF, 0xFF), 1.0));
             g2.Freeze();
             anelInt.Stroke = g2;
