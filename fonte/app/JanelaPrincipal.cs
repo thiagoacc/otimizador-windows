@@ -148,7 +148,9 @@ namespace Otimizador
         Border _tinta, _cartaoPC, _sidebarDireita, _spinnerExecHost, _rodape, _cartaoProgresso, _cartaoRegistro, _barraPreviaApps, _barraAcoesExec, _barraAcoesPrevia, _seloFiltro,
                _cartaoModal, _modalDeslizeHost, _aviso,
                _cartaoAppsLista, _cartaoMudancasEsq, _cartaoMudancasDir, _sisRamBarra,
-               _pilulaGpus, _pilulaDiscos, _listaDiscosExtraWrap, _liveRamBarra, _painelTelemetria;
+               _pilulaGpus, _pilulaDiscos, _listaDiscosExtraWrap, _liveRamBarra, _liveGpuBarra, _liveDiscoBarra, _painelTelemetria, _dockPopover;
+        Button _dockStatusPilula;
+        int _dockNivel = 1;
         DeslizeConfirmar _deslize;
         StackPanel _marcaBarra, _registroVazio, _aberturaTextos, _listaDiscosExtra,
                    _rodapeControles, _cabecalhoApps, _sisListaGpus, _sisListaDiscos;
@@ -327,6 +329,10 @@ namespace Otimizador
             _subWin = N<TextBlock>("SubWindows");
             _liveRamTexto = N<TextBlock>("LiveRamTexto");
             _liveRamBarra = N<Border>("LiveRamBarra");
+            _liveGpuBarra = Janela.FindName("LiveGpuBarra") as Border;
+            _liveDiscoBarra = Janela.FindName("LiveDiscoBarra") as Border;
+            _dockPopover = Janela.FindName("DockPopover") as Border;
+            _dockStatusPilula = Janela.FindName("DockStatusPilula") as Button;
             _painelTelemetria = N<Border>("PainelTelemetria");
             _liveProcs = N<TextBlock>("LiveProcs");
             _liveSvcs = N<TextBlock>("LiveSvcs");
@@ -646,7 +652,25 @@ namespace Otimizador
             if (_cardInicioMudancas != null) _cardInicioMudancas.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _cardInicioMudancas, Color.FromRgb(0xE5, 0xE7, 0xEB)); AbrirPainel(); };
             if (_cardInicioDiagnostico != null) _cardInicioDiagnostico.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _cardInicioDiagnostico, Color.FromRgb(0xE5, 0xE7, 0xEB)); MostrarDiagnostico(); };
             if (_cardInicioRegistro != null) _cardInicioRegistro.Click += delegate { OndaCliqueTela.Disparar(_camadaOnda, _cardInicioRegistro, Color.FromRgb(0xE5, 0xE7, 0xEB)); AbrirPasta(); };
-            if (_orbeDock != null) _orbeDock.AoClicar += delegate { if (_menuMais != null) { _menuMais.PlacementTarget = _orbeDock; _menuMais.Placement = System.Windows.Controls.Primitives.PlacementMode.Top; _menuMais.IsOpen = true; } };
+            if (_orbeDock != null) _orbeDock.AoClicar += delegate
+            {
+                if (_dockNivel == 1) DefinirNivelDock(2);
+                else DefinirNivelDock(1);
+            };
+            if (_dockStatusPilula != null) _dockStatusPilula.Click += delegate
+            {
+                DefinirNivelDock(_dockNivel == 3 ? 2 : 3);
+            };
+            Button popOt = Janela.FindName("PopOtimizar") as Button;
+            if (popOt != null) popOt.Click += delegate { DefinirNivelDock(1); if (_modoAplicar != null) _modoAplicar.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); };
+            Button popVv = Janela.FindName("PopViVe") as Button;
+            if (popVv != null) popVv.Click += delegate { DefinirNivelDock(1); if (_navViVe != null) _navViVe.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); };
+            Button popCt = Janela.FindName("PopControles") as Button;
+            if (popCt != null) popCt.Click += delegate { DefinirNivelDock(1); if (_navControles != null) _navControles.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); };
+            Button popAp = Janela.FindName("PopApps") as Button;
+            if (popAp != null) popAp.Click += delegate { DefinirNivelDock(1); if (_navApps != null) _navApps.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); };
+            Button popDg = Janela.FindName("PopDiag") as Button;
+            if (popDg != null) popDg.Click += delegate { DefinirNivelDock(1); if (_itemDiagnostico != null) _itemDiagnostico.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent)); };
             if (_botaoBuscaGlobal != null) _botaoBuscaGlobal.Click += delegate { AbrirBuscaGlobal(); };
             if (_fundoBuscaGlobal != null) _fundoBuscaGlobal.MouseLeftButtonDown += delegate { FecharBuscaGlobal(); };
             if (_inputBuscaGlobal != null) _inputBuscaGlobal.TextChanged += delegate { AtualizarResultadosBusca(); };
@@ -818,6 +842,77 @@ namespace Otimizador
             return true;
         }
 
+        void DefinirNivelDock(int nivel)
+        {
+            _dockNivel = nivel;
+            if (_sidebarDireita != null) _sidebarDireita.Visibility = nivel == 1 ? Visibility.Visible : Visibility.Collapsed;
+            if (_dockStatusPilula != null) _dockStatusPilula.Visibility = nivel >= 2 ? Visibility.Visible : Visibility.Collapsed;
+            if (_orbeDock != null) _orbeDock.Icone = nivel == 1 ? "\uE700" : "\uE72B";
+            if (_dockPopover != null)
+            {
+                if (nivel == 3)
+                {
+                    _dockPopover.Visibility = Visibility.Visible;
+                    if (Animar.Reduzir) { _dockPopover.Opacity = 1; }
+                    else
+                    {
+                        _dockPopover.BeginAnimation(UIElement.OpacityProperty, Animar.De(0, 1, 0.22, Animar.Chegada, 0));
+                        TranslateTransform tt = _dockPopover.RenderTransform as TranslateTransform;
+                        if (tt != null) tt.BeginAnimation(TranslateTransform.YProperty, Animar.De(12, 0, 0.26, Animar.Chegada, 0));
+                    }
+                }
+                else
+                {
+                    _dockPopover.Visibility = Visibility.Collapsed;
+                    _dockPopover.Opacity = 0;
+                }
+            }
+        }
+
+        void AtualizarBarrasGpuDisco(InfoPC i)
+        {
+            try
+            {
+                if (_liveDiscoBarra != null)
+                {
+                    double pctDisco = 0.0;
+                    string raizSys = System.IO.Path.GetPathRoot(Environment.SystemDirectory);
+                    System.IO.DriveInfo di = new System.IO.DriveInfo(raizSys);
+                    if (di.IsReady && di.TotalSize > 0)
+                        pctDisco = Math.Max(0.05, Math.Min(1.0, (double)(di.TotalSize - di.AvailableFreeSpace) / (double)di.TotalSize));
+                    double largD = (_liveDiscoBarra.Parent as FrameworkElement) != null ? ((FrameworkElement)_liveDiscoBarra.Parent).ActualWidth : 0;
+                    if (largD <= 0) largD = 260;
+                    double alvoD = largD * pctDisco;
+                    if (Animar.Reduzir) _liveDiscoBarra.Width = alvoD;
+                    else _liveDiscoBarra.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(alvoD, 0.45, Animar.Chegada, 0));
+                }
+            }
+            catch { }
+
+            try
+            {
+                if (_liveGpuBarra != null)
+                {
+                    double pctGpu = 0.34;
+                    if (i != null && !string.IsNullOrEmpty(i.GpuSub))
+                    {
+                        System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(i.GpuSub, @"(\d+(?:[.,]\d+)?)\s*GB", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                        double gb;
+                        if (m.Success && double.TryParse(m.Groups[1].Value.Replace(',', '.'), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out gb))
+                        {
+                            pctGpu = Math.Max(0.22, Math.Min(0.95, gb / 24.0));
+                        }
+                    }
+                    double largG = (_liveGpuBarra.Parent as FrameworkElement) != null ? ((FrameworkElement)_liveGpuBarra.Parent).ActualWidth : 0;
+                    if (largG <= 0) largG = 260;
+                    double alvoG = largG * pctGpu;
+                    if (Animar.Reduzir) _liveGpuBarra.Width = alvoG;
+                    else _liveGpuBarra.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(alvoG, 0.45, Animar.Chegada, 0));
+                }
+            }
+            catch { }
+        }
+
         void FimDaLeitura(InfoPC i)
         {
             _infoPc = i;
@@ -841,6 +936,7 @@ namespace Otimizador
 
             _infoDisco.Text = i.Disco;
             _subDisco.Text = i.DiscoSub; _subDisco.Visibility = i.DiscoSub.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            AtualizarBarrasGpuDisco(i);
 
             _iconeTipo.Text = i.Notebook ? "\uE770" : "\uE7F4";
             _infoWin.Text = i.Windows; _infoWin.ToolTip = i.Windows;
