@@ -1,4 +1,4 @@
-<!--
+﻿<!--
   Otimizador Windows - interface (WPF, carregada em tempo de execucao pelo .exe).
   Vidro escuro sobre o acrilico do Windows 11, acento laranja. Os nomes (x:Name) sao usados
   pelo codigo em JanelaPrincipal.cs.
@@ -50,7 +50,7 @@
         <FontFamily x:Key="FonteNumero">Segoe UI Variable Display, Segoe UI</FontFamily>
         <FontFamily x:Key="Icones">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
-        <!-- ============================ CORES (Liquid Glass Neutro + #0F1014 — cor apenas para status/risco) ============================ -->
+        <!-- ============================ CORES (Liquid Glass Neutro + #0F1014 â€” cor apenas para status/risco) ============================ -->
         <SolidColorBrush x:Key="Texto"  Color="#F5F5F7"/>
         <SolidColorBrush x:Key="Texto2" Color="#B0B3BC"/>
         <SolidColorBrush x:Key="Texto3" Color="#7A7E89"/>
@@ -1378,7 +1378,7 @@
                     </StackPanel>
                     <ToggleButton Grid.Column="1" Style="{StaticResource ChaveLeve}" VerticalAlignment="Center"
                                   IsChecked="{Binding Remover, Mode=TwoWay}"
-                                  ToolTip="Ligada: este app sai na otimização"/>
+                                  ToolTip="Ligada: este app sai na otimizaÃ§Ã£o"/>
                 </Grid>
             </Border>
         </DataTemplate>
@@ -1413,7 +1413,7 @@
     <!-- ======================================================================= -->
     <Grid x:Name="Raiz">
 
-        <!-- fundo obsidian fumê (base para o FundoPrismaVivo girar por cima com contraste real) -->
+        <!-- fundo obsidian fumÃª (base para o FundoPrismaVivo girar por cima com contraste real) -->
         <Border x:Name="Tinta" Background="#E006070B"/>
 
         <!-- luzes fluidas neutras atras dos cards (dao a refracao/profundidade real ao Liquid Glass) -->
@@ -1522,7 +1522,7 @@
                             CornerRadius="12" Padding="3" Margin="0,0,10,0" VerticalAlignment="Center"
                             WindowChrome.IsHitTestVisibleInChrome="True">
                         <StackPanel Orientation="Horizontal">
-                            <Button x:Name="BotaoIdiomaPT" Content="PT" Cursor="Hand" ToolTip="Português"
+                            <Button x:Name="BotaoIdiomaPT" Content="PT" Cursor="Hand" ToolTip="PortuguÃªs"
                                     BorderThickness="0" Padding="8,4" FontSize="11" FontWeight="SemiBold"
                                     Background="#2EFFFFFF" Foreground="#FFFFFF" FocusVisualStyle="{x:Null}">
                                 <Button.Template>
@@ -1533,7 +1533,7 @@
                                     </ControlTemplate>
                                 </Button.Template>
                             </Button>
-                            <Button x:Name="BotaoIdiomaES" Content="ES" Cursor="Hand" ToolTip="Español"
+                            <Button x:Name="BotaoIdiomaES" Content="ES" Cursor="Hand" ToolTip="EspaÃ±ol"
                                     BorderThickness="0" Padding="8,4" FontSize="11" FontWeight="SemiBold"
                                     Background="Transparent" Foreground="{StaticResource Texto2}" FocusVisualStyle="{x:Null}">
                                 <Button.Template>
@@ -1558,7 +1558,7 @@
                         </StackPanel>
                     </Border>
                     <Button x:Name="BotaoMais" Style="{StaticResource BotaoJanela}" Content="&#xE712;" FontSize="14"
-                            Margin="0,0,8,0" ToolTip="Mais opções">
+                            Margin="0,0,8,0" ToolTip="Mais opÃ§Ãµes">
                         <Button.ContextMenu>
                             <ContextMenu x:Name="MenuMais">
                                 <MenuItem x:Name="ItemMudancas" Header="O que muda no seu PC" InputGestureText="F1">
@@ -1570,11 +1570,11 @@
                                 <MenuItem x:Name="ItemApps" Header="Escolher apps para remover">
                                     <MenuItem.Icon><TextBlock Text="&#xECAA;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
                                 </MenuItem>
-                                <MenuItem x:Name="ItemViVe" Header="Funções Novas (Win 11)">
+                                <MenuItem x:Name="ItemViVe" Header="FunÃ§Ãµes Novas (Win 11)">
                                     <MenuItem.Icon><TextBlock Text="&#xE771;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
                                 </MenuItem>
                                 <Separator/>
-                                <MenuItem x:Name="ItemDiagnostico" Header="Diagnóstico (antes e depois)">
+                                <MenuItem x:Name="ItemDiagnostico" Header="DiagnÃ³stico (antes e depois)">
                                     <MenuItem.Icon><TextBlock Text="&#xE9D9;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
                                 </MenuItem>
                                 <Separator/>
@@ -1603,622 +1603,202 @@
 
                 <!-- ================ PAGINA 1: INICIO (ZERO SCROLL: Seu PC Esq | Otimizar Hero + 2x2 Dir) ================ -->
                 <Grid x:Name="PaginaInicio">
-                    <!-- coluna direita: Hero Otimizar + 4 atalhos NAO-redundantes com o dock -->
-                    <Grid x:Name="ColunaDireitaInicio" Margin="420,0,0,0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
+                    <!-- ESTRUTURA 1: DOCK FLUTUANTE — PALCO CENTRAL LIMPO -->
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="920" Margin="0,0,0,46">
+                        <!-- Orbe cromatico orgânico central -->
+                        <Border x:Name="OrbeHeroHost" Width="88" Height="88" HorizontalAlignment="Center" Margin="0,0,0,18"/>
 
-                        <!-- cabecalho oculto na Home v3 (zero redundancia: o Hero ja diz Otimizar) -->
-                        <Grid x:Name="Cabecalho" Visibility="Collapsed" Margin="0">
+                        <!-- Status discreto do sistema -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+                            <Ellipse x:Name="PontoStatus" Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="TextoStatus" Text="SAÚDE DO SISTEMA • PRONTO" FontSize="11.5" FontWeight="SemiBold"
+                                       Foreground="#9EA6B8" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Titulo principal limpo e centralizado -->
+                        <TextBlock Text="Seu computador está pronto" FontFamily="{DynamicResource FonteDisplay}" FontWeight="SemiBold"
+                                   FontSize="36" Foreground="#FFFFFF" TextAlignment="Center" HorizontalAlignment="Center"/>
+                        <TextBlock Text="para ficar mais rápido" FontFamily="{DynamicResource FonteDisplay}" FontWeight="SemiBold"
+                                   FontSize="36" Foreground="#E5ECF8" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,-6,0,10"/>
+
+                        <TextBlock Text="Libere memória parada, reduza processos em segundo plano e ajuste a energia com um clique."
+                                   FontSize="13" Foreground="#949CAE" TextAlignment="Center" HorizontalAlignment="Center" MaxWidth="560" Margin="0,0,0,26"/>
+
+                        <!-- Botao pilula principal com aro optico sutil -->
+                        <Button x:Name="ModoAplicar" HorizontalAlignment="Center" Cursor="Hand" FocusVisualStyle="{x:Null}" Margin="0,0,0,34">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="Bd" CornerRadius="26" Padding="36,14" BorderThickness="1"
+                                            BorderBrush="#5CFFFFFF" Background="#28FFFFFF">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="28" ShadowDepth="8" Direction="270" Color="#000000" Opacity="0.48"/>
+                                        </Border.Effect>
+                                        <Grid>
+                                            <Border x:Name="Luz" Opacity="0" IsHitTestVisible="False" CornerRadius="26">
+                                                <Border.Background>
+                                                    <RadialGradientBrush Center="0.5,0.5" RadiusX="0.7" RadiusY="0.7">
+                                                        <GradientStop Color="#44FFFFFF" Offset="0"/>
+                                                        <GradientStop Color="#00FFFFFF" Offset="1"/>
+                                                    </RadialGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Bd" Property="Background" Value="#38FFFFFF"/>
+                                            <Setter TargetName="Bd" Property="BorderBrush" Value="#88FFFFFF"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="Bd" Property="Opacity" Value="0.88"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock x:Name="TituloModoAplicar" Text="Otimizar agora" FontSize="15" FontWeight="SemiBold" Foreground="#FFFFFF"/>
+                                <TextBlock x:Name="DescModoAplicar" Visibility="Collapsed"/>
+                                <TextBlock x:Name="TagModoAplicar" Visibility="Collapsed"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- 3 Medidores horizontais limpos em vidro fume escuro -->
+                        <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <StackPanel>
-                                <TextBlock x:Name="TituloInicio" Text="O que vamos fazer hoje?" Style="{StaticResource Titulo1}"/>
-                                <TextBlock x:Name="SubInicio" Style="{StaticResource Corpo}" Margin="0,6,0,0"
-                                           Text="Clique em qualquer cartão para começar — Otimizar já gera a prévia automática."/>
-                            </StackPanel>
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,0,0,0">
-                                <Button x:Name="BotaoVerMudancas" Style="{StaticResource BotaoTexto}" Visibility="Collapsed"
-                                        ToolTip="As 14 etapas, uma por uma (F1)" Padding="6,0,14,0" Height="40">
-                                    <StackPanel Orientation="Horizontal">
-                                        <!-- aro refratado fiel ao pin_145452262961470517 -->
-                                        <Grid Width="30" Height="30" VerticalAlignment="Center">
-                                            <Grid.Clip>
-                                                <EllipseGeometry Center="15,15" RadiusX="15" RadiusY="15"/>
-                                            </Grid.Clip>
-                                            <Rectangle Width="46" Height="46" Margin="-8" Fill="{StaticResource AnelPrisma}" RenderTransformOrigin="0.5,0.5">
-                                                <Rectangle.RenderTransform>
-                                                    <RotateTransform x:Name="RotacaoAnelMudancas" Angle="0"/>
-                                                </Rectangle.RenderTransform>
-                                                <Rectangle.Triggers>
-                                                    <EventTrigger RoutedEvent="Loaded">
-                                                        <BeginStoryboard>
-                                                            <Storyboard RepeatBehavior="Forever">
-                                                                <DoubleAnimation Storyboard.TargetName="RotacaoAnelMudancas" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:6.5"/>
-                                                            </Storyboard>
-                                                        </BeginStoryboard>
-                                                    </EventTrigger>
-                                                </Rectangle.Triggers>
-                                            </Rectangle>
-                                            <Rectangle Width="46" Height="46" Margin="-8" Fill="{StaticResource AnelPrismaEco}" RenderTransformOrigin="0.5,0.5">
-                                                <Rectangle.RenderTransform>
-                                                    <RotateTransform x:Name="RotacaoAnelMudancasEco" Angle="120"/>
-                                                </Rectangle.RenderTransform>
-                                                <Rectangle.Triggers>
-                                                    <EventTrigger RoutedEvent="Loaded">
-                                                        <BeginStoryboard>
-                                                            <Storyboard RepeatBehavior="Forever">
-                                                                <DoubleAnimation Storyboard.TargetName="RotacaoAnelMudancasEco" Storyboard.TargetProperty="Angle" From="120" To="-240" Duration="0:0:11"/>
-                                                            </Storyboard>
-                                                        </BeginStoryboard>
-                                                    </EventTrigger>
-                                                </Rectangle.Triggers>
-                                            </Rectangle>
-                                            <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource LentePreta}"
-                                                    BorderBrush="#24FFFFFF" BorderThickness="0,0.8,0,0"
-                                                    HorizontalAlignment="Center" VerticalAlignment="Center">
-                                                <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource Icones}" FontSize="11.5" Foreground="#C8C8D0"
-                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                            </Border>
-                                        </Grid>
-                                        <TextBlock x:Name="TextoBotaoMudancas" Text="O que muda" Margin="9,0,0,0" VerticalAlignment="Center" Foreground="#F5F7FF" FontWeight="SemiBold"/>
-                                    </StackPanel>
-                                </Button>
-                            </StackPanel>
+
+                            <!-- Card 1: Memória RAM (barra branco-pérola escavada ao vivo) -->
+                            <Border Grid.Column="0" CornerRadius="20" Background="#CC0D111A" BorderBrush="#24FFFFFF" BorderThickness="1" Padding="18,16">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <TextBlock Text="Memória RAM" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="LiveRamTexto" Text="—" FontSize="12.5" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <Border Height="11" CornerRadius="5.5" Background="#EB05070C" BorderBrush="#24FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
+                                        <Border x:Name="LiveRamBarra" HorizontalAlignment="Left" Width="0" CornerRadius="4.5" Background="{StaticResource LuzPrismaBarra}"/>
+                                    </Border>
+                                    <Grid>
+                                        <TextBlock x:Name="LiveProcs" Text="— processos" FontSize="11" Foreground="#7E8799"/>
+                                        <TextBlock x:Name="LiveSvcs" Text="— serviços" FontSize="11" Foreground="#7E8799" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 2: Memória de vídeo / GPU -->
+                            <Border Grid.Column="2" CornerRadius="20" Background="#CC0D111A" BorderBrush="#24FFFFFF" BorderThickness="1" Padding="18,16">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <TextBlock Text="Placa de vídeo" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="InfoGpu" Text="—" FontSize="12" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="165" TextTrimming="CharacterEllipsis"/>
+                                    </Grid>
+                                    <Border Height="11" CornerRadius="5.5" Background="#EB05070C" BorderBrush="#24FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
+                                        <Border HorizontalAlignment="Left" Width="105" CornerRadius="4.5" Background="{StaticResource LuzPrismaBarra}"/>
+                                    </Border>
+                                    <TextBlock x:Name="SubGpu" Text="Monitorando vídeo…" FontSize="11" Foreground="#7E8799" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 3: Disco principal -->
+                            <Border Grid.Column="4" CornerRadius="20" Background="#CC0D111A" BorderBrush="#24FFFFFF" BorderThickness="1" Padding="18,16">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,10">
+                                        <TextBlock Text="Disco principal" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="InfoDisco" Text="—" FontSize="12" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="165" TextTrimming="CharacterEllipsis"/>
+                                    </Grid>
+                                    <Border Height="11" CornerRadius="5.5" Background="#EB05070C" BorderBrush="#24FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
+                                        <Border HorizontalAlignment="Left" Width="152" CornerRadius="4.5" Background="{StaticResource LuzPrismaBarra}"/>
+                                    </Border>
+                                    <TextBlock x:Name="SubDisco" Text="Lendo armazenamento…" FontSize="11" Foreground="#7E8799" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </Border>
                         </Grid>
+                    </StackPanel>
 
-                        <!-- palco principal unico (Otimizar) + lista plana de comandos (anti glass-on-glass / Impeccable) -->
-                        <Grid Grid.Row="1" Margin="0,18,0,0">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="198"/>
-                                <RowDefinition Height="14"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-
-                            <!-- PALCO PRINCIPAL (DIREITA): OTIMIZAR WINDOWS (Hero com BordaPrismaHero + varredura) -->
-                            <Button x:Name="ModoAplicar" Grid.Row="0" Style="{StaticResource CartaoAcao}" BorderBrush="{StaticResource BordaPrismaHero}" Opacity="0" ClipToBounds="True">
-                                <Button.ToolTip>
-                                    <TextBlock TextWrapping="Wrap" Text="Gera a prévia automática sem alterar nada, lista os apps que vão sair e libera o botão Otimizar agora."/>
-                                </Button.ToolTip>
-                                <Grid x:Name="GridCardOtimizar">
-                                    <!-- reflexo sutil neutro/prismatico no canto superior -->
-                                    <Ellipse Width="480" Height="200" HorizontalAlignment="Right" VerticalAlignment="Top"
-                                             Margin="0,-120,-80,0" IsHitTestVisible="False" Opacity="0.22">
-                                        <Ellipse.Fill>
-                                            <RadialGradientBrush Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
-                                                <GradientStop Color="#997CC4FF" Offset="0"/>
-                                                <GradientStop Color="#44B88FFF" Offset="0.5"/>
-                                                <GradientStop Color="#00000000" Offset="1"/>
-                                            </RadialGradientBrush>
-                                        </Ellipse.Fill>
-                                    </Ellipse>
-
-                                    <Grid>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto"/>
-                                            <RowDefinition Height="*"/>
-                                            <RowDefinition Height="Auto"/>
-                                        </Grid.RowDefinitions>
-                                        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Border Style="{StaticResource Chip}" Padding="10,3.5" Background="#16FFFFFF" BorderBrush="#2EFFFFFF">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Ellipse Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                                    <TextBlock x:Name="TagModoAplicar" Text="Prévia segura · 14 etapas" FontFamily="{DynamicResource FonteTexto}"
-                                                               FontWeight="SemiBold" FontSize="11" Foreground="#D4D4DC" Margin="7,0,0,0"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </StackPanel>
-
-                                        <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,4,0,6">
-                                            <TextBlock x:Name="TituloModoAplicar" Text="Otimizar Windows" Style="{StaticResource Titulo1}" FontSize="30" Foreground="#FFFFFF"/>
-                                            <TextBlock x:Name="DescModoAplicar" Style="{StaticResource Corpo}" Margin="0,6,20,0"
-                                                       FontSize="13" LineHeight="19" Foreground="#B4B8C4" MaxWidth="460" HorizontalAlignment="Left"
-                                                       Text="Analisa o seu PC inteiro, mostra cada mudança antes de aplicar e cria ponto de reversão."/>
-                                        </StackPanel>
-
-                                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom">
-                                            <Border Background="#F5F7FF" CornerRadius="22" Padding="22,10" Margin="0,0,12,0">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="Começar otimização" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold"
-                                                               FontSize="13" Foreground="#0B0C10" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="&#xE72A;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="#0B0C10" Margin="10,0,0,0" VerticalAlignment="Center"/>
-                                                </StackPanel>
-                                            </Border>
-                                            <Border Style="{StaticResource Chip}" CornerRadius="22" Padding="14,9" Background="#14FFFFFF" BorderBrush="#26FFFFFF">
-                                                <TextBlock Text="Ponto de reversão" FontSize="11.5" Foreground="#CBD0DC" VerticalAlignment="Center"/>
-                                            </Border>
-                                        </StackPanel>
-                                    </Grid>
-                                </Grid>
-                            </Button>
-
-                            <!-- Contratos ocultos preservados para JanelaPrincipal.cs / ViVe.cs (Funcoes e Controles agora ficam no dock flutuante) -->
-                            <Grid Visibility="Collapsed" IsHitTestVisible="False">
-                                <Button x:Name="ModoViVe"><StackPanel><TextBlock x:Name="TituloModoViVe"/><TextBlock x:Name="DescModoViVe"/><TextBlock x:Name="TagModoViVe"/></StackPanel></Button>
-                                <Button x:Name="ModoControles"><StackPanel><TextBlock x:Name="TituloModoControles"/><TextBlock x:Name="DescModoControles"/><TextBlock x:Name="TagModoControles"/></StackPanel></Button>
-                            </Grid>
-
-                            <!-- GRADE 2x2: SOMENTE ferramentas complementares (ZERO redundancia com as abas do dock!) -->
-                            <UniformGrid Grid.Row="2" Columns="2" Rows="2">
-                                <Button x:Name="CardInicioMudancas" Background="Transparent" BorderThickness="0" Cursor="Hand" Margin="0,0,7,7" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" FocusVisualStyle="{x:Null}">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border x:Name="Bd" Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,14">
-                                                <ContentPresenter/>
-                                            </Border>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#24FFFFFF"/></Trigger>
-                                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.88"/></Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                    <Grid>
-                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                        <Grid Grid.Row="0">
-                                            <Border HorizontalAlignment="Left" Width="34" Height="34" CornerRadius="10" Background="#16FFFFFF" BorderBrush="#2CFFFFFF" BorderThickness="1">
-                                                <TextBlock Text="&#xE8FD;" FontFamily="{StaticResource Icones}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#F5F5F7"/>
-                                            </Border>
-                                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                                <TextBlock Text="14 etapas" FontSize="10.5" Foreground="#D4D4DC"/>
-                                            </Border>
-                                        </Grid>
-                                        <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
-                                            <TextBlock Text="O que muda" FontSize="15" FontWeight="SemiBold" Foreground="#F5F5F7"/>
-                                            <TextBlock Text="Lista transparente antes de aplicar" FontSize="11.5" Foreground="#9EA2AE" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
-                                        </StackPanel>
-                                    </Grid>
-                                </Button>
-
-                                <Button x:Name="CardInicioDiagnostico" Background="Transparent" BorderThickness="0" Cursor="Hand" Margin="7,0,0,7" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" FocusVisualStyle="{x:Null}">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border x:Name="Bd" Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,14">
-                                                <ContentPresenter/>
-                                            </Border>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#24FFFFFF"/></Trigger>
-                                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.88"/></Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                    <Grid>
-                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                        <Grid Grid.Row="0">
-                                            <Border HorizontalAlignment="Left" Width="34" Height="34" CornerRadius="10" Background="#16FFFFFF" BorderBrush="#2CFFFFFF" BorderThickness="1">
-                                                <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icones}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#F5F5F7"/>
-                                            </Border>
-                                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                                <TextBlock Text="Antes / Depois" FontSize="10.5" Foreground="#D4D4DC"/>
-                                            </Border>
-                                        </Grid>
-                                        <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
-                                            <TextBlock Text="Diagnóstico" FontSize="15" FontWeight="SemiBold" Foreground="#F5F5F7"/>
-                                            <TextBlock Text="Compara memória, disco e processos" FontSize="11.5" Foreground="#9EA2AE" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
-                                        </StackPanel>
-                                    </Grid>
-                                </Button>
-
-                                <Button x:Name="CardInicioRegistro" Background="Transparent" BorderThickness="0" Cursor="Hand" Margin="0,7,7,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" FocusVisualStyle="{x:Null}">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border x:Name="Bd" Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,14">
-                                                <ContentPresenter/>
-                                            </Border>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#24FFFFFF"/></Trigger>
-                                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.88"/></Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                    <Grid>
-                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                        <Grid Grid.Row="0">
-                                            <Border HorizontalAlignment="Left" Width="34" Height="34" CornerRadius="10" Background="#16FFFFFF" BorderBrush="#2CFFFFFF" BorderThickness="1">
-                                                <TextBlock Text="&#xE81C;" FontFamily="{StaticResource Icones}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#F5F5F7"/>
-                                            </Border>
-                                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                                <TextBlock Text="Histórico" FontSize="10.5" Foreground="#D4D4DC"/>
-                                            </Border>
-                                        </Grid>
-                                        <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
-                                            <TextBlock Text="Registro" FontSize="15" FontWeight="SemiBold" Foreground="#F5F5F7"/>
-                                            <TextBlock Text="Logs e alterações da sessão" FontSize="11.5" Foreground="#9EA2AE" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
-                                        </StackPanel>
-                                    </Grid>
-                                </Button>
-
-                                <Button x:Name="ModoDesfazer" Background="Transparent" BorderThickness="0" Cursor="Hand" Margin="7,7,0,0" Opacity="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" FocusVisualStyle="{x:Null}">
-                                    <Button.Template>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border x:Name="Bd" Style="{StaticResource Vidro}" CornerRadius="20" Padding="18,14">
-                                                <ContentPresenter/>
-                                            </Border>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#24FFFFFF"/></Trigger>
-                                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.88"/></Trigger>
-                                                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.52"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Button.Template>
-                                    <Grid>
-                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                        <Grid Grid.Row="0">
-                                            <Border HorizontalAlignment="Left" Width="34" Height="34" CornerRadius="10" Background="#16FFFFFF" BorderBrush="#2CFFFFFF" BorderThickness="1">
-                                                <TextBlock Text="&#xE7A7;" FontFamily="{StaticResource Icones}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#F5F5F7"/>
-                                            </Border>
-                                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                                <TextBlock x:Name="TagDesfazer" Text="Nada aplicado" FontSize="10.5" Foreground="#D4D4DC"/>
-                                            </Border>
-                                        </Grid>
-                                        <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
-                                            <TextBlock x:Name="TituloModoDesfazer" Text="Desfazer tudo" FontSize="15" FontWeight="SemiBold" Foreground="#F5F5F7"/>
-                                            <TextBlock x:Name="DescModoDesfazer" Text="Restaura cada valor anterior" FontSize="11.5" Foreground="#9EA2AE" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
-                                        </StackPanel>
-                                    </Grid>
-                                </Button>
-                            </UniformGrid>
-                        </Grid>
-
-                        <!-- rodape flat discreto (anti glass-on-glass) -->
-                        <Border x:Name="Rodape" Grid.Row="2" Background="Transparent" BorderBrush="#14FFFFFF" BorderThickness="0,1,0,0"
-                                Margin="2,14,2,0" Padding="4,10,4,0" Opacity="0">
-                            <Grid VerticalAlignment="Center">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="13" Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="TextoProtegidosRodape" Grid.Column="1" Margin="9,0,0,0" FontSize="12" Foreground="{StaticResource Texto3}" VerticalAlignment="Center" TextWrapping="Wrap"
-                                           Text="Nunca removidos: impressão, Store, Instalador de Apps, Busca e o núcleo do Windows."/>
-                            </Grid>
-                        </Border>
+                    <!-- Contratos internos preservados fora da area visual -->
+                    <Grid Visibility="Collapsed" IsHitTestVisible="False">
+                        <Button x:Name="BotaoDiagSistema"/>
+                        <Button x:Name="BotaoVerMudancas"/>
+                        <Grid x:Name="Cabecalho"/>
+                        <Button x:Name="CardInicioDiagnostico"/>
+                        <Button x:Name="CardInicioMudancas"/>
+                        <Button x:Name="CardInicioRegistro"/>
+                        <Border x:Name="CartaoPC" Width="400"/>
+                        <DockPanel x:Name="ColunaCompactaPC"/>
+                        <Grid x:Name="ColunaDireitaInicio"/>
+                        <TextBlock x:Name="DescModoControles"/>
+                        <TextBlock x:Name="DescModoDesfazer"/>
+                        <TextBlock x:Name="DescModoViVe"/>
+                        <Grid x:Name="GridCardOtimizar"/>
+                        <TextBlock x:Name="HeroLinha1"/>
+                        <TextBlock x:Name="HeroLinha2"/>
+                        <TextBlock x:Name="HeroSub"/>
+                        <TextBlock x:Name="IconeExpandirPC"/>
+                        <TextBlock x:Name="IconeTipo"/>
+                        <TextBlock x:Name="InfoCpu"/>
+                        <TextBlock x:Name="InfoMemoria"/>
+                        <TextBlock x:Name="InfoPlacaMae"/>
+                        <TextBlock x:Name="InfoWindows"/>
+                        <Grid x:Name="LinhaDisco"/>
+                        <StackPanel x:Name="ListaDiscosExtra"/>
+                        <Border x:Name="ListaDiscosExtraWrap"/>
+                        <Button x:Name="ModoControles"><Button.Template><ControlTemplate TargetType="Button"><Border x:Name="Luz"><Border.Background><RadialGradientBrush><GradientStop Color="#00000000" Offset="0"/></RadialGradientBrush></Border.Background></Border></ControlTemplate></Button.Template></Button>
+                        <Button x:Name="ModoDesfazer"><Button.Template><ControlTemplate TargetType="Button"><Border x:Name="Luz"><Border.Background><RadialGradientBrush><GradientStop Color="#00000000" Offset="0"/></RadialGradientBrush></Border.Background></Border></ControlTemplate></Button.Template></Button>
+                        <Button x:Name="ModoViVe"><Button.Template><ControlTemplate TargetType="Button"><Border x:Name="Luz"><Border.Background><RadialGradientBrush><GradientStop Color="#00000000" Offset="0"/></RadialGradientBrush></Border.Background></Border></ControlTemplate></Button.Template></Button>
+                        <Grid x:Name="PainelSistemaExpandido"/>
+                        <Border x:Name="PainelTelemetria"/>
+                        <Border x:Name="PilulaDiscos"/>
+                        <Border x:Name="PilulaGpus"/>
+                        <Border x:Name="Rodape"/>
+                        <TextBlock x:Name="RotuloSisCpu"/>
+                        <TextBlock x:Name="RotuloSisDiscos"/>
+                        <TextBlock x:Name="RotuloSisGpu"/>
+                        <TextBlock x:Name="RotuloSisPlaca"/>
+                        <TextBlock x:Name="RotuloSisWin"/>
+                        <TextBlock x:Name="SetaDiscos"/>
+                        <TextBlock x:Name="SisCpu"/>
+                        <TextBlock x:Name="SisIconeTipo"/>
+                        <StackPanel x:Name="SisListaDiscos"/>
+                        <StackPanel x:Name="SisListaGpus"/>
+                        <TextBlock x:Name="SisMemSub"/>
+                        <TextBlock x:Name="SisMemTitulo"/>
+                        <TextBlock x:Name="SisPlacaMae"/>
+                        <TextBlock x:Name="SisProcs"/>
+                        <Border x:Name="SisRamBarra" Width="0"/>
+                        <TextBlock x:Name="SisRamDetalhe"/>
+                        <TextBlock x:Name="SisRamPct"/>
+                        <TextBlock x:Name="SisSubCpu"/>
+                        <TextBlock x:Name="SisSubPlacaMae"/>
+                        <TextBlock x:Name="SisSubWin"/>
+                        <TextBlock x:Name="SisSvcs"/>
+                        <TextBlock x:Name="SisWin"/>
+                        <TextBlock x:Name="SubCpu"/>
+                        <TextBlock x:Name="SubInicio"/>
+                        <TextBlock x:Name="SubMemoria"/>
+                        <TextBlock x:Name="SubSistema"/>
+                        <TextBlock x:Name="SubWindows"/>
+                        <TextBlock x:Name="TagDesfazer"/>
+                        <TextBlock x:Name="TagModoControles"/>
+                        <TextBlock x:Name="TagModoViVe"/>
+                        <TextBlock x:Name="TextoBotaoMudancas"/>
+                        <TextBlock x:Name="TextoDiagSistema"/>
+                        <TextBlock x:Name="TextoMaisDiscos"/>
+                        <TextBlock x:Name="TextoMaisGpus"/>
+                        <TextBlock x:Name="TextoProtegidosRodape"/>
+                        <TextBlock x:Name="TituloInicio"/>
+                        <TextBlock x:Name="TituloModoControles"/>
+                        <TextBlock x:Name="TituloModoDesfazer"/>
+                        <TextBlock x:Name="TituloModoViVe"/>
+                        <TextBlock x:Name="TituloSistema"/>
+                        <TextBlock x:Name="TxtChipDefender"/>
+                        <TextBlock x:Name="TxtChipUpdate"/>
                     </Grid>
-
-                    <!-- cartao do PC (esquerda 400px, expande INLINE) -->
-                    <Border x:Name="CartaoPC" Panel.ZIndex="10" Width="400" HorizontalAlignment="Left"
-                            Style="{StaticResource Vidro}" Padding="20,16,20,14" Opacity="0" Cursor="Hand" ClipToBounds="True"
-                            ToolTip="Clique em qualquer área para expandir ou recolher o painel completo do PC">
-                        <Grid Background="Transparent">
-                            <!-- modo compacto (some quando expande para evitar qualquer redundancia) -->
-                            <DockPanel x:Name="ColunaCompactaPC" LastChildFill="True" Background="Transparent">
-                                <StackPanel DockPanel.Dock="Top">
-                                    <Grid>
-                                        <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,0,42,0">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock x:Name="HeroLinha1" Text="Seu Windows," FontSize="22" FontWeight="Bold" Foreground="#FFFFFF"/>
-                                                <TextBlock x:Name="HeroLinha2" Text="mais leve." FontSize="22" FontWeight="Bold" Foreground="{StaticResource Acento}" Margin="6,0,0,0"/>
-                                            </StackPanel>
-                                        </Viewbox>
-                                        <Border Width="32" Height="32" HorizontalAlignment="Right" VerticalAlignment="Center" ToolTip="Clique para expandir">
-                                            <ContentControl Style="{StaticResource DiscoPrisma}" Width="32" Height="32">
-                                                <TextBlock x:Name="IconeExpandirPC" Text="&#xE740;" FontFamily="{StaticResource Icones}" FontSize="11" Foreground="#D4D4DC"/>
-                                            </ContentControl>
-                                        </Border>
-                                    </Grid>
-                                    <TextBlock x:Name="HeroSub" Style="{StaticResource Corpo}" Margin="0,4,0,0" FontSize="12" LineHeight="16"
-                                               Text="Otimização segura para o Windows, com prévia antes e desfazer depois."/>
-                                </StackPanel>
-
-                                <!-- rodape: telemetria compacta + status -->
-                                <StackPanel DockPanel.Dock="Bottom">
-                                    <Border x:Name="PainelTelemetria" Background="#12FFFFFF" BorderBrush="#22FFFFFF" BorderThickness="1"
-                                            CornerRadius="14" Padding="12,9" Margin="0,0,0,8">
-                                        <StackPanel>
-                                            <Grid Margin="0,0,0,5">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock Text="RAM EM USO" Style="{StaticResource Etiqueta}" FontSize="10" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="LiveRamTexto" Grid.Column="1" Text="—"
-                                                           FontFamily="{DynamicResource FonteMedia}" FontWeight="SemiBold"
-                                                           FontSize="11.5" Foreground="{StaticResource Texto}"
-                                                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                            </Grid>
-                                            <Border Height="10" CornerRadius="5" Background="#E605070C" BorderBrush="#26FFFFFF" BorderThickness="1" Margin="0,0,0,7" ClipToBounds="True">
-                                                <Border x:Name="LiveRamBarra" HorizontalAlignment="Left" Width="0"
-                                                        CornerRadius="4" Background="{StaticResource LuzPrismaBarra}"/>
-                                            </Border>
-                                            <Grid Margin="0,0,0,6">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-                                                <TextBlock x:Name="LiveProcs" Grid.Column="0" Text="— processos"
-                                                           FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="LiveSvcs" Grid.Column="1" Text="— serviços"
-                                                           FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                            </Grid>
-                                            <WrapPanel>
-                                                <Border x:Name="ChipStatusDefender" Background="#12FFFFFF" CornerRadius="8" Padding="8,3" Margin="0,0,6,0">
-                                                    <TextBlock x:Name="TxtChipDefender" Text="Defender: —" FontSize="10.5" Foreground="{StaticResource Texto2}"/>
-                                                </Border>
-                                                <Border x:Name="ChipStatusUpdate" Background="#12FFFFFF" CornerRadius="8" Padding="8,3">
-                                                    <TextBlock x:Name="TxtChipUpdate" Text="Update: —" FontSize="10.5" Foreground="{StaticResource Texto2}"/>
-                                                </Border>
-                                            </WrapPanel>
-                                        </StackPanel>
-                                    </Border>
-                                    <Border Style="{StaticResource Chip}" Padding="11,7" CornerRadius="12" HorizontalAlignment="Stretch">
-                                        <StackPanel Orientation="Horizontal">
-                                            <Ellipse x:Name="PontoStatus" Width="7" Height="7" Fill="#8E9098" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="TextoStatus" Text="Lendo o PC…" FontSize="11.5" Foreground="{StaticResource Texto2}"
-                                                       Margin="8,0,0,0" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </Border>
-                                </StackPanel>
-
-                                <!-- especificacoes resumidas -->
-                                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,12,-8,10">
-                                    <StackPanel x:Name="ListaPC" VerticalAlignment="Center" Margin="0,0,8,0">
-                                        <Grid Margin="0,0,0,9">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                                <TextBlock Text="&#xEEA1;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
-                                            </Border>
-                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                <TextBlock x:Name="InfoCpu" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
-                                                           Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock x:Name="SubCpu" Text="" FontFamily="{StaticResource FonteTexto}" FontSize="11"
-                                                           Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
-                                            </StackPanel>
-                                        </Grid>
-                                        <Grid Margin="0,0,0,9">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                                <TextBlock Text="&#xE950;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
-                                            </Border>
-                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                <TextBlock x:Name="InfoPlacaMae" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
-                                                           Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock x:Name="SubPlacaMae" Text="Placa-mãe" FontFamily="{StaticResource FonteTexto}" FontSize="11"
-                                                           Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
-                                            </StackPanel>
-                                        </Grid>
-                                        <Grid Margin="0,0,0,9">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="40"/>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                                <TextBlock Text="&#xE7F8;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
-                                            </Border>
-                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                <TextBlock x:Name="InfoGpu" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
-                                                           Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock x:Name="SubGpu" Text="" FontFamily="{StaticResource FonteTexto}" FontSize="11"
-                                                           Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
-                                            </StackPanel>
-                                            <Border x:Name="PilulaGpus" Grid.Column="2" Visibility="Collapsed"
-                                                    Background="#14FFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="1"
-                                                    CornerRadius="9" Padding="7,3" Margin="6,0,0,0" VerticalAlignment="Center">
-                                                <TextBlock x:Name="TextoMaisGpus" Text="+1" FontSize="10.5" FontWeight="SemiBold"
-                                                           Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                            </Border>
-                                        </Grid>
-                                        <Grid Margin="0,0,0,9">
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                                <TextBlock Text="&#xE964;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
-                                            </Border>
-                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                <TextBlock x:Name="InfoMemoria" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
-                                                           Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock x:Name="SubMemoria" Text="" FontFamily="{StaticResource FonteTexto}" FontSize="11"
-                                                           Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
-                                            </StackPanel>
-                                        </Grid>
-                                        <StackPanel Margin="0,0,0,9">
-                                            <Grid x:Name="LinhaDisco" Background="Transparent">
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="40"/>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-                                                <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                                    <TextBlock Text="&#xEDA2;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
-                                                </Border>
-                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                    <TextBlock x:Name="InfoDisco" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
-                                                               Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
-                                                    <TextBlock x:Name="SubDisco" Text="" FontFamily="{StaticResource FonteTexto}" FontSize="11"
-                                                               Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
-                                                </StackPanel>
-                                                <Border x:Name="PilulaDiscos" Grid.Column="2" Visibility="Collapsed"
-                                                        Background="#14FFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="1"
-                                                        CornerRadius="9" Padding="7,3" Margin="6,0,0,0" VerticalAlignment="Center">
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <TextBlock x:Name="TextoMaisDiscos" Text="+1" FontSize="10.5" FontWeight="SemiBold"
-                                                                   Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
-                                                        <TextBlock x:Name="SetaDiscos" Text="&#xE70D;" Style="{StaticResource Icone}"
-                                                                   FontSize="9" Foreground="{StaticResource Texto3}" Margin="4,0,0,0"
-                                                                   VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
-                                                            <TextBlock.RenderTransform><RotateTransform Angle="0"/></TextBlock.RenderTransform>
-                                                        </TextBlock>
-                                                    </StackPanel>
-                                                </Border>
-                                            </Grid>
-                                            <Border x:Name="ListaDiscosExtraWrap" Visibility="Collapsed"
-                                                    Margin="16,6,0,0" Padding="24,0,0,0"
-                                                    BorderBrush="{StaticResource Linha}" BorderThickness="1,0,0,0">
-                                                <StackPanel x:Name="ListaDiscosExtra"/>
-                                            </Border>
-                                        </StackPanel>
-                                        <Grid>
-                                            <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <Border Style="{StaticResource QuadroIcone}" Width="32" Height="32" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                                <TextBlock x:Name="IconeTipo" Text="&#xE7F4;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}"/>
-                                            </Border>
-                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                <TextBlock x:Name="InfoWindows" Text="…" FontFamily="{DynamicResource FonteMedia}" FontSize="13" FontWeight="SemiBold"
-                                                           Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock x:Name="SubWindows" Text="" FontFamily="{StaticResource FonteTexto}" FontSize="11"
-                                                           Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"/>
-                                            </StackPanel>
-                                        </Grid>
-                                    </StackPanel>
-                                </ScrollViewer>
-                            </DockPanel>
-
-                            <!-- modo expandido INLINE ocupando 100% do CartaoPC (ZERO redundancia) -->
-                            <Grid x:Name="PainelSistemaExpandido" Visibility="Collapsed" Opacity="0" Background="Transparent">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="*"/>
-                                </Grid.RowDefinitions>
-
-                                <!-- cabecalho expandido -->
-                                <Grid Grid.Row="0" Margin="0,0,0,16">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <StackPanel VerticalAlignment="Center">
-                                        <TextBlock x:Name="TituloSistema" Text="Painel do Sistema" Style="{StaticResource Titulo1}" FontSize="22"/>
-                                        <TextBlock x:Name="SubSistema" Style="{StaticResource Corpo}" FontSize="12" Margin="0,3,0,0"
-                                                   Text="Hardware completo, discos e uso em tempo real · clique em qualquer área para recolher"/>
-                                    </StackPanel>
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Button x:Name="BotaoDiagSistema" Style="{StaticResource BotaoVidro}" Height="36" Padding="14,0" Margin="0,0,10,0">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icones}" FontSize="13" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="TextoDiagSistema" Text="Diagnóstico antes/depois" FontSize="12.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </Button>
-                                        <Border Width="36" Height="36" ToolTip="Clique para recolher">
-                                            <ContentControl Style="{StaticResource DiscoPrisma}" Width="36" Height="36">
-                                                <TextBlock Text="&#xE73F;" FontFamily="{StaticResource Icones}" FontSize="12" Foreground="#D4D4DC"/>
-                                            </ContentControl>
-                                        </Border>
-                                    </StackPanel>
-                                </Grid>
-
-                                <!-- 2 colunas balanceadas: Esquerda (Hardware + RAM ao vivo) | Direita (Armazenamento completo) -->
-                                <Grid Grid.Row="1">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="415"/>
-                                        <ColumnDefinition Width="20"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-
-                                    <!-- coluna esquerda: Hardware com icones + RAM em tempo real -->
-                                    <Grid Grid.Column="0">
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="*"/>
-                                            <RowDefinition Height="Auto"/>
-                                        </Grid.RowDefinitions>
-
-                                        <!-- hardware detalhado com icones (lista limpa, sem quadrinhos) -->
-                                        <Border Grid.Row="0" Background="#0DFFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="16" Padding="16,14" Margin="0,0,0,12">
-                                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                                <StackPanel Margin="0,0,4,0">
-                                                    <!-- CPU -->
-                                                    <Grid Margin="0,0,0,14">
-                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="44"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                        <Border Style="{StaticResource QuadroIcone}" Width="34" Height="34" CornerRadius="11" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0">
-                                                            <TextBlock Text="&#xEEA1;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
-                                                        </Border>
-                                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                            <TextBlock x:Name="RotuloSisCpu" Text="PROCESSADOR" Style="{StaticResource Etiqueta}" FontSize="10"/>
-                                                            <TextBlock x:Name="SisCpu" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="13.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                                                            <TextBlock x:Name="SisSubCpu" Text="" FontSize="11.5" Foreground="{StaticResource Texto3}" TextWrapping="Wrap" Margin="0,1,0,0"/>
-                                                        </StackPanel>
-                                                    </Grid>
-                                                    <!-- Placa-mae -->
-                                                    <Grid Margin="0,0,0,14">
-                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="44"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                        <Border Style="{StaticResource QuadroIcone}" Width="34" Height="34" CornerRadius="11" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0">
-                                                            <TextBlock Text="&#xE950;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
-                                                        </Border>
-                                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                            <TextBlock x:Name="RotuloSisPlaca" Text="PLACA-MÃE" Style="{StaticResource Etiqueta}" FontSize="10"/>
-                                                            <TextBlock x:Name="SisPlacaMae" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="13.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                                                            <TextBlock x:Name="SisSubPlacaMae" Text="Motherboard / BIOS" FontSize="11.5" Foreground="{StaticResource Texto3}" Margin="0,1,0,0"/>
-                                                        </StackPanel>
-                                                    </Grid>
-                                                    <!-- GPU -->
-                                                    <Grid Margin="0,0,0,14">
-                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="44"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                        <Border Style="{StaticResource QuadroIcone}" Width="34" Height="34" CornerRadius="11" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0">
-                                                            <TextBlock Text="&#xE7F8;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
-                                                        </Border>
-                                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                            <TextBlock x:Name="RotuloSisGpu" Text="PLACA DE VÍDEO" Style="{StaticResource Etiqueta}" FontSize="10"/>
-                                                            <StackPanel x:Name="SisListaGpus" Margin="0,2,0,0"/>
-                                                        </StackPanel>
-                                                    </Grid>
-                                                    <!-- Windows -->
-                                                    <Grid>
-                                                        <Grid.ColumnDefinitions><ColumnDefinition Width="44"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                                        <Border Style="{StaticResource QuadroIcone}" Width="34" Height="34" CornerRadius="11" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0">
-                                                            <TextBlock x:Name="SisIconeTipo" Text="&#xE7F4;" Style="{StaticResource Icone}" FontSize="15" Foreground="{StaticResource Quente}"/>
-                                                        </Border>
-                                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                                            <TextBlock x:Name="RotuloSisWin" Text="WINDOWS" Style="{StaticResource Etiqueta}" FontSize="10"/>
-                                                            <TextBlock x:Name="SisWin" Text="—" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="13.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                                                            <TextBlock x:Name="SisSubWin" Text="" FontSize="11.5" Foreground="{StaticResource Texto3}" TextWrapping="Wrap" Margin="0,1,0,0"/>
-                                                        </StackPanel>
-                                                    </Grid>
-                                                </StackPanel>
-                                            </ScrollViewer>
-                                        </Border>
-
-                                        <!-- uso de memoria ao vivo -->
-                                        <Border Grid.Row="1" Background="#0DFFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="16" Padding="16,13">
-                                            <StackPanel>
-                                                <Grid>
-                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                        <TextBlock Text="&#xE964;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}" VerticalAlignment="Center"/>
-                                                        <TextBlock x:Name="SisMemTitulo" Text="Memória RAM" FontFamily="{DynamicResource FonteForte}" FontWeight="SemiBold" FontSize="13.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
-                                                        <TextBlock x:Name="SisMemSub" Text="" FontSize="11" Foreground="{StaticResource Texto3}" Margin="8,0,0,0" VerticalAlignment="Center"/>
-                                                    </StackPanel>
-                                                    <TextBlock x:Name="SisRamPct" Text="—" FontFamily="{StaticResource FonteNumero}" FontWeight="Bold" FontSize="18"
-                                                               Foreground="{StaticResource Verde}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                                </Grid>
-                                                <Border Height="10" CornerRadius="5" Background="#E605070C" BorderBrush="#26FFFFFF" BorderThickness="1" Margin="0,10,0,8" ClipToBounds="True">
-                                                    <Border x:Name="SisRamBarra" HorizontalAlignment="Left" Width="0" CornerRadius="4" Background="{StaticResource LuzPrismaBarra}"/>
-                                                </Border>
-                                                <TextBlock x:Name="SisRamDetalhe" Text="Lendo uso…" FontSize="11.5" Foreground="{StaticResource Texto2}" Margin="0,0,0,8"/>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Border Style="{StaticResource Chip}" Padding="9,3" Margin="0,0,8,0">
-                                                        <TextBlock x:Name="SisProcs" Text="— processos" FontSize="11.5" Foreground="{StaticResource Texto2}"/>
-                                                    </Border>
-                                                    <Border Style="{StaticResource Chip}" Padding="9,3">
-                                                        <TextBlock x:Name="SisSvcs" Text="— serviços" FontSize="11.5" Foreground="{StaticResource Texto2}"/>
-                                                    </Border>
-                                                </StackPanel>
-                                            </StackPanel>
-                                        </Border>
-                                    </Grid>
-
-                                    <!-- coluna direita: todos os SSDs, HDs e volumes com altura inteira -->
-                                    <Border Grid.Column="2" Background="#0DFFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" CornerRadius="16" Padding="16,14,10,10">
-                                        <DockPanel>
-                                            <StackPanel DockPanel.Dock="Top" Margin="0,0,6,10">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="&#xEDA2;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Quente}" VerticalAlignment="Center"/>
-                                                    <TextBlock x:Name="RotuloSisDiscos" Text="ARMAZENAMENTO (SSDs, HDs e VOLUMES)" Style="{StaticResource Etiqueta}" FontSize="10.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
-                                                </StackPanel>
-                                                <Border Height="1" Background="{StaticResource Linha}" Margin="0,9,0,0"/>
-                                            </StackPanel>
-                                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                                <StackPanel x:Name="SisListaDiscos" Margin="0,2,8,6"/>
-                                            </ScrollViewer>
-                                        </DockPanel>
-                                    </Border>
-                                </Grid>
-                            </Grid>
-                        </Grid>
-                    </Border>
                 </Grid>
-
-                <!-- ================ PAGINA 2: EXECUCAO ================ -->
                 <Grid x:Name="PaginaExecucao" Visibility="Collapsed" Opacity="0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="320"/>
@@ -2248,13 +1828,13 @@
                                 </Grid>
                                 <TextBlock x:Name="TituloExecucao" Text="Otimizando" Style="{StaticResource Titulo2}" FontSize="20"
                                            HorizontalAlignment="Center" Margin="0,18,0,4"/>
-                                <TextBlock x:Name="TextoEtapaAtual" Text="Preparando…" Style="{StaticResource Corpo}"
+                                <TextBlock x:Name="TextoEtapaAtual" Text="Preparandoâ€¦" Style="{StaticResource Corpo}"
                                            HorizontalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,7,0,0">
                                     <TextBlock Text="&#xE916;" Style="{StaticResource Icone}" FontSize="11" Foreground="{StaticResource Texto3}"/>
                                     <TextBlock x:Name="TextoTempo" Text="00:00" FontFamily="{StaticResource FonteNumero}" FontSize="12"
                                                Foreground="{StaticResource Texto3}" Margin="6,0,0,0"/>
-                                    <TextBlock Text="·" FontSize="12" Foreground="{StaticResource Texto3}" Margin="8,0"/>
+                                    <TextBlock Text="Â·" FontSize="12" Foreground="{StaticResource Texto3}" Margin="8,0"/>
                                     <TextBlock x:Name="TextoContagemEtapa" Text="Etapa 1 de 14" FontFamily="{StaticResource FonteNumero}" FontSize="12"
                                                Foreground="{StaticResource Texto3}"/>
                                 </StackPanel>
@@ -2293,7 +1873,7 @@
                                     <TextBlock Text="Registro" Style="{StaticResource Titulo2}" VerticalAlignment="Center"/>
                                     <Border x:Name="SeloFiltro" Style="{StaticResource Chip}" Margin="10,0,0,0" Padding="8,2" VerticalAlignment="Center"
                                             Background="#1EFFFFFF" BorderBrush="#38FFFFFF" Visibility="Collapsed">
-                                        <TextBlock Text="só avisos e erros" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
+                                        <TextBlock Text="sÃ³ avisos e erros" FontFamily="{DynamicResource FonteTexto}" FontWeight="{DynamicResource PesoTexto}"
                                                    FontSize="11" Foreground="{StaticResource LaranjaClaro}"/>
                                     </Border>
                                 </StackPanel>
@@ -2340,7 +1920,7 @@
                                             <MenuItem.Icon><TextBlock Text="&#xF0E3;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
                                         </MenuItem>
                                         <Separator/>
-                                        <MenuItem x:Name="ItemFiltro" Header="Só avisos e erros" IsCheckable="True">
+                                        <MenuItem x:Name="ItemFiltro" Header="SÃ³ avisos e erros" IsCheckable="True">
                                             <MenuItem.Icon><TextBlock Text="&#xE71C;" Style="{StaticResource IconeMenu}"/></MenuItem.Icon>
                                         </MenuItem>
                                         <Separator/>
@@ -2354,7 +1934,7 @@
                             <StackPanel x:Name="RegistroVazio" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"
                                         IsHitTestVisible="False">
                                 <TextBlock Text="&#xE930;" Style="{StaticResource Icone}" FontSize="26" Foreground="{StaticResource Verde}"/>
-                                <TextBlock Text="Nenhum aviso ou erro até agora." Style="{StaticResource Corpo}" Margin="0,10,0,0" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Nenhum aviso ou erro atÃ© agora." Style="{StaticResource Corpo}" Margin="0,10,0,0" HorizontalAlignment="Center"/>
                             </StackPanel>
                             <!-- faixa pos-previa destacada: resumo claro dos apps antes dos botoes grandes -->
                             <Border x:Name="BarraPreviaApps" Grid.Row="2" Visibility="Collapsed" Opacity="0"
@@ -2373,11 +1953,11 @@
                                             <Border Background="#29FF8A3D" BorderBrush="#73FF9B57" BorderThickness="1" CornerRadius="7" Padding="7,1.5" Margin="0,0,8,0" VerticalAlignment="Center">
                                                 <StackPanel Orientation="Horizontal">
                                                     <Ellipse x:Name="PontoPassoApps" Width="6" Height="6" Fill="#FFB24A" VerticalAlignment="Center"/>
-                                                    <TextBlock x:Name="TagPassoPrevia" Text="PRÓXIMO PASSO" FontFamily="{DynamicResource FonteForte}"
+                                                    <TextBlock x:Name="TagPassoPrevia" Text="PRÃ“XIMO PASSO" FontFamily="{DynamicResource FonteForte}"
                                                                FontWeight="Bold" FontSize="9.5" Foreground="#FFE5CC" Margin="5,0,0,0" VerticalAlignment="Center"/>
                                                 </StackPanel>
                                             </Border>
-                                            <TextBlock x:Name="TituloPreviaApps" Text="Apps que vão sair" FontFamily="{DynamicResource FonteForte}"
+                                            <TextBlock x:Name="TituloPreviaApps" Text="Apps que vÃ£o sair" FontFamily="{DynamicResource FonteForte}"
                                                        FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center"/>
                                         </StackPanel>
                                         <TextBlock x:Name="ListaPreviaApps" Text="" FontSize="11.5" Foreground="{StaticResource Texto2}"
@@ -2484,7 +2064,7 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="BotaoVoltarViVe" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                            <Button x:Name="BotaoVoltarViVe" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao inÃ­cio (Esc)">
                                 <StackPanel Orientation="Horizontal">
                                     <ContentControl Style="{StaticResource DiscoPrisma}" Width="28" Height="28">
                                         <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="11.5" Foreground="#D8D8E0"/>
@@ -2493,19 +2073,19 @@
                                 </StackPanel>
                             </Button>
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <TextBlock x:Name="TituloViVe" Text="Funções Novas do Windows 11" Style="{StaticResource Titulo1}" FontSize="22"/>
+                                <TextBlock x:Name="TituloViVe" Text="FunÃ§Ãµes Novas do Windows 11" Style="{StaticResource Titulo1}" FontSize="22"/>
                                 <TextBlock x:Name="SubViVe" Style="{StaticResource Corpo}" Margin="0,2,0,0" FontSize="12"
-                                           Text="Ative recursos extras e ajustes visuais do Windows 11 com backup automático."/>
+                                           Text="Ative recursos extras e ajustes visuais do Windows 11 com backup automÃ¡tico."/>
                             </StackPanel>
                             <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
                                 <Border x:Name="BordaChipCanal" Background="#2434D399" CornerRadius="9" Padding="10,4" Margin="0,0,6,0">
-                                    <TextBlock x:Name="TextoChipCanal" Text="Detectando build…" FontFamily="{StaticResource FonteNumero}" FontSize="11.5" Foreground="{StaticResource Verde}"/>
+                                    <TextBlock x:Name="TextoChipCanal" Text="Detectando buildâ€¦" FontFamily="{StaticResource FonteNumero}" FontSize="11.5" Foreground="{StaticResource Verde}"/>
                                 </Border>
                                 <Border Background="#16FFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="1" CornerRadius="9" Padding="10,4" Margin="0,0,6,0">
-                                    <TextBlock x:Name="TextoChipFerramenta" Text="ViVeTool: verificando…" FontSize="11.5" Foreground="{StaticResource Texto2}"/>
+                                    <TextBlock x:Name="TextoChipFerramenta" Text="ViVeTool: verificandoâ€¦" FontSize="11.5" Foreground="{StaticResource Texto2}"/>
                                 </Border>
                                 <Border Background="#16FFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="1" CornerRadius="9" Padding="10,4">
-                                    <TextBlock x:Name="TextoChipOverrides" Text="Overrides\8: —" FontFamily="{StaticResource FonteNumero}" FontSize="11.5" Foreground="{StaticResource Texto2}"/>
+                                    <TextBlock x:Name="TextoChipOverrides" Text="Overrides\8: â€”" FontFamily="{StaticResource FonteNumero}" FontSize="11.5" Foreground="{StaticResource Texto2}"/>
                                 </Border>
                             </StackPanel>
                         </Grid>
@@ -2562,7 +2142,7 @@
                                     <StackPanel>
                                         <TextBlock x:Name="TituloPilar2" Text="2. Campo ID Manual Blindado" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="14.5"/>
                                         <TextBlock x:Name="SubPilar2" Style="{StaticResource Corpo}" FontSize="11" LineHeight="14.5" Margin="0,2,0,7" TextWrapping="Wrap"
-                                                   Text="Cole 1 ou mais Feature IDs (ex.: 62261462, 61372722). Blacklist ativa, backup de Overrides\8 e resgate WinRE automáticos."/>
+                                                   Text="Cole 1 ou mais Feature IDs (ex.: 62261462, 61372722). Blacklist ativa, backup de Overrides\8 e resgate WinRE automÃ¡ticos."/>
                                         <Border CornerRadius="12" Background="#12FFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="1" Padding="10,6">
                                             <Grid>
                                                 <TextBlock x:Name="PlaceholderIdsViVe" Text="Ex.: 62261462, 61372722" FontFamily="{StaticResource FonteNumero}" FontSize="12.5"
@@ -2575,20 +2155,20 @@
                                         </Border>
                                         <TextBlock x:Name="TextoValidacaoIds" Text="" FontSize="11.5" Foreground="{StaticResource Texto3}" Margin="2,6,0,0" TextWrapping="Wrap"/>
 
-                                        <TextBlock x:Name="RotuloPersistencia" Text="Persistência:" FontSize="11.5" Foreground="{StaticResource Texto2}" Margin="0,10,0,5"/>
+                                        <TextBlock x:Name="RotuloPersistencia" Text="PersistÃªncia:" FontSize="11.5" Foreground="{StaticResource Texto2}" Margin="0,10,0,5"/>
                                         <WrapPanel>
                                             <RadioButton x:Name="ModoViVeRuntime" GroupName="ViVeStore" Style="{StaticResource PilulaOpcao}"
-                                                         Content="Teste em memória (reinicia e volta)" IsChecked="True" Margin="0,0,8,6"/>
+                                                         Content="Teste em memÃ³ria (reinicia e volta)" IsChecked="True" Margin="0,0,8,6"/>
                                             <RadioButton x:Name="ModoViVeBoth" GroupName="ViVeStore" Style="{StaticResource PilulaOpcao}"
                                                          Content="Persistente (boot)" Margin="0,0,0,6"/>
                                         </WrapPanel>
 
-                                        <TextBlock x:Name="RotuloOperacao" Text="Operação:" FontSize="11.5" Foreground="{StaticResource Texto2}" Margin="0,4,0,5"/>
+                                        <TextBlock x:Name="RotuloOperacao" Text="OperaÃ§Ã£o:" FontSize="11.5" Foreground="{StaticResource Texto2}" Margin="0,4,0,5"/>
                                         <WrapPanel>
                                             <RadioButton x:Name="AcaoViVeAtivar" GroupName="ViVeOp" Style="{StaticResource PilulaOpcao}"
                                                          Content="Ativar IDs" IsChecked="True" Margin="0,0,8,0"/>
                                             <RadioButton x:Name="AcaoViVeResetar" GroupName="ViVeOp" Style="{StaticResource PilulaOpcao}"
-                                                         Content="Resetar IDs ao padrão"/>
+                                                         Content="Resetar IDs ao padrÃ£o"/>
                                         </WrapPanel>
                                     </StackPanel>
                                 </Border>
@@ -2611,7 +2191,7 @@
                                         </StackPanel>
                                     </Grid>
                                     <TextBlock x:Name="SubPacoteVisual" Style="{StaticResource Corpo}" FontSize="12" LineHeight="16.5" Margin="0,4,0,0" TextWrapping="Wrap"
-                                               Text="Os itens seguros e compatíveis já vêm pré-marcados para aplicar direto. Itens já nativos ficam bloqueados."/>
+                                               Text="Os itens seguros e compatÃ­veis jÃ¡ vÃªm prÃ©-marcados para aplicar direto. Itens jÃ¡ nativos ficam bloqueados."/>
                                     <Border Height="1" Background="{StaticResource Linha}" Margin="0,10,0,0"/>
                                 </StackPanel>
                                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -2644,7 +2224,7 @@
                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,18,0">
                             <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="13" Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>
                             <TextBlock x:Name="NotaSegurancaViVe" Margin="8,0,0,0" FontSize="12" Foreground="{StaticResource Texto3}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                                       Text="Overrides\8 apenas · Backup + Resgate WinRE automáticos."/>
+                                       Text="Overrides\8 apenas Â· Backup + Resgate WinRE automÃ¡ticos."/>
                         </StackPanel>
                         <Button Grid.Column="2" x:Name="BotaoAplicarViVe" Style="{StaticResource BotaoPrimario}" Padding="8,0,22,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsEnabled="False">
                             <StackPanel Orientation="Horizontal">
@@ -2672,7 +2252,7 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button x:Name="BotaoFecharControles" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                        <Button x:Name="BotaoFecharControles" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao inÃ­cio (Esc)">
                             <StackPanel Orientation="Horizontal">
                                 <ContentControl Style="{StaticResource DiscoPrisma}" Width="28" Height="28">
                                     <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="11.5" Foreground="#D8D8E0"/>
@@ -2683,7 +2263,7 @@
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                             <TextBlock x:Name="TituloControles" Text="Controles individuais" Style="{StaticResource Titulo1}" FontSize="22"/>
                             <TextBlock x:Name="SubControles" Style="{StaticResource Corpo}" Margin="0,2,0,0" FontSize="12"
-                                       Text="Cada ajuste age na hora e é independente do Otimizar e do Desfazer. Toque de novo para reverter."/>
+                                       Text="Cada ajuste age na hora e Ã© independente do Otimizar e do Desfazer. Toque de novo para reverter."/>
                         </StackPanel>
                         <Border Grid.Column="2" Style="{StaticResource Vidro}" CornerRadius="16" Padding="14,8" Margin="14,0,0,0" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -2703,7 +2283,7 @@
                             <!-- TOPICO 1: SISTEMA E SEGURANCA (3 cartoes compactos na mesma fileira) -->
                             <StackPanel Orientation="Horizontal" Margin="4,0,0,9">
                                 <TextBlock Text="&#xE713;" Style="{StaticResource Icone}" FontSize="12" Foreground="{StaticResource Quente}" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="RotuloTopicoSistema" Text="SISTEMA E SEGURANÇA" Style="{StaticResource Etiqueta}" FontSize="10.5" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="RotuloTopicoSistema" Text="SISTEMA E SEGURANÃ‡A" Style="{StaticResource Etiqueta}" FontSize="10.5" Margin="7,0,0,0" VerticalAlignment="Center"/>
                             </StackPanel>
 
                             <UniformGrid Columns="3" Rows="1">
@@ -2717,7 +2297,7 @@
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
                                                 <TextBlock Text="Windows Update" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold" FontSize="15" Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="Atualizações automáticas" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="AtualizaÃ§Ãµes automÃ¡ticas" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <ToggleButton x:Name="ChaveUpdate" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
                                                           ToolTip="Ligada: Windows Update travado"/>
@@ -2725,11 +2305,11 @@
                                         <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3.5" Margin="0,10,0,0">
                                             <StackPanel Orientation="Horizontal">
                                                 <Ellipse x:Name="PontoUpdate" Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="EstadoUpdate" Text="Verificando…" Margin="7,0,0,0" FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="EstadoUpdate" Text="Verificandoâ€¦" Margin="7,0,0,0" FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Border>
                                         <TextBlock Style="{StaticResource Corpo}" FontSize="11.5" Margin="0,10,0,0" LineHeight="16.5" TextWrapping="Wrap"
-                                                   Text="Trava o download e a instalação automáticos. Toque de novo para destravar."/>
+                                                   Text="Trava o download e a instalaÃ§Ã£o automÃ¡ticos. Toque de novo para destravar."/>
                                     </DockPanel>
                                 </Border>
 
@@ -2743,7 +2323,7 @@
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
                                                 <TextBlock Text="Windows Defender" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold" FontSize="15" Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="Proteção antivírus nativa" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="ProteÃ§Ã£o antivÃ­rus nativa" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <ToggleButton x:Name="ChaveDefender" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
                                                           ToolTip="Ligada: Defender desligado"/>
@@ -2751,11 +2331,11 @@
                                         <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3.5" Margin="0,10,0,0">
                                             <StackPanel Orientation="Horizontal">
                                                 <Ellipse x:Name="PontoDefender" Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="EstadoDefender" Text="Verificando…" Margin="7,0,0,0" FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="EstadoDefender" Text="Verificandoâ€¦" Margin="7,0,0,0" FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Border>
                                         <TextBlock Style="{StaticResource Corpo}" FontSize="11.5" Margin="0,10,0,0" LineHeight="16.5" TextWrapping="Wrap"
-                                                   Text="Desliga o antivírus nativo (via defendnot). Toque de novo para restaurar."/>
+                                                   Text="Desliga o antivÃ­rus nativo (via defendnot). Toque de novo para restaurar."/>
                                     </DockPanel>
                                 </Border>
 
@@ -2769,7 +2349,7 @@
                                             </Border>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,8,0">
                                                 <TextBlock Text="Microsoft Edge" FontFamily="{DynamicResource FonteForte}" FontWeight="Bold" FontSize="15" Foreground="{StaticResource Texto}" TextTrimming="CharacterEllipsis"/>
-                                                <TextBlock Text="Navegador pré-instalado" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Navegador prÃ©-instalado" FontSize="10.5" Foreground="{StaticResource Texto3}" TextTrimming="CharacterEllipsis"/>
                                             </StackPanel>
                                             <ToggleButton x:Name="ChaveEdge" Grid.Column="2" Style="{StaticResource Chave}" VerticalAlignment="Center"
                                                           ToolTip="Ligada: Edge desinstalado"/>
@@ -2777,7 +2357,7 @@
                                         <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3.5" Margin="0,10,0,0">
                                             <StackPanel Orientation="Horizontal">
                                                 <Ellipse x:Name="PontoEdge" Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="EstadoEdge" Text="Verificando…" Margin="7,0,0,0" FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="EstadoEdge" Text="Verificandoâ€¦" Margin="7,0,0,0" FontSize="11" Foreground="{StaticResource Texto2}" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Border>
                                         <TextBlock Style="{StaticResource Corpo}" FontSize="11.5" Margin="0,10,0,0" LineHeight="16.5" TextWrapping="Wrap"
@@ -2792,7 +2372,7 @@
                             <!-- TOPICO 2: OPCOES DE REPARO (pronto para receber novos reparos ao lado) -->
                             <StackPanel Orientation="Horizontal" Margin="4,0,0,9">
                                 <TextBlock Text="&#xE90F;" Style="{StaticResource Icone}" FontSize="12" Foreground="{StaticResource Quente}" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="RotuloTopicoRede" Text="OPÇÕES DE REPARO" Style="{StaticResource Etiqueta}" FontSize="10.5" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="RotuloTopicoRede" Text="OPÃ‡Ã•ES DE REPARO" Style="{StaticResource Etiqueta}" FontSize="10.5" Margin="7,0,0,0" VerticalAlignment="Center"/>
                             </StackPanel>
 
                             <Grid>
@@ -2818,7 +2398,7 @@
                                             </StackPanel>
                                             <Button x:Name="BotaoRepararRede" Grid.Column="2" Style="{StaticResource BotaoVidro}" Height="30" Padding="11,0" FontSize="11.5"
                                                     Content="Reparar" VerticalAlignment="Center"
-                                                    ToolTip="Resetar Winsock, TCP/IP, rotas e renovar IP/DNS (exige reinício)"/>
+                                                    ToolTip="Resetar Winsock, TCP/IP, rotas e renovar IP/DNS (exige reinÃ­cio)"/>
                                         </Grid>
                                         <Border DockPanel.Dock="Bottom" Style="{StaticResource Chip}" HorizontalAlignment="Left" Padding="9,3.5" Margin="0,10,0,0">
                                             <StackPanel Orientation="Horizontal">
@@ -2838,7 +2418,7 @@
                     <StackPanel x:Name="RodapeControles" Grid.Row="2" Orientation="Horizontal" Margin="2,14,0,0" Opacity="0">
                         <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="13" Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>
                         <TextBlock Margin="9,0,0,0" FontSize="12" Foreground="{StaticResource Texto3}" VerticalAlignment="Center"
-                                   Text="Ações individuais e reversíveis — não mexem nos ajustes da otimização principal."/>
+                                   Text="AÃ§Ãµes individuais e reversÃ­veis â€” nÃ£o mexem nos ajustes da otimizaÃ§Ã£o principal."/>
                     </StackPanel>
                 </Grid>
 
@@ -2858,7 +2438,7 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="310"/>
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="BotaoFecharApps" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                            <Button x:Name="BotaoFecharApps" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao inÃ­cio (Esc)">
                                 <StackPanel Orientation="Horizontal">
                                     <ContentControl Style="{StaticResource DiscoPrisma}" Width="28" Height="28">
                                         <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="11.5" Foreground="#D8D8E0"/>
@@ -2869,7 +2449,7 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <TextBlock x:Name="TituloApps" Text="Escolher apps para remover" Style="{StaticResource Titulo1}" FontSize="22"/>
                                 <TextBlock x:Name="SubApps" Style="{StaticResource Corpo}" Margin="0,2,0,0" FontSize="12"
-                                           Text="Só apps que já vêm no Windows — o que você instalou nunca é tocado."/>
+                                           Text="SÃ³ apps que jÃ¡ vÃªm no Windows â€” o que vocÃª instalou nunca Ã© tocado."/>
                             </StackPanel>
                             <Border Grid.Column="2" CornerRadius="14" Background="#12FFFFFF" BorderBrush="{StaticResource Linha}" BorderThickness="1" Height="38" VerticalAlignment="Center" Margin="14,0,0,0">
                                 <Grid Margin="12,0,6,0">
@@ -2880,7 +2460,7 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0" Text="&#xE721;" Style="{StaticResource Icone}" FontSize="13"
                                                Foreground="{StaticResource Texto3}" Margin="0,0,9,0" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="PlaceholderBuscaApps" Grid.Column="1" Text="Buscar app ou pacote…"
+                                    <TextBlock x:Name="PlaceholderBuscaApps" Grid.Column="1" Text="Buscar app ou pacoteâ€¦"
                                                FontFamily="{StaticResource FonteCorpo}" FontSize="13"
                                                Foreground="{StaticResource Texto3}" VerticalAlignment="Center" IsHitTestVisible="False"/>
                                     <TextBox x:Name="BuscaApps" Grid.Column="1" Background="Transparent" BorderThickness="0"
@@ -2898,7 +2478,7 @@
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                 <Button x:Name="BotaoMarcarApps" Style="{StaticResource BotaoTexto}" Height="30" Padding="12,0" FontSize="12" Content="Marcar todos"/>
                                 <Button x:Name="BotaoLimparApps" Style="{StaticResource BotaoTexto}" Height="30" Padding="12,0" FontSize="12" Margin="8,0,0,0" Content="Limpar"/>
-                                <Button x:Name="BotaoPadraoApps" Style="{StaticResource BotaoTexto}" Height="30" Padding="12,0" FontSize="12" Margin="8,0,0,0" Content="Padrão"/>
+                                <Button x:Name="BotaoPadraoApps" Style="{StaticResource BotaoTexto}" Height="30" Padding="12,0" FontSize="12" Margin="8,0,0,0" Content="PadrÃ£o"/>
                             </StackPanel>
                         </Grid>
                     </StackPanel>
@@ -2998,10 +2578,10 @@
                         <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="2,0,16,0">
                             <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="13" Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>
                             <TextBlock Margin="9,0,0,0" FontSize="12" Foreground="{StaticResource Texto3}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
-                                       Text="Remove só os apps marcados (sem rodar a otimização completa). Podem voltar pela Microsoft Store."/>
+                                       Text="Remove sÃ³ os apps marcados (sem rodar a otimizaÃ§Ã£o completa). Podem voltar pela Microsoft Store."/>
                         </StackPanel>
                         <Button Grid.Column="1" x:Name="BotaoRemoverApps" Style="{StaticResource BotaoPrimario}" HorizontalAlignment="Right"
-                                ToolTip="Remove agora só os apps marcados, sem a otimização completa.">
+                                ToolTip="Remove agora sÃ³ os apps marcados, sem a otimizaÃ§Ã£o completa.">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE74D;" FontFamily="{StaticResource Icones}" FontSize="14" Margin="0,1,10,0" VerticalAlignment="Center"/>
                                 <TextBlock x:Name="TextoRemoverApps" Text="Remover agora" VerticalAlignment="Center"/>
@@ -3022,7 +2602,7 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <Button x:Name="BotaoFecharPainel" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao início (Esc)">
+                        <Button x:Name="BotaoFecharPainel" Style="{StaticResource BotaoVidro}" Height="38" Padding="5,0,14,0" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="Voltar ao inÃ­cio (Esc)">
                             <StackPanel Orientation="Horizontal">
                                 <ContentControl Style="{StaticResource DiscoPrisma}" Width="28" Height="28">
                                     <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icones}" FontSize="11.5" Foreground="#D8D8E0"/>
@@ -3051,16 +2631,16 @@
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="&#xEA18;" Style="{StaticResource Icone}" FontSize="14" Foreground="{StaticResource Verde}" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="TituloGarantiaMudancas" Text="Reversível por completo" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="13.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="TituloGarantiaMudancas" Text="ReversÃ­vel por completo" FontFamily="{DynamicResource FonteMedia}" FontWeight="{DynamicResource PesoMedia}" FontSize="13.5" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
                                         <TextBlock x:Name="TextoGarantiaMudancas" Style="{StaticResource Corpo}" FontSize="12" LineHeight="17.5" Margin="0,6,0,0" TextWrapping="Wrap"
-                                                   Text="Antes de aplicar, um Ponto de Restauração e um registro de desfazer são gravados. Apps removidos voltam pela Microsoft Store."/>
+                                                   Text="Antes de aplicar, um Ponto de RestauraÃ§Ã£o e um registro de desfazer sÃ£o gravados. Apps removidos voltam pela Microsoft Store."/>
                                     </StackPanel>
                                 </Border>
                                 <StackPanel>
                                     <TextBlock x:Name="RotuloProtegidosMudancas" Text="SEMPRE PROTEGIDOS" Style="{StaticResource Etiqueta}"/>
                                     <TextBlock x:Name="DescProtegidosMudancas" Style="{StaticResource Corpo}" FontSize="12.5" LineHeight="18" Margin="0,6,0,14" TextWrapping="Wrap"
-                                               Text="Estes componentes essenciais do Windows nunca são desativados nem removidos:"/>
+                                               Text="Estes componentes essenciais do Windows nunca sÃ£o desativados nem removidos:"/>
                                     <WrapPanel x:Name="ListaProtegidos"/>
                                 </StackPanel>
                             </DockPanel>
@@ -3111,7 +2691,7 @@
                                     </Button.Template>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE80F;" FontFamily="{StaticResource Icones}" FontSize="14.5" Foreground="#FFFFFF" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="TxtNavInicio" Text="Início" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtNavInicio" Text="InÃ­cio" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFF" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </Button>
 
@@ -3149,7 +2729,7 @@
                                     </Button.Template>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE771;" FontFamily="{StaticResource Icones}" FontSize="14.5" Foreground="#D4D4DC" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="TxtNavViVe" Text="Funções" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtNavViVe" Text="FunÃ§Ãµes" FontSize="13" FontWeight="SemiBold" Foreground="#D4D4DC" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </Button>
 
@@ -3285,7 +2865,7 @@
                     </StackPanel>
                     <ItemsControl x:Name="AberturaLista" Width="400" Margin="0,30,0,0" ItemTemplate="{StaticResource ModeloPasso}" Opacity="0"
                                   Grid.IsSharedSizeScope="True"/>
-                    <TextBlock x:Name="AberturaStatus" Text="Lendo o seu PC…" Style="{StaticResource Corpo}" FontSize="12.5"
+                    <TextBlock x:Name="AberturaStatus" Text="Lendo o seu PCâ€¦" Style="{StaticResource Corpo}" FontSize="12.5"
                                Foreground="{StaticResource Texto3}" HorizontalAlignment="Center" Margin="0,18,0,0" Opacity="0"/>
                 </StackPanel>
             </Grid>

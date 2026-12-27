@@ -336,6 +336,8 @@ namespace Otimizador
             _sidebarDireita = N<Border>("SidebarDireita");
             _spinnerExecHost = N<Border>("SpinnerExecHost");
             if (_spinnerExecHost != null) _spinnerExecHost.Child = new OrbeCromaticoVivo { Width = 92, Height = 92 };
+            Border orbeHeroHost = Janela.FindName("OrbeHeroHost") as Border;
+            if (orbeHeroHost != null) orbeHeroHost.Child = new OrbeCromaticoVivo { Width = 88, Height = 88 };
             CarregarLogosEmbutidos();
             _chipEdicaoWindows = N<TextBlock>("ChipEdicaoWindows");
             _txtChipDefender = N<TextBlock>("TxtChipDefender");
