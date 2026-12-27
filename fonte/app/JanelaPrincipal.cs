@@ -1247,6 +1247,7 @@ namespace Otimizador
         {
             _temLedger = tem;
             _modoDesfazer.IsEnabled = tem;
+            if (_navDesfazer != null) { _navDesfazer.IsEnabled = tem; _navDesfazer.Opacity = tem ? 1.0 : 0.4; }
             _tagDesfazer.Text = tem
                 ? (_idioma == "en" ? "Reverts tweaks" : (_idioma == "es" ? "Revierte ajustes" : "Reverte ajustes"))
                 : (_idioma == "en" ? "Nothing applied yet" : (_idioma == "es" ? "Nada aplicado aún" : "Nada aplicado ainda"));
@@ -1465,9 +1466,12 @@ namespace Otimizador
             _barraTarefas.ProgressState = TaskbarItemProgressState.Normal;
             _barraTarefas.ProgressValue = 0;
 
+            if (_spinnerExecHost != null) _spinnerExecHost.Visibility = Visibility.Visible;
             ColapsarSistemaImediato();
+            Grid origemExec = PaginaAtual();
+            ZerarPaginasSecundarias();
             if (_paginaExec.Visibility != Visibility.Visible)
-                IrPara(PaginaAtual(), _paginaExec, new FrameworkElement[] { _cartaoProgresso, _cartaoRegistro });
+                IrPara(origemExec, _paginaExec, new FrameworkElement[] { _cartaoProgresso, _cartaoRegistro });
             else
             {
                 Animar.Entrar(_cartaoProgresso, 0, 10);
@@ -1675,6 +1679,7 @@ namespace Otimizador
         void Terminar(int codigo)
         {
             _rodando = false;
+            if (_spinnerExecHost != null) _spinnerExecHost.Visibility = Visibility.Collapsed;
             _relogio.Stop();
             AtualizarTempo();
             bool ok = _concluiu;
@@ -2187,7 +2192,7 @@ namespace Otimizador
             });
 
             // expande CartaoPC inline ocupando 100% da largura
-            double alvo = _paginaInicio.ActualWidth > 400 ? _paginaInicio.ActualWidth : 948;
+            double alvo = _paginaInicio.ActualWidth > 400 ? _paginaInicio.ActualWidth : 908;
             _cartaoPC.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(alvo, 0.40, Animar.Chegada, 0));
 
             // revela o painel completo em 2 colunas sem nada duplicado
@@ -2199,6 +2204,7 @@ namespace Otimizador
         void NavegarSidebar(string alvo, Button origem)
         {
             if (_rodando || _naAbertura || _modalAberto || _acaoRodando || _viveRodando) return;
+            if (alvo == "desfazer" && !_temLedger) return;
             OndaCliqueTela.Disparar(_camadaOnda, origem, Color.FromRgb(0xFF, 0x8A, 0x3D));
             if (_sistemaAberto) FecharSistema();
             if (alvo == "inicio")
@@ -2214,9 +2220,7 @@ namespace Otimizador
             if (alvo == "otimizar")
             {
                 if (_paginaExec.Visibility == Visibility.Visible) return;
-                ZerarPaginasSecundarias();
                 _modo = "Mostrar";
-                AtualizarSidebarAtiva("otimizar");
                 Executar();
                 return;
             }
@@ -2226,7 +2230,7 @@ namespace Otimizador
             if (alvo == "mudancas") { PrepararSaidaDeExecParaSidebar(); AbrirPainel(); return; }
             if (alvo == "desfazer")
             {
-                if (!_temLedger) return;
+                ZerarPaginasSecundarias();
                 _modo = "Desfazer";
                 ConfirmarDesfazer();
                 return;
