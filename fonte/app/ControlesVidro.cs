@@ -679,28 +679,28 @@ namespace Otimizador
         {
             IsHitTestVisible = false;
             ClipToBounds = true;
-            Background = Pinceis.C(0x06, 0x07, 0x0B);
+            Background = Brushes.Transparent;
 
-            // Camada 1: onda prismatica superior-esquerda (ciano / branco / violeta suave)
-            CriarLobo(760, 520, HorizontalAlignment.Left, VerticalAlignment.Top, new Thickness(-220, -180, 0, 0),
-                Color.FromArgb(0x46, 0x6E, 0xC8, 0xFF),
-                Color.FromArgb(0x2E, 0xB8, 0x8F, 0xFF),
-                Color.FromArgb(0x16, 0xFF, 0xFF, 0xFF),
-                0.78, 38.0, 26, -18);
+            // Camada 1: onda azul-petroleo / celeste superior-esquerda (igual Mockup 1)
+            CriarLobo(820, 580, HorizontalAlignment.Left, VerticalAlignment.Top, new Thickness(-220, -180, 0, 0),
+                Color.FromArgb(0x62, 0x38, 0xB6, 0xE8),
+                Color.FromArgb(0x36, 0x3B, 0x82, 0xF6),
+                Color.FromArgb(0x14, 0xFF, 0xFF, 0xFF),
+                0.76, 38.0, 26, -18);
 
-            // Camada 2: singularidade/anel central-direito girando lentamente (branco -> ciano -> ambar/ouro sutil)
-            CriarLobo(700, 700, HorizontalAlignment.Right, VerticalAlignment.Center, new Thickness(0, -40, -160, 0),
-                Color.FromArgb(0x3C, 0xDC, 0xEC, 0xFF),
-                Color.FromArgb(0x2C, 0x7C, 0xC4, 0xFF),
-                Color.FromArgb(0x1A, 0xFF, 0xB8, 0x6E),
-                0.72, -46.0, -24, 22);
+            // Camada 2: onda violeta / indigo fria a direita-inferior (zero dourado/ambar)
+            CriarLobo(760, 700, HorizontalAlignment.Right, VerticalAlignment.Bottom, new Thickness(0, 0, -180, -140),
+                Color.FromArgb(0x52, 0x8B, 0x5C, 0xF6),
+                Color.FromArgb(0x32, 0x63, 0x66, 0xF1),
+                Color.FromArgb(0x14, 0x38, 0xBD, 0xF8),
+                0.70, -46.0, -24, 22);
 
-            // Camada 3: arco prismatico inferior (violeta / verde menta suave)
-            CriarLobo(640, 420, HorizontalAlignment.Center, VerticalAlignment.Bottom, new Thickness(-120, 0, 0, -200),
-                Color.FromArgb(0x30, 0x9B, 0x7A, 0xFF),
-                Color.FromArgb(0x22, 0x6E, 0xE7, 0xB7),
-                Color.FromArgb(0x10, 0x7C, 0xC4, 0xFF),
-                0.68, 52.0, 32, -14);
+            // Camada 3: arco prismatico suave inferior-central (azul-gelo / lavanda)
+            CriarLobo(640, 420, HorizontalAlignment.Center, VerticalAlignment.Bottom, new Thickness(-80, 0, 0, -200),
+                Color.FromArgb(0x34, 0x7C, 0xC4, 0xFF),
+                Color.FromArgb(0x28, 0xA7, 0x8B, 0xFA),
+                Color.FromArgb(0x10, 0x6E, 0xE7, 0xB7),
+                0.62, 52.0, 32, -14);
 
             // Anel orbital fino estilo singularidade / horizonte prismatico (rotacao continua)
             Grid anelHost = new Grid
@@ -727,9 +727,9 @@ namespace Otimizador
             gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0xEE, 0xFF, 0xFF, 0xFF), 0.26));
             gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0x99, 0xB8, 0x8F, 0xFF), 0.34));
             gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x00, 0x00, 0x00), 0.48));
-            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0x88, 0xFF, 0xC4, 0x78), 0.68));
-            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0xEE, 0xFF, 0xFF, 0xFF), 0.74));
-            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0xAA, 0x6E, 0xE7, 0xB7), 0.82));
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0x88, 0x8B, 0x5C, 0xF6), 0.68));
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0xD0, 0xE2, 0xF0, 0xFF), 0.74));
+            gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0x88, 0x38, 0xBD, 0xF8), 0.82));
             gAnel.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x00, 0x00, 0x00), 1.00));
             gAnel.Freeze();
             anel.Stroke = gAnel;
@@ -749,9 +749,9 @@ namespace Otimizador
                 RadiusX = 0.78,
                 RadiusY = 0.78
             };
-            rVin.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x05, 0x06, 0x0A), 0.0));
-            rVin.GradientStops.Add(new GradientStop(Color.FromArgb(0x38, 0x05, 0x06, 0x0A), 0.65));
-            rVin.GradientStops.Add(new GradientStop(Color.FromArgb(0xB8, 0x05, 0x06, 0x0A), 1.0));
+            rVin.GradientStops.Add(new GradientStop(Color.FromArgb(0x00, 0x06, 0x09, 0x12), 0.0));
+            rVin.GradientStops.Add(new GradientStop(Color.FromArgb(0x18, 0x06, 0x09, 0x12), 0.70));
+            rVin.GradientStops.Add(new GradientStop(Color.FromArgb(0x66, 0x06, 0x09, 0x12), 1.0));
             rVin.Freeze();
             vinheta.Background = rVin;
             Children.Add(vinheta);

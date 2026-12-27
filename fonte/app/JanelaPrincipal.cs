@@ -355,7 +355,7 @@ namespace Otimizador
             _orbeDockHost = N<Grid>("OrbeDockHost");
             if (_orbeDockHost != null)
             {
-                _orbeDock = new OrbeBotaoMais { Width = 48, Height = 48, Icone = "\uE710" };
+                _orbeDock = new OrbeBotaoMais { Width = 40, Height = 40, Icone = "\uE710" };
                 _orbeDockHost.Children.Add(_orbeDock);
             }
             _botaoBuscaGlobal = N<Button>("BotaoBuscaGlobal");

@@ -1626,25 +1626,25 @@
                                     </RadialGradientBrush>
                                 </Ellipse.Fill>
                             </Ellipse>
-                            <!-- Esfera / bolha de vidro luminoso macica (igual ao Mockup 1) -->
-                            <Ellipse Width="86" Height="86" Stroke="#6EFFFFFF" StrokeThickness="1.2">
-                                <Ellipse.Effect><DropShadowEffect Color="#9BC9FF" BlurRadius="26" ShadowDepth="0" Opacity="0.52"/></Ellipse.Effect>
+                            <!-- Esfera / bolha de vidro luminoso macica (suave, sem borda escura dura) -->
+                            <Ellipse Width="84" Height="84" Stroke="#38FFFFFF" StrokeThickness="0.8">
+                                <Ellipse.Effect><DropShadowEffect Color="#A5CCFF" BlurRadius="32" ShadowDepth="0" Opacity="0.48"/></Ellipse.Effect>
                                 <Ellipse.Fill>
-                                    <RadialGradientBrush Center="0.34,0.28" GradientOrigin="0.32,0.24" RadiusX="0.72" RadiusY="0.72">
+                                    <RadialGradientBrush Center="0.34,0.28" GradientOrigin="0.30,0.22" RadiusX="0.78" RadiusY="0.78">
                                         <GradientStop Color="#FFFFFFFF" Offset="0.00"/>
-                                        <GradientStop Color="#E8D8EAFF" Offset="0.24"/>
-                                        <GradientStop Color="#B87FB8F2" Offset="0.48"/>
-                                        <GradientStop Color="#D03A4468" Offset="0.74"/>
-                                        <GradientStop Color="#EE151A2A" Offset="1.00"/>
+                                        <GradientStop Color="#F0DCEEFF" Offset="0.22"/>
+                                        <GradientStop Color="#C49AC4F8" Offset="0.46"/>
+                                        <GradientStop Color="#AA6F68A8" Offset="0.74"/>
+                                        <GradientStop Color="#88313556" Offset="1.00"/>
                                     </RadialGradientBrush>
                                 </Ellipse.Fill>
                             </Ellipse>
-                            <!-- Reflexo especular suave na borda superior esquerda -->
-                            <Ellipse Width="42" Height="22" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16,12,0,0" Opacity="0.75" IsHitTestVisible="False">
+                            <!-- Luz lilas difusa no canto inferior direito da bolha -->
+                            <Ellipse Width="58" Height="42" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8" Opacity="0.42" IsHitTestVisible="False">
                                 <Ellipse.Fill>
                                     <RadialGradientBrush>
-                                        <GradientStop Color="#EEFFFFFF" Offset="0"/>
-                                        <GradientStop Color="#00FFFFFF" Offset="1"/>
+                                        <GradientStop Color="#CCB49DFF" Offset="0"/>
+                                        <GradientStop Color="#00B49DFF" Offset="1"/>
                                     </RadialGradientBrush>
                                 </Ellipse.Fill>
                             </Ellipse>
@@ -1716,7 +1716,7 @@
                             </Grid.ColumnDefinitions>
 
                             <!-- Card 1: Memória RAM (barra branco-pérola escavada ao vivo) -->
-                            <Border Grid.Column="0" CornerRadius="20" Background="#8F121A2B" BorderBrush="#34FFFFFF" BorderThickness="1" Padding="18,16">
+                            <Border Grid.Column="0" CornerRadius="20" Background="#78101829" BorderBrush="#38FFFFFF" BorderThickness="1,1.1,1,0.7" Padding="18,16">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,10">
                                         <TextBlock Text="Memória RAM" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
@@ -1733,7 +1733,7 @@
                             </Border>
 
                             <!-- Card 2: Memória de vídeo / GPU -->
-                            <Border Grid.Column="2" CornerRadius="20" Background="#8F121A2B" BorderBrush="#34FFFFFF" BorderThickness="1" Padding="18,16">
+                            <Border Grid.Column="2" CornerRadius="20" Background="#78101829" BorderBrush="#38FFFFFF" BorderThickness="1,1.1,1,0.7" Padding="18,16">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,10">
                                         <TextBlock Text="Placa de vídeo" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
@@ -1747,7 +1747,7 @@
                             </Border>
 
                             <!-- Card 3: Disco principal -->
-                            <Border Grid.Column="4" CornerRadius="20" Background="#8F121A2B" BorderBrush="#34FFFFFF" BorderThickness="1" Padding="18,16">
+                            <Border Grid.Column="4" CornerRadius="20" Background="#78101829" BorderBrush="#38FFFFFF" BorderThickness="1,1.1,1,0.7" Padding="18,16">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,10">
                                         <TextBlock Text="Disco principal" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
@@ -2744,7 +2744,7 @@
                         <!-- Botao circular esquerdo: OrbeBotaoMais (pin_638948265928629793) -->
                         
                             <!-- Nivel 2: Pilula compacta de status rapido -->
-                            <Button x:Name="DockStatusPilula" Visibility="Collapsed" Height="56" Cursor="Hand" FocusVisualStyle="{x:Null}">
+                            <Button x:Name="DockStatusPilula" Visibility="Collapsed" Height="46" Cursor="Hand" FocusVisualStyle="{x:Null}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border x:Name="Bd" CornerRadius="28" Background="#EB0C0F17" BorderBrush="{StaticResource BordaPrismaHero}" BorderThickness="1.1" Padding="20,0">
@@ -2763,16 +2763,16 @@
                             </Button>
 
                         <!-- Pilula central de navegacao em vidro fume espesso (Estrutura 1 - Dock Flutuante) -->
-                        <Border x:Name="SidebarDireita" Height="56" CornerRadius="28" Background="#D80C0F17"
-                                BorderBrush="{StaticResource BordaPrismaHero}" BorderThickness="1.1,1.3,1.1,0.8" Padding="6">
+                        <Border x:Name="SidebarDireita" Height="46" CornerRadius="23" Background="#8C0E1422"
+                                BorderBrush="#36FFFFFF" BorderThickness="1,1.1,1,0.7" Padding="5">
                             <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="10" Direction="270" Opacity="0.45"/></Border.Effect>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <Button x:Name="NavInicio" Height="44" Margin="0,0,4,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                <Button x:Name="NavInicio" Height="34" Margin="0,0,3,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
                                         Background="#2EFFFFFF" BorderBrush="#52FFFFFF" BorderThickness="1">
                                     <Button.Template>
                                         <ControlTemplate TargetType="Button">
                                             <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22" Padding="16,0">
+                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="17" Padding="13,0">
                                                 <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                             </Border>
                                             <ControlTemplate.Triggers>
@@ -2786,12 +2786,12 @@
                                     </StackPanel>
                                 </Button>
 
-                                <Button x:Name="NavOtimizar" Height="44" Margin="0,0,4,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                <Button x:Name="NavOtimizar" Height="34" Margin="0,0,3,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
                                         Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
                                     <Button.Template>
                                         <ControlTemplate TargetType="Button">
                                             <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22" Padding="16,0">
+                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="17" Padding="13,0">
                                                 <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                             </Border>
                                             <ControlTemplate.Triggers>
@@ -2805,12 +2805,12 @@
                                     </StackPanel>
                                 </Button>
 
-                                <Button x:Name="NavViVe" Height="44" Margin="0,0,4,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                <Button x:Name="NavViVe" Height="34" Margin="0,0,3,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
                                         Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
                                     <Button.Template>
                                         <ControlTemplate TargetType="Button">
                                             <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22" Padding="16,0">
+                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="17" Padding="13,0">
                                                 <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                             </Border>
                                             <ControlTemplate.Triggers>
@@ -2824,12 +2824,12 @@
                                     </StackPanel>
                                 </Button>
 
-                                <Button x:Name="NavControles" Height="44" Margin="0,0,4,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                <Button x:Name="NavControles" Height="34" Margin="0,0,3,0" Cursor="Hand" FocusVisualStyle="{x:Null}"
                                         Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
                                     <Button.Template>
                                         <ControlTemplate TargetType="Button">
                                             <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22" Padding="16,0">
+                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="17" Padding="13,0">
                                                 <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                             </Border>
                                             <ControlTemplate.Triggers>
@@ -2843,12 +2843,12 @@
                                     </StackPanel>
                                 </Button>
 
-                                <Button x:Name="NavApps" Height="44" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                <Button x:Name="NavApps" Height="34" Cursor="Hand" FocusVisualStyle="{x:Null}"
                                         Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
                                     <Button.Template>
                                         <ControlTemplate TargetType="Button">
                                             <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22" Padding="16,0">
+                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="17" Padding="13,0">
                                                 <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
                                             </Border>
                                             <ControlTemplate.Triggers>
@@ -2869,7 +2869,7 @@
                         </Border>
 
                         <!-- Tecla Ctrl K escura com filete prismatico vertical na borda direita -->
-                        <Button x:Name="BotaoBuscaGlobal" Height="48" Width="82" Margin="10,0,0,0" VerticalAlignment="Center" Cursor="Hand" FocusVisualStyle="{x:Null}" ToolTip="Buscar (Ctrl K)">
+                        <Button x:Name="BotaoBuscaGlobal" Height="40" Width="74" Margin="10,0,0,0" VerticalAlignment="Center" Cursor="Hand" FocusVisualStyle="{x:Null}" ToolTip="Buscar (Ctrl K)">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
                                     <Border x:Name="Bd" CornerRadius="14" Background="#EB0E121C" BorderBrush="#2EFFFFFF" BorderThickness="1" ClipToBounds="True">
@@ -2893,7 +2893,7 @@
                                 </ControlTemplate>
                             </Button.Template>
                         </Button>
-                        <Grid x:Name="OrbeDockHost" Width="48" Height="48" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <Grid x:Name="OrbeDockHost" Width="40" Height="40" Margin="10,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
                     </StackPanel>
                 </Grid>
