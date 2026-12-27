@@ -81,17 +81,16 @@
             <GradientStop Color="#D8E8FF" Offset="0.55"/>
             <GradientStop Color="#C4D4FF" Offset="1"/>
         </LinearGradientBrush>
-        <LinearGradientBrush x:Key="LuzPrismaBarra" StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Color="#FF6EC8FF" Offset="0"/>
-            <GradientStop Color="#FFFFFFFF" Offset="0.48"/>
-            <GradientStop Color="#FFB88FFF" Offset="0.78"/>
-            <GradientStop Color="#FF6EE7B7" Offset="1"/>
+        <LinearGradientBrush x:Key="LuzPrismaBarra" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFFFFFFF" Offset="0"/>
+            <GradientStop Color="#FFE7EEF9" Offset="0.58"/>
+            <GradientStop Color="#FFC6D3E8" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="BordaPrismaHero" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#907CC4FF" Offset="0"/>
-            <GradientStop Color="#44FFFFFF" Offset="0.32"/>
-            <GradientStop Color="#66B88FFF" Offset="0.65"/>
-            <GradientStop Color="#806EE7B7" Offset="1"/>
+            <GradientStop Color="#5EFFFFFF" Offset="0"/>
+            <GradientStop Color="#22FFFFFF" Offset="0.35"/>
+            <GradientStop Color="#389CC8FF" Offset="0.72"/>
+            <GradientStop Color="#44C4B5FD" Offset="1"/>
         </LinearGradientBrush>
         <LinearGradientBrush x:Key="AcentoDesfazer" StartPoint="0,0" EndPoint="1,1">
             <GradientStop Color="#24FFFFFF" Offset="0"/>
@@ -1921,9 +1920,9 @@
                                                            FontSize="11.5" Foreground="{StaticResource Texto}"
                                                            HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                             </Grid>
-                                            <Border Height="7" CornerRadius="3.5" Background="#CC0A0C12" BorderBrush="#2EFFFFFF" BorderThickness="0.8" Margin="0,0,0,7" ClipToBounds="True">
+                                            <Border Height="10" CornerRadius="5" Background="#E605070C" BorderBrush="#26FFFFFF" BorderThickness="1" Margin="0,0,0,7" ClipToBounds="True">
                                                 <Border x:Name="LiveRamBarra" HorizontalAlignment="Left" Width="0"
-                                                        CornerRadius="3" Background="{StaticResource LuzPrismaBarra}"/>
+                                                        CornerRadius="4" Background="{StaticResource LuzPrismaBarra}"/>
                                             </Border>
                                             <Grid Margin="0,0,0,6">
                                                 <Grid.ColumnDefinitions>
@@ -2182,8 +2181,8 @@
                                                     <TextBlock x:Name="SisRamPct" Text="—" FontFamily="{StaticResource FonteNumero}" FontWeight="Bold" FontSize="18"
                                                                Foreground="{StaticResource Verde}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                                 </Grid>
-                                                <Border Height="6" CornerRadius="3" Background="#1FFFFFFF" Margin="0,10,0,8" ClipToBounds="True">
-                                                    <Border x:Name="SisRamBarra" HorizontalAlignment="Left" Width="0" CornerRadius="3" Background="{StaticResource LuzPrismaBarra}"/>
+                                                <Border Height="10" CornerRadius="5" Background="#E605070C" BorderBrush="#26FFFFFF" BorderThickness="1" Margin="0,10,0,8" ClipToBounds="True">
+                                                    <Border x:Name="SisRamBarra" HorizontalAlignment="Left" Width="0" CornerRadius="4" Background="{StaticResource LuzPrismaBarra}"/>
                                                 </Border>
                                                 <TextBlock x:Name="SisRamDetalhe" Text="Lendo uso…" FontSize="11.5" Foreground="{StaticResource Texto2}" Margin="0,0,0,8"/>
                                                 <StackPanel Orientation="Horizontal">
@@ -3092,8 +3091,8 @@
                         <!-- Botao circular esquerdo: OrbeBotaoMais (pin_638948265928629793) -->
                         <Grid x:Name="OrbeDockHost" Width="56" Height="56" Margin="0,0,12,0" VerticalAlignment="Bottom"/>
 
-                        <!-- Pilula central de navegacao em vidro fume espesso (5 abas unicas + borda prismatica superior) -->
-                        <Border x:Name="SidebarDireita" Height="56" CornerRadius="28" Background="#C40D1018"
+                        <!-- Pilula central de navegacao em vidro fume espesso (Estrutura 1 - Dock Flutuante) -->
+                        <Border x:Name="SidebarDireita" Height="56" CornerRadius="28" Background="#D80C0F17"
                                 BorderBrush="{StaticResource BordaPrismaHero}" BorderThickness="1.1,1.3,1.1,0.8" Padding="6">
                             <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="10" Direction="270" Opacity="0.45"/></Border.Effect>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -3198,24 +3197,34 @@
                             </StackPanel>
                         </Border>
 
-                        <!-- Pilula de pesquisa EMBAIXO junto ao dock (Ctrl K) -->
-                        <Button x:Name="BotaoBuscaGlobal" Height="56" Width="196" Margin="12,0,0,0" Cursor="Hand" FocusVisualStyle="{x:Null}">
+                        <!-- Tecla Ctrl K escura com filete prismatico vertical na borda direita -->
+                        <Button x:Name="BotaoBuscaGlobal" Height="56" Width="178" Margin="12,0,0,0" Cursor="Hand" FocusVisualStyle="{x:Null}">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
-                                    <Border x:Name="Bd" CornerRadius="28" Background="#22FFFFFF" BorderBrush="{StaticResource VidroBorda}" BorderThickness="1" Padding="18,0">
-                                        <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="10" Direction="270" Opacity="0.45"/></Border.Effect>
+                                    <Border x:Name="Bd" CornerRadius="20" Background="#E20D1018" BorderBrush="#2EFFFFFF" BorderThickness="1" Padding="16,0,12,0">
+                                        <Border.Effect><DropShadowEffect BlurRadius="28" ShadowDepth="10" Direction="270" Opacity="0.50"/></Border.Effect>
                                         <Grid>
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock Text="&#xE721;" FontFamily="{StaticResource Icones}" FontSize="14.5" Foreground="#E5E7EB"/>
-                                                <TextBlock x:Name="TxtBuscaGlobal" Text="Buscar..." FontSize="13" Foreground="#B0B3BC" Margin="10,0,0,0"/>
+                                                <TextBlock Text="&#xE721;" FontFamily="{StaticResource Icones}" FontSize="14.5" Foreground="#E5E9F5"/>
+                                                <TextBlock x:Name="TxtBuscaGlobal" Text="Buscar..." FontSize="13" Foreground="#B5BAC6" Margin="10,0,0,0"/>
                                             </StackPanel>
-                                            <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" VerticalAlignment="Center" CornerRadius="8" Padding="7,2">
-                                                <TextBlock Text="Ctrl K" FontSize="10" Foreground="#9EA4B2"/>
+                                            <Border HorizontalAlignment="Right" VerticalAlignment="Center" CornerRadius="8" Background="#F0101420" BorderBrush="#28FFFFFF" BorderThickness="1" Padding="8,3,10,3">
+                                                <TextBlock Text="Ctrl K" FontSize="10.5" FontWeight="SemiBold" Foreground="#E8EDF7"/>
+                                            </Border>
+                                            <!-- filete prismatico vertical na direita -->
+                                            <Border Width="2.2" HorizontalAlignment="Right" VerticalAlignment="Stretch" Margin="0,12,-12,12" CornerRadius="1.1">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                        <GradientStop Color="#FF93C5FD" Offset="0"/>
+                                                        <GradientStop Color="#FFFFFFFF" Offset="0.5"/>
+                                                        <GradientStop Color="#FFC4B5FD" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
                                             </Border>
                                         </Grid>
                                     </Border>
                                     <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#2CFFFFFF"/></Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#EC151A26"/></Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
                             </Button.Template>
@@ -3249,7 +3258,7 @@
             </Grid>
 
             <!-- ======================= ABERTURA (cobre 100% da janela sem texto em cima de linha) ======================= -->
-            <Grid x:Name="CamadaAbertura" Grid.Row="1" Background="#FF0F1014" Panel.ZIndex="60">
+            <Grid x:Name="CamadaAbertura" Grid.Row="1" Background="#FF06070B" Panel.ZIndex="60">
                 <TextBlock x:Name="AberturaMarca" Text="OTIMIZADOR" FontFamily="{DynamicResource FonteMarca}" FontWeight="{DynamicResource PesoMarca}"
                            FontSize="180" Foreground="White" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center"
                            Margin="0,0,0,60" IsHitTestVisible="False"/>

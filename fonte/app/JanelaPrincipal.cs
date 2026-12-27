@@ -434,6 +434,18 @@ namespace Otimizador
             _aberturaTrilho = N<Ellipse>("AberturaTrilho");
             _aberturaArco = N<Traco>("AberturaArco");
             _aberturaLogo = N<Grid>("AberturaLogo");
+            if (_aberturaLogo != null && _aberturaLogo.Parent is Grid)
+            {
+                Grid hostAbertura = (Grid)_aberturaLogo.Parent;
+                OrbeCromaticoVivo orbeAbertura = new OrbeCromaticoVivo
+                {
+                    Width = 152,
+                    Height = 152,
+                    Opacity = 0.55,
+                    IsHitTestVisible = false
+                };
+                hostAbertura.Children.Insert(0, orbeAbertura);
+            }
             _aberturaTextos = N<StackPanel>("AberturaTextos");
             _aberturaLista = N<ItemsControl>("AberturaLista");
             _aberturaStatus = N<TextBlock>("AberturaStatus");
@@ -915,7 +927,6 @@ namespace Otimizador
                     double larg = (_liveRamBarra.Parent as FrameworkElement) != null ? ((FrameworkElement)_liveRamBarra.Parent).ActualWidth : 0;
                     if (larg <= 0) larg = 260;
                     double alvo = larg * pct;
-                    _liveRamBarra.Background = corBarra;
                     if (Animar.Reduzir) _liveRamBarra.Width = alvo;
                     else _liveRamBarra.BeginAnimation(FrameworkElement.WidthProperty, Animar.Para(alvo, 0.35, Animar.Chegada, 0));
                     string txtProcs = procs + (_idioma == "en" ? " processes" : (_idioma == "es" ? " procesos" : " processos"));
@@ -929,7 +940,6 @@ namespace Otimizador
                         double livre = Math.Max(0, ramT - ramU);
                         _sisRamPct.Text = pctInt + "%";
                         _sisRamPct.Foreground = corBarra;
-                        _sisRamBarra.Background = corBarra;
                         double largS = (_sisRamBarra.Parent as FrameworkElement) != null ? ((FrameworkElement)_sisRamBarra.Parent).ActualWidth : 0;
                         if (largS <= 0) largS = 440;
                         double alvoS = largS * pct;
