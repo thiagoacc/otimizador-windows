@@ -343,7 +343,7 @@ namespace Otimizador
             _spinnerExecHost = N<Border>("SpinnerExecHost");
             if (_spinnerExecHost != null) _spinnerExecHost.Child = new OrbeCromaticoVivo { Width = 92, Height = 92 };
             Border orbeHeroHost = Janela.FindName("OrbeHeroHost") as Border;
-            if (orbeHeroHost != null) orbeHeroHost.Child = new OrbeCromaticoVivo { Width = 88, Height = 88 };
+            if (orbeHeroHost != null) orbeHeroHost.Child = null;
             CarregarLogosEmbutidos();
             _chipEdicaoWindows = N<TextBlock>("ChipEdicaoWindows");
             _txtChipDefender = N<TextBlock>("TxtChipDefender");
@@ -3762,7 +3762,7 @@ namespace Otimizador
                 _heroSub.Text = "Optimización segura para Windows, con vista previa antes y deshacer después.";
                 _tituloInicio.Text = "¿Qué hacemos hoy?";
                 _subInicio.Text = "Haz clic en cualquier tarjeta para empezar — Optimizar genera la vista previa automática.";
-                _tituloModoAplicar.Text = "Optimizar";
+                _tituloModoAplicar.Text = "Optimizar ahora";
                 _descModoAplicar.Text = "Analiza tu PC primero y muestra todo antes de aplicar.";
                 _tagModoAplicar.Text = "Vista previa automática";
                 _tituloModoDesfazer.Text = "Deshacer";
@@ -3818,7 +3818,7 @@ namespace Otimizador
                 _heroSub.Text = "Safe Windows optimization, with preview before and undo after.";
                 _tituloInicio.Text = "What are we doing today?";
                 _subInicio.Text = "Click any card to begin — Optimize runs an automatic preview first.";
-                _tituloModoAplicar.Text = "Optimize";
+                _tituloModoAplicar.Text = "Optimize now";
                 _descModoAplicar.Text = "Scans your PC first and previews every change before applying.";
                 _tagModoAplicar.Text = "Auto preview";
                 _tituloModoDesfazer.Text = "Undo";
@@ -3874,7 +3874,7 @@ namespace Otimizador
                 _heroSub.Text = "Otimização segura para o Windows, com prévia antes e desfazer depois.";
                 _tituloInicio.Text = "O que vamos fazer hoje?";
                 _subInicio.Text = "Clique em qualquer cartão para começar — Otimizar já gera a prévia automática.";
-                _tituloModoAplicar.Text = "Otimizar";
+                _tituloModoAplicar.Text = "Otimizar agora";
                 _descModoAplicar.Text = "Analisa o seu PC primeiro e mostra tudo antes de aplicar.";
                 _tagModoAplicar.Text = "Prévia automática";
                 _tituloModoDesfazer.Text = "Desfazer";

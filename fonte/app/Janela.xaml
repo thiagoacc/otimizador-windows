@@ -1414,7 +1414,15 @@
     <Grid x:Name="Raiz">
 
         <!-- fundo obsidian fumê (base para o FundoPrismaVivo girar por cima com contraste real) -->
-        <Border x:Name="Tinta" Background="#E006070B"/>
+        <Border x:Name="Tinta">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF131D30" Offset="0.0"/>
+                    <GradientStop Color="#FF0E1524" Offset="0.48"/>
+                    <GradientStop Color="#FF171329" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
 
         <!-- luzes fluidas neutras atras dos cards (dao a refracao/profundidade real ao Liquid Glass) -->
         <Canvas x:Name="Orbes" ClipToBounds="True" IsHitTestVisible="False" Visibility="Visible">
@@ -1603,25 +1611,59 @@
 
                 <!-- ================ PAGINA 1: INICIO (ZERO SCROLL: Seu PC Esq | Otimizar Hero + 2x2 Dir) ================ -->
                 <Grid x:Name="PaginaInicio">
-                    <!-- ESTRUTURA 1: DOCK FLUTUANTE � PALCO CENTRAL LIMPO -->
+                    <!-- ESTRUTURA 1: DOCK FLUTUANTE — PALCO CENTRAL LIMPO -->
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="920" Margin="0,0,0,46">
-                        <!-- Orbe cromatico org�nico central -->
-                        <Border x:Name="OrbeHeroHost" Width="88" Height="88" HorizontalAlignment="Center" Margin="0,0,0,18"/>
+                        <!-- Orbe cromatico orgânico central -->
+                        <Grid Width="92" Height="92" HorizontalAlignment="Center" Margin="0,0,0,18">
+                            <Border x:Name="OrbeHeroHost" Width="1" Height="1" Opacity="0" IsHitTestVisible="False"/>
+                            <!-- Halo luminoso externo azul-celeste / violeta -->
+                            <Ellipse Width="118" Height="118" Margin="-13" IsHitTestVisible="False">
+                                <Ellipse.Fill>
+                                    <RadialGradientBrush Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+                                        <GradientStop Color="#589DD2FF" Offset="0"/>
+                                        <GradientStop Color="#28A78BFA" Offset="0.5"/>
+                                        <GradientStop Color="#00000000" Offset="1"/>
+                                    </RadialGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <!-- Esfera / bolha de vidro luminoso macica (igual ao Mockup 1) -->
+                            <Ellipse Width="86" Height="86" Stroke="#6EFFFFFF" StrokeThickness="1.2">
+                                <Ellipse.Effect><DropShadowEffect Color="#9BC9FF" BlurRadius="26" ShadowDepth="0" Opacity="0.52"/></Ellipse.Effect>
+                                <Ellipse.Fill>
+                                    <RadialGradientBrush Center="0.34,0.28" GradientOrigin="0.32,0.24" RadiusX="0.72" RadiusY="0.72">
+                                        <GradientStop Color="#FFFFFFFF" Offset="0.00"/>
+                                        <GradientStop Color="#E8D8EAFF" Offset="0.24"/>
+                                        <GradientStop Color="#B87FB8F2" Offset="0.48"/>
+                                        <GradientStop Color="#D03A4468" Offset="0.74"/>
+                                        <GradientStop Color="#EE151A2A" Offset="1.00"/>
+                                    </RadialGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <!-- Reflexo especular suave na borda superior esquerda -->
+                            <Ellipse Width="42" Height="22" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="16,12,0,0" Opacity="0.75" IsHitTestVisible="False">
+                                <Ellipse.Fill>
+                                    <RadialGradientBrush>
+                                        <GradientStop Color="#EEFFFFFF" Offset="0"/>
+                                        <GradientStop Color="#00FFFFFF" Offset="1"/>
+                                    </RadialGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                        </Grid>
 
                         <!-- Status discreto do sistema -->
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
                             <Ellipse x:Name="PontoStatus" Width="7" Height="7" Fill="{StaticResource Verde}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                            <TextBlock x:Name="TextoStatus" Text="SA�DE DO SISTEMA � PRONTO" FontSize="11.5" FontWeight="SemiBold"
+                            <TextBlock x:Name="TextoStatus" Text="SAÚDE DO SISTEMA • PRONTO" FontSize="11.5" FontWeight="SemiBold"
                                        Foreground="#9EA6B8" VerticalAlignment="Center"/>
                         </StackPanel>
 
                         <!-- Titulo principal limpo e centralizado -->
-                        <TextBlock Text="Seu computador est� pronto" FontFamily="{DynamicResource FonteDisplay}" FontWeight="SemiBold"
+                        <TextBlock Text="Seu computador está pronto" FontFamily="{DynamicResource FonteDisplay}" FontWeight="SemiBold"
                                    FontSize="36" Foreground="#FFFFFF" TextAlignment="Center" HorizontalAlignment="Center"/>
-                        <TextBlock Text="para ficar mais r�pido" FontFamily="{DynamicResource FonteDisplay}" FontWeight="SemiBold"
+                        <TextBlock Text="para ficar mais rápido" FontFamily="{DynamicResource FonteDisplay}" FontWeight="SemiBold"
                                    FontSize="36" Foreground="#E5ECF8" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,-6,0,10"/>
 
-                        <TextBlock Text="Libere mem�ria parada, reduza processos em segundo plano e ajuste a energia com um clique."
+                        <TextBlock Text="Libere memória parada, reduza processos em segundo plano e ajuste a energia com um clique."
                                    FontSize="13" Foreground="#949CAE" TextAlignment="Center" HorizontalAlignment="Center" MaxWidth="560" Margin="0,0,0,26"/>
 
                         <!-- Botao pilula principal com aro optico sutil -->
@@ -1629,7 +1671,7 @@
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
                                     <Border x:Name="Bd" CornerRadius="26" Padding="36,14" BorderThickness="1"
-                                            BorderBrush="#5CFFFFFF" Background="#28FFFFFF">
+                                            BorderBrush="#88FFFFFF" Background="#2EFFFFFF">
                                         <Border.Effect>
                                             <DropShadowEffect BlurRadius="26" ShadowDepth="0" Color="#9CC8FF" Opacity="0.38"/>
                                         </Border.Effect>
@@ -1673,48 +1715,48 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <!-- Card 1: Mem�ria RAM (barra branco-p�rola escavada ao vivo) -->
-                            <Border Grid.Column="0" CornerRadius="20" Background="#CC0D111A" BorderBrush="#24FFFFFF" BorderThickness="1" Padding="18,16">
+                            <!-- Card 1: Memória RAM (barra branco-pérola escavada ao vivo) -->
+                            <Border Grid.Column="0" CornerRadius="20" Background="#8F121A2B" BorderBrush="#34FFFFFF" BorderThickness="1" Padding="18,16">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,10">
-                                        <TextBlock Text="Mem�ria RAM" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="LiveRamTexto" Text="�" FontSize="12.5" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Memória RAM" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="LiveRamTexto" Text="—" FontSize="12.5" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                     <Border Height="12" CornerRadius="6" Background="#EB05070C" BorderBrush="#28FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
                                         <Border x:Name="LiveRamBarra" HorizontalAlignment="Left" Width="0" CornerRadius="5" Background="{StaticResource LuzPrismaBarra}"><Border.Effect><DropShadowEffect Color="#DDEEFF" BlurRadius="14" ShadowDepth="0" Opacity="0.65"/></Border.Effect></Border>
                                     </Border>
                                     <Grid>
-                                        <TextBlock x:Name="LiveProcs" Text="� processos" FontSize="11" Foreground="#7E8799"/>
-                                        <TextBlock x:Name="LiveSvcs" Text="� servi�os" FontSize="11" Foreground="#7E8799" HorizontalAlignment="Right"/>
+                                        <TextBlock x:Name="LiveProcs" Text="— processos" FontSize="11" Foreground="#7E8799"/>
+                                        <TextBlock x:Name="LiveSvcs" Text="— serviços" FontSize="11" Foreground="#7E8799" HorizontalAlignment="Right"/>
                                     </Grid>
                                 </StackPanel>
                             </Border>
 
-                            <!-- Card 2: Mem�ria de v�deo / GPU -->
-                            <Border Grid.Column="2" CornerRadius="20" Background="#CC0D111A" BorderBrush="#24FFFFFF" BorderThickness="1" Padding="18,16">
+                            <!-- Card 2: Memória de vídeo / GPU -->
+                            <Border Grid.Column="2" CornerRadius="20" Background="#8F121A2B" BorderBrush="#34FFFFFF" BorderThickness="1" Padding="18,16">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,10">
-                                        <TextBlock Text="Placa de v�deo" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="InfoGpu" Text="�" FontSize="12" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="165" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="Placa de vídeo" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="InfoGpu" Text="—" FontSize="12" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="165" TextTrimming="CharacterEllipsis"/>
                                     </Grid>
                                     <Border Height="12" CornerRadius="6" Background="#EB05070C" BorderBrush="#28FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
                                         <Border x:Name="LiveGpuBarra" HorizontalAlignment="Left" Width="0" CornerRadius="5" Background="{StaticResource LuzPrismaBarra}"><Border.Effect><DropShadowEffect Color="#DDEEFF" BlurRadius="14" ShadowDepth="0" Opacity="0.65"/></Border.Effect></Border>
                                     </Border>
-                                    <TextBlock x:Name="SubGpu" Text="Monitorando v�deo�" FontSize="11" Foreground="#7E8799" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="SubGpu" Text="Monitorando vídeo…" FontSize="11" Foreground="#7E8799" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- Card 3: Disco principal -->
-                            <Border Grid.Column="4" CornerRadius="20" Background="#CC0D111A" BorderBrush="#24FFFFFF" BorderThickness="1" Padding="18,16">
+                            <Border Grid.Column="4" CornerRadius="20" Background="#8F121A2B" BorderBrush="#34FFFFFF" BorderThickness="1" Padding="18,16">
                                 <StackPanel>
                                     <Grid Margin="0,0,0,10">
                                         <TextBlock Text="Disco principal" FontSize="12.5" FontWeight="Medium" Foreground="#B8C0D0" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="InfoDisco" Text="�" FontSize="12" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="165" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="InfoDisco" Text="—" FontSize="12" FontWeight="SemiBold" Foreground="#FFFFFF" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="165" TextTrimming="CharacterEllipsis"/>
                                     </Grid>
                                     <Border Height="12" CornerRadius="6" Background="#EB05070C" BorderBrush="#28FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,8">
                                         <Border x:Name="LiveDiscoBarra" HorizontalAlignment="Left" Width="0" CornerRadius="5" Background="{StaticResource LuzPrismaBarra}"><Border.Effect><DropShadowEffect Color="#DDEEFF" BlurRadius="14" ShadowDepth="0" Opacity="0.65"/></Border.Effect></Border>
                                     </Border>
-                                    <TextBlock x:Name="SubDisco" Text="Lendo armazenamento�" FontSize="11" Foreground="#7E8799" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="SubDisco" Text="Lendo armazenamento…" FontSize="11" Foreground="#7E8799" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
